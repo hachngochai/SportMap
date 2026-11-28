@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="vi" data-palette="emerald" data-theme="light" data-motion="full" data-preview="desktop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SportMap V7 · The Arena Stage — Prototype Tương Tác</title>
+  <link rel="stylesheet" href="stage.css">
+</head>
+<body>
+  <!-- Prototype Review Bar (clearly distinguishes fixture demo from production) -->
+  <aside class="proto-bar" aria-label="Thanh điều khiển bản thử nghiệm V7">
+    <div class="proto-bar-inner">
+      <div class="proto-badge">
+        <span class="proto-dot" aria-hidden="true"></span>
+        <strong>SportMap V7 Prototype</strong>
+        <span class="proto-sep">·</span>
+        <span>Dữ liệu minh họa</span>
+      </div>
+
+      <div class="proto-controls">
+        <label class="proto-control">
+          <span>Bảng màu</span>
+          <select id="ctrl-palette" aria-label="Chọn bảng màu">
+            <option value="emerald" selected>Emerald</option>
+            <option value="forest">Forest Trail</option>
+            <option value="ocean">Ocean Surf</option>
+            <option value="ivory">Warm Ivory</option>
+            <option value="mint">Glass Mint</option>
+          </select>
+        </label>
+
+        <div class="proto-seg" role="group" aria-label="Chế độ sáng tối">
+          <button type="button" data-theme-btn="light" aria-pressed="true">Sáng</button>
+          <button type="button" data-theme-btn="dark" aria-pressed="false">Tối</button>
+        </div>
+
+        <div class="proto-seg proto-desktop-only" role="group" aria-label="Khung thiết bị">
+          <button type="button" data-preview-btn="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-preview-btn="mobile" aria-pressed="false">Mobile 390px</button>
+        </div>
+
+        <label class="proto-control">
+          <span>Tình huống</span>
+          <select id="ctrl-scenario" aria-label="Chọn tình huống dữ liệu">
+            <option value="ready" selected>Có kèo thật</option>
+            <option value="empty">Vùng chưa có kèo</option>
+            <option value="reduced">Giảm chuyển động</option>
+          </select>
+        </label>
+
+        <button type="button" id="ctrl-sfx" class="proto-chip-btn" aria-pressed="false" title="Bật tiếng tách cơ học khi xoay vòng Vernier">
+          <span class="sfx-icon" aria-hidden="true">♪</span>
+          <span id="ctrl-sfx-label">SFX: Tắt</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Responsive Viewport Shell (adapts seamlessly to Desktop or 390px Mobile Frame) -->
+  <div class="device-shell" id="device-shell">
+    <div class="app-frame">
+      <!-- App Header -->
+      <header class="app-header">
+        <a href="#top" class="brand" id="brand-home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5C7.86 2.5 4.5 5.86 4.5 10c0 5.38 6.4 10.65 7.12 11.22a.62.62 0 0 0 .76 0C13.1 20.65 19.5 15.38 19.5 10c0-4.14-3.36-7.5-7.5-7.5Z" fill="currentColor" opacity=".2"/>
+              <path d="M12 3.5a6.5 6.5 0 0 0-6.5 6.5c0 4.35 4.9 8.72 6.5 10.05 1.6-1.33 6.5-5.7 6.5-10.05A6.5 6.5 0 0 0 12 3.5Z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="10" r="2.4" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-word">Sport<span>Map</span></span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Điều hướng chính">
+          <button type="button" class="nav-pill is-active" data-mode="stage">Sân khấu 3D</button>
+          <button type="button" class="nav-pill" data-mode="list">Danh sách</button>
+          <button type="button" class="nav-pill" data-mode="onboarding">Xếp túi 3D</button>
+        </nav>
+
+        <div class="header-actions">
+          <span class="area-pill" title="Vùng tìm chủ động (không dùng GPS thô)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>TP.HCM · 5 km</span>
+          </span>
+          <button type="button" class="cta-pill-dark" id="btn-create-toast">+ Tạo kèo</button>
+        </div>
+      </header>
+
+      <!-- MAIN EXPERIENCE -->
+      <main class="app-main" id="app-main">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1 & 2: THE ARENA STAGE (ORBIT ARC <-> MORPH DETAIL)  -->
+        <!-- ========================================================= -->
+        <section class="arena-section" id="view-stage" aria-label="Sân khấu chọn kèo 3D SportMap">
+          <div class="arena-stage" id="arena-stage" data-view="orbit">
+            <!-- Subtle architectural studio backdrop + court lines -->
+            <div class="studio-backdrop" aria-hidden="true">
+              <div class="studio-glow"></div>
+              <svg class="studio-court-lines" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice">
+                <ellipse cx="600" cy="485" rx="460" ry="120" fill="none" stroke="currentColor" stroke-width="1" opacity=".08"/>
+                <line x1="90" y1="530" x2="1110" y2="395" stroke="currentColor" stroke-width="1" opacity=".07"/>
+                <circle cx="600" cy="465" r="78" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity=".09"/>
+              </svg>
+            </div>
+
+            <!-- ============ LAYER A: 3D DIAGONAL ORBIT ARC ============ -->
+            <div class="orbit-layer" id="orbit-layer">
+              <!-- Top-Left Editorial HUD -->
+              <div class="hud-top-left">
+                <p class="hud-eyebrow">
+                  <span id="hud-sport-index">02 / 09</span>
+                  <span>·</span>
+                  <span id="hud-sport-tagline">Vợt &amp; cầu lông vũ</span>
+                </p>
+                <h1 class="hud-sport-title" id="hud-sport-title">CẦU LÔNG</h1>
+                <p class="hud-sport-meta" id="hud-sport-meta">4 kèo còn chỗ · 6 sân công cộng</p>
+                <button type="button" class="hud-text-link" id="btn-open-showcase">
+                  <span id="hud-cta-text">Mở tủ trưng bày kèo</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <!-- Top-Right Contextual HUD -->
+              <div class="hud-top-right">
+                <div class="pino-curator" id="pino-curator" aria-live="polite">
+                  <span class="pino-avatar" aria-hidden="true" id="pino-emoji">✦</span>
+                  <span class="pino-speech" id="pino-speech">Pino: Gợi ý 2 kèo đúng giờ tối nay</span>
+                </div>
+                <button type="button" class="hud-ghost-pill" id="btn-map-sim">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                  <span>Bản đồ</span>
+                </button>
+              </div>
+
+              <!-- Interactive 3D Diagonal Orbit Viewport -->
+              <div class="orbit-viewport" id="orbit-viewport" role="region" aria-label="Quỹ đạo 9 môn thể thao. Kéo ngang hoặc dùng phím mũi tên để xoay, bấm vào môn ở tâm để xem kèo.">
+                <div class="orbit-track" id="orbit-track">
+                  <!-- Populated dynamically by stage.js for all 9 sports -->
+                </div>
+                <div class="orbit-hint" aria-hidden="true">
+                  <span>Kéo / cuộn ngang để xoay quỹ đạo · Bấm vật thể ở tâm để mở kèo</span>
+                </div>
+              </div>
+
+              <!-- Bottom Studio HUD: Counter (Left) + Vernier Dial (Center) + Quick-Picks (Right) -->
+              <div class="hud-bottom">
+                <div class="hud-bottom-left">
+                  <button type="button" class="circle-nav-btn" id="btn-prev-sport" aria-label="Môn trước">←</button>
+                  <button type="button" class="circle-nav-btn" id="btn-next-sport" aria-label="Môn tiếp theo">→</button>
+                  <span class="dial-gesture-label" id="dial-sport-name">Cầu lông</span>
+                </div>
+
+                <!-- Tactile Vernier Scrubber Dial -->
+                <div class="vernier-wrap">
+                  <div
+                    class="vernier-dial"
+                    id="vernier-dial"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="Vòng xoay chọn 9 môn thể thao"
+                    aria-valuemin="1"
+                    aria-valuemax="9"
+                    aria-valuenow="2"
+                    aria-valuetext="Cầu lông"
+                  >
+                    <div class="vernier-needle" aria-hidden="true"></div>
+                    <div class="vernier-ticks" id="vernier-ticks" aria-hidden="true"></div>
+                  </div>
+                </div>
+
+                <!-- Dynamic Sport-Specific Quick-Picks (homage to 40-46 size bar) -->
+                <div class="hud-bottom-right">
+                  <span class="quickpick-label" id="quickpick-label">Lọc nhanh Cầu lông</span>
+                  <div class="quickpick-row" id="quickpick-row" role="group" aria-label="Lọc nhanh theo đặc thù môn">
+                    <!-- Populated dynamically per sport -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ LAYER B: MORPHED STUDIO MATCH CONFIGURATOR ============ -->
+            <div class="showcase-layer" id="showcase-layer" aria-hidden="true">
+              <div class="showcase-topbar">
+                <button type="button" class="back-pill" id="btn-back-orbit">
+                  <span aria-hidden="true">←</span>
+                  <span>Quay lại Quỹ đạo 9 môn</span>
+                </button>
+                <div class="showcase-top-actions">
+                  <button type="button" class="hud-ghost-pill" id="btn-open-poster">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <span>Thẻ chia sẻ Zalo/FB</span>
+                  </button>
+                  <button type="button" class="circle-nav-btn" id="btn-close-showcase" aria-label="Đóng tủ kèo">✕</button>
+                </div>
+              </div>
+
+              <div class="showcase-grid" id="showcase-grid">
+                <!-- Left: Floating 3D Sport Diorama + Real Seat Ring -->
+                <div class="showcase-visual-col">
+                  <div class="diorama-stage" id="diorama-stage">
+                    <div class="diorama-artifact" id="diorama-artifact"></div>
+                    <div class="diorama-floor-shadow" aria-hidden="true"></div>
+
+                    <!-- Honest Live Seat Ring Visualization -->
+                    <div class="seat-ring-card" id="seat-ring-card">
+                      <div class="seat-ring-header">
+                        <span class="seat-ring-title" id="seat-ring-title">Tình trạng suất thật</span>
+                        <span class="seat-ring-ratio" id="seat-ring-ratio">6 / 8 suất</span>
+                      </div>
+                      <div class="seat-tokens" id="seat-tokens" aria-label="Biểu đồ suất tham gia"></div>
+                      <p class="seat-ring-note" id="seat-ring-note">2 suất đang mở · Xác nhận qua giao dịch nguyên tử</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: Minimalist Studio Configurator (homage to LUKA 5 / SHOE SIZE panel) -->
+                <div class="showcase-panel-col">
+                  <div class="match-badges" id="showcase-badges"></div>
+                  <h2 class="match-title" id="showcase-title">Kèo Cầu lông Đôi TB – TB+</h2>
+                  <p class="match-submeta" id="showcase-submeta">Tối nay · 19:00–21:00 · Sân Kỳ Hòa (Q.10)</p>
+                  <p class="match-reason" id="showcase-reason"></p>
+
+                  <div class="match-facts" id="showcase-facts"></div>
+
+                  <div class="slot-selector-block">
+                    <div class="slot-selector-head">
+                      <span class="slot-selector-label" id="slot-selector-label">CHỌN SUẤT / VAI TRÒ</span>
+                      <span class="slot-selector-hint" id="slot-selector-hint">Chọn 1 phương án để chốt suất</span>
+                    </div>
+                    <div class="slot-grid" id="slot-grid" role="radiogroup" aria-label="Chọn suất hoặc vai trò tham gia"></div>
+                  </div>
+
+                  <div class="showcase-cta-stack">
+                    <button type="button" class="primary-studio-cta" id="btn-join-match" disabled>
+                      Chọn loại suất để tiếp tục
+                    </button>
+                    <button type="button" class="hud-text-link" id="btn-full-detail">
+                      <span>Xem chi tiết kèo, sổ chia phí &amp; chat</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Empty state inside Showcase when scenario = empty -->
+              <div class="showcase-empty" id="showcase-empty" hidden>
+                <div class="empty-artifact" id="empty-artifact"></div>
+                <h2 id="empty-title">Chưa có kèo mở cho môn này quanh TP.HCM</h2>
+                <p>SportMap không tạo kèo giả. Bạn có thể mở rộng bán kính, xem danh mục sân công cộng hoặc tạo lời rủ gom người ngay.</p>
+                <div class="empty-actions">
+                  <button type="button" class="cta-pill-dark" id="btn-empty-intent">Tạo lời rủ gom người</button>
+                  <button type="button" class="hud-ghost-pill" id="btn-empty-expand">Mở rộng bán kính 10 km</button>
+                  <button type="button" class="hud-ghost-pill" id="btn-empty-restore">Quay lại dữ liệu mẫu</button>
+                </div>
+              </div>
+
+              <!-- Bottom Studio Dock: 5-Thumbnail Strip (Left) + Counter & Arrows (Right) -->
+              <div class="showcase-dock" id="showcase-dock">
+                <div class="thumb-strip" id="thumb-strip" role="tablist" aria-label="Chuyển nhanh kèo cùng môn"></div>
+                <div class="dock-pagination">
+                  <span class="dock-counter" id="dock-counter">01 / 04</span>
+                  <button type="button" class="circle-nav-btn" id="btn-prev-match" aria-label="Kèo trước">←</button>
+                  <button type="button" class="circle-nav-btn is-dark" id="btn-next-match" aria-label="Kèo tiếp theo">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discovery Results Strip right below the Stage (proves seamless Stage + List coexistence) -->
+          <div class="below-stage" id="below-stage">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title" id="results-heading">Kèo Cầu lông đang mở quanh TP.HCM</h2>
+                <p class="section-subtitle" id="results-subheading">Lọc nhanh từ Sân khấu đồng bộ tức thì với danh sách bên dưới · URL chuẩn <code id="live-url-preview">/?sport=badminton</code></p>
+              </div>
+              <button type="button" class="hud-ghost-pill" id="btn-clear-quickpick" hidden>Xóa lọc nhanh</button>
+            </div>
+            <div class="game-grid" id="game-grid"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: ONBOARDING 3D "XẾP TÚI RA SÂN (1-5 MÔN)"          -->
+        <!-- ========================================================= -->
+        <section class="onboarding-section" id="view-onboarding" hidden aria-label="Thiết lập hồ sơ Bước 1 dạng Xếp túi 3D">
+          <div class="onboarding-studio">
+            <div class="onboarding-head">
+              <div>
+                <p class="hud-eyebrow">BƯỚC 1 / 3 · KHỞI TẠO HỒ SƠ NHANH</p>
+                <h1 class="onboarding-title">Bạn muốn ra sân môn nào?</h1>
+                <p class="onboarding-sub">Chạm để xếp từ 1 đến 5 môn vào túi đồ ra sân. Bạn vẫn có thể bỏ qua trình độ hoặc đổi lại bất kỳ lúc nào.</p>
+              </div>
+              <button type="button" class="hud-ghost-pill" id="btn-skip-onboarding">Khám phá trước →</button>
+            </div>
+
+            <div class="locker-grid" id="locker-grid" role="group" aria-label="Chọn 1 đến 5 môn thể thao"></div>
+
+            <!-- 5-Slot Studio Locker Dock -->
+            <div class="locker-dock">
+              <div class="locker-slots-wrap">
+                <span class="locker-label">TÚI ĐỒ RA SÂN (<strong id="locker-count">2</strong>/5)</span>
+                <div class="locker-slots" id="locker-slots"></div>
+              </div>
+              <button type="button" class="cta-pill-dark" id="btn-finish-onboarding">Lưu &amp; mở Sân khấu của tôi →</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Mobile Bottom Navigation (4 items matching SportMap contract) -->
+      <nav class="mobile-bottom-nav" aria-label="Điều hướng di động">
+        <button type="button" class="mnav-item is-active" data-mode="stage">
+          <span aria-hidden="true">◎</span><span>Sân khấu</span>
+        </button>
+        <button type="button" class="mnav-item" data-mode="list">
+          <span aria-hidden="true">☰</span><span>Danh sách</span>
+        </button>
+        <button type="button" class="mnav-item" data-mode="onboarding">
+          <span aria-hidden="true">✦</span><span>Xếp túi</span>
+        </button>
+        <button type="button" class="mnav-item" id="mnav-map">
+          <span aria-hidden="true">⌖</span><span>Bản đồ</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Editorial Shareable Match Poster Modal (A05 Privacy-Safe Preview) -->
+  <dialog class="studio-dialog" id="poster-dialog" aria-labelledby="poster-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h3 id="poster-dialog-title">Thẻ Kèo Triển Lãm (Chia sẻ Facebook / Zalo)</h3>
+          <p>Chỉ dùng dữ liệu kèo công khai — không lộ danh sách người chơi, SĐT hay vị trí cá nhân.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-poster" aria-label="Đóng">✕</button>
+      </div>
+      <div class="poster-preview" id="poster-preview"></div>
+      <div class="dialog-foot">
+        <button type="button" class="hud-ghost-pill" id="btn-copy-link">Sao chép link kèo</button>
+        <button type="button" class="cta-pill-dark" id="btn-download-poster">Tải ảnh thẻ (PNG)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Simulated Map Isolation Notice Modal -->
+  <dialog class="studio-dialog" id="map-dialog" aria-labelledby="map-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h3 id="map-dialog-title">Bản đồ sân công cộng (Chế độ cô lập GPU)</h3>
+          <p>Khi Bản đồ MapLibre GL mở, Sân khấu 3D tự động tạm dừng vòng lặp render để đảm bảo mượt trên điện thoại tầm trung.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-map" aria-label="Đóng bản đồ">✕</button>
+      </div>
+      <div class="mock-map-box">
+        <div class="mock-map-grid" aria-hidden="true"></div>
+        <div class="mock-map-pin" id="mock-map-pin">📍 Sân công cộng trong vùng chọn (bán kính 5 km)</div>
+        <p class="mock-map-privacy">🔒 GPS chính xác chỉ tồn tại tạm trong trình duyệt để tự xem — không gửi API hay lưu vào hồ sơ.</p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="cta-pill-dark" id="btn-apply-map">Đóng bản đồ &amp; quay lại Sân khấu</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Live Toast Feedback -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <script src="stage.js" defer></script>
+</body>
+</html>
