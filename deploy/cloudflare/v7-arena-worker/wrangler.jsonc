@@ -1,0 +1,29 @@
+{
+  "name": "sportmap-v7",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-28",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true },
+    "traces": { "enabled": true }
+  },
+  "vars": {
+    "APP_ORIGIN": "https://sportmap-v7.kiostore.workers.dev"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SPORTMAP_DB",
+        "class_name": "SportMapArenaDB"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["SportMapArenaDB"]
+    }
+  ]
+}

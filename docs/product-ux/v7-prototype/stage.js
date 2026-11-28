@@ -860,26 +860,187 @@
   }
 
   // ------------------------------------------------------------------------
-  // 4. APPLICATION STATE
+  // 4. APPLICATION STATE & CLOUDFLARE EDGE CLIENT
   // ------------------------------------------------------------------------
+  function getOrCreateClientId() {
+    const key = "sportmap:v7:clientId";
+    try {
+      const existing = window.localStorage.getItem(key);
+      if (existing) return existing;
+      const fresh = (crypto?.randomUUID ? crypto.randomUUID() : `sm-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+      window.localStorage.setItem(key, fresh);
+      return fresh;
+    } catch {
+      return `sm-mem-${Date.now()}`;
+    }
+  }
+
+  function readSavedName() {
+    try { return window.localStorage.getItem("sportmap:v7:displayName") || ""; } catch { return ""; }
+  }
+  function saveLocalName(name) {
+    try { window.localStorage.setItem("sportmap:v7:displayName", name); } catch {}
+  }
+
+  const CITY_LABELS = { hcm: "TP.HCM", hn: "Hà Nội", dn: "Đà Nẵng" };
+  const initialParams = new URLSearchParams(window.location.search);
+  const initialCity = CITY_LABELS[initialParams.get("city")] ? initialParams.get("city") : "hcm";
+
   const state = {
     mode: "stage",          // "stage" | "list" | "onboarding"
     stageView: "orbit",     // "orbit" | "showcase"
+    panelTab: "slots",      // "slots" | "chat"
     scenario: "ready",      // "ready" | "empty" | "reduced"
-    activeSportIdx: 1,      // Start on Badminton (Cầu lông — iconic Vietnamese sport)
-    visualPos: 1,           // Smooth spring-interpolated orbit index
+    city: initialCity,
+    apiLive: false,
+    clientId: getOrCreateClientId(),
+    displayName: readSavedName() || "Thành viên SportMap",
+    activeSportIdx: 1,      // Start on Badminton
+    visualPos: 1,
     targetPos: 1,
     activeQuickPick: null,
     activeMatchIdx: 0,
     selectedSlotId: null,
-    joinedGames: new Map(), // gameId -> { slotLabel, waitlist }
+    joinedGames: new Map(), // gameId -> { slotId, slotLabel, seats, waitlist }
+    intents: [
+      {
+        id: "demo-intent-1",
+        city: "hcm",
+        sportId: "badminton",
+        areaLabel: "Quận 10",
+        title: "Gom 4 người lập sân cầu lông tối Thứ 4",
+        timeWindow: "19:30–21:30 · Thứ 4",
+        levelNote: "Mức TB – TB+",
+        creatorName: "Thanh Đạt",
+        interestCount: 3,
+        interestedByMe: false,
+      },
+      {
+        id: "demo-intent-2",
+        city: "hcm",
+        sportId: "pickleball",
+        areaLabel: "Thủ Đức",
+        title: "Tìm nhóm đánh Social Pickleball cuối tuần",
+        timeWindow: "17:00–19:00 · Thứ 7",
+        levelNote: "Chào người mới · 2.5+",
+        creatorName: "Ngọc Hải",
+        interestCount: 4,
+        interestedByMe: false,
+      },
+    ],
+    messagesByGame: new Map(),
     onboardingPicks: new Set(["badminton", "running"]),
     dragging: false,
     tiltX: 0,
     tiltY: 0,
     rafId: null,
-    lastDetent: 1
+    lastDetent: 1,
+    pendingDeepLinkGameId: initialParams.get("game") || null,
   };
+
+  async function apiRequest(path, options = {}) {
+    if (window.location.protocol === "file:") {
+      throw new Error("OFFLINE_FILE_MODE");
+    }
+    const res = await fetch(path, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
+      },
+    });
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch {}
+    if (!res.ok) {
+      throw new Error(data?.error || `HTTP ${res.status}`);
+    }
+    return data;
+  }
+
+  function applyServerGame(game) {
+    const sport = SPORTS.find((s) => s.id === game.sportId);
+    if (!sport) return;
+    const idx = sport.games.findIndex((g) => g.id === game.id);
+    if (idx >= 0) sport.games[idx] = game;
+    else sport.games.unshift(game);
+  }
+
+  async function hydrateFromEdge(city = state.city) {
+    const dot = $("#live-status-dot");
+    const statusText = $("#live-status-text");
+    try {
+      const data = await apiRequest(
+        `/api/v7/bootstrap?city=${encodeURIComponent(city)}&clientId=${encodeURIComponent(state.clientId)}`
+      );
+      state.apiLive = true;
+      state.city = data.city || city;
+      if ($("#ctrl-city")) $("#ctrl-city").value = state.city;
+      if (dot) dot.classList.add("is-live");
+      if (statusText) {
+        statusText.textContent = `Cloudflare Edge Live · ${data.cityLabel} (${data.stats.totalGames} kèo thật)`;
+      }
+
+      // Replace city games cleanly per sport
+      const grouped = new Map(SPORTS.map((s) => [s.id, []]));
+      for (const g of data.games || []) {
+        if (grouped.has(g.sportId)) grouped.get(g.sportId).push(g);
+      }
+      for (const s of SPORTS) {
+        s.games = grouped.get(s.id) || [];
+      }
+
+      // Sync user participations from Durable Object SQLite
+      state.joinedGames.clear();
+      for (const p of data.myParticipations || []) {
+        state.joinedGames.set(p.gameId, {
+          slotId: p.slotId,
+          slotLabel: p.slotLabel,
+          seats: p.seats,
+          waitlist: !!p.waitlist,
+        });
+      }
+
+      state.intents = data.intents || [];
+      if (data.profile) {
+        state.displayName = data.profile.displayName || state.displayName;
+        saveLocalName(state.displayName);
+        if (Array.isArray(data.profile.sports) && data.profile.sports.length > 0) {
+          state.onboardingPicks = new Set(data.profile.sports);
+        }
+      }
+      if ($("#onboarding-name")) $("#onboarding-name").value = state.displayName;
+
+      // Deep link support (?sport=...&game=...)
+      const requestedSport = initialParams.get("sport");
+      if (state.pendingDeepLinkGameId) {
+        const targetId = state.pendingDeepLinkGameId;
+        state.pendingDeepLinkGameId = null;
+        for (let sIdx = 0; sIdx < SPORTS.length; sIdx++) {
+          const mIdx = SPORTS[sIdx].games.findIndex((g) => g.id === targetId);
+          if (mIdx >= 0) {
+            selectSport(sIdx, false);
+            openShowcase(mIdx);
+            return;
+          }
+        }
+      } else if (requestedSport) {
+        const sIdx = SPORTS.findIndex((s) => s.id === requestedSport);
+        if (sIdx >= 0) selectSport(sIdx, false);
+      }
+
+      renderOrbitHUD();
+      renderBelowStageList();
+      renderIntents();
+      if (state.stageView === "showcase") renderShowcase();
+      if (state.mode === "onboarding") renderOnboarding();
+    } catch {
+      state.apiLive = false;
+      if (dot) dot.classList.remove("is-live");
+      if (statusText) statusText.textContent = "Chế độ tĩnh offline (GitHub Pages / Local)";
+      renderIntents();
+    }
+  }
 
   // DOM Cache
   const $ = (sel) => document.querySelector(sel);
@@ -1091,13 +1252,14 @@
     const clearBtn = $("#btn-clear-quickpick");
 
     clearBtn.hidden = !state.activeQuickPick;
+    const cityLabel = CITY_LABELS[state.city] || "TP.HCM";
     $("#results-heading").textContent = state.activeQuickPick
       ? `Kèo ${sport.label} · Lọc "${state.activeQuickPick}"`
-      : `Kèo ${sport.label} đang mở quanh TP.HCM`;
+      : `Kèo ${sport.label} đang mở quanh ${cityLabel}`;
 
     const querySuffix = state.activeQuickPick
-      ? `/?sport=${sport.id}&q=${encodeURIComponent(state.activeQuickPick)}`
-      : `/?sport=${sport.id}`;
+      ? `/?city=${state.city}&sport=${sport.id}&q=${encodeURIComponent(state.activeQuickPick)}`
+      : `/?city=${state.city}&sport=${sport.id}`;
     $("#live-url-preview").textContent = querySuffix;
 
     grid.innerHTML = "";
@@ -1131,7 +1293,8 @@
 
     games.forEach((g, idx) => {
       const joined = state.joinedGames.get(g.id);
-      const openSeats = Math.max(0, g.totalSeats - g.filledSeats - (joined && !joined.waitlist ? joined.seats : 0));
+      const localExtra = !state.apiLive && joined && !joined.waitlist ? joined.seats : 0;
+      const openSeats = Math.max(0, g.totalSeats - g.filledSeats - localExtra);
       const card = document.createElement("article");
       card.className = "game-card";
       card.innerHTML = `
@@ -1205,9 +1368,16 @@
 
     const match = games[state.activeMatchIdx] || games[0];
     const joined = state.joinedGames.get(match.id);
-    const addedByUser = joined && !joined.waitlist ? joined.seats : 0;
-    const filledNow = Math.min(match.totalSeats, match.filledSeats + addedByUser);
+    const localExtra = !state.apiLive && joined && !joined.waitlist ? joined.seats : 0;
+    const filledNow = Math.min(match.totalSeats, match.filledSeats + localExtra);
     const openNow = Math.max(0, match.totalSeats - filledNow);
+
+    // Sync right-panel tab & chat badge
+    const cachedMsgs = state.messagesByGame.get(match.id);
+    const msgCount = cachedMsgs ? cachedMsgs.length : (match.messageCount || 0);
+    $("#chat-count-badge").textContent = String(msgCount);
+    setPanelTab(state.panelTab, false);
+    if (state.panelTab === "chat") loadMatchMessages(match.id);
 
     // Left Visual Diorama + Seat Ring
     $("#diorama-artifact").innerHTML = renderArtifact(sport.id);
@@ -1217,14 +1387,15 @@
     const tokensWrap = $("#seat-tokens");
     tokensWrap.innerHTML = "";
     const maxRenderDots = Math.min(match.totalSeats, 16);
+    const userSeatsShown = joined && !joined.waitlist ? joined.seats : 0;
+    const othersFilled = Math.max(0, filledNow - userSeatsShown);
     for (let i = 0; i < maxRenderDots; i++) {
       const dot = document.createElement("span");
-      const isUserSeat = addedByUser > 0 && i >= match.filledSeats && i < filledNow;
-      if (isUserSeat) {
+      if (userSeatsShown > 0 && i >= othersFilled && i < filledNow) {
         dot.className = "seat-dot is-you";
         dot.textContent = "★";
-        dot.title = "Suất bạn vừa đăng ký (mô phỏng)";
-      } else if (i < match.filledSeats) {
+        dot.title = "Suất của bạn";
+      } else if (i < filledNow) {
         dot.className = "seat-dot is-filled";
         dot.textContent = "✓";
         dot.title = "Suất đã xác nhận";
@@ -1237,11 +1408,13 @@
     }
     $("#seat-ring-note").textContent = joined
       ? joined.waitlist
-        ? `Bạn đã đăng ký hàng chờ (${joined.slotLabel}) · Hệ thống tự mời khi có chỗ trống.`
-        : `Đã giữ tạm mô phỏng (${joined.slotLabel}) · Thực tế chạy qua khóa dòng RPC & revision.`
+        ? `Bạn đang ở hàng chờ (${joined.slotLabel}) · Hệ thống tự đôn lượt khi có người rút.`
+        : state.apiLive
+        ? `✓ Đã chốt bền vững trên Cloudflare SQLite (${joined.slotLabel} · rev #${match.revision || 1}).`
+        : `Đã giữ tạm mô phỏng (${joined.slotLabel}).`
       : openNow > 0
-      ? `Còn ${openNow} suất trống thực tế · Dữ liệu đồng bộ live không bịa số.`
-      : "Kèo đã đủ suất · Mở danh sách chờ tự động mời lượt có thời hạn.";
+      ? `Còn ${openNow} suất trống thực tế${match.waitlistCount ? ` · ${match.waitlistCount} hàng chờ` : ""} · Khóa giao dịch nguyên tử.`
+      : `Kèo đã đủ suất${match.waitlistCount ? ` (${match.waitlistCount} đang chờ)` : ""} · Mở hàng chờ tự động mời lượt.`;
 
     // Right Configurator Panel
     $("#showcase-badges").innerHTML = `
@@ -1306,10 +1479,8 @@
     strip.innerHTML = "";
     games.slice(0, 5).forEach((g, idx) => {
       const gJoined = state.joinedGames.get(g.id);
-      const openCount = Math.max(
-        0,
-        g.totalSeats - g.filledSeats - (gJoined && !gJoined.waitlist ? gJoined.seats : 0)
-      );
+      const localExtra = !state.apiLive && gJoined && !gJoined.waitlist ? gJoined.seats : 0;
+      const openCount = Math.max(0, g.totalSeats - g.filledSeats - localExtra);
       const t = document.createElement("button");
       t.type = "button";
       t.className = "match-thumb" + (idx === state.activeMatchIdx ? " is-active" : "");
@@ -1389,14 +1560,226 @@
   }
 
   // ------------------------------------------------------------------------
-  // 10. EDITORIAL SHARE POSTER MODAL (A05 PRIVACY-SAFE)
+  // 9B. LIVE MATCH CHAT & COMMUNITY INTENTS (CLOUDFLARE EDGE SQLITE)
   // ------------------------------------------------------------------------
+  function setPanelTab(tab, loadIfChat = true) {
+    state.panelTab = tab === "chat" ? "chat" : "slots";
+    const isChat = state.panelTab === "chat";
+    $("#panel-slots-body").hidden = isChat;
+    $("#panel-chat-body").hidden = !isChat;
+    $("#tab-slots").classList.toggle("is-active", !isChat);
+    $("#tab-slots").setAttribute("aria-selected", String(!isChat));
+    $("#tab-chat").classList.toggle("is-active", isChat);
+    $("#tab-chat").setAttribute("aria-selected", String(isChat));
+    if (isChat && loadIfChat) {
+      const match = getFilteredGames()[state.activeMatchIdx];
+      if (match) loadMatchMessages(match.id);
+    }
+  }
+
+  function renderChatList(gameId) {
+    const list = $("#chat-list");
+    const msgs = state.messagesByGame.get(gameId) || [];
+    $("#chat-count-badge").textContent = String(msgs.length);
+    list.innerHTML = "";
+    if (msgs.length === 0) {
+      list.innerHTML = `<p class="chat-empty">Chưa có tin nhắn nào cho kèo này. Hãy gửi lời chào hoặc hỏi về sân/cầu!</p>`;
+      return;
+    }
+    msgs.forEach((m) => {
+      const div = document.createElement("div");
+      div.className = "chat-msg";
+      const timeLabel = m.createdAt ? new Date(m.createdAt).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) : "Vừa xong";
+      const head = document.createElement("div");
+      head.className = "chat-msg-head";
+      const strong = document.createElement("strong");
+      strong.textContent = m.senderName || "Thành viên";
+      const timeSpan = document.createElement("span");
+      timeSpan.textContent = timeLabel;
+      head.append(strong, timeSpan);
+      const p = document.createElement("p");
+      p.textContent = m.body;
+      div.append(head, p);
+      list.appendChild(div);
+    });
+    list.scrollTop = list.scrollHeight;
+  }
+
+  async function loadMatchMessages(gameId) {
+    if (!state.apiLive) {
+      if (!state.messagesByGame.has(gameId)) {
+        state.messagesByGame.set(gameId, [
+          {
+            id: "local-1",
+            senderName: "Chủ kèo",
+            body: "Mọi người đến sớm 10 phút khởi động nhé!",
+            createdAt: new Date().toISOString(),
+          },
+        ]);
+      }
+      renderChatList(gameId);
+      return;
+    }
+    try {
+      const data = await apiRequest(`/api/v7/games/${encodeURIComponent(gameId)}/messages?city=${encodeURIComponent(state.city)}`);
+      state.messagesByGame.set(gameId, data.messages || []);
+      renderChatList(gameId);
+    } catch {
+      renderChatList(gameId);
+    }
+  }
+
+  function renderIntents() {
+    const grid = $("#intent-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    const items = state.intents || [];
+    if (items.length === 0) {
+      grid.innerHTML = `<div class="intent-card"><p>Chưa có lời rủ nào ở khu vực này. Bấm "+ Tạo lời rủ" để khởi xướng!</p></div>`;
+      return;
+    }
+    items.slice(0, 6).forEach((item) => {
+      const sport = SPORTS.find((s) => s.id === item.sportId);
+      const card = document.createElement("article");
+      card.className = "intent-card";
+      const top = document.createElement("div");
+      top.innerHTML = `<span class="meta-badge">${sport ? sport.label : item.sportId}</span> <span class="meta-badge is-neutral">${item.areaLabel}</span>`;
+      const h3 = document.createElement("h3");
+      h3.textContent = item.title;
+      const meta = document.createElement("p");
+      meta.textContent = `${item.timeWindow} · ${item.levelNote} · bởi ${item.creatorName}`;
+      top.append(h3, meta);
+
+      const foot = document.createElement("div");
+      foot.className = "intent-foot";
+      const countSpan = document.createElement("span");
+      countSpan.className = "seats-pill";
+      countSpan.textContent = `${item.interestCount} người quan tâm`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "interest-btn" + (item.interestedByMe ? " is-active" : "");
+      btn.textContent = item.interestedByMe ? "✓ Đã quan tâm" : "+1 Quan tâm";
+      btn.addEventListener("click", async () => {
+        if (state.apiLive) {
+          try {
+            const res = await apiRequest(`/api/v7/intents/${encodeURIComponent(item.id)}/interest`, {
+              method: "POST",
+              body: JSON.stringify({ city: state.city, clientId: state.clientId }),
+            });
+            item.interestCount = res.interestCount;
+            item.interestedByMe = res.interestedByMe;
+          } catch (err) {
+            showToast(err.message);
+            return;
+          }
+        } else {
+          item.interestedByMe = !item.interestedByMe;
+          item.interestCount = Math.max(1, item.interestCount + (item.interestedByMe ? 1 : -1));
+        }
+        playMechanicalTick(false);
+        renderIntents();
+      });
+      foot.append(countSpan, btn);
+      card.append(top, foot);
+      grid.appendChild(card);
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 10. EDITORIAL SHARE POSTER MODAL + REAL PNG CANVAS EXPORT (A05 PRIVACY-SAFE)
+  // ------------------------------------------------------------------------
+  function buildShareUrl(match, sport) {
+    const base = window.location.protocol === "file:"
+      ? "https://sportmap-v7.kiostore.workers.dev/"
+      : `${window.location.origin}${window.location.pathname}`;
+    return `${base}?city=${encodeURIComponent(state.city)}&sport=${encodeURIComponent(sport.id)}&game=${encodeURIComponent(match.id)}`;
+  }
+
+  function downloadPosterPng(match, sport) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 600;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const cs = getComputedStyle(document.documentElement);
+    const bg = cs.getPropertyValue("--sm-stage-bg").trim() || "#f2f4f3";
+    const fg = cs.getPropertyValue("--sm-text").trim() || "#111c19";
+    const muted = cs.getPropertyValue("--sm-muted").trim() || "#52665f";
+    const primary = cs.getPropertyValue("--sm-primary").trim() || "#006b50";
+    const surface = cs.getPropertyValue("--sm-surface").trim() || "#ffffff";
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1080, 600);
+
+    // Subtle gallery card surface
+    ctx.fillStyle = surface;
+    ctx.beginPath();
+    ctx.roundRect(42, 42, 996, 516, 36);
+    ctx.fill();
+
+    // Accent pill
+    ctx.fillStyle = primary;
+    ctx.beginPath();
+    ctx.roundRect(84, 86, 290, 44, 22);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 20px 'Segoe UI', system-ui, sans-serif";
+    ctx.fillText(`${sport.label.toUpperCase()} · ${CITY_LABELS[state.city] || "VN"}`, 108, 115);
+
+    // Title wrap
+    ctx.fillStyle = fg;
+    ctx.font = "800 38px 'Segoe UI', system-ui, sans-serif";
+    const words = match.title.split(" ");
+    let line = "";
+    let y = 196;
+    for (const w of words) {
+      const test = line ? `${line} ${w}` : w;
+      if (ctx.measureText(test).width > 880 && line) {
+        ctx.fillText(line, 84, y);
+        line = w;
+        y += 50;
+        if (y > 296) break;
+      } else {
+        line = test;
+      }
+    }
+    if (line && y <= 310) ctx.fillText(line, 84, y);
+
+    // Meta rows
+    ctx.fillStyle = muted;
+    ctx.font = "600 24px 'Segoe UI', system-ui, sans-serif";
+    ctx.fillText(`⏰  ${match.time}`, 84, 344);
+    ctx.fillText(`📍  ${match.venue} (${match.sourceBadge})`, 84, 388);
+    ctx.fillText(`🎯  ${match.format} · ${match.level}`, 84, 432);
+
+    const openNow = Math.max(0, match.totalSeats - match.filledSeats);
+    ctx.fillStyle = primary;
+    ctx.font = "800 24px 'Segoe UI', system-ui, sans-serif";
+    ctx.fillText(
+      openNow > 0 ? `✓ Còn ${openNow}/${match.totalSeats} suất trống · ${match.feeNote}` : `⏳ Kèo đã đầy · Mở danh sách chờ`,
+      84,
+      482
+    );
+
+    // Footer (privacy-safe public link only)
+    ctx.fillStyle = muted;
+    ctx.font = "600 18px 'Segoe UI', system-ui, sans-serif";
+    ctx.fillText(`SportMap V7 · Link công khai (không lộ SĐT/danh sách người chơi)`, 84, 530);
+
+    const link = document.createElement("a");
+    link.download = `sportmap-${match.id}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+
   function openPosterDialog() {
     const sport = getActiveSport();
     const games = getFilteredGames(sport);
     const match = games[state.activeMatchIdx];
     if (!match) return;
     const openNow = Math.max(0, match.totalSeats - match.filledSeats);
+    const shareUrl = buildShareUrl(match, sport);
 
     $("#poster-preview").innerHTML = `
       <div class="poster-card">
@@ -1409,8 +1792,8 @@
         </div>
         <div class="poster-art">${renderArtifact(sport.id)}</div>
         <div class="poster-footer">
-          <span>SportMap · Link kèo công khai</span>
-          <span>sportmap.vn/games/${match.id}</span>
+          <span>SportMap · Link công khai</span>
+          <span>${shareUrl.replace(/^https?:\/\//, "").slice(0, 46)}</span>
         </div>
       </div>
     `;
@@ -1629,42 +2012,130 @@
       renderShowcase();
     });
 
-    // Join / Withdraw simulated atomic reservation
-    $("#btn-join-match").addEventListener("click", () => {
+    // Panel tabs (Slots vs Live Chat)
+    $("#tab-slots").addEventListener("click", () => setPanelTab("slots"));
+    $("#tab-chat").addEventListener("click", () => setPanelTab("chat"));
+
+    // Live Match Chat Submit
+    $("#chat-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = $("#chat-input");
+      const body = input.value.trim();
+      const match = getFilteredGames()[state.activeMatchIdx];
+      if (!body || !match) return;
+      if (state.apiLive) {
+        try {
+          const res = await apiRequest(`/api/v7/games/${encodeURIComponent(match.id)}/messages`, {
+            method: "POST",
+            body: JSON.stringify({
+              city: state.city,
+              clientId: state.clientId,
+              senderName: state.displayName,
+              body,
+            }),
+          });
+          const list = state.messagesByGame.get(match.id) || [];
+          list.push(res.message);
+          state.messagesByGame.set(match.id, list);
+          match.messageCount = list.length;
+          input.value = "";
+          playMechanicalTick(false);
+          renderChatList(match.id);
+        } catch (err) {
+          showToast(err.message);
+        }
+      } else {
+        const list = state.messagesByGame.get(match.id) || [];
+        list.push({ id: String(Date.now()), senderName: state.displayName, body, createdAt: new Date().toISOString() });
+        state.messagesByGame.set(match.id, list);
+        input.value = "";
+        renderChatList(match.id);
+      }
+    });
+
+    // Join / Withdraw REAL atomic Cloudflare Durable Object SQLite transaction
+    $("#btn-join-match").addEventListener("click", async () => {
       const match = getFilteredGames()[state.activeMatchIdx];
       if (!match) return;
-      if (state.joinedGames.has(match.id)) {
-        state.joinedGames.delete(match.id);
-        playMechanicalTick(false);
-        showToast("Đã rút yêu cầu mô phỏng · Suất được giải phóng ngay.");
-      } else {
-        const chosen = match.slots.find((s) => s.id === state.selectedSlotId);
-        if (!chosen) return;
-        state.joinedGames.set(match.id, {
-          slotLabel: chosen.label,
-          seats: chosen.seats,
-          waitlist: !!chosen.waitlist
-        });
-        playMechanicalTick(true);
-        showToast(
-          chosen.waitlist
-            ? `Đã vào danh sách chờ (${chosen.label})!`
-            : `Đã gửi yêu cầu tham gia (${chosen.label})!`
-        );
+      const btn = $("#btn-join-match");
+      btn.disabled = true;
+
+      try {
+        if (state.joinedGames.has(match.id)) {
+          if (state.apiLive) {
+            const res = await apiRequest(`/api/v7/games/${encodeURIComponent(match.id)}/withdraw`, {
+              method: "POST",
+              body: JSON.stringify({ city: state.city, clientId: state.clientId }),
+            });
+            if (res.game) applyServerGame(res.game);
+            state.joinedGames.delete(match.id);
+            playMechanicalTick(false);
+            showToast(
+              res.promoted
+                ? `Đã rút suất · Tự động đôn "${res.promoted}" từ hàng chờ vào sân!`
+                : "Đã rút suất · Chỗ trống được giải phóng ngay trên Cloudflare SQLite."
+            );
+          } else {
+            state.joinedGames.delete(match.id);
+            playMechanicalTick(false);
+            showToast("Đã rút yêu cầu mô phỏng · Suất được giải phóng ngay.");
+          }
+        } else {
+          const chosen = match.slots.find((s) => s.id === state.selectedSlotId);
+          if (!chosen) return;
+          if (state.apiLive) {
+            const res = await apiRequest(`/api/v7/games/${encodeURIComponent(match.id)}/join`, {
+              method: "POST",
+              body: JSON.stringify({
+                city: state.city,
+                clientId: state.clientId,
+                playerName: state.displayName,
+                slotId: chosen.id,
+                requestId: crypto?.randomUUID ? crypto.randomUUID() : String(Date.now()),
+              }),
+            });
+            if (res.game) applyServerGame(res.game);
+            if (res.participation) {
+              state.joinedGames.set(match.id, res.participation);
+            }
+            playMechanicalTick(true);
+            showToast(
+              res.participation?.waitlist
+                ? `Đã vào hàng chờ (${chosen.label}) · Lưu bền vững trên Edge!`
+                : `✓ Đã chốt suất (${chosen.label}) · Lưu bền vững trên Cloudflare SQLite!`
+            );
+          } else {
+            state.joinedGames.set(match.id, {
+              slotId: chosen.id,
+              slotLabel: chosen.label,
+              seats: chosen.seats,
+              waitlist: !!chosen.waitlist,
+            });
+            playMechanicalTick(true);
+            showToast(
+              chosen.waitlist
+                ? `Đã vào danh sách chờ (${chosen.label})!`
+                : `Đã gửi yêu cầu tham gia (${chosen.label})!`
+            );
+          }
+        }
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        renderShowcase();
+        renderOrbitHUD();
+        renderBelowStageList();
       }
-      renderShowcase();
-      renderOrbitHUD();
-      renderBelowStageList();
     });
 
     $("#btn-full-detail").addEventListener("click", () => {
-      const match = getFilteredGames()[state.activeMatchIdx];
-      if (match) showToast(`Trong app thật sẽ mở /games/${match.id} (chi tiết, chat & sổ phí).`);
+      openPosterDialog();
     });
 
     // Empty state buttons
     $("#btn-empty-intent").addEventListener("click", () => {
-      showToast("Chuyển sang luồng Lời rủ (/intents) để gom người cùng khu vực.");
+      $("#ci-sport").value = getActiveSport().id;
+      $("#create-intent-dialog").showModal();
     });
     $("#btn-empty-expand").addEventListener("click", () => {
       showToast("Đã mở rộng bán kính quét 10 km (mô phỏng).");
@@ -1677,31 +2148,67 @@
       renderBelowStageList();
     });
 
-    // Onboarding actions
+    // Onboarding actions (Real SQLite persistence)
     $("#btn-skip-onboarding").addEventListener("click", () => {
       setAppMode("stage");
-      showToast("Đã lưu bản nháp · Bạn vẫn khám phá được toàn bộ kèo công khai.");
+      showToast("Đã giữ bản nháp · Bạn vẫn khám phá được toàn bộ kèo công khai.");
     });
-    $("#btn-finish-onboarding").addEventListener("click", () => {
-      const firstId = [...state.onboardingPicks][0];
+    $("#btn-finish-onboarding").addEventListener("click", async () => {
+      const nameInput = $("#onboarding-name")?.value.trim();
+      if (nameInput) {
+        state.displayName = nameInput;
+        saveLocalName(nameInput);
+      }
+      const picks = [...state.onboardingPicks];
+      if (state.apiLive) {
+        try {
+          await apiRequest("/api/v7/profile", {
+            method: "POST",
+            body: JSON.stringify({
+              city: state.city,
+              clientId: state.clientId,
+              displayName: state.displayName,
+              sports: picks,
+            }),
+          });
+        } catch (err) {
+          showToast(err.message);
+          return;
+        }
+      }
+      const firstId = picks[0];
       const idx = SPORTS.findIndex((s) => s.id === firstId);
       if (idx >= 0) selectSport(idx, true);
       setAppMode("stage");
-      showToast(`Đã lưu ${state.onboardingPicks.size} môn vào hồ sơ · Đang mở Sân khấu của bạn!`);
+      showToast(`Đã lưu hồ sơ "${state.displayName}" (${picks.length} môn) lên Cloudflare Edge!`);
     });
 
-    // Poster & Map Modals
+    // Poster & Real PNG Export + Clipboard Deep Link
     $("#btn-open-poster").addEventListener("click", openPosterDialog);
     $("#btn-close-poster").addEventListener("click", () => $("#poster-dialog").close());
-    $("#btn-copy-link").addEventListener("click", () => {
-      showToast("Đã sao chép link kèo công khai (an toàn cho Facebook/Zalo).");
+    $("#btn-copy-link").addEventListener("click", async () => {
+      const sport = getActiveSport();
+      const match = getFilteredGames(sport)[state.activeMatchIdx];
+      if (!match) return;
+      const url = buildShareUrl(match, sport);
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Đã sao chép link kèo công khai vào bộ nhớ tạm!");
+      } catch {
+        showToast(`Link kèo: ${url}`);
+      }
     });
     $("#btn-download-poster").addEventListener("click", () => {
-      showToast("Trong bản V7 chính thức sẽ xuất ảnh PNG sắc nét từ Canvas phía client.");
+      const sport = getActiveSport();
+      const match = getFilteredGames(sport)[state.activeMatchIdx];
+      if (!match) return;
+      downloadPosterPng(match, sport);
+      showToast("Đã tải ảnh thẻ kèo PNG (an toàn chia sẻ Facebook/Zalo)!");
     });
 
+    // Map Modal
     const openMapModal = () => {
-      $("#mock-map-pin").textContent = `📍 Sân công cộng ${getActiveSport().label} · TP.HCM (bán kính 5 km)`;
+      $("#mock-map-pin").textContent = `📍 Sân công cộng ${getActiveSport().label} · ${CITY_LABELS[state.city]} (bán kính 5 km)`;
       $("#map-dialog").showModal();
     };
     $("#btn-map-sim").addEventListener("click", openMapModal);
@@ -1709,8 +2216,128 @@
     $("#btn-close-map").addEventListener("click", () => $("#map-dialog").close());
     $("#btn-apply-map").addEventListener("click", () => $("#map-dialog").close());
 
-    $("#btn-create-toast").addEventListener("click", () => {
-      showToast(`Mở biểu mẫu tạo kèo nhanh cho môn ${getActiveSport().label} (/games/new).`);
+    // Real Create Game Modal (+ Tạo kèo)
+    const openCreateGame = () => {
+      $("#cg-sport").value = getActiveSport().id;
+      $("#create-game-dialog").showModal();
+    };
+    $("#btn-create-toast").addEventListener("click", openCreateGame);
+    $("#btn-close-create").addEventListener("click", () => $("#create-game-dialog").close());
+    $("#btn-cancel-create").addEventListener("click", () => $("#create-game-dialog").close());
+    $("#create-game-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        city: state.city,
+        sportId: $("#cg-sport").value,
+        totalSeats: Number($("#cg-seats").value) || 8,
+        title: $("#cg-title").value.trim(),
+        venue: $("#cg-venue").value.trim(),
+        timeText: $("#cg-time").value.trim(),
+        format: $("#cg-format").value.trim(),
+        level: $("#cg-level").value.trim() || "Giao lưu",
+        feeNote: $("#cg-fee").value.trim() || "Chia ngoài app",
+        hostName: state.displayName,
+      };
+      try {
+        let createdGame;
+        if (state.apiLive) {
+          const res = await apiRequest("/api/v7/games", {
+            method: "POST",
+            body: JSON.stringify(payload),
+          });
+          createdGame = res.game;
+        } else {
+          createdGame = {
+            id: `local-${Date.now().toString(36)}`,
+            city: state.city,
+            sportId: payload.sportId,
+            title: payload.title,
+            time: payload.timeText,
+            shortTime: payload.timeText.slice(0, 8),
+            venue: payload.venue,
+            sourceBadge: "Chủ kèo tự khai",
+            format: payload.format,
+            level: payload.level,
+            hostTrust: "Kèo mới tạo",
+            reason: "Vừa đăng trong phiên cục bộ",
+            totalSeats: payload.totalSeats,
+            filledSeats: 1,
+            feeNote: payload.feeNote,
+            tags: [payload.format],
+            selectorLabel: "CHỌN SUẤT THAM GIA",
+            slots: [
+              { id: "solo", label: "1 suất lẻ", sub: "Còn chỗ", disabled: false, seats: 1 },
+              { id: "pair", label: "Đi cặp 2 người", sub: "Giữ 2 suất", disabled: false, seats: 2 },
+            ],
+          };
+        }
+        applyServerGame(createdGame);
+        $("#create-game-dialog").close();
+        $("#create-game-form").reset();
+        const sIdx = SPORTS.findIndex((s) => s.id === createdGame.sportId);
+        if (sIdx >= 0) selectSport(sIdx, true);
+        setAppMode("stage");
+        openShowcase(0);
+        showToast(state.apiLive ? "✓ Đã đăng kèo thật lên Cloudflare SQLite!" : "✓ Đã thêm kèo vào phiên thử nghiệm!");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Real Create Intent Modal (+ Tạo lời rủ)
+    $("#btn-open-intent").addEventListener("click", () => {
+      $("#ci-sport").value = getActiveSport().id;
+      $("#create-intent-dialog").showModal();
+    });
+    $("#btn-close-intent").addEventListener("click", () => $("#create-intent-dialog").close());
+    $("#btn-cancel-intent").addEventListener("click", () => $("#create-intent-dialog").close());
+    $("#create-intent-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        city: state.city,
+        clientId: state.clientId,
+        sportId: $("#ci-sport").value,
+        areaLabel: $("#ci-area").value.trim(),
+        title: $("#ci-title").value.trim(),
+        timeWindow: $("#ci-time").value.trim() || "Linh hoạt cuối tuần",
+        levelNote: $("#ci-level").value.trim() || "Giao lưu mọi trình độ",
+        creatorName: state.displayName,
+      };
+      try {
+        if (state.apiLive) {
+          const res = await apiRequest("/api/v7/intents", {
+            method: "POST",
+            body: JSON.stringify(payload),
+          });
+          state.intents.unshift(res.intent);
+        } else {
+          state.intents.unshift({ ...payload, id: `local-i-${Date.now()}`, interestCount: 1, interestedByMe: true });
+        }
+        $("#create-intent-dialog").close();
+        $("#create-intent-form").reset();
+        renderIntents();
+        playMechanicalTick(true);
+        showToast("✓ Đã đăng lời rủ gom người!");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // City Switcher (switches Cloudflare Durable Object shard!)
+    $("#ctrl-city").addEventListener("change", (e) => {
+      const nextCity = e.target.value;
+      state.city = nextCity;
+      state.activeQuickPick = null;
+      state.activeMatchIdx = 0;
+      state.selectedSlotId = null;
+      playMechanicalTick(true);
+      if (state.apiLive) {
+        hydrateFromEdge(nextCity);
+        showToast(`Đã chuyển sang cụm dữ liệu ${CITY_LABELS[nextCity]} trên Cloudflare Edge!`);
+      } else {
+        renderOrbitHUD();
+        renderBelowStageList();
+      }
     });
 
     // Prototype Toolbar Controls
@@ -1767,4 +2394,6 @@
   bindControls();
   selectSport(1, false);
   layoutOrbit(state.visualPos);
+  renderIntents();
+  hydrateFromEdge(state.city);
 })();

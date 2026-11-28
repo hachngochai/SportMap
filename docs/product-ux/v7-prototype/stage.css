@@ -1544,3 +1544,207 @@ button { cursor: pointer; touch-action: manipulation; }
   color: var(--sm-muted);
 }
 :root[data-preview="mobile"] .mnav-item.is-active { background: var(--sm-tint); color: var(--sm-primary); }
+
+/* ---------------- V7 LIVE EDGE CONTROLS (CITY, CHAT, INTENTS, FORMS) ---------------- */
+.city-select {
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sm-text);
+  cursor: pointer;
+  padding-right: 4px;
+  outline: none;
+}
+.proto-dot.is-live {
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+}
+
+.panel-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  border: 1px solid var(--sm-border);
+  background: var(--sm-raised);
+}
+.panel-tab {
+  border: 0;
+  background: transparent;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sm-muted);
+}
+.panel-tab.is-active {
+  background: var(--sm-surface);
+  color: var(--sm-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.chat-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.chat-list {
+  max-height: 210px;
+  min-height: 120px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--sm-border);
+  background: var(--sm-surface);
+}
+.chat-msg {
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--sm-raised);
+  font-size: 13px;
+}
+.chat-msg-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--sm-muted);
+  margin-bottom: 3px;
+}
+.chat-msg-head strong { color: var(--sm-primary); font-weight: 700; }
+.chat-msg p { margin: 0; color: var(--sm-text); line-height: 1.4; }
+.chat-empty {
+  margin: auto;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--sm-muted);
+}
+.chat-form {
+  display: flex;
+  gap: 8px;
+}
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--sm-border);
+  background: var(--sm-surface);
+  color: var(--sm-text);
+  font-size: 13.5px;
+}
+
+.intents-strip {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--sm-border);
+}
+.intent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.intent-card {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--sm-border);
+  background: var(--sm-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.intent-card h3 { margin: 4px 0 2px; font-size: 15px; font-weight: 700; }
+.intent-card p { margin: 0; font-size: 12.5px; color: var(--sm-muted); }
+.intent-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--sm-border);
+}
+.interest-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--sm-border);
+  background: var(--sm-surface);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.interest-btn.is-active {
+  border-color: var(--sm-primary);
+  background: var(--sm-tint);
+  color: var(--sm-primary);
+}
+
+.onboarding-name-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 420px;
+  margin-bottom: 18px;
+}
+.onboarding-name-row label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sm-muted);
+}
+.onboarding-name-row input {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--sm-border);
+  background: var(--sm-surface);
+  color: var(--sm-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.form-field.is-full { grid-column: 1 / -1; }
+.form-field span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sm-muted);
+}
+.form-field input,
+.form-field select {
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid var(--sm-border);
+  background: var(--sm-raised);
+  color: var(--sm-text);
+  font-size: 13.5px;
+}
+
+@media (max-width: 960px) {
+  .intent-grid, .form-grid { grid-template-columns: 1fr; }
+}
+:root[data-preview="mobile"] .intent-grid,
+:root[data-preview="mobile"] .form-grid { grid-template-columns: 1fr; }
+:root[data-preview="mobile"] .area-pill {
+  display: inline-flex;
+  height: 36px;
+  padding: 0 10px;
+}
+:root[data-preview="mobile"] .city-select { font-size: 12px; }
