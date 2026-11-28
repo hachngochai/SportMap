@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" data-palette="emerald" data-theme="light" data-motion="full" data-preview="desktop">
+<html lang="vi" data-palette="emerald" data-theme="light" data-motion="full" data-preview="desktop" data-mascot-companion="pino">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,63 +10,14 @@
   <link rel="stylesheet" href="stage.css">
 </head>
 <body>
-  <!-- Prototype Review Bar (clearly distinguishes fixture demo from production) -->
-  <aside class="proto-bar" aria-label="Thanh điều khiển bản thử nghiệm V7">
-    <div class="proto-bar-inner">
-      <div class="proto-badge">
-        <span class="proto-dot" id="live-status-dot" aria-hidden="true"></span>
-        <strong>SportMap V7</strong>
-        <span class="proto-sep">·</span>
-        <span id="live-status-text">Đang kết nối Edge...</span>
-      </div>
-
-      <div class="proto-controls">
-        <label class="proto-control">
-          <span>Bảng màu</span>
-          <select id="ctrl-palette" aria-label="Chọn bảng màu">
-            <option value="emerald" selected>Emerald</option>
-            <option value="forest">Forest Trail</option>
-            <option value="ocean">Ocean Surf</option>
-            <option value="ivory">Warm Ivory</option>
-            <option value="mint">Glass Mint</option>
-          </select>
-        </label>
-
-        <div class="proto-seg" role="group" aria-label="Chế độ sáng tối">
-          <button type="button" data-theme-btn="light" aria-pressed="true">Sáng</button>
-          <button type="button" data-theme-btn="dark" aria-pressed="false">Tối</button>
-        </div>
-
-        <div class="proto-seg proto-desktop-only" role="group" aria-label="Khung thiết bị">
-          <button type="button" data-preview-btn="desktop" aria-pressed="true">Desktop</button>
-          <button type="button" data-preview-btn="mobile" aria-pressed="false">Mobile 390px</button>
-        </div>
-
-        <label class="proto-control">
-          <span>Tình huống</span>
-          <select id="ctrl-scenario" aria-label="Chọn tình huống dữ liệu">
-            <option value="ready" selected>Có kèo thật</option>
-            <option value="empty">Vùng chưa có kèo</option>
-            <option value="reduced">Giảm chuyển động</option>
-          </select>
-        </label>
-
-        <button type="button" id="ctrl-sfx" class="proto-chip-btn" aria-pressed="false" title="Bật tiếng tách cơ học khi xoay vòng Vernier">
-          <span class="sfx-icon" aria-hidden="true">♪</span>
-          <span id="ctrl-sfx-label">SFX: Tắt</span>
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Main Responsive Viewport Shell (adapts seamlessly to Desktop or 390px Mobile Frame) -->
+  <!-- Ultra-Clean Responsive Shell (Single Viewport Studio) -->
   <div class="device-shell" id="device-shell">
     <div class="app-frame">
-      <!-- App Header -->
+      <!-- Slim 3-Column Symmetrical Header -->
       <header class="app-header">
         <a href="#top" class="brand" id="brand-home">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
               <path d="M12 2.5C7.86 2.5 4.5 5.86 4.5 10c0 5.38 6.4 10.65 7.12 11.22a.62.62 0 0 0 .76 0C13.1 20.65 19.5 15.38 19.5 10c0-4.14-3.36-7.5-7.5-7.5Z" fill="currentColor" opacity=".2"/>
               <path d="M12 3.5a6.5 6.5 0 0 0-6.5 6.5c0 4.35 4.9 8.72 6.5 10.05 1.6-1.33 6.5-5.7 6.5-10.05A6.5 6.5 0 0 0 12 3.5Z" stroke="currentColor" stroke-width="2"/>
               <circle cx="12" cy="10" r="2.4" fill="currentColor"/>
@@ -82,8 +33,8 @@
         </nav>
 
         <div class="header-actions">
-          <label class="area-pill" title="Chọn thành phố (mỗi thành phố chạy 1 Cloudflare Durable Object SQLite riêng)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <label class="area-pill" title="Cụm dữ liệu theo thành phố (Cloudflare Edge SQLite)">
+            <span class="live-dot" id="live-status-dot" aria-hidden="true"></span>
             <select id="ctrl-city" class="city-select" aria-label="Chọn thành phố">
               <option value="hcm" selected>TP.HCM</option>
               <option value="hn">Hà Nội</option>
@@ -98,42 +49,51 @@
       <main class="app-main" id="app-main">
 
         <!-- ========================================================= -->
-        <!-- VIEW 1 & 2: THE ARENA STAGE (ORBIT ARC <-> MORPH DETAIL)  -->
+        <!-- VIEW 1: PURE SINGLE-SCREEN 3D ARENA STAGE (ZERO CLUTTER)  -->
         <!-- ========================================================= -->
         <section class="arena-section" id="view-stage" aria-label="Sân khấu chọn kèo 3D SportMap">
           <div class="arena-stage" id="arena-stage" data-view="orbit">
-            <!-- Subtle architectural studio backdrop + court lines -->
             <div class="studio-backdrop" aria-hidden="true">
               <div class="studio-glow"></div>
               <svg class="studio-court-lines" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice">
-                <ellipse cx="600" cy="485" rx="460" ry="120" fill="none" stroke="currentColor" stroke-width="1" opacity=".08"/>
-                <line x1="90" y1="530" x2="1110" y2="395" stroke="currentColor" stroke-width="1" opacity=".07"/>
-                <circle cx="600" cy="465" r="78" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity=".09"/>
+                <ellipse cx="600" cy="485" rx="460" ry="120" fill="none" stroke="currentColor" stroke-width="1" opacity=".07"/>
+                <line x1="90" y1="530" x2="1110" y2="395" stroke="currentColor" stroke-width="1" opacity=".06"/>
+                <circle cx="600" cy="465" r="78" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity=".08"/>
               </svg>
             </div>
 
             <!-- ============ LAYER A: 3D DIAGONAL ORBIT ARC ============ -->
             <div class="orbit-layer" id="orbit-layer">
-              <!-- Top-Left Editorial HUD -->
+              <!-- Top-Left Minimalist Editorial HUD -->
               <div class="hud-top-left">
                 <p class="hud-eyebrow">
                   <span id="hud-sport-index">02 / 09</span>
                   <span>·</span>
-                  <span id="hud-sport-tagline">Vợt &amp; cầu lông vũ</span>
+                  <span id="hud-sport-tagline">Vãng lai · Đi cặp · Cộng đồng</span>
                 </p>
                 <h1 class="hud-sport-title" id="hud-sport-title">CẦU LÔNG</h1>
-                <p class="hud-sport-meta" id="hud-sport-meta">4 kèo còn chỗ · 6 sân công cộng</p>
-                <button type="button" class="hud-text-link" id="btn-open-showcase">
-                  <span id="hud-cta-text">Mở tủ trưng bày kèo</span>
-                  <span aria-hidden="true">→</span>
-                </button>
+                <p class="hud-sport-meta" id="hud-sport-meta">4 kèo đang mở · 12 sân công cộng</p>
+                <div class="hud-action-row">
+                  <button type="button" class="hud-text-link" id="btn-open-showcase">
+                    <span id="hud-cta-text">Mở tủ trưng bày kèo</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="clear-qp-mini" id="btn-clear-quickpick" hidden>Bỏ lọc ✕</button>
+                </div>
               </div>
 
-              <!-- Top-Right Contextual HUD -->
+              <!-- Top-Right: Crisp 3-Companion Quick Switcher + Map -->
               <div class="hud-top-right">
-                <div class="pino-curator" id="pino-curator" aria-live="polite">
-                  <span class="pino-avatar" aria-hidden="true" id="pino-emoji">✦</span>
-                  <span class="pino-speech" id="pino-speech">Pino: Gợi ý 2 kèo đúng giờ tối nay</span>
+                <div class="trio-switcher" role="group" aria-label="Chọn 1 trong 3 trợ lý SportMap">
+                  <button type="button" class="trio-btn is-active" data-companion="pino" title="Trợ lý Pino" aria-pressed="true">
+                    <img src="assets/pino-wave.webp" alt="Pino" width="28" height="28">
+                  </button>
+                  <button type="button" class="trio-btn" data-companion="bibi" title="Trợ lý Bibi" aria-pressed="false">
+                    <img src="assets/bibi-wave.webp" alt="Bibi" width="28" height="28">
+                  </button>
+                  <button type="button" class="trio-btn" data-companion="kiko" title="Trợ lý Kiko" aria-pressed="false">
+                    <img src="assets/kiko-wave.webp" alt="Kiko" width="28" height="28">
+                  </button>
                 </div>
                 <button type="button" class="hud-ghost-pill" id="btn-map-sim">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
@@ -142,16 +102,14 @@
               </div>
 
               <!-- Interactive 3D Diagonal Orbit Viewport -->
-              <div class="orbit-viewport" id="orbit-viewport" role="region" aria-label="Quỹ đạo 9 môn thể thao. Kéo ngang hoặc dùng phím mũi tên để xoay, bấm vào môn ở tâm để xem kèo.">
-                <div class="orbit-track" id="orbit-track">
-                  <!-- Populated dynamically by stage.js for all 9 sports -->
-                </div>
+              <div class="orbit-viewport" id="orbit-viewport" role="region" aria-label="Quỹ đạo 9 môn thể thao. Kéo ngang hoặc dùng phím mũi tên để xoay, bấm vào môn ở tâm để mở kèo.">
+                <div class="orbit-track" id="orbit-track"></div>
                 <div class="orbit-hint" aria-hidden="true">
-                  <span>Kéo / cuộn ngang để xoay quỹ đạo · Bấm vật thể ở tâm để mở kèo</span>
+                  <span>Lướt ngang để xoay 9 môn · Chạm vật thể ở tâm để mở kèo</span>
                 </div>
               </div>
 
-              <!-- Bottom Studio HUD: Counter (Left) + Vernier Dial (Center) + Quick-Picks (Right) -->
+              <!-- Bottom Studio HUD: Arrows (Left) + Vernier Dial (Center) + Quick-Picks (Right) -->
               <div class="hud-bottom">
                 <div class="hud-bottom-left">
                   <button type="button" class="circle-nav-btn" id="btn-prev-sport" aria-label="Môn trước">←</button>
@@ -177,12 +135,10 @@
                   </div>
                 </div>
 
-                <!-- Dynamic Sport-Specific Quick-Picks (homage to 40-46 size bar) -->
+                <!-- Dynamic Sport-Specific Quick-Picks -->
                 <div class="hud-bottom-right">
-                  <span class="quickpick-label" id="quickpick-label">Lọc nhanh Cầu lông</span>
-                  <div class="quickpick-row" id="quickpick-row" role="group" aria-label="Lọc nhanh theo đặc thù môn">
-                    <!-- Populated dynamically per sport -->
-                  </div>
+                  <span class="quickpick-label" id="quickpick-label">Lọc nhanh · Cầu lông</span>
+                  <div class="quickpick-row" id="quickpick-row" role="group" aria-label="Lọc nhanh theo đặc thù môn"></div>
                 </div>
               </div>
             </div>
@@ -210,19 +166,18 @@
                     <div class="diorama-artifact" id="diorama-artifact"></div>
                     <div class="diorama-floor-shadow" aria-hidden="true"></div>
 
-                    <!-- Honest Live Seat Ring Visualization -->
                     <div class="seat-ring-card" id="seat-ring-card">
                       <div class="seat-ring-header">
                         <span class="seat-ring-title" id="seat-ring-title">Tình trạng suất thật</span>
-                        <span class="seat-ring-ratio" id="seat-ring-ratio">6 / 8 suất</span>
+                        <span class="seat-ring-ratio" id="seat-ring-ratio">8 / 10 suất</span>
                       </div>
                       <div class="seat-tokens" id="seat-tokens" aria-label="Biểu đồ suất tham gia"></div>
-                      <p class="seat-ring-note" id="seat-ring-note">2 suất đang mở · Xác nhận qua giao dịch nguyên tử</p>
+                      <p class="seat-ring-note" id="seat-ring-note">2 suất đang mở · Khóa giao dịch nguyên tử</p>
                     </div>
                   </div>
                 </div>
 
-                <!-- Right: Minimalist Studio Configurator (homage to LUKA 5 / SHOE SIZE panel) -->
+                <!-- Right: Minimalist Studio Configurator -->
                 <div class="showcase-panel-col">
                   <div class="match-badges" id="showcase-badges"></div>
                   <h2 class="match-title" id="showcase-title">Kèo Cầu lông Đôi TB – TB+</h2>
@@ -250,7 +205,7 @@
                         Chọn loại suất để tiếp tục
                       </button>
                       <button type="button" class="hud-text-link" id="btn-full-detail">
-                        <span>Sao chép link kèo &amp; chia sẻ Zalo/FB</span>
+                        <span>Sao chép link kèo &amp; tạo ảnh thẻ chia sẻ</span>
                         <span aria-hidden="true">→</span>
                       </button>
                     </div>
@@ -266,19 +221,19 @@
                 </div>
               </div>
 
-              <!-- Empty state inside Showcase when scenario = empty -->
+              <!-- Empty state inside Showcase -->
               <div class="showcase-empty" id="showcase-empty" hidden>
                 <div class="empty-artifact" id="empty-artifact"></div>
-                <h2 id="empty-title">Chưa có kèo mở cho môn này quanh TP.HCM</h2>
-                <p>SportMap không tạo kèo giả. Bạn có thể mở rộng bán kính, xem danh mục sân công cộng hoặc tạo lời rủ gom người ngay.</p>
+                <h2 id="empty-title">Chưa có kèo mở cho môn này</h2>
+                <p>SportMap không tạo kèo giả. Bạn có thể đăng lời rủ gom người hoặc mở rộng bán kính tìm.</p>
                 <div class="empty-actions">
                   <button type="button" class="cta-pill-dark" id="btn-empty-intent">Tạo lời rủ gom người</button>
-                  <button type="button" class="hud-ghost-pill" id="btn-empty-expand">Mở rộng bán kính 10 km</button>
-                  <button type="button" class="hud-ghost-pill" id="btn-empty-restore">Quay lại dữ liệu mẫu</button>
+                  <button type="button" class="hud-ghost-pill" id="btn-empty-expand">Mở rộng 10 km</button>
+                  <button type="button" class="hud-ghost-pill" id="btn-empty-restore">Xem tất cả</button>
                 </div>
               </div>
 
-              <!-- Bottom Studio Dock: 5-Thumbnail Strip (Left) + Counter & Arrows (Right) -->
+              <!-- Bottom Studio Dock: 5-Thumbnail Strip + Pagination -->
               <div class="showcase-dock" id="showcase-dock">
                 <div class="thumb-strip" id="thumb-strip" role="tablist" aria-label="Chuyển nhanh kèo cùng môn"></div>
                 <div class="dock-pagination">
@@ -289,34 +244,45 @@
               </div>
             </div>
           </div>
+        </section>
 
-          <!-- Discovery Results Strip right below the Stage (proves seamless Stage + List coexistence) -->
-          <div class="below-stage" id="below-stage">
+        <!-- ========================================================= -->
+        <!-- VIEW 2: DEDICATED CLEAN LIST VIEW (GAMES | INTENTS)       -->
+        <!-- ========================================================= -->
+        <section class="list-section" id="view-list" hidden aria-label="Danh sách kèo và lời rủ">
+          <div class="list-toolbar">
+            <div class="list-subtabs" role="tablist" aria-label="Chuyển giữa kèo và lời rủ">
+              <button type="button" class="panel-tab is-active" id="subtab-games" data-list-tab="games" role="tab" aria-selected="true">Kèo đang mở (<span id="list-games-count">4</span>)</button>
+              <button type="button" class="panel-tab" id="subtab-intents" data-list-tab="intents" role="tab" aria-selected="false">Lời rủ gom người (<span id="list-intents-count">2</span>)</button>
+            </div>
+            <div class="list-sport-pills" id="list-sport-pills" role="group" aria-label="Chọn môn trong danh sách"></div>
+          </div>
+
+          <div id="list-games-panel">
             <div class="section-head">
               <div>
-                <h2 class="section-title" id="results-heading">Kèo Cầu lông đang mở quanh TP.HCM</h2>
-                <p class="section-subtitle" id="results-subheading">Lọc nhanh từ Sân khấu đồng bộ tức thì với danh sách bên dưới · URL chuẩn <code id="live-url-preview">/?sport=badminton</code></p>
+                <h2 class="section-title" id="results-heading">Kèo Cầu lông quanh TP.HCM</h2>
+                <p class="section-subtitle">Đồng bộ tức thì với Sân khấu 3D · <code id="live-url-preview">/?city=hcm&amp;sport=badminton</code></p>
               </div>
-              <button type="button" class="hud-ghost-pill" id="btn-clear-quickpick" hidden>Xóa lọc nhanh</button>
+              <button type="button" class="hud-ghost-pill" id="btn-list-to-stage">Xem trên Sân khấu 3D →</button>
             </div>
             <div class="game-grid" id="game-grid"></div>
+          </div>
 
-            <!-- Live Community Intents Strip ("Lời rủ gom người" — persisted in SQLite) -->
-            <div class="intents-strip" id="intents-strip">
-              <div class="section-head">
-                <div>
-                  <h2 class="section-title">Lời rủ đang gom người</h2>
-                  <p class="section-subtitle">Chưa chốt sân hoặc giờ? Đăng lời rủ để gom đủ người rồi chốt kèo công khai.</p>
-                </div>
-                <button type="button" class="hud-ghost-pill" id="btn-open-intent">+ Tạo lời rủ</button>
+          <div id="list-intents-panel" hidden>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Lời rủ đang gom người</h2>
+                <p class="section-subtitle">Chưa chốt sân hoặc giờ? Đăng lời rủ để gom đủ người rồi chốt kèo công khai.</p>
               </div>
-              <div class="intent-grid" id="intent-grid"></div>
+              <button type="button" class="cta-pill-dark" id="btn-open-intent">+ Tạo lời rủ</button>
             </div>
+            <div class="intent-grid" id="intent-grid"></div>
           </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- VIEW 3: ONBOARDING 3D "XẾP TÚI RA SÂN (1-5 MÔN)"          -->
+        <!-- VIEW 3: ONBOARDING 3D "XẾP TÚI RA SÂN (1–5 MÔN)"          -->
         <!-- ========================================================= -->
         <section class="onboarding-section" id="view-onboarding" hidden aria-label="Thiết lập hồ sơ Bước 1 dạng Xếp túi 3D">
           <div class="onboarding-studio">
@@ -324,7 +290,7 @@
               <div>
                 <p class="hud-eyebrow">BƯỚC 1 / 3 · KHỞI TẠO HỒ SƠ NHANH</p>
                 <h1 class="onboarding-title">Bạn muốn ra sân môn nào?</h1>
-                <p class="onboarding-sub">Nhập tên hiển thị và chạm xếp 1 đến 5 môn vào túi đồ ra sân — lưu trực tiếp trên Cloudflare Edge.</p>
+                <p class="onboarding-sub">Nhập tên hiển thị và chạm xếp 1 đến 5 môn vào túi đồ — lưu trực tiếp trên Cloudflare Edge.</p>
               </div>
               <button type="button" class="hud-ghost-pill" id="btn-skip-onboarding">Khám phá trước →</button>
             </div>
@@ -336,19 +302,18 @@
 
             <div class="locker-grid" id="locker-grid" role="group" aria-label="Chọn 1 đến 5 môn thể thao"></div>
 
-            <!-- 5-Slot Studio Locker Dock -->
             <div class="locker-dock">
               <div class="locker-slots-wrap">
                 <span class="locker-label">TÚI ĐỒ RA SÂN (<strong id="locker-count">2</strong>/5)</span>
                 <div class="locker-slots" id="locker-slots"></div>
               </div>
-              <button type="button" class="cta-pill-dark" id="btn-finish-onboarding">Lưu &amp; mở Sân khấu của tôi →</button>
+              <button type="button" class="cta-pill-dark" id="btn-finish-onboarding">Lưu &amp; mở Sân khấu →</button>
             </div>
           </div>
         </section>
       </main>
 
-      <!-- Mobile Bottom Navigation (4 items matching SportMap contract) -->
+      <!-- Mobile Bottom Navigation -->
       <nav class="mobile-bottom-nav" aria-label="Điều hướng di động">
         <button type="button" class="mnav-item is-active" data-mode="stage">
           <span aria-hidden="true">◎</span><span>Sân khấu</span>
@@ -366,7 +331,79 @@
     </div>
   </div>
 
-  <!-- Editorial Shareable Match Poster Modal (A05 Privacy-Safe Preview) -->
+  <!-- ======================================================================= -->
+  <!-- FLOATING 3-COMPANION ASSISTANT DOCK (PINO · BIBI · KIKO + THEME PANEL)  -->
+  <!-- ======================================================================= -->
+  <div class="companion-dock" id="companion-dock">
+    <!-- Frosted-Glass Companion & Appearance Popover -->
+    <div class="companion-popover" id="companion-popover" hidden role="dialog" aria-label="Trợ lý và tùy chỉnh giao diện SportMap">
+      <div class="cp-head">
+        <div>
+          <strong id="cp-active-name">Trợ lý Pino</strong>
+          <span id="live-status-text">Cloudflare Edge Live</span>
+        </div>
+        <button type="button" class="cp-close" id="btn-close-companion" aria-label="Đóng bảng trợ lý">✕</button>
+      </div>
+
+      <!-- 3-Companion Visual Picker (Pino · Bibi · Kiko) -->
+      <div class="cp-section">
+        <span class="cp-label">Chọn 1 trong 3 trợ lý</span>
+        <div class="cp-trio-cards">
+          <button type="button" class="cp-buddy-card is-active" data-companion="pino">
+            <img src="assets/pino-wave.webp" alt="Trợ lý Pino" width="46" height="46">
+            <span>Pino</span>
+          </button>
+          <button type="button" class="cp-buddy-card" data-companion="bibi">
+            <img src="assets/bibi-wave.webp" alt="Trợ lý Bibi" width="46" height="46">
+            <span>Bibi</span>
+          </button>
+          <button type="button" class="cp-buddy-card" data-companion="kiko">
+            <img src="assets/kiko-wave.webp" alt="Trợ lý Kiko" width="46" height="46">
+            <span>Kiko</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 SportMap Palettes + Light/Dark -->
+      <div class="cp-section">
+        <div class="cp-row-between">
+          <span class="cp-label">Bảng màu &amp; Sáng/Tối</span>
+          <div class="cp-seg" role="group" aria-label="Chế độ sáng tối">
+            <button type="button" data-theme-btn="light" aria-pressed="true">Sáng</button>
+            <button type="button" data-theme-btn="dark" aria-pressed="false">Tối</button>
+          </div>
+        </div>
+        <div class="cp-swatches" role="group" aria-label="5 bảng màu SportMap">
+          <button type="button" class="swatch-btn is-active" data-palette-btn="emerald" title="Emerald"><span style="background:#006b50"></span></button>
+          <button type="button" class="swatch-btn" data-palette-btn="forest" title="Forest Trail"><span style="background:#2d6346"></span></button>
+          <button type="button" class="swatch-btn" data-palette-btn="ocean" title="Ocean Surf"><span style="background:#006d77"></span></button>
+          <button type="button" class="swatch-btn" data-palette-btn="ivory" title="Warm Ivory"><span style="background:#94623e"></span></button>
+          <button type="button" class="swatch-btn" data-palette-btn="mint" title="Glass Mint"><span style="background:#10b981"></span></button>
+        </div>
+      </div>
+
+      <!-- Compact Experience Toggles -->
+      <div class="cp-section cp-toggles">
+        <button type="button" class="cp-toggle-btn" id="ctrl-sfx" aria-pressed="false">♪ Âm thanh: Tắt</button>
+        <button type="button" class="cp-toggle-btn" id="ctrl-motion-btn" aria-pressed="false">✦ Hiệu ứng: Mượt</button>
+        <button type="button" class="cp-toggle-btn cp-desktop-only" id="ctrl-mobile-preview" aria-pressed="false">📱 Xem khung 390px</button>
+        <button type="button" class="cp-toggle-btn" id="ctrl-quick-intent">💬 Đăng lời rủ nhanh</button>
+      </div>
+    </div>
+
+    <!-- Whisper Speech Bubble (auto-hides gently) -->
+    <div class="companion-whisper" id="companion-whisper" aria-live="polite">
+      <span id="pino-speech">Pino: Lướt ngang để xoay 9 môn nhé!</span>
+    </div>
+
+    <!-- Floating 3D Clay Mascot Trigger -->
+    <button type="button" class="companion-fab" id="companion-fab" aria-expanded="false" aria-controls="companion-popover" aria-label="Mở bảng 3 trợ lý Pino, Bibi, Kiko và cài đặt giao diện">
+      <img id="companion-fab-img" src="assets/pino-wave.webp" alt="Trợ lý Pino" width="62" height="62">
+      <span class="companion-fab-badge" id="companion-fab-name">Pino</span>
+    </button>
+  </div>
+
+  <!-- Editorial Shareable Match Poster Modal -->
   <dialog class="studio-dialog" id="poster-dialog" aria-labelledby="poster-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-head">
@@ -384,34 +421,34 @@
     </div>
   </dialog>
 
-  <!-- Simulated Map Isolation Notice Modal -->
+  <!-- Simulated Map Isolation Modal -->
   <dialog class="studio-dialog" id="map-dialog" aria-labelledby="map-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-head">
         <div>
-          <h3 id="map-dialog-title">Bản đồ sân công cộng (Chế độ cô lập GPU)</h3>
-          <p>Khi Bản đồ MapLibre GL mở, Sân khấu 3D tự động tạm dừng vòng lặp render để đảm bảo mượt trên điện thoại tầm trung.</p>
+          <h3 id="map-dialog-title">Bản đồ sân công cộng</h3>
+          <p>Khi Bản đồ mở, Sân khấu 3D tạm dừng vòng lặp hiệu ứng để giữ độ mượt tối đa trên di động.</p>
         </div>
         <button type="button" class="circle-nav-btn" id="btn-close-map" aria-label="Đóng bản đồ">✕</button>
       </div>
       <div class="mock-map-box">
         <div class="mock-map-grid" aria-hidden="true"></div>
-        <div class="mock-map-pin" id="mock-map-pin">📍 Sân công cộng trong vùng chọn (bán kính 5 km)</div>
+        <div class="mock-map-pin" id="mock-map-pin">📍 Sân công cộng trong vùng chọn (5 km)</div>
         <p class="mock-map-privacy">🔒 GPS chính xác chỉ tồn tại tạm trong trình duyệt để tự xem — không gửi API hay lưu vào hồ sơ.</p>
       </div>
       <div class="dialog-foot">
-        <button type="button" class="cta-pill-dark" id="btn-apply-map">Đóng bản đồ &amp; quay lại Sân khấu</button>
+        <button type="button" class="cta-pill-dark" id="btn-apply-map">Quay lại Sân khấu</button>
       </div>
     </div>
   </dialog>
 
-  <!-- Real Create Game Modal (+ Tạo kèo lưu thẳng Cloudflare SQLite) -->
+  <!-- Create Game Modal -->
   <dialog class="studio-dialog" id="create-game-dialog" aria-labelledby="create-game-title">
     <form class="dialog-shell" id="create-game-form">
       <div class="dialog-head">
         <div>
-          <h3 id="create-game-title">Tạo kèo thể thao mới (Lưu thật trên Edge)</h3>
-          <p>Không nhập SĐT, email hoặc link cá nhân vào mô tả công khai (quy tắc bảo mật SportMap).</p>
+          <h3 id="create-game-title">Tạo kèo thể thao mới</h3>
+          <p>Lưu trực tiếp trên Cloudflare SQLite · Không nhập SĐT, email hoặc link cá nhân vào mô tả công khai.</p>
         </div>
         <button type="button" class="circle-nav-btn" id="btn-close-create" aria-label="Đóng">✕</button>
       </div>
@@ -466,7 +503,7 @@
     </form>
   </dialog>
 
-  <!-- Real Create Intent Modal (+ Tạo lời rủ gom người) -->
+  <!-- Create Intent Modal -->
   <dialog class="studio-dialog" id="create-intent-dialog" aria-labelledby="create-intent-title">
     <form class="dialog-shell" id="create-intent-form">
       <div class="dialog-head">
@@ -515,7 +552,6 @@
     </form>
   </dialog>
 
-  <!-- Live Toast Feedback -->
   <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
 
   <script src="stage.js" defer></script>

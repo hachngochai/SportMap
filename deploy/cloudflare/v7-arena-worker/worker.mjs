@@ -8,6 +8,13 @@ const STATIC_ASSETS = {
   "/stage.css": { file: "stage.css", type: "text/css; charset=utf-8" },
   "/stage.js": { file: "stage.js", type: "application/javascript; charset=utf-8" },
   "/README.md": { file: "README.md", type: "text/markdown; charset=utf-8" },
+  "/assets/pino-wave.webp": { file: "assets/pino-wave.webp", type: "image/webp", immutable: true },
+  "/assets/pino-cheer.webp": { file: "assets/pino-cheer.webp", type: "image/webp", immutable: true },
+  "/assets/pino-peek.webp": { file: "assets/pino-peek.webp", type: "image/webp", immutable: true },
+  "/assets/pino-radar.webp": { file: "assets/pino-radar.webp", type: "image/webp", immutable: true },
+  "/assets/pino-think.webp": { file: "assets/pino-think.webp", type: "image/webp", immutable: true },
+  "/assets/bibi-wave.webp": { file: "assets/bibi-wave.webp", type: "image/webp", immutable: true },
+  "/assets/kiko-wave.webp": { file: "assets/kiko-wave.webp", type: "image/webp", immutable: true },
 };
 
 const VALID_CITIES = new Set(["hcm", "hn", "dn"]);
@@ -1403,7 +1410,7 @@ export default {
       return new Response("Not Found", { status: 404, headers: SECURITY_HEADERS });
     }
     const upstream = await fetch(`${GITHUB_PAGES_ORIGIN}/${asset.file}`, {
-      cf: { cacheEverything: true, cacheTtl: 30 },
+      cf: { cacheEverything: true, cacheTtl: asset.immutable ? 86400 : 30 },
       headers: { "User-Agent": "SportMap-V7-Edge-Worker" },
     });
     if (!upstream.ok) {
@@ -1411,7 +1418,10 @@ export default {
     }
     const headers = new Headers(SECURITY_HEADERS);
     headers.set("Content-Type", asset.type);
-    headers.set("Cache-Control", "public, max-age=30, stale-while-revalidate=120");
+    headers.set(
+      "Cache-Control",
+      asset.immutable ? "public, max-age=86400, stale-while-revalidate=604800" : "public, max-age=30, stale-while-revalidate=120"
+    );
     return new Response(request.method === "HEAD" ? null : upstream.body, { status: 200, headers });
   },
 };

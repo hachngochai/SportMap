@@ -882,15 +882,45 @@
     try { window.localStorage.setItem("sportmap:v7:displayName", name); } catch {}
   }
 
+  const COMPANIONS = {
+    pino: { id: "pino", short: "Pino", full: "Trợ lý Pino", greeting: "Pino: Lướt ngang để xoay 9 môn nhé!" },
+    bibi: { id: "bibi", short: "Bibi", full: "Trợ lý Bibi", greeting: "Bibi: Hôm nay mình ra sân môn nào đây?" },
+    kiko: { id: "kiko", short: "Kiko", full: "Trợ lý Kiko", greeting: "Kiko: Chọn nhanh môn rồi chốt suất ngay nhé!" },
+  };
+
+  function readSavedPref(key, fallback) {
+    try { return window.localStorage.getItem(key) || fallback; } catch { return fallback; }
+  }
+  function savePref(key, val) {
+    try { window.localStorage.setItem(key, val); } catch {}
+  }
+  function companionArtPath(id, pose = "wave") {
+    if (id === "pino") return `assets/pino-${pose}.webp`;
+    return `assets/${id}-wave.webp`;
+  }
+
+  const savedCompanion = readSavedPref("sportmap:mascot-companion", "pino");
+  const initialCompanion = COMPANIONS[savedCompanion] ? savedCompanion : "pino";
+  const savedPalette = readSavedPref("sportmap:v7:palette", "emerald");
+  const savedTheme = readSavedPref("sportmap:v7:theme", "light");
+  document.documentElement.dataset.palette = savedPalette;
+  document.documentElement.dataset.theme = savedTheme;
+  document.documentElement.dataset.mascotCompanion = initialCompanion;
+
   const CITY_LABELS = { hcm: "TP.HCM", hn: "Hà Nội", dn: "Đà Nẵng" };
   const initialParams = new URLSearchParams(window.location.search);
   const initialCity = CITY_LABELS[initialParams.get("city")] ? initialParams.get("city") : "hcm";
 
   const state = {
     mode: "stage",          // "stage" | "list" | "onboarding"
+    listTab: "games",       // "games" | "intents"
     stageView: "orbit",     // "orbit" | "showcase"
     panelTab: "slots",      // "slots" | "chat"
-    scenario: "ready",      // "ready" | "empty" | "reduced"
+    scenario: "ready",      // "ready" | "empty"
+    companion: initialCompanion,
+    companionOpen: false,
+    whisperTimer: null,
+    poseTimer: null,
     city: initialCity,
     apiLive: false,
     clientId: getOrCreateClientId(),
@@ -898,6 +928,7 @@
     activeSportIdx: 1,      // Start on Badminton
     visualPos: 1,
     targetPos: 1,
+    velocity: 0,
     activeQuickPick: null,
     activeMatchIdx: 0,
     selectedSlotId: null,
@@ -1141,18 +1172,99 @@
     vernierTicks.style.transform = `translate3d(${rulerOffset.toFixed(1)}px, 0, 0)`;
   }
 
+  // ------------------------------------------------------------------------
+  // 6B. 3-COMPANION SYSTEM (PINO · BIBI · KIKO)
+  // ------------------------------------------------------------------------
+  function setCompanion(id, announce = true) {
+    if (!COMPANIONS[id]) return;
+    state.companion = id;
+    document.documentElement.dataset.mascotCompanion = id;
+    savePref("sportmap:mascot-companion", id);
+
+    const meta = COMPANIONS[id];
+    const fabImg = $("#companion-fab-img");
+    if (fabImg) {
+      fabImg.src = companionArtPath(id, state.companionOpen ? "think" : "wave");
+      fabImg.alt = meta.full;
+    }
+    if ($("#companion-fab-name")) $("#companion-fab-name").textContent = meta.short;
+    if ($("#cp-active-name")) $("#cp-active-name").textContent = meta.full;
+
+    document.querySelectorAll("[data-companion]").forEach((btn) => {
+      const active = btn.dataset.companion === id;
+      btn.classList.toggle("is-active", active);
+      if (btn.hasAttribute("aria-pressed")) btn.setAttribute("aria-pressed", String(active));
+    });
+
+    if (announce) {
+      playMechanicalTick(true);
+      cueCompanion("wave", meta.greeting);
+    }
+  }
+
+  function cueCompanion(pose = "wave", text = "") {
+    const fab = $("#companion-fab");
+    const fabImg = $("#companion-fab-img");
+    const whisper = $("#companion-whisper");
+    const speech = $("#pino-speech");
+    if (fabImg) fabImg.src = companionArtPath(state.companion, state.companionOpen ? "think" : pose);
+    if (fab) {
+      fab.classList.remove("is-bouncing");
+      void fab.offsetWidth;
+      fab.classList.add("is-bouncing");
+    }
+    clearTimeout(state.poseTimer);
+    if (pose !== "wave" && !state.companionOpen) {
+      state.poseTimer = setTimeout(() => {
+        if (fabImg && !state.companionOpen) fabImg.src = companionArtPath(state.companion, "wave");
+      }, 2200);
+    }
+    if (text && speech && whisper) {
+      const label = COMPANIONS[state.companion]?.short || "Pino";
+      speech.textContent = text.replace(/^Pino:/, `${label}:`);
+      whisper.classList.remove("is-faded");
+      clearTimeout(state.whisperTimer);
+      state.whisperTimer = setTimeout(() => whisper.classList.add("is-faded"), 3800);
+    }
+  }
+
+  function setCompanionPopover(open) {
+    state.companionOpen = open;
+    const pop = $("#companion-popover");
+    const fab = $("#companion-fab");
+    if (pop) pop.hidden = !open;
+    if (fab) fab.setAttribute("aria-expanded", String(open));
+    const fabImg = $("#companion-fab-img");
+    if (fabImg) fabImg.src = companionArtPath(state.companion, open ? "think" : "wave");
+    if (open && $("#companion-whisper")) $("#companion-whisper").classList.add("is-faded");
+  }
+
   function tickLoop() {
     const reduced = document.documentElement.dataset.motion === "reduced";
     const diff = state.targetPos - state.visualPos;
 
-    if (reduced || Math.abs(diff) < 0.002) {
+    if (reduced) {
       state.visualPos = state.targetPos;
+      state.velocity = 0;
       layoutOrbit(state.visualPos);
       state.rafId = null;
       return;
     }
 
-    state.visualPos += diff * 0.16;
+    // Critically-damped smooth spring (silky 60fps feel without harsh wobble)
+    const stiffness = state.dragging ? 0.28 : 0.14;
+    const damping = state.dragging ? 0.62 : 0.74;
+    state.velocity = (state.velocity + diff * stiffness) * damping;
+    state.visualPos += state.velocity;
+
+    if (!state.dragging && Math.abs(diff) < 0.002 && Math.abs(state.velocity) < 0.002) {
+      state.visualPos = state.targetPos;
+      state.velocity = 0;
+      layoutOrbit(state.visualPos);
+      state.rafId = null;
+      return;
+    }
+
     const nearest = Math.round(state.visualPos);
     if (nearest !== state.lastDetent && nearest >= 0 && nearest < SPORTS.length) {
       state.lastDetent = nearest;
@@ -1210,19 +1322,23 @@
     $("#dial-sport-name").textContent = sport.label;
 
     if (state.scenario === "empty") {
-      $("#hud-sport-meta").textContent = `0 kèo mở quanh vùng chọn · ${sport.venueCount} sân công cộng`;
-      $("#hud-cta-text").textContent = "Xem hướng dẫn tạo lời rủ";
-      $("#pino-speech").textContent = "Pino: Chưa có kèo — thử mở rộng bán kính hoặc tạo lời rủ nhé!";
+      $("#hud-sport-meta").textContent = `0 kèo mở quanh ${CITY_LABELS[state.city]} · ${sport.venueCount} sân công cộng`;
+      $("#hud-cta-text").textContent = "Tạo lời rủ gom người";
     } else if (games.length === 0) {
       $("#hud-sport-meta").textContent = `0 kèo khớp lọc "${state.activeQuickPick}" · Thử bỏ lọc nhanh`;
       $("#hud-cta-text").textContent = "Xem toàn bộ kèo môn này";
-      $("#pino-speech").textContent = `Pino: Chưa có kèo khớp "${state.activeQuickPick}", bấm bỏ lọc để xem thêm.`;
     } else {
       const openTotal = games.reduce((sum, g) => sum + Math.max(0, g.totalSeats - g.filledSeats), 0);
-      $("#hud-sport-meta").textContent = `${games.length} kèo đang mở (${openTotal} suất trống) · ${sport.venueCount} sân công cộng`;
-      $("#hud-cta-text").textContent = "Mở tủ trưng bày kèo";
-      $("#pino-speech").textContent = sport.pinoHint;
+      $("#hud-sport-meta").textContent = state.activeQuickPick
+        ? `${games.length} kèo khớp "${state.activeQuickPick}" (${openTotal} suất trống)`
+        : `${games.length} kèo đang mở (${openTotal} suất trống) · ${sport.venueCount} sân công cộng`;
+      $("#hud-cta-text").textContent = state.activeQuickPick
+        ? `Mở ${games.length} kèo "${state.activeQuickPick}"`
+        : "Mở tủ trưng bày kèo";
     }
+
+    const clearBtn = $("#btn-clear-quickpick");
+    if (clearBtn) clearBtn.hidden = !state.activeQuickPick;
 
     // Update Vernier ARIA
     vernierDial.setAttribute("aria-valuenow", String(state.activeSportIdx + 1));
@@ -1245,22 +1361,52 @@
         playMechanicalTick(false);
         renderOrbitHUD();
         renderBelowStageList();
+        const count = getFilteredGames(sport).length;
+        if (state.activeQuickPick && count > 0) {
+          cueCompanion("radar", `Pino: Tìm thấy ${count} kèo khớp "${state.activeQuickPick}"!`);
+        }
       });
       qpRow.appendChild(btn);
     });
+    renderListSportPills();
+  }
+
+  function renderListSportPills() {
+    const row = $("#list-sport-pills");
+    if (!row) return;
+    row.innerHTML = "";
+    SPORTS.forEach((s, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "qp-pill" + (idx === state.activeSportIdx ? " is-active" : "");
+      btn.textContent = s.label;
+      btn.addEventListener("click", () => selectSport(idx, true));
+      row.appendChild(btn);
+    });
+  }
+
+  function setListTab(tab) {
+    state.listTab = tab === "intents" ? "intents" : "games";
+    const isIntents = state.listTab === "intents";
+    $("#list-games-panel").hidden = isIntents;
+    $("#list-intents-panel").hidden = !isIntents;
+    $("#subtab-games").classList.toggle("is-active", !isIntents);
+    $("#subtab-games").setAttribute("aria-selected", String(!isIntents));
+    $("#subtab-intents").classList.toggle("is-active", isIntents);
+    $("#subtab-intents").setAttribute("aria-selected", String(isIntents));
   }
 
   function renderBelowStageList() {
     const sport = getActiveSport();
     const games = getFilteredGames(sport);
     const grid = $("#game-grid");
-    const clearBtn = $("#btn-clear-quickpick");
+    if ($("#list-games-count")) $("#list-games-count").textContent = String(games.length);
+    if ($("#list-intents-count")) $("#list-intents-count").textContent = String((state.intents || []).length);
 
-    clearBtn.hidden = !state.activeQuickPick;
     const cityLabel = CITY_LABELS[state.city] || "TP.HCM";
     $("#results-heading").textContent = state.activeQuickPick
       ? `Kèo ${sport.label} · Lọc "${state.activeQuickPick}"`
-      : `Kèo ${sport.label} đang mở quanh ${cityLabel}`;
+      : `Kèo ${sport.label} quanh ${cityLabel}`;
 
     const querySuffix = state.activeQuickPick
       ? `/?city=${state.city}&sport=${sport.id}&q=${encodeURIComponent(state.activeQuickPick)}`
@@ -1277,7 +1423,7 @@
         <div>
           <span class="meta-badge is-neutral">Trạng thái trống trung thực</span>
           <h3>Chưa có kèo ${sport.label} khớp điều kiện hiện tại</h3>
-          <p>SportMap không tạo kèo ảo. Bạn có thể xóa lọc nhanh, mở rộng bán kính hoặc tạo lời rủ gom người.</p>
+          <p>SportMap không tạo kèo ảo. Bạn có thể bỏ lọc nhanh hoặc đăng lời rủ gom người ngay.</p>
         </div>
         <div class="game-card-foot">
           <button type="button" class="cta-pill-dark" id="inline-reset-filter">Xem tất cả kèo ${sport.label}</button>
@@ -1287,10 +1433,7 @@
       const resetBtn = emptyCard.querySelector("#inline-reset-filter");
       resetBtn?.addEventListener("click", () => {
         state.activeQuickPick = null;
-        if (state.scenario === "empty") {
-          state.scenario = "ready";
-          $("#ctrl-scenario").value = "ready";
-        }
+        state.scenario = "ready";
         renderOrbitHUD();
         renderBelowStageList();
       });
@@ -1810,9 +1953,12 @@
   // 11. GESTURES: STAGE DRAG, VERNIER DIAL SCRUB, TRACKPAD HORIZONTAL, KEYS
   // ------------------------------------------------------------------------
   function bindInteractiveGestures() {
-    // A. Stage drag / swipe (defer pointer capture until drag threshold so child clicks always fire)
+    // A. Stage drag / flick with momentum inertia (defer pointer capture until drag threshold)
     let startX = 0;
     let startPos = 0;
+    let lastX = 0;
+    let lastT = 0;
+    let flickVel = 0;
     let dragged = false;
     let activePointerId = null;
 
@@ -1821,13 +1967,15 @@
       state.dragging = true;
       dragged = false;
       startX = e.clientX;
+      lastX = e.clientX;
+      lastT = performance.now();
+      flickVel = 0;
       startPos = state.targetPos;
       activePointerId = e.pointerId;
     });
 
     orbitViewport.addEventListener("pointermove", (e) => {
       const rect = orbitViewport.getBoundingClientRect();
-      // Subtle studio cursor tilt on hero artifact
       if (!state.dragging && state.stageView === "orbit") {
         state.tiltX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
         state.tiltY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -1835,6 +1983,12 @@
         return;
       }
       if (!state.dragging) return;
+      const now = performance.now();
+      const dt = Math.max(1, now - lastT);
+      flickVel = (e.clientX - lastX) / dt; // px/ms
+      lastX = e.clientX;
+      lastT = now;
+
       const dx = e.clientX - startX;
       if (!dragged && Math.abs(dx) > 8) {
         dragged = true;
@@ -1843,7 +1997,7 @@
         }
       }
       if (!dragged) return;
-      state.targetPos = clampPos(startPos - dx / 185);
+      state.targetPos = clampPos(startPos - dx / 175);
       ensureLoop();
     });
 
@@ -1855,7 +2009,8 @@
       }
       activePointerId = null;
       if (dragged) {
-        selectSport(Math.round(state.targetPos), true);
+        const momentumBoost = Math.max(-1.2, Math.min(1.2, -flickVel * 0.9));
+        selectSport(Math.round(clampPos(state.targetPos + momentumBoost)), true);
       }
     };
     orbitViewport.addEventListener("pointerup", finishDrag);
@@ -1947,23 +2102,24 @@
   }
 
   // ------------------------------------------------------------------------
-  // 12. NAVIGATION, PROTOTYPE TOOLBAR & BUTTON BINDINGS
+  // 12. NAVIGATION, 3-COMPANION POPOVER & BUTTON BINDINGS
   // ------------------------------------------------------------------------
   function setAppMode(nextMode) {
     state.mode = nextMode;
-    const isOnboarding = nextMode === "onboarding";
-    const isListOnly = nextMode === "list";
-
-    $("#view-stage").hidden = isOnboarding;
-    $("#view-onboarding").hidden = !isOnboarding;
-    arenaStage.hidden = isListOnly;
+    $("#view-stage").hidden = nextMode !== "stage";
+    $("#view-list").hidden = nextMode !== "list";
+    $("#view-onboarding").hidden = nextMode !== "onboarding";
 
     document.querySelectorAll("[data-mode]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.mode === nextMode);
     });
 
-    if (isOnboarding) renderOnboarding();
-    if (!isOnboarding && !isListOnly) {
+    if (nextMode === "onboarding") renderOnboarding();
+    if (nextMode === "list") {
+      renderBelowStageList();
+      renderIntents();
+    }
+    if (nextMode === "stage") {
       layoutOrbit(state.visualPos);
     }
   }
@@ -2148,11 +2304,16 @@
     });
     $("#btn-empty-restore").addEventListener("click", () => {
       state.scenario = "ready";
-      $("#ctrl-scenario").value = "ready";
+      state.activeQuickPick = null;
       renderOrbitHUD();
       renderShowcase();
       renderBelowStageList();
     });
+
+    // Dedicated List view subtabs & back to 3D stage
+    $("#subtab-games").addEventListener("click", () => setListTab("games"));
+    $("#subtab-intents").addEventListener("click", () => setListTab("intents"));
+    $("#btn-list-to-stage").addEventListener("click", () => setAppMode("stage"));
 
     // Onboarding actions (Real SQLite persistence)
     $("#btn-skip-onboarding").addEventListener("click", () => {
@@ -2339,54 +2500,82 @@
       playMechanicalTick(true);
       if (state.apiLive) {
         hydrateFromEdge(nextCity);
-        showToast(`Đã chuyển sang cụm dữ liệu ${CITY_LABELS[nextCity]} trên Cloudflare Edge!`);
+        cueCompanion("radar", `Pino: Đã chuyển sang cụm ${CITY_LABELS[nextCity]}!`);
       } else {
         renderOrbitHUD();
         renderBelowStageList();
       }
     });
 
-    // Prototype Toolbar Controls
-    $("#ctrl-palette").addEventListener("change", (e) => {
-      document.documentElement.dataset.palette = e.target.value;
+    // 3-Companion Switcher & Popover Controls (Pino · Bibi · Kiko)
+    document.querySelectorAll("[data-companion]").forEach((btn) => {
+      btn.addEventListener("click", () => setCompanion(btn.dataset.companion, true));
+    });
+    $("#companion-fab").addEventListener("click", () => setCompanionPopover(!state.companionOpen));
+    $("#btn-close-companion").addEventListener("click", () => setCompanionPopover(false));
+    document.addEventListener("click", (e) => {
+      if (state.companionOpen && !$("#companion-dock").contains(e.target)) {
+        setCompanionPopover(false);
+      }
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.companionOpen) setCompanionPopover(false);
+    });
+
+    // 5 Palettes & Light/Dark inside Companion Popover
+    document.querySelectorAll("[data-palette-btn]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.paletteBtn === savedPalette);
+      btn.addEventListener("click", () => {
+        const pal = btn.dataset.paletteBtn;
+        document.documentElement.dataset.palette = pal;
+        savePref("sportmap:v7:palette", pal);
+        document.querySelectorAll("[data-palette-btn]").forEach((b) =>
+          b.classList.toggle("is-active", b.dataset.paletteBtn === pal)
+        );
+        playMechanicalTick(false);
+      });
     });
 
     document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.themeBtn === savedTheme));
       btn.addEventListener("click", () => {
         const theme = btn.dataset.themeBtn;
         document.documentElement.dataset.theme = theme;
+        savePref("sportmap:v7:theme", theme);
         document.querySelectorAll("[data-theme-btn]").forEach((b) =>
-          b.setAttribute("aria-pressed", b.dataset.themeBtn === theme ? "true" : "false")
+          b.setAttribute("aria-pressed", String(b.dataset.themeBtn === theme))
         );
+        playMechanicalTick(false);
       });
-    });
-
-    document.querySelectorAll("[data-preview-btn]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const preview = btn.dataset.previewBtn;
-        document.documentElement.dataset.preview = preview;
-        document.querySelectorAll("[data-preview-btn]").forEach((b) =>
-          b.setAttribute("aria-pressed", b.dataset.previewBtn === preview ? "true" : "false")
-        );
-        requestAnimationFrame(() => layoutOrbit(state.visualPos));
-      });
-    });
-
-    $("#ctrl-scenario").addEventListener("change", (e) => {
-      const val = e.target.value;
-      state.scenario = val === "empty" ? "empty" : "ready";
-      document.documentElement.dataset.motion = val === "reduced" ? "reduced" : "full";
-      renderOrbitHUD();
-      renderBelowStageList();
-      if (state.stageView === "showcase") renderShowcase();
-      if (val === "reduced") showToast("Đã bật chế độ Giảm chuyển động (tôn trọng trợ năng).");
     });
 
     $("#ctrl-sfx").addEventListener("click", () => {
       sfxEnabled = !sfxEnabled;
-      $("#ctrl-sfx").setAttribute("aria-pressed", sfxEnabled ? "true" : "false");
-      $("#ctrl-sfx-label").textContent = sfxEnabled ? "SFX: Bật" : "SFX: Tắt";
+      $("#ctrl-sfx").setAttribute("aria-pressed", String(sfxEnabled));
+      $("#ctrl-sfx").textContent = sfxEnabled ? "♪ Âm thanh: Bật" : "♪ Âm thanh: Tắt";
       if (sfxEnabled) playMechanicalTick(true);
+    });
+
+    $("#ctrl-motion-btn").addEventListener("click", () => {
+      const reduced = document.documentElement.dataset.motion !== "reduced";
+      document.documentElement.dataset.motion = reduced ? "reduced" : "full";
+      $("#ctrl-motion-btn").setAttribute("aria-pressed", String(reduced));
+      $("#ctrl-motion-btn").textContent = reduced ? "✦ Hiệu ứng: Giảm" : "✦ Hiệu ứng: Mượt";
+      layoutOrbit(state.visualPos);
+    });
+
+    $("#ctrl-mobile-preview").addEventListener("click", () => {
+      const isMobile = document.documentElement.dataset.preview !== "mobile";
+      document.documentElement.dataset.preview = isMobile ? "mobile" : "desktop";
+      $("#ctrl-mobile-preview").setAttribute("aria-pressed", String(isMobile));
+      $("#ctrl-mobile-preview").textContent = isMobile ? "🖥 Về Desktop" : "📱 Xem khung 390px";
+      requestAnimationFrame(() => layoutOrbit(state.visualPos));
+    });
+
+    $("#ctrl-quick-intent").addEventListener("click", () => {
+      setCompanionPopover(false);
+      $("#ci-sport").value = getActiveSport().id;
+      $("#create-intent-dialog").showModal();
     });
 
     window.addEventListener("resize", () => layoutOrbit(state.visualPos));
@@ -2398,8 +2587,10 @@
   buildOrbitDOM();
   bindInteractiveGestures();
   bindControls();
+  setCompanion(state.companion, false);
   selectSport(1, false);
   layoutOrbit(state.visualPos);
   renderIntents();
   hydrateFromEdge(state.city);
+  setTimeout(() => cueCompanion("wave", COMPANIONS[state.companion].greeting), 600);
 })();
