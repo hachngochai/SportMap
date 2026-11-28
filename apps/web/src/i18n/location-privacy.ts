@@ -1,0 +1,36 @@
+export const locationPrivacy = {
+  vi: {
+    title: "Quyền riêng tư vị trí",
+    intro: "Bạn có thể tìm kèo quanh bất kỳ khu vực nào mà không cần cấp quyền GPS.",
+    sections: [
+      { title: "Ghim là điểm tìm kiếm", body: "Khi bạn quét quanh ghim, máy chủ dùng điểm đó để tính khoảng cách đến sân công cộng. SportMap không gắn ghim vào tài khoản hay lưu lịch sử ghim." },
+      { title: "Định vị là tùy chọn", body: "Khi bạn cho phép, trình duyệt lấy vị trí một lần để mở bản đồ gần bạn. SportMap làm tròn vị trí trước khi dùng cho góc nhìn, không tự gửi vị trí này tới API tìm kiếm, không lưu vào hồ sơ, cookie hoặc bộ nhớ lâu dài và không theo dõi di chuyển. Nếu trình duyệt đã được cấp quyền, ứng dụng có thể mở gần bạn ở lần truy cập mới; thao tác chọn vùng của bạn luôn được ưu tiên. Bạn có thể tắt quyền trong cài đặt trình duyệt." },
+      { title: "Pin trên bản đồ là sân", body: "Kết quả trả về tọa độ sân công cộng và khoảng cách từ ghim tìm kiếm đến sân. Định vị bản đồ không tự thay đổi vùng chơi trong hồ sơ hoặc chia sẻ vị trí cho người khác. Chỉ khi bạn chủ động quét bản đồ, vùng đang xem mới được dùng cho truy vấn tìm kiếm." },
+      { title: "Hồ sơ và vùng muốn chơi", body: "Hồ sơ mới mặc định Tàng hình. Hiện hồ sơ theo vùng chia sẻ biệt danh, giới thiệu và thông tin chơi trong nhóm đủ người. Ẩn danh theo vùng chỉ hiện thẻ chung, với ngưỡng nhóm riêng. Biệt danh hiện trong kết nối sau khi hai bên đồng ý. Chi tiết địa chỉ riêng chỉ bạn xem được. Kết quả tìm bạn hết hạn sau 20 giây." },
+      { title: "Radar Rảnh ngay", body: "Khi bạn chủ động bật radar, SportMap giữ môn đã chọn và thời hạn tối đa 20 phút để báo nhóm đủ người trong ô chơi đã lưu. Người khác nhận tín hiệu nhóm, không thấy ai đang bật, tọa độ hay số người cụ thể. Tắt radar hoặc ẩn hồ sơ ngừng đóng góp vào nhóm ngay. Kết quả đã trả tự ẩn trong tối đa 20 giây. Worker xóa trạng thái hết hạn." },
+      { title: "Chat và báo cáo", body: "Bạn có thể gửi một lời nhắn mở đầu cho chủ kèo hoặc bạn tìm được. Người nhận đồng ý kết nối để hai bên tiếp tục trò chuyện, hoặc từ chối và chặn. Chat kèo dành cho chủ kèo và người có suất đã xác nhận. Bạn có thể báo cáo cả lời nhắn chờ và nội dung trò chuyện. Người quản lý được xem nội dung được báo cáo để xử lý, người bị báo cáo không thấy danh tính người gửi." },
+      { title: "Ảnh nhóm", body: "Ảnh chỉ hiển thị trong nhóm sau khi những người được chọn đồng ý và kiểm duyệt viên duyệt. Bạn có thể rút đồng ý cho đúng phiên bản. Ảnh nhóm không xuất hiện trong tìm kiếm hoặc khi chia sẻ link." },
+      { title: "Đo lường thử kín", body: "Nếu bạn đồng ý tham gia đợt đo, SportMap ghi nhận các bước tìm, mở và xin suất, mời kết nối hoặc tham gia kèo từ link chia sẻ. Phép đo không lưu tọa độ hay bộ lọc tìm kiếm. Dữ liệu chi tiết được dọn sau 120 ngày. Liên hệ người tổ chức pilot để rút khỏi đợt đo và xóa dữ liệu gắn với lượt tham gia." },
+      { title: "Nguồn nền bản đồ", body: "Khi màn Khám phá mở bản đồ, trình duyệt tải các ô bản đồ từ nhà cung cấp nền. Nhà cung cấp nhận yêu cầu mạng và mã ô cần tải. Bạn có thể dùng danh sách và ghim nhanh nếu muốn tìm kèo mà không tải bản đồ." },
+    ],
+    back: "Quay về Khám phá",
+    otherLanguage: "English",
+  },
+  en: {
+    title: "Location privacy",
+    intro: "You can search any area for games without granting GPS access.",
+    sections: [
+      { title: "A pin sets your search area", body: "When you search around a pin, the server uses it to measure distance to public venues. SportMap does not attach pins to your account or save your pin history." },
+      { title: "Device location is optional", body: "With your permission, the browser obtains a one-time location to open the map nearby. SportMap rounds it before using it for the camera, does not automatically send it to search APIs, and does not save it to your profile, cookies or persistent storage or track movement. Previously granted permission can position a new visit nearby; your manual navigation takes priority. You can revoke permission in your browser settings." },
+      { title: "Map markers show venues", body: "Search results include public venue coordinates and distances from your search pin. Positioning the map does not change your saved play area or share your location with others. The visible map area is used for search only when you choose to scan it." },
+      { title: "Profiles and play areas", body: "New profiles are hidden by default. Profile visibility shares your nickname, introduction and play details in groups that reach the minimum size. Anonymous area visibility shows a generic card with a separate minimum group size. People you connect with see your nickname after both sides agree. Your private address details are only visible to you. Player search results expire after 20 seconds." },
+      { title: "Ready now radar", body: "When you opt in, SportMap keeps the selected sport and an expiry of up to 20 minutes to signal whether there is a group in your saved play area. Other players receive a group signal without identities, coordinates, or an exact count. Turning radar off or hiding your profile immediately removes your contribution from new scans. Results already displayed expire within 20 seconds. A background job deletes expired state." },
+      { title: "Chat and reports", body: "Direct chat opens after both people accept the connection. Game chat is available to the organizer and confirmed participants. You can report suspicious content. Administrators can view the reported content to investigate, while the reported person cannot see the reporter identity." },
+      { title: "Group photos", body: "Group members can see a photo after the selected people consent and a moderator approves it. You can withdraw consent for that version. Group photos do not appear in search or link previews." },
+      { title: "Pilot measurements", body: "If you opt in, SportMap records game search, detail and request steps, connection invitations, and attendance from shared links. It does not save search coordinates or filters. Detailed records are cleared after 120 days. Contact the pilot organizer to leave the study and delete your related records." },
+      { title: "Basemap requests", body: "When Explore opens the map, your browser loads tiles from the basemap provider. The provider receives network requests and the tile identifiers. You can use the list and quick pins to search without loading the map." },
+    ],
+    back: "Back to Explore",
+    otherLanguage: "Tiếng Việt",
+  },
+};

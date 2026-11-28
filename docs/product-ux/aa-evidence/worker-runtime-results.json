@@ -1,0 +1,18 @@
+{
+  "runtime": "OpenNext Worker through wrangler dev --local / native workerd",
+  "database": "Hyperdrive local binding to a new isolated PostgreSQL 17/PostGIS Docker cluster",
+  "auth": "Synthetic sessions prepared in existing Next HTTP fixture; AA browser/HTTP checks then run against the Worker on the same loopback origin.",
+  "remote": false,
+  "protection": "Unchanged sample rate limits, CSP, Auth, app/RPC guards. No pilot credentials or hosted resources.",
+  "checks": [
+    "Chrome and WebKit: new public profile save/error preservation/weekly hours",
+    "Field errors: nickname, sport-specific domain, availability; summary reveals/focuses control inside viewport and preserves input",
+    "Empty discovery state: exactly one remove-level action; resulting query has no domain filter",
+    "Nine sport forms and running creation/pace roundtrip",
+    "Two member contexts: public projection/no-store/no private fields, stale grant and hide",
+    "Unsaved Link/Back/Forward/multi-entry guard",
+    "Worker HTTP: invalid horizon/domain rejected with no-store; valid quantitative tomorrow query returns actual created game",
+    "Guest public-profile route redirects to login"
+  ],
+  "backend": "native PostgreSQL 17/PostGIS, independent sessions"
+}

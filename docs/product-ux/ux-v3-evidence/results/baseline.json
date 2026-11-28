@@ -1,0 +1,139 @@
+[
+  {
+    "engine": "chromium",
+    "viewport": "390x844",
+    "isMobile": true,
+    "hasTouch": true,
+    "case": "new-profile-empty-save",
+    "errors": [
+      "An invalid form control with name='city' is not focusable."
+    ],
+    "invalid": [
+      {
+        "name": "city",
+        "visible": true
+      }
+    ],
+    "alerts": [
+      ""
+    ]
+  },
+  {
+    "engine": "chromium",
+    "case": "menu-settings-touch",
+    "url": "/settings",
+    "events": [
+      {
+        "type": "pointerdown",
+        "target": "",
+        "related": null,
+        "open": false
+      },
+      {
+        "type": "pointerup",
+        "target": "",
+        "related": null,
+        "open": false
+      },
+      {
+        "type": "click",
+        "target": "",
+        "related": null,
+        "open": false
+      },
+      {
+        "type": "pointerdown",
+        "target": "Cài đặt",
+        "related": null,
+        "open": true
+      },
+      {
+        "type": "pointerup",
+        "target": "Cài đặt",
+        "related": null,
+        "open": true
+      },
+      {
+        "type": "focusout",
+        "target": "",
+        "related": "A",
+        "open": true
+      },
+      {
+        "type": "click",
+        "target": "Cài đặt",
+        "related": null,
+        "open": true
+      },
+      {
+        "type": "focusout",
+        "target": "Cài đặt",
+        "related": null,
+        "open": false
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "viewport": "390x844",
+    "isMobile": true,
+    "hasTouch": true,
+    "case": "new-profile-empty-save",
+    "errors": [
+      "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+      "An invalid form control with name='city' is not focusable."
+    ],
+    "invalid": [
+      {
+        "name": "city",
+        "visible": true
+      }
+    ],
+    "alerts": [
+      ""
+    ]
+  },
+  {
+    "engine": "webkit",
+    "case": "menu-settings-touch",
+    "url": "/",
+    "events": [
+      {
+        "type": "pointerdown",
+        "target": "",
+        "related": null,
+        "open": false
+      },
+      {
+        "type": "pointerup",
+        "target": "",
+        "related": null,
+        "open": false
+      },
+      {
+        "type": "click",
+        "target": "",
+        "related": null,
+        "open": false
+      },
+      {
+        "type": "pointerdown",
+        "target": "Cài đặt",
+        "related": null,
+        "open": true
+      },
+      {
+        "type": "pointerup",
+        "target": "Cài đặt",
+        "related": null,
+        "open": true
+      },
+      {
+        "type": "focusout",
+        "target": "",
+        "related": null,
+        "open": true
+      }
+    ]
+  }
+]

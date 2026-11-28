@@ -1,0 +1,41 @@
+[
+  {
+    "engine": "webkit",
+    "width": 390,
+    "native": false,
+    "status": "FAIL",
+    "error": "Error: expect(page).toHaveURL(expected) failed\n\nExpected: predicate to succeed\nReceived: \"http://127.0.0.1:55730/?filters=%7B%22version%22%3A2%2C%22collection%22%3A%22games%22%2C%22areaLabel%22%3A%22%22%2C%22venue%22%3Anull%2C%22scroll%22%3A0%2C%22query%22%3A%7B%22area%22%3A%7B%22mode%22%3A%22bounds%22%2C%22bounds%22%3A%7B%22west%22%3A101.8%2C%22east%22%3A116%2C%22south%22%3A7.8%2C%22north%22%3A23.5%7D%7D%2C%22sportId%22%3A%22football%22%2C%22criteria%22%3A%7B%22version%22%3A2%2C%22sportId%22%3A%22football%22%2C%22formatIds%22%3A%5B%22futsal%22%5D%2C%22context%22%3A%7B%22position%22%3A%22goalkeeper%22%7D%7D%7D%7D&q=Futsal+QA+tuy%E1%BB%83n+th%E1%BB%A7+m%C3%B4n\"\nTimeout:  5000ms\n\n    at captureRawStack (D:\\sport_map_vibe\\node_modules\\.pnpm\\playwright-core@1.65.0\\node_modules\\playwright-core\\lib\\coreBundle.js:9551:17)\n    at callMatcherAsStep (D:\\sport_map_vibe\\node_modules\\.pnpm\\playwright@1.65.0\\node_modules\\playwright\\lib\\matchers\\expect.js:13342:57)\n    at Object.toHaveURL (D:\\sport_map_vibe\\node_modules\\.pnpm\\playwright@1.65.0\\node_modules\\playwright\\lib\\matchers\\expect.js:13334:23)\n    at checkFootballReplacement (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-football-match-browser.mjs:460:29)\n    at async checkSessionLocations (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-session-locations-browser.mjs:347:7)\n    at async TestContext.<anonymous> (D:\\sport_map_vibe\\apps\\web\\tests\\auth-http.test.mjs:686:7)",
+    "errors": [],
+    "failedRequests": [
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/_next/static/media/be-vietnam-pro-vietnamese-700-normal.02am7a5a9xufd.woff2",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      }
+    ],
+    "navigationAtErrors": [],
+    "signInResponses": [
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      }
+    ]
+  }
+]

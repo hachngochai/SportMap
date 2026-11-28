@@ -1,0 +1,363 @@
+PROMPT NÂNG CẤP SPORT_LIFE CHO CODEX 6.1 SOL
+NAME PROMPT: AA
+
+
+Bạn đang tiếp tục phát triển Sport_Life/SportMap. Hãy đảm nhiệm việc thiết kế sản phẩm, UX/UI, kiến trúc frontend/backend và kiểm thử cho bản nâng cấp dưới đây. Đọc code hiện tại, lập kế hoạch cụ thể rồi thực hiện theo các chặng có thể kiểm tra độc lập. Không dừng ở một danh sách đề xuất chung chung. Nếu người dùng chỉ yêu cầu lập kế hoạch hoặc đang dùng Plan mode thì chỉ lập kế hoạch; các tiêu chí dưới đây vẫn là đặc tả triển khai.
+
+1. NGUỒN SỰ THẬT VÀ PHẠM VI
+
+- Repo: https://github.com/Datdang06/Sport_Life ; nhánh nền: staging, KHÔNG dùng main làm chuẩn.
+- Repo local người dùng chỉ định: D:\sport_map_vibe.
+- Staging test: https://sportmap-staging.dangthanhdat2372006.workers.dev/.
+- Mốc nghiên cứu: staging và local cùng HEAD 781e04545a321496d1fb80bb6d7e5ce0f3997885 ngày 16/11/2026. Đây chỉ là mốc tham chiếu; kiểm tra lại HEAD, working tree và remote ở thời điểm bắt đầu. Không ghi đè thay đổi của người dùng.
+- Nhánh code mới nên tách từ staging mới nhất với tên codex/ux-product-coherence hoặc tên tương đương theo quy ước repo. Không reset hay clean dữ liệu không thuộc tác vụ.
+- Stack được thấy tại mốc nghiên cứu: Next.js App Router, React, TypeScript, Tailwind, Supabase/Postgres/PostGIS, Cloudflare Workers/OpenNext, MapLibre/Leaflet qua provider contract. Giữ stack và hạ tầng hiện có.
+- Đọc AGENTS.md, apps/web/AGENTS.md, SPORTMAP-PLAN.md, ARCHITECTURE.md, SECURITY.md và docs/testing.md. Tài liệu bàn giao có đoạn lịch sử không còn đúng; xác minh bằng code và trạng thái thực tế. Đọc tài liệu Next.js trong package đã cài trước khi sửa API liên quan.
+- Chỉ sửa các phần phục vụ bản nâng cấp này. Không thêm bảng tin xã hội, thanh toán, booking, AI ghép đôi, leaderboard hoặc viết lại chat/participation nếu không cần.
+- Làm và kiểm chứng local trước. Không tự push lên staging, merge, chạy migration hosted hoặc deploy từ prompt này. Bàn giao bản thay đổi có thể review; khi người dùng đã chỉ thị phát hành rõ ràng trong cùng phiên thì tuân theo chỉ thị đó, không hỏi lại.
+
+Lưu ý nguồn chứng cứ: lượt nghiên cứu đã đọc code và mở trang Khám phá công khai trên staging bằng trình duyệt desktop. Trang tài khoản/Bạn chơi được phân tích từ code; chưa được xác nhận bằng phiên đăng nhập trong lượt nghiên cứu. Chưa có usability test với người thật, chưa có đo hiệu năng hay kiểm thử mobile trực tiếp cho nhận xét này. Không biến nhận định thiết kế thành số liệu đã đo.
+
+2. MỤC TIÊU SẢN PHẨM
+
+Người dùng cần nhanh chóng trả lời: chơi môn gì, khi nào, ở đâu, với trình độ/cách chơi nào, còn chỗ không và phải làm gì tiếp theo.
+
+Sản phẩm phải cho cảm giác hiểu người chơi thể thao Việt Nam: từ vựng đúng môn, lịch đủ rõ, hồ sơ có danh tính và thông tin hữu ích. Giao diện gọn, có thứ bậc, trạng thái dễ hiểu. Không buộc người dùng học các khái niệm kỹ thuật như bounds, cell, grant hay TTL.
+
+Nguyên tắc:
+- Mỗi hành động chính có một vị trí chuẩn trong cùng ngữ cảnh. Shortcut theo ngữ cảnh vẫn được phép khi giúp hoàn thành việc đang làm; không xóa mọi liên kết trùng một cách máy móc.
+- Các điều khiển phụ hiện khi cần. Không biến trang thành nhiều khung hướng dẫn và nút ngang hàng.
+- Chọn môn trước khi chọn trình độ riêng. Không coi trình độ các môn là cùng một thước đo.
+- Giữ kết quả và trạng thái có thể dự đoán. Mở/đóng bản đồ không được âm thầm đổi bộ lọc.
+- Phân biệt vị trí thiết bị, vùng tìm kiếm, vùng muốn chơi và tọa độ sân công cộng.
+- Chủ tài khoản có thể thấy vị trí thiết bị của chính mình đủ chính xác theo dữ liệu trình duyệt; người khác không được nhận GPS đó.
+- Hồ sơ mới hướng tới dễ được tìm thấy; quyền ẩn là lựa chọn rõ ràng tại chỗ phù hợp. Không buộc ẩn danh làm trải nghiệm mặc định.
+- Đánh giá hiệu quả bằng việc tìm được buổi chơi/bạn chơi phù hợp, không bằng số nút, số màn hoặc mức độ cầu kỳ.
+
+3. HIỆN TRẠNG ĐÃ TÌM THẤY — PHẢI ĐỐI CHIẾU LẠI
+
+Các đường dẫn dưới đây tính từ root repo:
+
+a) apps/web/src/modules/map/explore.tsx:
+- Có RefreshButton và thêm nút restartResults khi khôi phục snapshot; cả hai gọi current.retry.
+- Có hai view list/map; openList khôi phục applied/selectedVenue/pages từ mapReturn. Điều này khiến kết quả sau khi quay lại khác phạm vi vừa chọn trên map.
+- Có đồng thời bounds/radius; một nút scan và thêm CTA khi pending.
+- PlacePicker gọi centerOn và áp dụng ngay; đổi radius cũng áp dụng ngay; chọn pin trên map lại chờ scan. Quy tắc áp dụng không thống nhất.
+- LocationControl nằm trong khung riêng và hiện cả khi chưa mở map.
+- Link “Bạn cùng gu” trùng điểm đến với điều hướng Bạn chơi.
+- Trình độ lấy từ skillLevels chung; đổi môn chỉ reset endurance, chưa reset level.
+- Thời gian mới có Sắp tới, Tối nay, 24 giờ, 48 giờ.
+
+b) modules/map/device-location.ts và use-device-location.ts:
+- GPS đang làm tròn 0,01 độ trước callback/state; dùng để chuyển camera.
+- MapViewState chưa có trường biểu diễn riêng vị trí thiết bị và độ chính xác. Ghim tìm kiếm đang là khái niệm khác.
+
+c) app/account-menu.tsx, app/account/page.tsx, app/players/profile/page.tsx:
+- Tài khoản và hồ sơ thể thao là hai trang; menu có cả hai, cùng link Hoạt động/Hộp thư đã có trên điều hướng chính.
+- Hồ sơ hiện thiên về form chỉnh sửa; nickname/bio nằm trong phần tùy chọn. Chưa có trang cá nhân thống nhất cho chủ tài khoản.
+- app/players/page.tsx còn có panel Hồ sơ chủ yếu dẫn sang trang sửa hồ sơ.
+
+d) modules/games/skill-levels.ts, contracts.ts, profile-sports.tsx; modules/map/discovery-input.ts; supabase/migrations/20261106000400_four_skill_levels.sql:
+- Có bốn mã chung beginner/intermediate/advanced/competitive và Game.level dạng union.
+- Migration gán cùng bốn mã cho chín môn. Đã có game_fields, profileField, hướng dẫn theo môn và thông số chạy/đạp. Mở rộng nền tảng này, không làm thêm hệ thống song song không kết nối.
+- RPC, schema, query, card và form đều cần thay đổi đồng bộ nếu thay mô hình trình độ.
+
+e) app/globals.css, route-skeleton.tsx, primary-nav.tsx, tab-scroll-restorer.tsx và discovery-memory.tsx:
+- Khám phá dùng khung tối đa 1360px; Bạn chơi 4xl; Tài khoản 2xl và padding tiêu đề khác.
+- .map-dock là thanh cố định riêng; mobile có thêm bottom navigation.
+- Đã có scrollbar-gutter: stable và route transition chỉ đổi opacity. Không kết luận animation gây nhảy layout khi chưa đo.
+- Có scroll restoration ở app và ở Explore; cần kiểm tra quyền sở hữu để tránh phục hồi hai lần.
+
+f) modules/players/finder.tsx, play-area.ts và các migration player discovery:
+- playerResultsTtlMs = 20_000; matches trở thành [] khi kết quả hết hạn.
+- Có ngưỡng tối thiểu nhóm theo ô cho cả hồ sơ được công khai. Trong giai đoạn ít người dùng, bộ lọc hẹp có thể khiến hồ sơ tồn tại nhưng không được trả về. Đây là hệ quả thiết kế từ code, chưa phải số liệu đo tỷ lệ thất bại.
+- Cần thay chính sách và RPC nếu thay hành vi, không chỉ sửa dòng chữ hoặc timeout frontend.
+
+4. CẤU TRÚC ĐIỀU HƯỚNG ĐÍCH
+
+Giữ bốn mục chính hiện tại: Khám phá — Bạn chơi — Hoạt động — Hộp thư. Avatar/tên ở header dẫn tới Trang cá nhân. Chưa cần thêm mục chính thứ năm nếu làm mobile chật hơn.
+
+- Khám phá: hai nguồn Kèo chơi/Sân chơi vẫn có ý nghĩa riêng. Sân không có kèo vẫn có thể xuất hiện trong nguồn Sân chơi.
+- Bạn chơi: tìm người và quan hệ bạn bè. Tạo/sửa hồ sơ là tác vụ trong Trang cá nhân; tại Bạn chơi chỉ hiện CTA hoàn thiện hồ sơ khi cần.
+- Hoạt động: nơi quản lý kèo/tham gia/lịch của mình, giữ luồng nghiệp vụ hiện có.
+- Hộp thư: nơi chính cho chat, lời nhắn chờ và thông báo hiện hành. Không nhân bản thành panel hộp thư trong Trang cá nhân.
+- Menu avatar: Trang cá nhân, Cài đặt, Đăng xuất; mục quản trị/kiểm duyệt chỉ khi có quyền. Bỏ mục “Tài khoản” và “Hồ sơ thể thao” tách rời, bỏ Hộp thư/Hoạt động trùng trong menu này.
+- Ưu tiên giữ /account làm trang cá nhân chính để giảm thay đổi route. /players/profile chuyển/redirect vào phần chỉnh sửa tương ứng, bảo toàn from/return context. Liên kết cũ, returnTo sau đăng nhập và bookmarks vẫn dùng được.
+- Hồ sơ xem bởi người khác dùng một projection dữ liệu công khai tách biệt, có thể dùng chung component với owner view. Nếu cần route mới, thống nhất một route theo public profile ID; không tạo API trả nguyên dữ liệu account rồi giấu bằng CSS.
+
+5. KHÁM PHÁ VÀ BẢN ĐỒ
+
+Quyết định thiết kế:
+- Bỏ cặp nút “Danh sách/Bản đồ” và thanh map-dock cố định.
+- Kết quả vẫn là các thẻ kèo/sân trong trang Khám phá. Bỏ chế độ “Danh sách” độc lập không có nghĩa bỏ khả năng đọc và so sánh các kết quả.
+- Màn mặc định gọn: tiêu đề, nguồn Kèo/Sân, môn, thời gian nhanh, khu vực đang áp dụng, một nút Bộ lọc, kết quả. Một nút Làm mới ở khu kết quả.
+- Bản đồ là công cụ chọn phạm vi trong Bộ lọc > Khu vực. Desktop có panel phù hợp; mobile dùng sheet/dialog có quản lý focus và cuộn. Không giữ bản đồ chiếm một khung lớn khi người dùng chưa cần.
+- Chip khu vực hiện tại cho phép mở trực tiếp đúng phần chọn khu vực để người thường dùng bản đồ không phải bấm qua nhiều lớp.
+- Giữ danh sách kết quả dùng được khi tile/map provider lỗi hoặc thiết bị yếu.
+
+Chọn phạm vi:
+- UI mặc định chỉ dùng tâm + bán kính. Loại bỏ “Vùng đang xem” và các khái niệm bounds khỏi UI phổ thông. Backend bounds có thể giữ cho tương thích và browse mặc định; không cần xóa API chỉ để dọn giao diện.
+- Người dùng chọn tâm bằng tìm địa điểm trong catalog, điểm công cộng/khu vực gợi ý, hoặc chạm bản đồ. Giữ bán kính 1/3/5/10 km từ cấu hình hiện có, mặc định 3 km; chỉ mở rộng sau khi kiểm tra giới hạn hệ thống và độ phủ dữ liệu.
+- Chưa có tâm thì CTA áp dụng tìm theo bán kính bị khóa, kèm “Chọn một địa điểm hoặc chạm bản đồ”. Không gọi API với null, 0/0 hoặc tâm ngầm không có ý nghĩa với người dùng.
+- Không bắt chọn GPS/ghim chỉ để vào khám phá. Lần đầu vẫn được xem kèo trong phạm vi mặc định được ghi rõ, ví dụ “Toàn Việt Nam”, và được mời chọn khu vực. Yêu cầu tâm chỉ áp dụng khi người dùng bật lọc quanh điểm.
+- Tìm tên địa điểm chưa có trong catalog không được trình bày như “không có sân ở đây”. Giải thích đúng giới hạn và cho ghim thủ công. Không hứa geocoder toàn quốc nếu chưa có dữ liệu/provider.
+- Pan/zoom chỉ thay góc nhìn; không tự đổi tâm tìm kiếm hoặc gửi query. Chọn/di chuyển ghim mới đổi draft.
+- Không có link “Bạn cùng gu” trong bản đồ.
+
+Một mô hình state nhất quán:
+- appliedFilters là điều kiện thật đang tạo kết quả.
+- draftFilters chỉ tồn tại khi chỉnh bộ lọc nâng cao; mở panel sao chép appliedFilters.
+- Đổi địa điểm, ghim, bán kính, giờ hoặc trình độ trong panel chỉ sửa draft; một CTA “Áp dụng bộ lọc” commit nguyên tử một lần. Chọn địa điểm không được tự áp dụng trong khi kéo ghim lại phải bấm áp dụng.
+- Hủy/đóng panel bỏ draft chưa áp dụng; không biến kết quả thành một phần cũ, một phần mới. Nếu muốn giữ draft trong lần mở gần nhất phải chỉ rõ, nhưng default cho bản này là hủy draft khi đóng.
+- Quick filters ngoài panel áp dụng ngay; xóa chip cũng áp dụng ngay. Chúng là các thao tác hoàn chỉnh, khác với soạn draft bên trong panel.
+- Đóng/mở map không đổi appliedFilters. Loại bỏ mapReturn phục hồi một bộ lọc khác khi đóng map.
+- Không cần dòng “Bản đồ có thay đổi chưa áp dụng”. CTA trong panel và chip điều kiện đã áp dụng đủ làm rõ trạng thái. Trong lúc request chạy hiển thị “Đang cập nhật kết quả”.
+- Khi query thay đổi, abort/ignore phản hồi cũ; reset cursor và selection không còn hợp lệ; giữ lại kết quả cũ chỉ nếu đánh dấu đang cập nhật, không trình bày là kết quả của query mới.
+- Làm mới giữ nguyên filters; Xóa bộ lọc đặt về default được xác định rõ; Tải thêm chỉ append cùng query; lỗi cursor cho một hành động “Tải lại kết quả” ở đúng trạng thái lỗi. Không xóa recovery quan trọng chỉ vì bỏ nút trùng ở trạng thái bình thường.
+- Back/Forward và quay lại từ chi tiết giữ filters, trang đã tải, selected card và scroll hợp lý. Reload vẫn hoạt động với default; không lưu GPS chính xác để đạt persistence.
+
+Nghiệm thu tối thiểu:
+1) Lần vào đầu xem được kết quả mà chưa cấp GPS.
+2) Mở bộ lọc, chọn điểm + bán kính, áp dụng: thẻ kết quả, chip và vòng tròn map cùng phạm vi.
+3) Đóng/mở panel và vào chi tiết rồi quay lại không đổi phạm vi.
+4) Hủy một thay đổi draft không sửa kết quả đang xem.
+5) Khi chưa chọn tâm, không có request radius không hợp lệ.
+6) Bình thường chỉ có một Làm mới; không có hai CTA áp dụng cùng nhiệm vụ.
+7) Không có kết quả: mô tả đúng điều kiện và gợi ý nới bán kính/giờ/trình độ riêng lẻ; không tự nới ngầm, không chỉ có nút xóa tất cả.
+
+6. VỊ TRÍ CỦA TÔI VÀ QUYỀN HIỂN THỊ
+
+Vị trí thiết bị:
+- Đưa nút icon định vị vào góc bản đồ, gần zoom; accessible name “Về vị trí của tôi”, tooltip/label khi cần, vùng bấm thiết kế tối thiểu 44x44 CSS px.
+- Bỏ LocationControl dạng card độc lập khỏi phần kết quả.
+- Khi người dùng bấm nút, xin quyền trình duyệt nếu cần. Nếu đã cấp có thể định vị một lần khi mở map; không yêu cầu lại khi chuyển tab, không theo dõi liên tục.
+- Hiển thị chấm vị trí của chính người dùng và vòng accuracy theo GeolocationCoordinates.accuracy. Không tự làm tròn vị trí tự xem tới 0,01 độ. Không gọi đó là vị trí chính xác tuyệt đối: trình duyệt/thiết bị có thể sai số lớn.
+- Nút định vị trước hết đưa camera về vị trí của tôi. Nếu dùng vị trí đó làm tâm lọc, có thao tác rõ “Tìm quanh đây” để đặt draft tâm tìm kiếm; không tự ghi vào hồ sơ.
+- Phân biệt hình dạng/màu/label: vị trí thiết bị, ghim tìm kiếm, marker sân. Không chỉ dựa vào màu.
+- Permission denied, timeout, unavailable, outside supported area: thông báo ngắn cạnh control; vẫn chọn địa điểm hoặc ghim thủ công được. Định vị trả về muộn không ghi đè lựa chọn thủ công.
+- GPS chi tiết nằm trong state tạm phía client phục vụ self-marker/camera; không đưa vào localStorage, URL, cookie, analytics, log, profile hoặc response công khai. Không reverse-geocode GPS bằng bên thứ ba nếu chưa có thiết kế và hành động người dùng rõ ràng.
+- Tách kiểu dữ liệu DeviceLocation, SearchArea, PlayerPlayArea và PublicVenuePoint; tránh tái dùng một Point khiến vị trí tự xem lọt vào query.
+- Với tìm quanh vị trí thiết bị, tạo tâm tìm kiếm gần đúng trước khi gọi API sau thao tác áp dụng; vẫn giữ marker thiết bị chi tiết riêng. Khoảng cách kết quả là từ tâm tìm kiếm đã áp dụng, ghi nhãn tương ứng. Kiểm chứng bằng network payload và log. Không tuyên bố “không có thông tin vị trí nào rời thiết bị” vì viewport/tile và vùng tìm kiếm cũng thể hiện khu vực.
+
+Hồ sơ và quyền xem:
+- “Công khai hồ sơ” ở bản này nghĩa là thành viên SportMap đã đăng nhập có thể tìm và xem các trường hồ sơ được phép. Chưa mở index hồ sơ cá nhân cho toàn Internet/search engine.
+- Khi tạo hồ sơ lần đầu, preset “Cho phép tìm thấy hồ sơ” bật, kèm giải thích một dòng và lựa chọn tắt ngay trước khi lưu. Chỉ profile thực sự được tạo/lưu mới được đưa vào discovery; không tự xuất bản ngay khi người dùng đăng ký email.
+- Public fields: tên hiển thị, avatar được phép chia sẻ, bio, môn, trình độ và lịch/vùng muốn chơi do chủ tài khoản khai. Private fields: email xác thực, dữ liệu account, địa chỉ riêng, GPS hiện tại, nội dung chat.
+- Thông tin công khai giúp kết nối nhưng không đồng nghĩa đồng ý nhận mọi tin nhắn. Giữ block/report, rate limit và cơ chế lời nhắn chờ/chấp nhận hiện có.
+- Một control dễ hiểu “Cho phép tìm thấy tôi” ở Trang cá nhân và lối tắt nhỏ tại Bạn chơi. Ẩn danh theo vùng là tùy chọn nâng cao, không phải lựa chọn đầu tiên chiếm màn hình. Không ép người mới đọc ba chế độ kỹ thuật trước khi chơi.
+- Tôn trọng toàn bộ lựa chọn hidden/area/profile của tài khoản cũ; không migration hàng loạt hidden thành public. Không tự công khai avatar/gallery đã lưu riêng tư hoặc có cơ chế consent phiên bản. Bổ sung giải thích và quyết định tại thao tác upload/lưu phù hợp.
+- Bỏ ngưỡng tối thiểu nhóm cho hồ sơ mà người dùng đã chọn cho phép tìm thấy, vì đây là vùng MUỐN CHƠI chứ không phải GPS. Ngưỡng ẩn danh và radar vẫn tách riêng. Đây là thay đổi chính sách sản phẩm có chủ đích, phải cập nhật RPC/grants/avatar access/direct contact và test, không chỉ UI.
+- Thay expiry trải nghiệm 20 giây: hồ sơ công khai không tự biến mất toàn bộ khi người dùng đang đọc. Có thể dùng freshness window cấu hình và tái xác minh khi mở hồ sơ/gửi lời nhắn. Không đơn giản đổi TTL frontend mà để grant backend hết hạn. Hồ sơ ẩn/chặn phải bị từ chối khi thực hiện thao tác dù client đang có card cũ; cache riêng tư không được public-cache.
+- Với chế độ ẩn danh, giữ quy tắc thu hồi/ngưỡng riêng; nếu chưa thể thiết kế tốt thì đặt nó trong nâng cao và xử lý riêng, không làm suy yếu đồng loạt.
+
+Chỉ thị sản phẩm mới thay thế yêu cầu cũ “chỉ được hiển thị tọa độ gần đúng cho chính người dùng” và “mọi hồ sơ mới phải hidden”. Cập nhật AGENTS.md/ARCHITECTURE.md/SECURITY.md/SPORTMAP-PLAN.md tương ứng, ghi rõ ngoại lệ self-only GPS; giữ các ranh giới không lưu/chia sẻ GPS người chơi. Không lấy tài liệu cũ làm lý do bỏ qua yêu cầu mới, và cũng không xóa toàn bộ kiểm soát truy cập để đạt public-by-default.
+
+7. LỌC THỜI GIAN
+
+Tách hai bài toán:
+- Khám phá kèo: thời điểm một buổi chơi đã được lên lịch.
+- Hồ sơ/Bạn chơi: lịch thường rảnh, lặp theo tuần, chưa phải cam kết tham gia.
+
+Khám phá:
+- Preset: Hôm nay, Ngày mai, Cuối tuần này, Chọn ngày. Có thể giữ “Sắp tới” làm mặc định; “Tối nay” có giá trị khi còn khung giờ hợp lệ.
+- Nâng cao: khoảng ngày và khung giờ bắt đầu; định nghĩa rõ “Bắt đầu trong khoảng”, không ghi “Tôi rảnh” nếu chưa kiểm tra toàn thời lượng buổi.
+- Nếu hỗ trợ “buổi nằm trọn thời gian tôi rảnh”, phải có endsAt/duration đáng tin và query đúng; không suy thời lượng bằng phỏng đoán.
+- Giờ định dạng 24h, timezone theo sân/khu vực. Lưu timestamp UTC, chuyển local timezone ở ranh giới input/display/query. Không dùng timezone máy phát triển làm mặc định nghiệp vụ.
+- Định nghĩa ranh giới [start,end), hôm nay loại thời gian đã qua, cuối tuần theo lịch địa phương. Trường hợp qua nửa đêm phải được biểu diễn và test, hoặc báo giới hạn rõ chứ không silently reject.
+- Giới hạn khoảng ngày theo horizon/config backend; code hiện có horizon 30 ngày cần được thống nhất với UI. Không thêm date picker cho query mà backend vẫn chỉ hiểu hours=24/48.
+- Chuẩn hóa query/cursor/cache key cho các điều kiện mới. Giữ tương thích params cũ trong thời gian chuyển đổi nếu có.
+
+Lịch rảnh hồ sơ:
+- Chọn nhiều thứ trong tuần và nhiều khoảng giờ; có “Linh hoạt”. Có thể dùng preset “Tối ngày thường” và “Cuối tuần” để nhập nhanh.
+- Giữ dữ liệu cũ bằng legacy preset. Không chuyển “weekend” thành 08:00–22:00 do tự nghĩ ra; khi cần lịch chính xác mời người dùng bổ sung.
+- Matching dùng giao khoảng thời gian theo timezone, giải thích bằng ngôn ngữ người dùng; dữ liệu thiếu là “chưa biết”, không phải “không hợp”.
+
+8. HỆ THỐNG THỂ THAO VÀ TRÌNH ĐỘ
+
+Đây là thay đổi domain end-to-end, không phải chỉ dịch lại bốn nhãn.
+
+Thiết kế cấu hình cho sportId, disciplineId, formatId, skillSystemId, systemVersion, các level/rating được phép, nhãn/giải thích, thứ tự nếu có và nguồn dữ liệu. Phân biệt rõ:
+- Level tự đánh giá theo mô tả năng lực.
+- Rating theo một hệ thống bên ngoài, do người dùng nhập, chưa xác minh.
+- Rating thực sự đã xác minh bằng nguồn đáng tin (chỉ bật badge khi có cơ chế xác minh thật).
+- Pace/speed/distance và cường độ/mục đích buổi chơi: không phải cùng một thứ với rating.
+
+Áp dụng nhất quán ở: catalog → hồ sơ → tạo/sửa kèo → điều kiện tìm kiếm → query/RPC → card/detail → Bạn chơi/compatibility → i18n → fixtures/tests. Bắt buộc validate ở server và DB/RPC nơi có invariant.
+
+UI:
+- Khi “Tất cả môn”, không có dropdown trình độ chung. Hiện lời mời chọn môn nếu cần lọc trình độ.
+- Chọn môn mới reset các filter không tương thích (level/system/discipline/metrics), không mang hạng bida sang tennis.
+- Có “Chưa xác định”, “Không yêu cầu trình độ” và “Chào người mới” với nghĩa khác nhau. Không đồng nhất người chưa khai với beginner.
+- Kèo có thể nhận một khoảng trình độ trong cùng hệ; filter xác định rõ phép giao khoảng. Nếu không cùng hệ/phiên bản thì không so sánh số hoặc thứ tự ngầm.
+- Cách chơi (giao lưu, tập luyện, thi đấu) tách khỏi trình độ. Người mới vẫn có thể muốn tập nghiêm túc.
+
+Yêu cầu theo chín môn đang có:
+
+Bi-a:
+- Chọn phân môn trước: Pool/Carom và thể thức đủ cụ thể khi lọc, ví dụ Pool 8/9/10 bi; Carom tự do/3 băng nếu catalog hỗ trợ. Không gộp Pool và Carom vì cùng tên bi-a.
+- Hỗ trợ hạng địa phương A/B/C/... theo hệ được định nghĩa, ghi rõ “tự khai theo hệ ...” và mô tả tham khảo. Không giả định đây là chuẩn duy nhất cho toàn Việt Nam.
+- Tách hệ xếp hạng của CLB/giải nếu biết; cùng chữ B thuộc hai hệ chưa chắc tương đương. Nếu chưa có nguồn xác nhận, dùng bộ mức của SportMap có version và hướng dẫn, không tự gắn nhãn chính thức.
+- Pool không dùng điểm trung bình của Carom; Carom có thể khai average theo phân môn khi có ngữ cảnh số trận/nguồn. Không tự quy đổi A/B/C sang FargoRate hoặc ngược lại.
+
+Cầu lông:
+- Cho cách chọn quen với cộng đồng, ví dụ mới chơi/TBY/TB-/TB/TB+/khá khi đã chốt định nghĩa cấu hình. Hiện mô tả giao cầu, di chuyển, độ ổn định và phối hợp; gọi đây là tự đánh giá trong cộng đồng, không phải chuẩn liên đoàn.
+- Phân biệt đánh đơn/đôi, có hỗ trợ khoảng trình và lựa chọn không rõ trình. Không tạo quá nhiều mức giả chính xác chỉ để nhìn chuyên sâu.
+
+Tennis:
+- Hỗ trợ tự đánh giá có hướng dẫn; có thể nhập NTRP khi người dùng biết hệ. USTA có loại self-rating và quy trình riêng; lựa chọn 3.5 tự nhập trong SportMap không biến thành rating USTA được chứng nhận.
+- Nếu có UTR/WTN thì namespace riêng và không quy đổi sang NTRP. Giai đoạn này không cần tích hợp API bên ngoài.
+
+Pickleball:
+- Tự đánh giá theo kỹ năng và rating DUPR nhập tùy chọn là hai nguồn khác nhau.
+- DUPR có single/double; không lấy một con số chung áp mọi format. NR/chưa có rating không phải 0 hoặc beginner.
+- Nhãn rating ngoài chưa xác minh phải rõ, không gắn badge verified từ dữ liệu người dùng gõ.
+
+Bóng đá:
+- Giữ sân 5/7/11, vị trí cần tuyển và cơ chế người đi lẻ hiện có. Dùng mô tả năng lực/phối hợp/cường độ phù hợp phong trào; không bịa hệ rating chính thức toàn quốc.
+
+Bóng rổ:
+- Giữ 3v3/5v5, vị trí và mục đích buổi. Mô tả kỹ năng cá nhân/phối hợp; không sao chép thang bóng đá chỉ bằng đổi tên.
+
+Chạy bộ:
+- Ưu tiên pace phút:giây/km, cự ly, loại buổi và mức chờ nhau. Phải có parser mm:ss, không coi 5:30 là 5.30 phút; pace nhỏ hơn nghĩa là nhanh hơn.
+
+Đạp xe:
+- Ưu tiên tốc độ km/h, quãng đường, địa hình/loại xe và cách đi nhóm. Tốc độ tham khảo không bảo đảm khả năng đi cùng nhóm trong mọi địa hình.
+
+Bơi:
+- Kiểu bơi, cự ly và pace /100m khi cần; mục đích buổi và môi trường bể bơi/khác nếu có. Không dùng một level như chứng nhận đủ điều kiện an toàn dưới nước.
+
+Migration:
+- Giữ nguyên bốn mã cũ như dữ liệu legacy có nghĩa lịch sử. Không tự chuyển beginner→D, intermediate→C, advanced→B, competitive→A; không chuyển advanced→NTRP 4.0/DUPR 4.0.
+- Bản ghi cũ tiếp tục xem/tìm được trong chế độ tương thích; mời chủ hồ sơ/kèo tự bổ sung khi chỉnh sửa. Lưu rõ source/systemVersion.
+- Khi người dùng bật filter hệ mới, nói rõ nếu bản ghi legacy thiếu phân loại không nằm trong kết quả; cung cấp tùy chọn xem thêm chưa phân loại riêng. Không silently coi unknown là thấp nhất.
+- Migration additive, có cách rollback ứng dụng, xử lý mixed-version client/server và schema cũ. Không sửa file migration đã deploy.
+- Ưu tiên làm trọn vẹn Bi-a, Cầu lông và một môn định lượng như Chạy bộ để kiểm chứng abstraction; sau đó hoàn tất cấu hình và nghiệm thu cho cả chín môn. Không kết thúc dự án với sáu môn chỉ có placeholder.
+
+9. TRANG CÁ NHÂN THỐNG NHẤT
+
+“Giống trang cá nhân Facebook” được hiểu là có một nơi thể hiện danh tính, nội dung và các phần rõ ràng; không phải xây thêm mạng xã hội hay sao chép mọi tính năng Facebook.
+
+Trang /account đề xuất:
+- Header: avatar, tên hiển thị nổi bật, bio ngắn, khu vực muốn chơi, chip các môn; nút Sửa hồ sơ; trạng thái Có thể được tìm thấy/Đang ẩn.
+- Tổng quan: môn và trình độ, cách chơi, lịch rảnh, vùng muốn chơi, những thông tin tham gia đã có cơ sở dữ liệu xác nhận.
+- Thể thao: từng môn có thẻ/section với đúng phân môn, level/metrics và preference tương ứng; không gom tất cả thành một nhãn trình độ cá nhân.
+- Lịch và khu vực: thông tin rảnh và vùng muốn chơi; không hiển thị GPS hiện tại như địa chỉ hồ sơ.
+- Tài khoản & quyền xem: owner-only, chứa email, theme/cài đặt liên quan, quyền hiển thị và lối tới quản lý account. Phần nguy hiểm như xóa account có vị trí rõ nhưng không chen cùng CTA giao lưu.
+- Gallery chỉ khi tính năng đã bật và thật sự hữu ích; dùng hạ tầng ảnh hiện có. Không bắt upload đủ ảnh để được sử dụng app.
+
+Tách chế độ xem và chỉnh sửa. Mặc định là một trang cá nhân đọc được, không phải form dài với mọi field cùng mở. Chỉnh từng section, pending/saved/error rõ, guard dữ liệu chưa lưu, lỗi đặt tại field và có summary nếu cần.
+
+Không render email, ghi chú địa chỉ riêng, cài đặt, lịch sử riêng hoặc quyền admin cho người khác. Avatar/profile sharing và feature flags phải được giữ đúng. Thống kê không bịa; “chưa đủ dữ liệu” không hiển thị thành 0% uy tín. Không biến việc hoàn thiện hồ sơ thành áp lực phải khai nhiều thông tin.
+
+Nghiệm thu: mở từ avatar và từ CTA hoàn thiện hồ sơ đều tới cùng trang; chỉnh môn/lịch/vùng phản ánh đúng Finder; link cũ còn dùng được; người khác chỉ xem public projection; đổi hidden có hiệu lực ở API, avatar và hành động liên quan.
+
+10. APP SHELL, ĐỘ ỔN ĐỊNH VÀ CHẤT LƯỢNG THỊ GIÁC
+
+- Dùng AppShell/PageContainer/PageHeader hoặc cấu trúc tương đương để ổn định mép trái/phải, tiêu đề, khoảng cách đầu trang và vị trí action. Chọn token chiều rộng chung cho trang chính; form đọc dài có thể hẹp bên trong, không ép mọi màn giống nhau.
+- Giữ một hệ font, spacing, radius, surface và semantic colors. Tận dụng Be Vietnam Pro và màu xanh hiện có nếu không có lý do đổi.
+- Không lạm dụng border-card lồng nhau, hàng loạt button ngang vai trò, chú thích kỹ thuật dài, màu riêng ngẫu nhiên cho từng màn.
+- Header và navigation ổn định giữa loading/loaded/auth states. Skeleton theo cấu trúc thật từng route, có chiều cao gần nội dung; ảnh/avatar/map có kích thước dành trước.
+- Bỏ dock chuyển Danh sách/Bản đồ để mobile còn một navigation chính. Panel bộ lọc không đè input/CTA hoặc bị bàn phím che.
+- Quy định scroll: vào mục chưa thăm bắt đầu đầu trang; quay lại mục đã thăm giữ trạng thái và vị trí; mở detail rồi Back trở lại đúng card; explicit refresh không cuộn vô cớ.
+- Một nơi sở hữu scroll restoration cho mỗi route. Phân biệt history restoration với chuyển tab mới. Không thêm setTimeout/scrollTo chồng lên cơ chế đang có chỉ để test tạm hết lỗi.
+- Đo/reproduce trước khi sửa cảm giác “nhảy”. Kiểm tra container widths, skeleton replacement, image dimensions, scroll restore, content-visibility và hydration. Repo đã có scrollbar-gutter và opacity transition nên không coi tắt animation là đáp án mặc định.
+- Có thể giữ animation opacity nhẹ; không animate height/position toàn trang; tôn trọng prefers-reduced-motion.
+- Dialog/sheet có tên, focus trap, Escape, restore focus về nút mở và không để focus bị sticky/footer che. Không bắt chỉ kéo thả để chọn vị trí; có tìm địa điểm và tương tác bàn phím phù hợp.
+- Thiết kế touch target 44px cho điều khiển chính; đối chiếu WCAG 2.2 AA target-size minimum 24px có ngoại lệ spacing, không nói 44px là yêu cầu AA bắt buộc.
+- Kiểm tra tại 360, 390, 768, 1024 và 1440px, zoom 200%, light/dark, reduced motion và bàn phím. WebKit quan trọng vì repo đã có các sửa lỗi touch/scroll riêng.
+
+11. NHỮNG CẢI THIỆN BỔ SUNG CẦN LÀM CÙNG
+
+- Game card nên ưu tiên môn/format, ngày giờ, sân/khu vực, trình độ phù hợp, chỗ trống và chi phí. Một CTA đúng trạng thái. Không để hàng dài chip đẩy quyết định chính xuống sâu.
+- Khi có duration/end time đáng tin, hiển thị khoảng giờ; nếu thiếu thì chỉ nói giờ bắt đầu, không bịa giờ kết thúc.
+- “Khoảng cách” là đường thẳng từ tâm đã chọn, không phải thời gian di chuyển. Không hứa “gần bạn” nếu đang tìm ở tâm khác.
+- Bộ lọc của nguồn Sân chỉ chứa thuộc tính sân có dữ liệu. Không áp “thời gian kèo/trình độ người chơi” lên sân và suy ra sân trống giờ đó; catalog sân không phải hệ thống booking.
+- Thông báo không có kết quả phân biệt được lỗi mạng, chưa chọn phạm vi, không có dữ liệu và bộ lọc quá hẹp. Không đưa khẳng định người dùng/kèo bí mật đang tồn tại.
+- “Toàn Việt Nam” chỉ mô tả phạm vi truy vấn, không hàm ý catalog phủ toàn quốc. Trên staging đã thấy kết quả mẫu chủ yếu ở TP.HCM; cần seed dữ liệu đa dạng cho kiểm thử và xác minh độ phủ thật trước khi đổi microcopy.
+- Dữ liệu demo phải nhất quán: tiêu đề “Làm quen” nhưng trình độ “Thi đấu” gây nhiễu đánh giá UX. Sửa fixture/demo do hệ thống kiểm soát, không tự sửa nội dung thật của người dùng.
+- Hạn chế yêu cầu hoàn thiện hồ sơ khi chưa cần. Người dùng có thể xem trước; khi cần dữ liệu để gửi lời mời, giải thích đúng trường còn thiếu và quay về tác vụ sau khi lưu.
+- Uy tín, trình độ và độ hợp lịch là ba chiều riêng. Không gom thành một điểm “người chơi tốt” thiếu cơ sở.
+
+12. KẾ HOẠCH THỰC HIỆN BẮT BUỘC
+
+Trước sửa code, tạo một implementation plan trong repo đúng quy ước hiện có, gồm route map, trạng thái filter, privacy matrix (ai thấy trường nào), schema migration, file dự kiến đổi, thứ tự phụ thuộc, acceptance criteria và cách rollback. Những quyết định sản phẩm trong prompt này là hướng mặc định; không hỏi lại các lựa chọn đã rõ.
+
+Chặng A — Baseline và cấu trúc:
+- Xác minh staging/HEAD/flags, chạy baseline phù hợp, mở luồng thật với test account khi có.
+- Ghi điều gì đã quan sát, điều gì chỉ suy từ code, lỗi có sẵn và môi trường thiếu.
+- Chốt wireframe đơn giản cho Khám phá, filter map, Trang cá nhân và shell mobile/desktop. Dùng layout thực có nội dung Việt Nam đủ dài, không chỉ box placeholder.
+
+Chặng B — Dọn Khám phá và thống nhất filter state:
+- Gỡ nút trùng, map/list dock, link Bạn cùng gu; triển khai panel khu vực với tâm + radius và một CTA.
+- Giữ query/pagination/recovery; sửa memory/back/scroll theo state mới.
+- Làm app shell và loading state ổn định cho các màn chính.
+
+Chặng C — Vị trí tự xem và hồ sơ thống nhất:
+- Tách self-marker/GPS khỏi search/profile, đưa nút định vị lên map.
+- Hợp nhất account/profile view/edit/routes và menu; giữ auth/admin và ảnh.
+- Thay default hồ sơ mới + mô hình quyền tìm thấy; migration/RPC và cache/revalidation đi cùng. Nếu tách commit UI và DB, phải có compatibility gate để không deploy nửa chừng.
+- Xử lý ngưỡng public-profile và expiry 20 giây theo chính sách mới, giữ anonymous/radar độc lập.
+
+Chặng D — Domain theo môn và thời gian:
+- Làm schema/catalog trước UI, migration additive và khả năng đọc legacy.
+- Tích hợp xuyên suốt hồ sơ/tạo kèo/search/cards/Finder.
+- Thêm thời gian chính xác và lịch rảnh, version query/cursor đúng.
+- Hoàn thành cả chín môn bằng cấu hình có ý nghĩa, không lấp bằng thuật ngữ bịa.
+
+Chặng E — Nghiệm thu và bàn giao:
+- Test hành vi, DB/RPC, responsive, accessibility và visual review; sửa lỗi phát hiện.
+- Cập nhật docs mâu thuẫn, ví dụ docs hiện còn đoạn chỉ adapter MapLibre hoặc signup invite-only nếu code/triển khai đã đổi. Chỉ cập nhật khi đã xác minh, không suy lịch sử thành hiện trạng.
+- Bàn giao change summary, migrations, screenshots trước/sau, test results và những phần chưa verify. Có lệnh local, rollback và bước phát hành staging cụ thể. Không tự deploy nếu chưa có chỉ thị.
+
+Chặng nào cũng phải có đầu ra chạy được và tiêu chí xong. Nếu ngữ cảnh sắp hết, cập nhật handoff với commit, việc đã xong và việc còn lại; không tuyên bố hoàn tất toàn bộ sau chặng B.
+
+13. KIỂM THỬ VÀ ĐỊNH NGHĨA HOÀN THÀNH
+
+Giữ kiểm thử có giá trị hành vi; cập nhật tests đang khẳng định UX cũ. Không sửa snapshot/assertion chỉ để xanh mà không kiểm tra hành vi thay thế.
+
+Các nhóm bắt buộc:
+- Discovery: chưa chọn tâm; apply/cancel; rapid filter change; stale response; đổi môn; source Kèo/Sân; pagination; refresh; cursor expired; map lỗi; không có kết quả; Back/Forward và quay lại detail.
+- Location: denied/timeout/inaccurate/outside; kết quả đến muộn; self-marker khác search pin; GPS chi tiết không có trong API/storage/log; áp dụng gần tôi dùng search center đúng chính sách.
+- Sport: mọi môn dùng đúng system; Bi-a khác phân môn/hệ; cầu lông khoảng trình; rating unknown/unverified; chạy mm:ss và chiều so sánh pace; đổi môn reset; legacy không bị tự nâng/hạ hạng; filter bất hợp lệ bị server từ chối.
+- Time: ranh giới giờ/ngày, timezone, cuối tuần, khoảng qua nửa đêm, giờ đã qua, query giới hạn; lịch rảnh legacy không bị tự suy thành lịch chính xác.
+- Profile: guest, owner, thành viên khác, blocked user; new public preset, old hidden/anonymous preserved; owner-only fields không rò; avatar/gallery consent không bị tự mở; link cũ/return context; unsaved edits.
+- Public profile discovery: 1 hồ sơ công khai phù hợp vẫn tìm được theo chính sách mới; nhóm ẩn danh không đổi điều kiện; thẻ public không biến mất sau 20 giây; người đã ẩn/chặn không còn được mở/gửi lời nhắn qua grant cũ.
+- Business regressions: xin suất, hàng chờ, đổi/hủy lịch, direct-message request, block/report, auth và admin vẫn giữ đúng quyền.
+- Layout: các viewport nêu trên; một bottom nav; không overflow ngang; header/title không đổi vị trí vô cớ; skeleton không khiến scroll giật; focus và reduced motion đúng.
+
+Dùng scripts/package thực có: tối thiểu pnpm typecheck và pnpm build theo AGENTS.md; chạy pnpm test và các browser/PostGIS fixtures liên quan khi môi trường cho phép. Xem package.json/docs/testing.md trước khi chọn lệnh, không đoán tên script. Một test bị skip vì thiếu DB/auth không tính là passed.
+
+Nếu thực hiện phát hành được người dùng cho phép sau này: xác minh cf:build/cf:dry-run phù hợp runtime Workers, migration ordering/flags, staging smoke và rollback. Không chạy load test hosted hoặc seed hosted chỉ để hoàn thành checklist khi chưa được yêu cầu.
+
+Thu thập bằng chứng UX trước/sau:
+- Số thao tác của các hành trình “tìm cầu lông tối mai gần sân”, “đổi vùng rồi quay lại”, “sửa trình độ bi-a”, “ẩn hồ sơ”, “xem vị trí của tôi”.
+- Số control trùng trong cùng ngữ cảnh; lỗi giữ trạng thái; vị trí header/container khi chuyển màn.
+- Usability test nhỏ với người mới và người chơi có kinh nghiệm nếu có người tham gia; ghi là đề xuất nếu chưa làm. Không đưa phần trăm tăng conversion hoặc giảm thời gian không được đo.
+- Nếu thêm analytics, chỉ sự kiện cần thiết; không chứa GPS, profile người khác, chat text hoặc chuỗi địa chỉ tìm kiếm.
+
+Hoàn thành khi người dùng có một trải nghiệm nhất quán xuyên suốt các luồng trên, dữ liệu cũ còn hoạt động, các quyền mới/cũ được xử lý đúng và có bằng chứng kiểm thử. “Đã đổi nhãn/đã build thành công” chưa đủ để kết luận UX/domain xong.
+
+14. NGUỒN THAM KHẢO VÀ GIỚI HẠN SUY LUẬN
+
+Các nguồn này hướng dẫn quyết định; không phải bằng chứng đã test SportMap:
+- NN/g, Progressive Disclosure: https://www.nngroup.com/articles/progressive-disclosure/ — đưa thao tác phụ ra khỏi màn chính, giữ đường vào rõ.
+- NN/g, Consistency and Standards: https://www.nngroup.com/articles/consistency-and-standards/ — nhất quán thuật ngữ, vị trí và hành vi.
+- NN/g, Aesthetic and Minimalist Design: https://www.nngroup.com/articles/aesthetic-minimalist-design/ — giảm nội dung cạnh tranh với tác vụ chính.
+- W3C WCAG 2.2 Target Size: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum/ ; Focus Not Obscured: https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum/.
+- W3C Geolocation: https://www.w3.org/TR/geolocation/ — quyền truy cập, dữ liệu vị trí và độ chính xác. Không phải tư vấn pháp lý.
+- W3C Privacy Principles: https://www.w3.org/TR/privacy-principles/ — đánh giá vị trí theo ngữ cảnh, không coi bỏ tên là đã vô danh tuyệt đối.
+- USTA NTRP FAQ: https://www.usta.com/en/home/play/adult-tennis/programs/national/usta-ntrp-ratings-faqs.html ; quy trình self-rate: https://customercare.usta.com/hc/en-us/articles/4402364646036-Adult-NTRP-Self-Rate.
+- DUPR: https://www.dupr.com/ ; https://www.dupr.com/es/post/whats-my-dupr-check-your-rating-and-what-each-level-means — nguồn trực tiếp về hệ rating và single/double. Kiểm tra lại ở ngày triển khai nếu sử dụng giới hạn numeric.
+- Cách cộng đồng mô tả cầu lông: https://choicau.vn/ và https://loopa.vn/trinh-do-cau-long — ví dụ từ vựng thực tế, không chứng minh một hệ thống phân hạng toàn quốc.
+- Ví dụ giải bi-a có dùng A/B/C/D: https://www.arenabilliard.com/vi/tournaments/c2a1322c-2a41-404e-84e7-16c6e64f10b5 — chỉ là một ví dụ giải, không phải chuẩn quy đổi giữa Pool/Carom/CLB.
+
+Khi cần một khẳng định chuyên môn chưa đủ nguồn, tìm tài liệu gốc hoặc đánh dấu là quy ước của SportMap. Không tạo cảm giác chuyên sâu bằng quy đổi trình độ không có căn cứ. Không dùng bài viết tâm lý để khẳng định mọi người sẽ thích một thiết kế; coi đây là giả thuyết sản phẩm cần kiểm chứng.
+
+15. CÁCH BÁO CÁO
+
+Trước khi sửa: tóm tắt vấn đề cốt lõi, quyết định thiết kế và kế hoạch theo chặng gắn file/migration/tests. Sau mỗi chặng: điều gì thay đổi, hành vi mới, cách kiểm chứng, việc còn lại. Cuối cùng: file/commit liên quan, ảnh các luồng chính, kết quả test thật, migration/rollback và trạng thái local/staging rõ ràng.
+
+Không hỏi lại các yêu cầu đã có: bỏ nút trùng, map là công cụ lọc, một trang cá nhân, default hồ sơ mới dễ tìm thấy, GPS tự xem riêng, trình độ riêng theo môn, bố cục ổn định. Chỉ hỏi khi gặp quyết định thiếu thông tin thực sự chặn triển khai hoặc một thay đổi phát hành ngoài phạm vi đã cho phép.
+
+KẾT THÚC PROMPT

@@ -1,0 +1,535 @@
+SPORT_LIFE V5 — KẾ HOẠCH SẢN PHẨM VÀ NGHIỆM THU ĐỂ MỞ CHO NGƯỜI DÙNG
+Ngày nghiên cứu: 19/11/2026 • Trạng thái: ĐỀ XUẤT ĐỂ CHỦ DỰ ÁN DUYỆT
+Đối tượng triển khai sau khi duyệt: Codex 6.2 Sol Max, trong chat mới đã có context repo.
+
+QUYẾT ĐỊNH ĐÃ CHỐT
+Mở sử dụng trên toàn Việt Nam, công bố rõ nơi còn thiếu dữ liệu. Rà soát đủ 9 môn hiện có: bóng đá, cầu lông, pickleball, tennis, bóng rổ, bi-a, chạy bộ, đạp xe, bơi. V5 không chỉ thêm form: phải hoàn thành hành trình tìm → đăng ký → tổ chức → tham gia → xử lý thay đổi → quay lại chơi tiếp.
+
+CÁCH ĐỌC BẢN KẾ HOẠCH
+Phần 1–4: nền tảng và phạm vi. Phần 5: yêu cầu chi tiết từng môn. Phần 6–9: giao diện, hiệu năng, dữ liệu, vận hành, test. Phần 10–12: thứ tự triển khai, những quyết định cần duyệt và bàn giao.
+“Phải có” là điều kiện hoàn tất V5 trong phạm vi đề xuất. “Mở rộng” là đã xét tới use case nhưng chưa đưa vào bản phát hành đầu. Một trường dữ liệu chỉ được coi hoàn tất khi có nhập/sửa, lưu, hiển thị, tìm/lọc nếu liên quan, phân quyền và test.
+Các ví dụ tên buổi/giá/trình độ trong kế hoạch là ví dụ thiết kế, không phải dữ liệu thật hay mức chuẩn áp dụng toàn quốc.
+
+1. ĐÍCH ĐẾN V5
+
+1.1. Người dùng phải làm được
+- Người mới chọn môn và khu vực, hiểu ngay có thể chơi gì, không cần biết tên kèo hoặc thuật ngữ nội bộ.
+- Người đi một mình tìm được buổi phù hợp, biết có ai đón người mới, phí gồm gì, đi tới đâu, đã có chỗ hay đang chờ.
+- Người đi cùng bạn biết có được vào cùng hay không; một người không thể tự xác nhận thay tài khoản người kia.
+- Chủ buổi đăng nhanh bằng mẫu theo môn, quản lý người/cặp/đội và thay đổi lịch mà không phải nhắn lại thủ công cho từng người.
+- Nhóm cố định có lịch và đăng ký từng buổi; thành viên nhóm không bị hiểu là mặc nhiên tham dự mọi buổi.
+- Người ở nơi chưa có sân trong catalog vẫn có đường tổ chức hoạt động hợp lệ; không mắc kẹt vì dữ liệu seed.
+- Người dùng đóng trình duyệt vẫn có cách nhận thông báo quan trọng đã đăng ký nhận; mở lại thấy trạng thái mới nhất.
+- Quản trị viên thực sự xử lý được báo cáo, sân sai/trùng/đóng, nội dung spam và các sự cố vận hành.
+
+1.2. Định nghĩa hoàn tất
+Không còn lỗi nghiêm trọng hoặc lỗi phổ biến đã biết trên hành trình chính. Không có nút chết, hành động im lặng, mất draft, giữ suất sai, sai bộ lọc hoặc route bế tắc. Không tuyên bố phần mềm tuyệt đối không có lỗi; thay bằng danh sách hành trình nghiệm thu, regression tự động và giám sát sau mở cửa.
+Tốc độ có số đo trước/sau đúng môi trường; UI gọn và dễ thao tác trên điện thoại; mỗi môn có ít nhất một hành trình tổ chức và một hành trình tham gia hoàn chỉnh, không chỉ mẫu minh họa.
+
+2. ĐIỂM XUẤT PHÁT VÀ KHOẢNG TRỐNG THỰC
+
+Đã đọc context V4, source domain/forms/groups/participation, báo cáo release và ảnh nghiệm thu trong repo. Local HEAD 664e1da có thêm commit đóng gói context; remote staging tại thời điểm kiểm là 2903002; app release ghi 10186f9. Không thay đổi source ứng dụng trong lần lập kế hoạch này.
+
+Đang có nền tảng để kế thừa:
+- Tìm kiếm thống nhất, region/bán kính, map mobile, venue picker, profile và quyền hiển thị.
+- Xin/duyệt/rút suất, hàng chờ/offer, cặp, xác nhận lại khi đổi lịch, điểm danh, chat, thông báo trong app.
+- Lời rủ, nhóm/CLB/đội, lịch tuần và lời mời giao hữu đã có source; phải kiểm capability/flag thực tế trước khi nhận đã sẵn sàng cho mọi người dùng.
+- Trình độ tách theo môn; các thông số pace/tốc độ/cự ly; tuyển bóng đá hiện chủ yếu thủ môn/cầu thủ sân.
+- Đề xuất sân và hàng chờ kiểm duyệt, provenance và xử lý sân đóng.
+
+Khoảng trống cần đóng trong V5:
+- “Có source” chưa chứng minh các đường đi đã nối đầy đủ hoặc đã bật trên môi trường phát hành.
+- Game, group occurrence/RSVP và team invite có các luồng riêng; cần một trải nghiệm lịch/chỗ nhất quán, tránh hai nơi cùng tính suất cho một buổi.
+- Location hiện phụ thuộc venue; hosted lần kiểm kê cuối chỉ có 11 sân TP.HCM, thiếu venue phù hợp cho 5 môn. Đây là chặn sản phẩm toàn quốc, không chỉ thiếu nội dung.
+- Một số đặc thù môn đang là mô tả/field, chưa có hành vi quản lý tương ứng như phân nhóm pace, xoay sân hoặc quota từng vai trò.
+- Thông báo ra ngoài web, khôi phục toàn hệ thống, kiểm điện thoại vật lý và benchmark WAN có đăng nhập chưa hoàn tất theo handoff.
+- V4 có cải thiện lẫn regression hiệu năng. Những thử nghiệm prefetch/streaming đã bị loại không được bật lại máy móc chỉ vì nghe có vẻ nhanh hơn.
+
+Nghiên cứu web ở đây là desk research: nguồn liên đoàn/nhà tổ chức/CLB và mẫu bài tuyển công khai. Nó xác nhận những nhu cầu tồn tại, không chứng minh tỷ lệ phổ biến toàn dân hay thay thế phỏng vấn người chơi. Đề xuất dưới đây là quyết định thiết kế rút ra từ nguồn + source, không phải chép quy trình một đối thủ.
+
+3. PHẠM VI V5 — ĐỦ DÙNG THẬT, KHÔNG BIẾN THÀNH MỌI LOẠI APP THỂ THAO
+
+Phải có trước mở sử dụng:
+A. Hoàn tất tài khoản, tìm kiếm, hồ sơ, sân/điểm hẹn, đăng ký, chat, thông báo, lịch, quản trị.
+B. Bộ mẫu và nghiệp vụ đặc thù cả 9 môn ở phần 5.
+C. Nhóm định kỳ, đăng ký cặp, tìm đối đội; chung cơ chế giữ chỗ và xử lý thay đổi.
+D. Công cụ tổ chức gọn: danh sách tham dự, phân nhóm/đội thủ công có gợi ý, lượt xoay cơ bản, thu chi ghi nhận ngoài app, chia sẻ lịch/buổi.
+E. Hiệu năng, mobile, dữ liệu toàn quốc, vận hành và test theo cổng nghiệm thu.
+
+Đã xét nhưng không đưa vào phạm vi mặc định:
+- Thanh toán/giữ cọc/hoàn tiền thực, sàn đặt sân có tồn kho thời gian thực.
+- Tổ chức giải lớn với nhánh đấu, trọng tài điện tử, livestream và bảng xếp hạng liên tỉnh.
+- Tự tính ELO chung, xác minh DUPR/NTRP qua tích hợp chưa có hợp đồng, tự công nhận chứng chỉ HLV.
+- GPS tracking trực tiếp, thành tích Strava/Garmin, huấn luyện AI, phân tích video.
+- Feed mạng xã hội, cửa hàng dụng cụ, đặt lớp HLV và bản native riêng.
+Các mục này không phải điều kiện để một app tìm/tổ chức buổi chơi dùng được. Không tạo nút “sắp có” cho chúng trong UI chính.
+
+4. NỀN TẢNG NGHIỆP VỤ CHUNG
+
+4.1. Tạo buổi theo mục đích, không bắt đầu bằng một form dài
+Chọn môn → chọn mục đích ngắn → mẫu phù hợp → thông tin thiết yếu → xem trước/đăng.
+Các mục đích gồm: tìm người cho buổi đã chốt; rủ người để cùng chốt lịch/sân; tìm bạn/đối/cặp; tuyển thành viên cố định. Không tạo thêm bốn loại thực thể trùng với Game/Intent/Group hiện có; dùng những thực thể hiện có và nối đúng vòng đời.
+Buổi đã chốt cần thời gian, địa điểm, cách tham gia và capacity. Nếu chưa chốt, dùng Lời rủ và chuyển thành buổi khi đủ thông tin; người “quan tâm” không tự thành người có suất.
+Tên buổi được gợi ý từ môn/mục đích/khu vực và cho sửa; không bắt nghĩ tiêu đề. Lưu mẫu yêu thích/nhân bản buổi, nhưng reset ngày, booking và xác nhận tham gia để tránh mang trạng thái cũ.
+
+4.2. Địa điểm cho toàn quốc
+Đề xuất bổ sung union địa điểm:
+- Sân/CLB/bể bơi trong catalog, có ID và mức xác minh hiện có.
+- Điểm hẹn công cộng cho chạy/đạp, tên/địa chỉ/ghim do host chủ động chọn, thời gian tập trung và xuất phát riêng.
+- Cơ sở chưa có trong catalog do host khai: có tên, vị trí, địa chỉ, nhãn “Do chủ buổi cung cấp”; đi vào hàng chờ đề xuất sân riêng.
+Địa điểm chưa xác minh không tự thành venue chính thức hoặc được cấp nhãn “đã đặt”. Map/discovery của buổi có thể dùng địa điểm công cộng đã khai theo quy tắc mới, sau kiểm dữ liệu và chống spam; catalog Sân chỉ đưa vào theo quy trình duyệt. Đây là thay đổi hợp đồng sản phẩm cần duyệt, không phải lách venue validation cũ bằng ID giả.
+GPS thiết bị vẫn chỉ để chủ thiết bị xem; tọa độ public meeting point là dữ liệu do host chủ động công bố, phải giải thích tại bước chọn địa điểm, không tự lấy GPS nhà riêng.
+Đổi địa điểm đã có người đăng ký cần revision/thông báo/xác nhận lại theo mức ảnh hưởng. Sửa typo không nhất thiết bắt cả nhóm xác nhận lại; thay nơi hoặc thời gian thực tế thì có.
+
+4.3. Capacity, người có mặt và chỗ đang giữ
+Tách: số người đang chơi đồng thời; số người tối đa của cả buổi; số người đã có ngoài app; host có chơi hay chỉ tổ chức; số chỗ đang tuyển. Không dùng sân 7 để giới hạn cả buổi đúng 14 người, hoặc 1 sân cầu lông chỉ nhận 4 người dù buổi có xoay lượt.
+Người có sẵn ngoài app là guest seat/alias tối thiểu do host quản lý, chiếm capacity nhưng không phải tài khoản/profile/chat member giả. Khi người thật nhận lời mời liên kết, chuyển chỗ nguyên tử, không tính hai lần.
+Đăng ký cá nhân/cặp/đội có kiểu rõ. Cặp là request có đủ hai người đồng ý; nhóm đi cùng khác với cặp phải đánh chung. Không lấy một cặp làm một suất người.
+Một ledger chỗ có thẩm quyền cho mỗi buổi. Nếu Group occurrence sinh Game thì RSVP và Participation phải cùng kết quả thật; không duy trì hai bộ đếm độc lập.
+Giữ cơ chế pending/confirmed/waitlisted/offered/expired/withdrawn/reconfirmation; timeout và quota kiểm ở server. Chỉ confirmed được tính quyền tham dự/chat theo hợp đồng. Host nhận yêu cầu không có nghĩa người gửi đã có chỗ.
+
+4.4. Chỗ còn lại, nhóm vai trò và công bằng
+Cho quota chỉ khi cần: thủ môn/cầu thủ sân; nhóm pace; nhóm sân theo trình; cặp cố định. Một người có thể khai nhiều khả năng nhưng chỉ chiếm một chỗ/vai trò đã xác nhận trong buổi.
+Queue ưu tiên theo quy tắc công bố. Nếu người chờ cặp không vừa một suất còn lại, hiển thị lý do; chính sách cho người lẻ đi trước phải rõ, không ngầm làm mất lượt cặp.
+Host giảm capacity dưới chỗ đã confirmed bị chặn hoặc phải xử lý người bị ảnh hưởng có thông báo, không tự đẩy họ ra.
+
+4.5. Lịch cố định và nhắc lịch
+Một hoặc nhiều ngày trong tuần, timezone, ngày kết thúc, khoảng sinh buổi có giới hạn. Sửa riêng buổi này/từ buổi này trở đi; ngoại lệ nghỉ lễ/sân bận, hủy không bị job sinh lại.
+Thành viên cố định có thể được mời/ưu tiên theo chính sách nhóm, nhưng không đăng ký có mặt thay họ. Cho phép host chủ động mở suất vãng lai khi thiếu người.
+Thông báo trong app là nguồn trạng thái chuẩn; bổ sung email giao dịch opt-in cho được duyệt, lời mời chỗ, đổi lịch/hủy và nhắc buổi. Có outbox/retry/dedupe, không gửi email hai lần hoặc email báo đã có chỗ khi transaction thất bại.
+Offer sắp hết hạn phải hiển thị hạn rõ; không thiết kế cửa sổ ngắn mà chỉ thông báo trong app rồi coi người offline tự biết. Push web là phần bổ sung sau khi kênh chính chạy ổn, không ép xin quyền lúc mở trang.
+ICS/add-to-calendar, deep link quay lại đúng buổi, chia sẻ xem trước có ảnh hợp lệ và giờ/địa điểm rõ. Người mở link từ Zalo/Facebook có đường đăng nhập và trở lại, không mất nội dung đang thao tác.
+
+4.6. Chi phí và dụng cụ
+Cho chọn: miễn phí; giá/người; chia thực chi; chưa chốt. Hiện gồm/chưa gồm sân, cầu/bi/bóng, nước, vé hồ bơi, phụ phí phù hợp. Giá dự kiến tách chi phí thực sau buổi.
+Sổ chia phí nhẹ: host nhập các khoản, người chịu phí và phần đã ghi nhận thanh toán ngoài app; người tham gia xem phần của mình và có thể phản hồi. Không đồng nghĩa hệ thống đã nhận/chuyển tiền. Chỉnh phí sau khi người đã đăng ký phải thông báo và lưu lịch sử; không tự ghi họ đồng ý phụ phí mới.
+Người mang dụng cụ chọn checkbox hoặc ghi ngắn; không biến app thành kho hàng. Chủ buổi có thể ghi có vợt/cơ cho mượn, tự mang bóng/áo phân đội, thuê tại sân nếu đã kiểm.
+
+4.7. Trình độ, ghép nhóm và uy tín
+Giữ system/version/source/discipline/format; tách tự khai, host đánh giá trong nhóm và dữ liệu xác minh ngoài. Không quy đổi TB cầu lông sang B bi-a, điểm CLB tennis sang NTRP, trình tự chấm sang DUPR.
+Hệ cục bộ có tên tổ chức/CLB và phiên bản. Muốn so sánh số phải cùng hệ, cùng ý nghĩa; nhãn tự nhập không tự thành thang toàn quốc. NR/unknown không là mức thấp nhất.
+Gợi ý ghép dựa vào tiêu chí minh bạch, cho host chỉnh; không hứa “cân bằng chuẩn” từ dữ liệu tự khai. Người chưa có trình vẫn có đường tìm buổi chào người mới.
+Uy tín tham dự tách năng lực thể thao. Điểm danh hai chiều/khiếu nại; không trừ uy tín khi host hủy hoặc đổi lịch mà người dùng không thể đi. Không hiện phần trăm đẹp khi quá ít bằng chứng.
+
+5. ĐẶC THÙ TỪNG MÔN
+
+5.1. BÓNG ĐÁ — TÌM NGƯỜI VÀ TÌM ĐỐI LÀ HAI LUỒNG
+
+Bằng chứng: có thị trường tin tìm đối sân 7 với giờ, sân và khu vực; VietFootball công bố bộ luật 7 người riêng. Điều này hỗ trợ việc tách thể thức và lời mời đội, không dùng một cấu hình 11 người cho mọi buổi. Nguồn: https://doisan7.com/bai-dang/8486 ; https://www.vietfootball.vn/public/tailieu/Lu%E1%BA%ADt%20thi%20%C4%91%E1%BA%A5u%20B%C3%B3ng%20%C4%91%C3%A1%207%20ng%C6%B0%E1%BB%9Di%20%28b%E1%BA%A3n%20in%20s%C3%A1ch%20final%29.pdf
+
+Các use case phải hỗ trợ:
+FB01. Đội có sân tối nay, thiếu một thủ môn và hai người ngoài sân.
+FB02. Cá nhân chưa có đội muốn đá một buổi ở gần mình.
+FB03. Đội đã đủ người tìm đội đối cùng thể thức/cường độ, có hoặc chưa có sân.
+FB04. Nhóm đi đều hàng tuần cần biết ai tham dự và gọi vãng lai bù chỗ.
+FB05. Buổi đông người cần chia hai đội và danh sách dự bị, không tăng suất vô hạn.
+FB06. Đối bỏ kèo, mưa/sân hủy hoặc thiếu thủ môn sát giờ: tìm thay và thông báo đúng người.
+
+Phải có:
+- Preset sân 5, sân 7, sân 11; futsal là biến thể riêng về môi trường/quy tắc, không tự đồng nhất với mọi sân 5.
+- Mẫu “Tuyển người”, “Tìm đối”, “Đá nội bộ/chia đội”, “Đội cố định”.
+- Trường thiết yếu: thể thức, thời gian chơi, sân/trạng thái chốt sân, số chỗ tuyển; vị trí nếu tuyển theo vai trò; cường độ giao lưu/vừa/thi đấu và yêu cầu trình riêng.
+- Chi tiết mở thêm: hậu vệ/tiền vệ/tiền đạo hoặc linh hoạt, chân thuận tùy chọn; áo đội/phân đội, mặt sân, giày theo quy định sân, trọng tài có/không, thời lượng hiệp/nghỉ; cách chia tiền sân/trọng tài/nước.
+- Tuyển thủ môn là quota cứng khi host bật; vai trò sân là preference trừ khi host thực sự đặt quota. Không bắt mọi người khai chân thuận/chiều cao.
+- Tìm đối: hai đại diện xác nhận cùng revision về giờ/sân/phí; chấp nhận một đối không để các đối khác tưởng đã chốt. Bỏ giới hạn “phải cùng thành phố” nếu hai đội chủ động chấp nhận đi xa; lọc theo nơi thi đấu.
+- Danh sách đội hình đơn giản và dự bị, gợi ý chia đều cho host sửa; mời vào đội khác với xác nhận tham dự buổi.
+
+Card nên nổi bật: “Sân 7 · Cần 1 thủ môn + 2 người · 20:00 · phí dự kiến”.
+Điều kiện nghiệm thu: FB01 quota không để cầu thủ sân lấy chỗ thủ môn; FB03 không xác nhận hai đối cùng lúc; FB04 bỏ một tuần không rời đội; FB06 đổi sân thu hồi xác nhận cũ đúng chính sách.
+Mở rộng: bảng chiến thuật kéo thả, thống kê bàn thắng, giải đấu, xếp hạng đội. Không bắt V5 trở thành phần mềm quản trị giải.
+
+5.2. CẦU LÔNG — VÃNG LAI, CỐ ĐỊNH VÀ LƯỢT CHƠI
+
+Bằng chứng: bài tuyển tại Việt Nam thường nêu giờ/sân, trình cộng đồng, vãng lai hoặc cố định và phí gồm cầu/sân. Các nhãn trình là quy ước cộng đồng, không một chứng chỉ chung. Nguồn mẫu: https://caulongvanglai.online/vi/social-sessions ; https://www.vnbadminton.com/threads/clb-cau-long-nu-nhi-tuyen-thanh-vien-12h-15h-moi-chu-nhat-chi-tuyen-thanh-vien-nu.30705/page-3 . Bài forum cũ chỉ minh họa mô hình sinh hoạt, không dùng giá/lịch làm dữ liệu hiện tại.
+
+Use case:
+BD01. Đi một mình xin vãng lai vào nhóm phù hợp trình.
+BD02. Hai người muốn đánh cùng cặp, hoặc cùng đi nhưng chấp nhận xoay cặp.
+BD03. Nhóm hai sân tuyển khách một buổi và thành viên cố định.
+BD04. Người mới muốn tập cầu/giao lưu có người hướng dẫn thay vì thi đấu nhanh.
+BD05. Chia sân theo nhóm trình, xoay lượt để tránh người mới ngồi chờ cả buổi.
+BD06. Người hủy sát giờ, một sân bị mất, hoặc hết cầu: cập nhật capacity/phí và báo nhóm.
+
+Phải có:
+- Preset “Vãng lai đánh đôi”, “Tìm bạn đánh đơn”, “Tập kỹ thuật”, “Nhóm cố định”.
+- Số sân và tổng người của buổi riêng; mã sân con nếu đã chốt; khoảng thời gian và thời lượng có thể đi một phần nếu host cho phép.
+- Đơn/đôi, cặp cố định/xoay cặp, nhóm trình, người mới có được đón và người hỗ trợ có thật hay chưa.
+- Phí gồm sân/cầu hay chia cầu riêng; cầu lông vũ/nhựa tùy chọn, người mang/chuẩn bị; vợt cho mượn chỉ hiện khi có.
+- Hàng chờ tham gia buổi khác với lượt chờ vào sân. Bảng xoay cơ bản gồm người đã check-in, người nghỉ, lượt đã chơi; host xếp/chỉnh, không ép thuật toán.
+- Nội dung đôi nam/nữ/hỗn hợp khi chủ buổi tổ chức đúng loại; không tự suy giới tính từ tên/ảnh hoặc buộc người dùng khai trên profile cho mọi buổi.
+- Cách tính điểm là thiết lập buổi nâng cao có version, không hard-code mãi 21. Liên đoàn Nhật/Badminton Europe đã thông báo thay đổi BWF sang 3×15 từ 04/01/2027; không tự sửa những buổi đã đăng theo quy ước khác. Nguồn: https://www.badminton.or.jp/news/detail/2156 ; https://cms-prod.badmintoneurope.com/en/web/guest/w/new-scoring-system-3-x-15 . Khi triển khai xác minh lại ngày hiệu lực/bộ luật.
+
+Card: “Đôi xoay · TB−–TB+ · 2 sân · còn 3 chỗ · phí gồm cầu”.
+Nghiệm thu: BD02 cặp không bị tách ngầm khi còn một chỗ; BD03 2 sân không đồng nghĩa chỉ có 8 chỗ cả buổi; BD05 không trộn queue xin tham gia với queue đánh; BD06 phí mới có dấu cập nhật.
+Mở rộng: máy xếp lịch tối ưu nhiều vòng/giải chấm điểm tự động; không cần để hoàn thành buổi social.
+
+5.3. PICKLEBALL — SOCIAL, CẶP VÀ NGỮ NGHĨA ĐIỂM TRÌNH
+
+Bằng chứng: một nhà tổ chức tại Hà Nội công bố social theo nhóm trình và xoay round-robin; nền tảng Reclub có nhiều buổi giao lưu tại Việt Nam. Nguồn: https://trungactive.com/active-dupr-social/ ; https://discover.reclub.co/vi/vietnam/jams/social . Đây là ví dụ tổ chức, không phải chuẩn mọi sân.
+
+Use case:
+PB01. Người chưa có bạn đến social, vào hàng xoay.
+PB02. Cặp đã có partner tìm cặp đối, hoặc tìm thêm partner để tập.
+PB03. Host chia sân theo trình, tiếp nhận người chưa có rating.
+PB04. Buổi tập dink/drop/giao bóng khác với buổi thi đấu.
+PB05. Đăng ký đôi có giới hạn từng người và tổng trình theo điều lệ riêng.
+PB06. Người tới muộn/nghỉ sớm, cặp rút một người, đổi partner hoặc chuyển sân trình khác.
+
+Phải có:
+- Preset social đi lẻ, đôi cố định, tìm partner, tập kỹ thuật, đơn.
+- Số sân/tổng người, indoor/outdoor/mái che, thời lượng, xoay partner hay giữ cặp, hàng chờ tại sân, dụng cụ mượn/thuê nếu có.
+- Hệ trình tự đánh giá và DUPR tự nhập tách nhau; NR có lựa chọn tiếp nhận riêng, không coi là 0/2.0. Lưu ngày cập nhật, nguồn và loại rating; không gắn “đã xác minh” nếu không có xác minh thật.
+- Nếu host đặt ngưỡng tổng trình cặp, phải nêu tổng hay trung bình, giới hạn từng người, hệ đang dùng; không lấy một điểm đôi của cá nhân làm “điểm cả cặp”. Rating thiếu thì host duyệt rõ, không cộng 0.
+- Cần kiểm lại taxonomy từ nguồn DUPR khi triển khai: trang How it works hiện nêu singles/gender doubles/mixed, bài hướng dẫn khác vẫn nói singles/doubles. Schema có version và provenance, không tự tách/nhân rating legacy vì thông tin marketing không thống nhất. Nguồn: https://www.dupr.com/how-it-works ; https://www.dupr.com/es/post/whats-my-dupr-check-your-rating-and-what-each-level-means ; https://dupr.zendesk.com/hc/en-us/articles/26872333542676-What-is-the-Reliability-Score
+- Rule ghi điểm/đổi sân là lựa chọn riêng của buổi có nhãn; không quảng cáo gửi kết quả lên DUPR khi chưa tích hợp.
+
+Card: “Social xoay · nhóm trình … · chào NR/không nhận NR · mái che · còn … chỗ”.
+Nghiệm thu: PB05 người trên ngưỡng cá nhân không lọt nhờ partner thấp; PB06 đổi partner phải xác nhận lại, không chiếm hai cặp; xoay sân không sửa suất đã duyệt.
+Mở rộng: tích hợp DUPR chính thức, giải Americano/Mexicano đầy đủ, scoring/live ranking.
+
+5.4. TENNIS — TÌM ĐỐI, TẬP RALLY VÀ HỘI CỐ ĐỊNH
+
+Bằng chứng: bài tuyển tennis tại Việt Nam có hội cố định/vãng lai, ca sân, chia phí, bóng dùng chung và thang điểm cộng đồng. Không thể coi điểm 500–700 là NTRP. Nguồn: https://racketgo.com/vi/Post/RecruitmentPostList?racketTypeId=1 . NTRP là hệ riêng của USTA: https://www.usta.com/en/home/play/adult-tennis/programs/national/about-ntrp-ratings.html .
+
+Use case:
+TN01. Tìm một người đánh đơn cùng nhịp.
+TN02. Ba người đang có sân cần người thứ tư đánh đôi.
+TN03. Người mới học xong muốn tập rally/giao bóng, chưa muốn thi đấu set.
+TN04. Hội cố định tuyển hội viên và khách vãng lai, có phí kỳ/ca khác nhau.
+TN05. Cặp tập trước giải muốn đối tập theo trình và cách tính điểm đã thống nhất.
+TN06. Sân mưa/đổi lịch, ca sân hết giờ giữa set, bóng/đèn phát sinh phí.
+
+Phải có:
+- Preset đơn, bổ sung người đánh đôi, tập rally, hội cố định.
+- Địa điểm/sân con, ca sân, hard/clay/loại mặt sân được nguồn xác nhận, mái che/đèn nếu có.
+- Mục tiêu tập/thi đấu, đơn/đôi/cặp cố định, số người tối đa và xoay sân. Tập rally không bắt nhập số set.
+- Trình mô tả kỹ năng; NTRP tự nhập nếu biết; hệ điểm hội/CLB có tên nguồn và phiên bản, không quy đổi sang NTRP. Hệ cục bộ chưa có thang xác minh thì chỉ mô tả, không sắp hạng xuyên hệ.
+- Bóng ai chuẩn bị, phí sân/bóng/đèn, phí vãng lai/định kỳ; ca chơi kết thúc theo giờ sân, thời gian kết thúc buổi không được suy tự động từ “best of 3”.
+- Cách tính set/no-ad/tie-break chỉ mở khi thi đấu; nhãn quy ước buổi, không tự áp luật một giải bất kỳ.
+
+Card: “Đôi · cần người thứ 4 · trình/hệ … · sân mái che · ca 19–21h”.
+Nghiệm thu: TN02 3 người có sẵn + một người app đúng capacity 4; TN03 đăng được không score; TN04 thiếu buổi không tự hủy tư cách hội viên; TN06 đổi lịch không nhân đôi buổi.
+Mở rộng: tích hợp UTR/WTN/NTRP, quản lý hội phí đầy đủ, huấn luyện viên/đặt lớp.
+
+5.5. BI-A — PHÂN MÔN, HẠNG CỤC BỘ VÀ QUY ƯỚC BÀN
+
+Bằng chứng: HBSF tổ chức Pool và Carom với nội dung/điểm chạm khác nhau; CLB MANUP có hạng E–F–G. Vì vậy bộ A–B–C–D hiện có chỉ là tự khai SportMap, không bao trùm xếp hạng bi-a Việt Nam. Nguồn: https://hbsf.com.vn/tournament_events ; https://hbsf.com.vn/uploads/regulations/HBSFCHAMPIONSHIP_20251031_%C4%90i%E1%BB%81uL%E1%BB%87-1.pdf ; https://manup.zone/giai-dau/ .
+
+Use case:
+BI01. Tìm đối Pool 8/9/10 bi theo trình.
+BI02. Tìm người chơi carom tự do/1 băng/3 băng, không ghép với Pool chỉ vì cùng hạng B.
+BI03. Người mới muốn tập cùng người hướng dẫn hoặc giao lưu nhẹ.
+BI04. Hai người thống nhất chạm ván/điểm và chấp chuyên môn trước khi chơi.
+BI05. Nhóm nhiều người chơi luân phiên trên một/hai bàn.
+BI06. CLB hết loại bàn cần, chuyển bàn/nơi, đối tới muộn hoặc muốn đổi quy ước.
+
+Phải có:
+- Tách Pool và Carom; Pool 8/9/10, carom tự do/3 băng đang có; bổ sung 1 băng có contract/label/test nếu đưa vào V5, không gộp nhãn “phăng” thành mọi Carom. Snooker chưa là ưu tiên của phạm vi hiện tại.
+- Kiểu buổi: tập/giao lưu/đấu đối; cần một đối hay nhóm xoay; giờ chơi và bàn/CLB.
+- Pool: chạm mấy ván, phá luân phiên/thắng phá và ghi chú luật bàn khi cần. Carom: điểm chạm, giới hạn lượt cơ nếu có; average tự khai kèm phân môn/ngữ cảnh/mẫu, không biến một series cao nhất thành average.
+- Hạng cộng đồng chọn hệ/CLB; giữ thang SportMap cũ có nhãn rõ. Không đổi dữ liệu hạng D cũ thành hạng D của một hệ E–F–G khác.
+- Handicap chuyên môn tùy chọn: chấp ván/điểm, bên nào nhận và mức bao nhiêu; cả hai xác nhận khi chốt, thay đổi có revision. Không tự suy handicap từ chữ hạng. Không làm tính năng cá cược hoặc tự thu tiền theo thắng thua.
+- Phí giờ bàn/chia đều/host mời; có cơ cho mượn hay tự mang, loại bàn phù hợp. Không cần hỏi hãng cơ/ngọn trong form cơ bản.
+- Chơi theo thời lượng không bắt buộc chạm điểm; ghi nhận kết quả là tùy chọn, không tự tăng rating công khai.
+
+Card: “Pool 9 bi · hạng … tại hệ … · chạm 7 · chia giờ bàn”.
+Nghiệm thu: BI02 phân môn không lẫn; BI04 chấp 2 ván không được hiểu thành 2 điểm Carom; BI05 số bàn khác số người; BI06 đổi loại bàn buộc kiểm tương thích.
+Mở rộng: bracket giải CLB, FargoRate tích hợp, thống kê cú đánh, hệ ELO riêng.
+
+5.6. BÓNG RỔ — PICKUP, NỬA SÂN VÀ ĐỘI GIAO HỮU
+
+Bằng chứng: tài liệu VBF phân biệt 3x3/5x5; quy tắc thi đấu chính thức không đồng nghĩa mọi buổi nửa sân phong trào áp toàn bộ luật FIBA. Nguồn: https://vbf.vn/thu-vien/tai-lieu/bieu-mau-dang-ky-giai-bong-ro-3x3.html ; https://tdtt.gov.vn/van-ban-%C4%91htttq-x/id/95695/ban-hanh-dieu-le-thi-dau-mon-bong-ro-tai-dai-hoi-the-thao-toan-quoc-lan-thu-x .
+
+Use case:
+BB01. Đi lẻ vào pickup nửa sân, xoay đội.
+BB02. Nhóm thiếu người để đủ 3v3/5v5.
+BB03. Hai đội giao hữu muốn chốt sân và quy tắc trước.
+BB04. Người mới tập ném/dẫn bóng hoặc chơi nhẹ.
+BB05. Nhiều người đợi lượt, đội thắng ở lại hoặc xoay đều tùy buổi.
+BB06. Sân công cộng không đặt độc quyền, sân ướt/đèn tắt, phải chuyển giờ/nơi.
+
+Phải có:
+- Preset pickup, bổ sung người, giao hữu đội, tập kỹ năng.
+- Nửa sân/toàn sân, 3v3/5v5 hoặc buổi tập; số rổ/sân dùng được, public/đặt riêng, indoor/outdoor và đèn khi đã biết.
+- Cường độ, người mới được tiếp nhận, quota/vị trí chỉ khi host cần; guard/forward/center là preference, không bắt chiều cao/cân nặng để tham gia.
+- Ai mang bóng, cỡ bóng/loại phù hợp buổi nếu cần; cách tính điểm/thời lượng trận, xoay đội/chờ lượt, host chỉnh thủ công.
+- 3v3 phong trào không được gắn “chuẩn FIBA” nếu thiếu thiết bị/quy tắc tương ứng. Không cần shot clock điện tử để tạo pickup.
+- Tìm đối đội dùng lại workflow xác nhận hai bên; kỹ năng không đánh đồng thang bóng đá.
+
+Card: “Pickup 3v3 · nửa sân · xoay đều · còn … chỗ · ngoài trời”.
+Nghiệm thu: BB01 số đội luân phiên không vượt tổng người; BB03 hai đội không chiếm mỗi đội một suất cá nhân; BB06 không hiển thị public court như sân đã đặt độc quyền.
+Mở rộng: scoreboard trực tiếp, foul/shot clock, giải/trọng tài, tuyển theo chiều cao chuyên sâu.
+
+5.7. CHẠY BỘ — PACE, THỜI LƯỢNG VÀ ĐIỂM TẬP TRUNG
+
+Bằng chứng: RUNCLUB Saigon có buổi theo thời lượng/cường độ, tập kỹ thuật/interval/long run và chia nhóm pace. Do đó bắt buộc mọi buổi có cự ly cố định là sai mô hình. Nguồn: https://www.runclub.vn/training?lang=en .
+
+Use case:
+RN01. Người mới chạy nhẹ/đi bộ xen kẽ với nhóm gần nhà.
+RN02. Long run có nhiều cự ly hoặc nhóm pace trong cùng buổi.
+RN03. Buổi interval/tempo theo thời gian hoặc bài tập, pace trung bình không phản ánh đoạn nhanh.
+RN04. Chạy vòng công viên, người tới muộn có thể gặp nhóm tại điểm cố định.
+RN05. Trail có độ cao, địa hình và điểm quay đầu khác road.
+RN06. Đổi lộ trình do mưa/đường chặn, thành viên bỏ dở hoặc về trước.
+
+Phải có:
+- Preset chạy nhẹ/người mới, long run, tập bài, trail; mục tiêu theo km HOẶC thời lượng HOẶC nhóm lựa chọn, không ép điền cả ba.
+- Giờ tập trung, giờ xuất phát, điểm hẹn cụ thể, điểm kết thúc; tuyến vòng/đi-về/một chiều. Location không cần venue thương mại.
+- Pace min:sec/km, phân nhóm có pacer nếu thật sự có; no-drop/chờ tại điểm/mỗi người tự chạy; người mới có thể chọn run-walk, không bắt rating.
+- Khoảng cách tổng, thời gian dự kiến, độ cao tích lũy nếu có nguồn, mặt đường và điểm nước/nghỉ; route link công khai hoặc mô tả/điểm mốc đơn giản. V5 chưa cần import GPX lớn/tự vẽ routing engine.
+- Bài interval ghi tóm tắt cấu trúc buổi, tách pace mục tiêu từng đoạn nếu host muốn; không dùng thành tích 5km của profile làm pace buổi mặc định.
+- Thông tin mang theo/điểm gửi xe/gửi đồ có thật, người dẫn/chốt đoàn và cách báo về trước. Đây là thông tin tổ chức, không chứng nhận an toàn/y khoa.
+- Chọn nhóm pace là đăng ký vào subgroup của buổi, không nhân đôi participation. Thay nhóm cần kiểm chỗ nếu subgroup có quota.
+
+Card: “Chạy nhẹ · 45 phút hoặc 5–7km · pace … · chờ nhau · điểm hẹn …”.
+Nghiệm thu: RN02 đổi nhóm không giữ hai suất; RN03 pace interval không lọc sai như easy run; RN04 nhiều buổi tại một công viên phân biệt đúng giờ/điểm; RN06 thông báo route mới và thành viên về trước không tự bị đánh vắng.
+Mở rộng: live tracking, đồng bộ đồng hồ, lịch tập cá nhân, dự báo thành tích.
+
+5.8. ĐẠP XE — LOẠI XE, ĐỊA HÌNH VÀ CÁCH ĐI ĐOÀN
+
+Bằng chứng: Saigon Cycles mô tả các buổi đi nhóm với điểm xuất phát, tuyến thay đổi và thuê xe cần báo trước. Lấy làm ví dụ nhu cầu hậu cần, không dùng lịch/giá trên trang làm dữ liệu hiện hành. Nguồn: https://xedapcaocap.com/tour/ .
+
+Use case:
+CY01. Đạp giao lưu tốc độ vừa, không bỏ người lại.
+CY02. Road ride có nhóm tốc độ, cự ly và điểm tập kết.
+CY03. MTB/gravel khác về loại xe, địa hình và mức kỹ thuật.
+CY04. Đi một chiều cần biết cách quay về; hoặc tham gia từ điểm nhập đoàn được host cho phép.
+CY05. Người mới chưa quen đi đoàn/xe thuê cần hỏi trước.
+CY06. Thủng lốp, người rời đoàn, đường cấm hoặc thời tiết đổi: báo nhóm, đổi tuyến hoặc hủy.
+
+Phải có:
+- Preset social, road, gravel, MTB; xe phù hợp là điều kiện riêng, không suy từ tốc độ. E-bike được/không/host duyệt nếu buổi cần phân biệt.
+- Cự ly, thời gian tập trung/xuất phát/dự kiến về, tốc độ tham khảo km/h với ghi rõ rolling hay moving-average nếu dùng; địa hình/độ cao, mức kỹ thuật đường mòn riêng.
+- Route link/điểm mốc, điểm nghỉ/tập kết, no-drop/chờ điểm/tự giữ tốc độ; người dẫn/chốt đoàn nếu có. Không cam kết “no-drop” nếu host chưa có cách tổ chức.
+- Danh sách chuẩn bị theo buổi: mũ, đèn khi cần, nước, vá/săm phù hợp; nhóm có hỗ trợ sửa hoặc xe hỗ trợ thì khai rõ, không tự mặc định có.
+- Phí gồm gì, thuê xe là thông tin/đường liên hệ ngoài app đã được chủ nguồn công bố, không nhận đã đặt xe.
+- Điểm nhập đoàn và giờ nhập cần host chấp nhận; điểm xuất phát dùng để lọc khoảng cách buổi, không dùng cả đường đi khiến người dùng nghĩ gần nhà nhưng khởi hành ở xa.
+
+Card: “Road · 50km · 25–28km/h · chờ tại điểm · xuất phát 05:30”.
+Nghiệm thu: CY01 không gộp no-drop với ai tự chạy; CY03 xe/địa hình không quy đổi thành điểm trình; CY04 tách nơi kết thúc và nơi xuất phát; CY06 người về trước có trạng thái rõ, không giả phát SOS hoặc cứu hộ tự động.
+Mở rộng: power/FTP, live peloton, Strava routes, tracking và dẫn đường turn-by-turn.
+
+5.9. BƠI — BỂ, LÀN VÀ NHỊP TẬP KHÁC VỚI NƯỚC MỞ
+
+Bằng chứng: cơ sở bơi tại Việt Nam có khu vực 25m/50m, độ sâu và nhân sự khác nhau; sự kiện nước mở có điều kiện tổ chức riêng. Nguồn: https://anhvienswimclub.com/gioi-thieu/ ; https://crossisland.com.vn/boi-vuot-bien-ly-son-2026/quy-dinh-thi-dau-1.html . Quy định phao của giải cụ thể không được biến thành tuyên bố pháp lý áp mọi nơi.
+
+Use case:
+SW01. Tìm bạn bơi duy trì tại bể quen, nhịp vừa.
+SW02. Tập theo làn/pace, kiểu bơi và bài tập.
+SW03. Người chưa biết bơi muốn tìm lớp/người hướng dẫn, khác với nhóm bơi tự tập.
+SW04. Nhóm có slot làn riêng so với mua vé bể công cộng.
+SW05. Chuẩn bị cho cự ly hoặc buổi nước mở do nhóm có người tổ chức phù hợp.
+SW06. Bể đóng/làn hết/giờ đổi, người bỏ bài giữa chừng hoặc không đủ điều kiện buổi.
+
+Phải có cho buổi bể bơi:
+- Preset bơi cùng bạn, tập kỹ thuật, tập theo làn, lịch nhóm.
+- Bể 25/50m/khác/chưa biết; làn riêng hay chia sẻ, độ sâu nếu nguồn xác nhận, giờ hoạt động/ca vào bể, indoor/outdoor, vé đã gồm hay tự mua.
+- Kiểu bơi, tổng mét HOẶC thời lượng, pace min:sec/100m tùy chọn, bài tập/nghỉ giữa set nếu có. Khả năng bơi liên tục tự khai khác pace; không suy chứng nhận an toàn từ thông số.
+- Vé bể khác suất nhóm; host chưa đặt làn không được hiển thị đã có làn riêng. Người đã có vé tháng có thể có phần phí khác nhưng không bị tự tính giá khách.
+- Người chưa biết bơi: luồng tìm nhu cầu học/liên hệ nguồn đào tạo, không gợi ý nhóm tự tập như lớp có HLV. Nhãn HLV/nguồn xác minh chỉ hiện khi có căn cứ; V5 không dựng marketplace khóa học.
+
+Đề xuất phạm vi nước mở:
+Có kiểu dữ liệu và trang thông tin riêng, không dùng preset bơi bể cho nước mở. Chỉ mở tổ chức/đăng ký nếu có luồng khai rõ người phụ trách, điểm vào/ra, cự ly, hỗ trợ thực có, điều kiện tham gia, cách hủy/đổi và thông tin liên hệ buổi theo quyền. Không tự nhận kiểm định an toàn. Nếu chưa hoàn thành các điều kiện này, nước mở chỉ là lời rủ/thông tin, chưa cho biến thành buổi confirmed; phải hiện phạm vi này trước người dùng, không giấu như bug. Chủ dự án duyệt giới hạn này ở phần 12.
+
+Card: “Bể 50m · bơi sải · 1.500m · nhịp …/100m · tự mua vé”.
+Nghiệm thu: SW02 pace /100m không lẫn /km; SW03 không tự gán HLV cho bạn chơi; SW04 số người nhóm không là công suất bể; SW06 đóng bể có thông báo và không tự đổi qua nước mở.
+Mở rộng: đồng hồ bơi, stroke analytics, bài tập huấn luyện, giải bơi/nước mở có cơ chế tổ chức đầy đủ.
+
+6. GIAO DIỆN: CHI TIẾT Ở ĐÚNG LÚC, KHÔNG THÀNH “RỪNG CHỮ”
+
+6.1. Nguyên tắc trình bày
+- Một thanh tìm kiếm chính; chip điều kiện; map nổi trên mobile. Không tái tạo các ô tìm trùng sau mỗi lần thêm môn.
+- Preset theo mục đích chỉ hiện trường liên quan. Thường thấy khoảng 5–7 nhóm thông tin thiết yếu; phần nâng cao có summary ngắn, tự mở khi còn lỗi bắt buộc.
+- Không hiện từng dòng “Chưa cung cấp” cho hàng chục field tùy chọn. Ẩn field optional rỗng; thông tin quyết định như phí/địa điểm chưa chốt chỉ báo một lần tại vùng dễ thấy.
+- Không đưa tên schema, version, quyền DB, giải thích SQL/prefetch vào copy sản phẩm. Nguồn trình độ có nhãn ngắn, giải thích sâu mở khi cần.
+- Icon + nhãn ngắn cho giờ, nơi, người, phí, thể thức. Không thay nhãn hành động quan trọng bằng icon khó đoán, không emoji lẫn nhiều bộ icon.
+- Ảnh sân/CLB có nguồn và quyền, ảnh thật được ưu tiên; thiếu ảnh dùng minh họa theo môn, không giả ảnh AI là sân thật. Không dùng hero lớn đẩy kết quả xuống dưới.
+- Typography thống nhất, số liệu dễ quét, spacing và CTA rõ. Giảm khung lồng khung, tránh mỗi đoạn một card cùng kiểu. Animation ngắn, reduced motion, không hiệu ứng khiến delay thêm.
+
+6.2. Card và detail
+Card chỉ giữ thông tin quyết định: môn/mục đích, giờ, địa điểm, 2–3 đặc thù nổi bật, còn chỗ/chi phí, CTA. Host/avatar nhỏ khi hữu ích; icon phân biệt suất/cặp/đội.
+Detail có phần tóm tắt đầu, người tổ chức và trạng thái; lịch/địa điểm chỉ đường; yêu cầu môn; người tham dự theo quyền; chi phí/lưu ý; hoạt động của mình. Các hành động phụ nằm gọn, không rải nhiều nút ngang cấp.
+CTA mobile đặt trong tầm chạm, không đè bottom nav/bàn phím. Khi modal mở chỉ một tầng tương tác; không nhảy focus/scroll. Phản hồi thao tác ngay nhưng không báo thành công trước server.
+
+6.3. Hoạt động và hộp thư
+Hoạt động là nơi biết hôm nay/sắp tới mình chơi gì, đang chờ gì, mình tổ chức gì. Cặp, team match và group occurrence không trùng ba card cho cùng buổi.
+Hộp thư ưu tiên cần hành động: offer sắp hết, đổi lịch cần xác nhận, lời nhắn/yêu cầu mới. Badge unread không là trạng thái nghiệp vụ. Đọc thông báo không tự chấp nhận chỗ hoặc lịch mới.
+Tài khoản giữ một trang cá nhân lớn, phần sửa theo môn có tóm tắt và tiến độ hữu ích; không bắt điền toàn bộ 9 môn. Người chơi xem app được trước khi hoàn thiện profile, chỉ yêu cầu tối thiểu đúng lúc tham gia/tổ chức.
+
+6.4. Kiểm thiết kế trước mở rộng code
+Review 6 màn hình đại diện: Explore, tạo buổi bóng đá, tạo social cầu lông/pickleball, buổi chạy, chi tiết kèo, quản lý người tham dự. Kiểm ở 390px và desktop trước, sau đó áp nguyên tắc cho 9 môn. Không chờ xây xong cả 9 form mới phát hiện bố cục quá dài.
+Usability đề xuất: mỗi môn có ít nhất một host và hai người chơi xem thử các use case; ghi được họ tìm field nào, hiểu sai trạng thái nào. Nếu chưa tuyển được đủ, báo phạm vi đã thử và vẫn hoàn thành test kỹ thuật; không tự gọi ý kiến của model là phỏng vấn người dùng.
+
+6.5. Định hướng bố cục đã chốt: mobile trước, theo tác vụ; Z/F chỉ tham khảo
+- Thiết kế từ màn hình điện thoại và hành trình chính trước, rồi mở rộng lên desktop. Không thu nhỏ nguyên bố cục desktop để gọi là mobile. Giữ vị trí điều hướng, tiêu đề, vùng nội dung và hành động nhất quán giữa các mục; chuyển trang không gây nhảy bố cục.
+- Không chọn Z-pattern hoặc F-pattern làm khuôn chung của app. Z có thể gợi ý bố cục trang giới thiệu ít nội dung với một hành động chính; không bắt buộc xây thêm landing page trong V5 chỉ để áp dụng Z. F là một kiểu quét nội dung được quan sát, không phải mục tiêu phải làm mắt người dùng đi theo.
+- Giao diện nghiệp vụ ưu tiên phân cấp theo câu hỏi người dùng cần trả lời, các nhóm có tiêu đề ngắn và vị trí thông tin nhất quán. Dùng cách quét theo lớp tiêu đề khi phù hợp; không biến mọi màn hình thành nhiều mục có tiêu đề, cũng không xếp chữ để tạo hình F.
+- Hiện đại được thể hiện qua typography, khoảng trắng có chủ đích, màu nhấn vừa đủ, icon đồng bộ, ảnh có ích và phản hồi nhanh. Tránh chữ trang trí, gradient/hiệu ứng tràn lan, khung lồng khung và khoảng trống lớn làm người dùng cuộn thêm. Không cắt bỏ thông tin quyết định chỉ để card trông tối giản.
+- Icon nhìn mảnh, gọn nhưng vùng chạm đủ rộng; đặt mục tiêu vùng chạm tối thiểu 44 × 44 CSS px cho hành động chính trên mobile. Icon cần tên truy cập; thao tác quan trọng có nhãn dễ hiểu. Trạng thái không chỉ phân biệt bằng màu, không phụ thuộc hover.
+- Các nguyên tắc này là yêu cầu bổ sung đã được chủ dự án đồng ý; không đồng nghĩa toàn bộ phạm vi V5 đã được duyệt triển khai.
+Tham khảo: NN/g về F-pattern và các kiểu quét nội dung: https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/ ; https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/ . Định hướng áp vào SportMap ở đây là đề xuất thiết kế, không phải kết quả đo mắt người dùng của app.
+
+6.6. Bố cục theo màn hình
+- Khám phá/Sân chơi/Bạn chơi: một thanh tìm kiếm chính → bộ lọc thường dùng → kết quả. Môn, thời gian và khu vực xuất hiện ở nơi phù hợp với từng mục; trình độ hiện theo môn đã chọn, không biến mất hoặc bị chôn hoàn toàn trong nâng cao. Điều kiện đã áp dụng có chip để xem/xóa. Không bắt người dùng mở bản đồ mới nhập được tìm kiếm cơ bản.
+- Bản đồ là điểm mạnh cần nhận biết ngay: có nút mang nhãn “Bản đồ” gần vùng tìm/lọc; khi cuộn mobile có thể chuyển thành nút nổi phía dưới, tránh hiển thị hai nút giống nhau cùng lúc. Chạm mở khung thao tác rộng có điểm ghim, bán kính, kết quả/phạm vi và hành động áp dụng rõ ràng. “Vị trí của tôi” nằm trong ngữ cảnh bản đồ. Nút nổi tránh thanh điều hướng, vùng an toàn của thiết bị và bàn phím; không che kết quả hay nút đăng ký. Desktop có thể dùng danh sách cạnh bản đồ khi đủ rộng; chọn giải pháp theo tác vụ, không ép hai cột ở mọi kích thước.
+- Card kết quả: giữ thứ tự các thông tin tương ứng để so sánh nhanh giữa các card; thời gian, địa điểm, trình độ, chỗ trống và phí phải dễ quét khi có liên quan. Đặc thù từng môn được trình bày trong vị trí chung, không tạo chín kiểu card hoàn toàn khác nhau. Toàn card mở chi tiết rõ ràng; nút phụ bên trong không vô tình kích hoạt mở card.
+- Chi tiết kèo: đầu trang trả lời “chơi gì, lúc nào, ở đâu, hợp trình không, còn chỗ không, tốn bao nhiêu”; sau đó là người tổ chức có đường dẫn hồ sơ, thành viên, thiết lập môn và lưu ý. Mỗi trạng thái có một hành động chính nổi bật; trên mobile có thể cố định ở đáy nếu không che nội dung. Không ẩn thay đổi lịch/phí hay yêu cầu xác nhận vào mục thu gọn.
+- Tạo kèo/sửa hồ sơ: nhóm trường theo thứ tự quyết định và chỉ hiện thiết lập liên quan; chọn môn/hình thức rồi đến nơi, giờ, người và phí tùy hành trình. Hiển thị trường bắt buộc, tóm tắt lỗi dễ tìm, giữ draft khi mở picker hoặc quay lại. Không bắt chia nhiều bước nếu một form ngắn đã rõ; không dùng bố cục Z/F để quyết định thứ tự trường.
+- Hoạt động/Hộp thư/Tài khoản: giữ khung điều hướng chung, ưu tiên thông tin cần xử lý và trang cá nhân thống nhất. Khi quay lại danh sách, giữ bộ lọc và vị trí cuộn nếu dữ liệu còn hợp lệ; không giữ trạng thái cũ vượt quyền truy cập hoặc sau logout.
+
+6.7. Nghiệm thu thiết kế theo tác vụ
+- Thiết kế và review 6 màn hình ở 6.4 trên mobile trước; đối chiếu thêm Sân chơi, Bạn chơi, Hộp thư và Tài khoản để không chỉ đẹp riêng Explore. Kiểm trạng thái loading, trống, lỗi, tên dài, nhiều chip và dữ liệu thiếu.
+- Người thử thực hiện các việc cụ thể: tìm kèo phù hợp giờ/trình; đổi khu vực và tìm bằng bán kính; so sánh hai kèo; xem chủ kèo; tham gia; tạo buổi chơi; sửa hồ sơ bị thiếu trường. Ghi thời gian hoàn thành, thao tác thừa, lỗi hiểu nhầm và chỗ cần người hướng dẫn. Không mặc định một layout đẹp là đã dễ dùng.
+- So sánh với V4 trên cùng tác vụ/thiết bị; không lấy điểm thẩm mỹ hoặc ảnh chụp đơn lẻ thay bằng chứng thao tác. Nếu chưa có người thử, ghi rõ mới kiểm kỹ thuật và heuristic, chưa có bằng chứng usability từ người dùng thật.
+- Không tràn ngang ở 320–430px; chữ lớn không che thao tác; touch, bàn phím, safe area, Back, focus và cuộn đều dùng được. Phản hồi chạm thấy ngay, animation không làm chậm chuyển trang; nội dung tải thêm không đẩy nút đang định bấm sang vị trí khác.
+
+7. KIẾN TRÚC VÀ HIỆU NĂNG
+
+7.1. Tổ chức code
+Giữ stack hiện tại. Tạo/hoàn thiện SportDefinition registry cho schema, preset, required-when, formatter, filter capabilities, summary và version. Chia component theo nhiệm vụ; không thêm hàng trăm if sport vào creation-form/finder/detail.
+Tách profile ability, điều kiện tìm, mô tả buổi và rule tổ chức. Không lấy default của form tạo làm search predicate. Trường chỉ có trên một môn không lọt sang môn khác khi đổi môn.
+Mô hình cần mở rộng có kiểm soát: SessionLocation, Capacity/SeatRequest, Subgroup/RoleQuota, Recurrence/Occurrence, SportSessionConfig, CostBreakdown, NotificationOutbox. Tên chỉ định hướng; ưu tiên mở rộng contracts hiện có, không tạo song song ledger mới khi chưa có kế hoạch hợp nhất.
+Một nơi canonical cho thông số trùng giữa brief/domain/game_choices; migration giữ read tương thích dữ liệu cũ, không dual-write mù. Giữ snapshot/version cấu hình khi buổi được chốt; catalog rule đổi không sửa lịch sử buổi.
+Tách public projection và member actions; mutation kiểm permission/quota/revision/idempotency ở DB. Không lấy state client hoặc cache RSC làm quyền.
+Refactor theo lát cắt có test, không viết lại toàn bộ app trước khi có lợi ích đo được. Dọn code chết/trùng chỉ sau xác minh đường tương thích không còn cần.
+
+7.2. Mục tiêu đo được
+Core Web Vitals mục tiêu field p75: LCP ≤2,5s, INP ≤200ms, CLS ≤0,1, phân mobile/desktop. Đây là mục tiêu từ nguồn web.dev, chưa phải số app hiện đạt: https://web.dev/articles/vitals .
+Ngân sách lab đề xuất để chốt sau baseline: phản hồi tap ≤100–200ms; route warm có nội dung dùng được median ≤1s, p95 ≤2s trên cấu hình mạng/CPU được ghi rõ; gợi ý tìm kiếm ≤500ms sau debounce với cache hợp lý. Nếu không đạt phải có trace nguyên nhân và quyết định xử lý, không đổi tên spinner thành nội dung đã tải.
+Baseline production/native Worker có auth và WAN, ít nhất 30 lượt cho luồng quan trọng để thấy phân bố; không suy p95 đáng tin từ 3 mẫu V4. Cold/warm, mạng tốt/mạng giới hạn, không gộp lẫn rồi báo một số đẹp.
+Đo tìm→chi tiết, đổi mục, Back, tạo/lưu, quản lý hàng chờ, sheet map. Theo dõi query count/latency, payload, JS parse/hydration, long tasks, ảnh và map tiles. Nghiệp vụ server nhận đúng và UI phản ánh đúng đều phải đo.
+Tối ưu theo bottleneck: query/index, request memoization, parallel reads độc lập, payload, lazy map/module từng môn, ảnh responsive, prefetch có ngân sách. Không bật lại các thử nghiệm V4 đã chậm hơn nếu chưa có bằng chứng mới.
+Load-test profile công bố: khởi điểm đề xuất 100 phiên hoạt động đồng thời + burst 20 yêu cầu cùng một chỗ còn lại trên môi trường phù hợp; đây là workload kiểm thử, không tuyên bố chịu được “toàn Việt Nam”. Bổ sung mức tải theo dự báo/thực đo trước marketing lớn. Quota provider/DB pool/rate limit phải được tính, không test phá dịch vụ thật.
+
+8. DỮ LIỆU TOÀN QUỐC VÀ VẬN HÀNH SẴN SÀNG
+
+8.1. Địa danh/sân
+Phân biệt coverage hành chính, cơ sở thể thao và hoạt động người dùng. Kiểm 34 tỉnh/thành và 3.321 cấp xã theo version đã nhập, đối chiếu đổi tên/cha/geometry khi cập nhật; không hard-code huyện là cấp bắt buộc.
+Alias quận/huyện cũ triển khai có nguồn/mapping, một tên có thể nhiều vùng; người dùng xác nhận khi mơ hồ. Không ghép từ tâm tỉnh để bịa vùng.
+Pipeline sân đã có: bổ sung coverage theo tỉnh × môn, duplicate/closed/wrong coordinates, source/date/license, hàng đợi pending và SLA xử lý. Đề xuất đích phản hồi yêu cầu thường trong 48 giờ làm việc, việc khẩn cấp ưu tiên; cần người vận hành được phân công, không coi code job là đã có nhân sự.
+Không phát hành dữ liệu sân mẫu như sân có kèo thật. Mẫu demo phải tách/ẩn khỏi kết quả production hoặc có nhãn rõ trong vùng demo riêng.
+Mở toàn quốc không yêu cầu bịa mỗi tỉnh vài sân. Người dùng có đường đề xuất địa điểm và tạo buổi với public meeting location; mọi vùng có kết quả rỗng trung thực và đường đi tiếp.
+Ảnh chuẩn hóa kích thước/định dạng, quyền sử dụng và xóa/thu hồi; không tải ảnh tùy tiện từ web đưa vào catalog như ảnh được cấp phép.
+
+8.2. Tài khoản và hành trình ngoài app
+Đăng ký/xác minh email, login, quên mật khẩu, token hết hạn/link mở trên thiết bị khác, logout, đổi tài khoản, xóa tài khoản phải kiểm end-to-end. Không mất draft nhạy cảm sang tài khoản khác, không service worker cache dữ liệu riêng dùng chung.
+Email giao dịch: cấu hình gửi, deliverability, retry và preferences; test inbox thật của tài khoản QA được phép. Auth email gửi được không chứng minh email nghiệp vụ đã chạy.
+Web cài lên màn hình chính là nâng cấp thuận tiện nếu manifest/icon/install flow đúng; offline hiển thị trạng thái rõ. Không queue xin suất offline rồi giả thành công; trở lại online phải kiểm revision/capacity.
+Social preview và link chia sẻ không lộ người tham gia riêng tư. Chat attachments/ảnh giữ xử lý hiện có; không đưa upload mới vào V5 nếu thiếu moderation/size limit.
+
+8.3. Công cụ vận hành
+Dashboard dữ liệu sân pending/sai, báo cáo, lỗi giao dịch, notification delivery failure, job backlog, request latency và tỷ lệ lỗi. Log có correlation ID, không ghi nội dung chat/GPS/email/token không cần thiết.
+Admin/moderator đúng quyền; thao tác có lý do/audit. Report/block có kết quả thật, không chỉ form “đã gửi”. Có đường liên hệ hỗ trợ và nhận diện phiên bản lỗi để người dùng báo.
+Backup có phạm vi DB/Auth/Storage/catalog/config rõ; thử restore vào môi trường riêng. Snapshot logical hiện có chưa chứng minh khôi phục toàn bộ. Đề xuất RPO 24h/RTO 4h để duyệt cùng hạ tầng/chi phí; chỉ công bố đạt khi đã diễn tập.
+Release checklist và rollback tương thích migration; flag theo capability để có thể ngừng phần lỗi mà không xóa dữ liệu. Production config/secrets/domain/CORS/session links/storage email phải có preflight riêng, không copy nguyên mẫu tắt tính năng.
+Không thêm bộ checklist pháp lý vào mọi màn hình. Những quyết định về tuổi người dùng/đơn vị vận hành/chính sách dữ liệu phải được chủ dự án chốt ngoài flow sử dụng thông thường.
+
+9. BỘ NGHIỆM THU
+
+9.1. Ma trận tính năng
+Mỗi use case FB01–SW06 ở phần 5 phải có dòng truy vết: entry UI → schema/action/RPC → trạng thái sau thao tác → thông báo → quyền → test. Có 54 kịch bản nghiệp vụ theo môn để bắt đầu, không nhận đây là mọi tình huống có thể tồn tại.
+Mỗi trường mới: nhập/sửa/xóa, required conditional, reset khi đổi môn, persist/reload, public/member projection, filter nếu được công bố, migration legacy. Field trang trí không có tác dụng không được tính hoàn tất.
+
+9.2. Tình huống chung bắt buộc
+G01. Khách tìm và xem chi tiết, login rồi trở về đúng hành động.
+G02. Tài khoản mới lưu hồ sơ đủ tối thiểu; field thiếu hiện/focus đúng; user cũ không mất dữ liệu.
+G03. Khu vực không có sân vẫn tạo được lời rủ/điểm hẹn theo hợp đồng mới.
+G04. Public venue sai/đóng/chưa duyệt, địa điểm gần biên tỉnh, tên cũ trùng nhau.
+G05. Hai người xin chỗ cuối cùng đồng thời, không overbook.
+G06. Cặp xin 2 chỗ khi còn 1; partner chưa đồng ý; partner bị chặn/rút/hết hạn.
+G07. Host đang có guest seats, guest nhận link thành tài khoản, không đếm hai lần.
+G08. Offer hết hạn rồi user bấm link cũ; clock lệch client không làm sai quyền.
+G09. Host đổi giờ/sân/phí/capacity khi có confirmed và waitlisted.
+G10. Sửa typo không tạo bão reconfirm; thay đổi quan trọng có revision và thông báo đúng.
+G11. Hai đại diện xác nhận giao hữu và rút/đổi đội; không chốt nhiều đối.
+G12. Group member tham gia một occurrence, hủy một buổi, rời nhóm hoặc đổi chủ.
+G13. Job lịch lặp chạy lại; ngoại lệ buổi hủy không bị sinh lại, không giữ suất trùng.
+G14. Chủ buổi vắng/xóa tài khoản/chuyển quyền; kế hoạch xử lý thông báo và quản lý người còn lại rõ.
+G15. Đánh dấu tham dự không thống nhất, hủy do host, khiếu nại và uy tín không phạt oan tự động.
+G16. Phí thay đổi/sổ ghi nhận có tranh chấp; không nói app đã thanh toán.
+G17. Hide/block/revoke avatar sau khi card đã tải, trước khi mở profile/chat.
+G18. Logout/login tài khoản khác, Back/cache/multi-tab không lộ dữ liệu cũ.
+G19. Network mất trước/sau commit: retry idempotent, không tạo hai game/charge/notice.
+G20. Email retry/dedupe, link đã hết hạn, preference đổi, job fail và khôi phục.
+G21. Nhập tìm kiếm tiếng Việt/IME, truy vấn cũ trả muộn, AND/filter/radius/region đúng.
+G22. Native permission fresh/granted/denied, quyền OS bị tắt, callback GPS tới muộn.
+G23. Map/tile/geocoder lỗi, danh sách vẫn dùng; không để lỗi provider chặn đăng ký.
+G24. Modal/menu/nút nổi/keyboard/nav: touch chính xác, focus trở về, không body lock sót.
+G25. Admin proposal duplicate/closed/revision conflict và báo cáo quyền hạn khác nhau.
+G26. Khôi phục backup/migration rollback, không orphan ảnh/quyền/cặp/đăng ký.
+G27. Mọi preset “không yêu cầu trình”/unknown/legacy không tự thêm predicate.
+G28. Đổi môn trên draft chứa field không tương thích và back từ picker không mất nội dung.
+G29. Khám phá/Sân chơi/Bạn chơi: tìm kiếm cơ bản ở ngoài bản đồ; lọc thường dùng và trình độ theo môn dễ thấy; chip phản ánh đúng query khi đổi mục/Back.
+G30. Map mobile: mở/đóng khung, chọn ghim/bán kính/áp dụng/hủy đúng; nút nổi và CTA không che nhau, nav, bàn phím hoặc kết quả; icon nhỏ vẫn chạm được.
+G31. Card/detail/form: thứ tự thông tin nhất quán, nút phụ không mở nhầm card, chủ kèo mở đúng hồ sơ; lỗi bắt buộc hiện và focus đúng, không mất draft.
+G32. Bố cục các route trên mobile: tên dài/nhiều chip/empty/error/loading/chữ lớn, safe area và reduced motion; giữ vị trí cuộn hợp lệ, không nhảy nội dung hay lộ dữ liệu cũ khi chuyển tài khoản.
+
+9.3. Thiết bị và mức kiểm
+Unit/schema; contract TS↔SQL; DB transaction/permission/concurrency; API/Worker; browser; usability có người thật. Không dùng mock pass thay DB/hosted hoặc thành công API thay click UI.
+Chromium desktop, Chromium touch, WebKit; điện thoại Android/Chrome và iPhone/Safari thật cho permission/bàn phím/Back/scroll/modal. 320/360/390/430px, tablet, desktop, landscape, chữ phóng lớn; kiểm light/dark nếu sản phẩm hỗ trợ.
+Tiến hành ít nhất hành trình đại diện cả 9 môn trên UI, rồi regression tổ hợp state/permission trong contract/DB. Không nhân đầy đủ mọi tổ hợp 9 môn × mọi trình duyệt × mọi lỗi nếu nó không tăng độ bao phủ; ưu tiên risk-based có mapping rõ.
+Tài khoản QA synthetic riêng, có cleanup an toàn. Hosted authenticated smoke được cho phép trước phát hành: tạo/sửa/đăng ký/rút/đổi lịch/chat/report/logout với test users, không đụng tài khoản thật của chủ dự án. Không chỉ guest read-only như release trước.
+
+9.4. Cổng phát hành
+- Không P0/P1; không lỗi còn biết ảnh hưởng hành trình đã hứa, data loss/quyền/capacity/notification.
+- 54 use case theo môn được đánh dấu pass hoặc phạm vi ngoài V5 được duyệt rõ; không chốt “9 môn xong” chỉ vì dropdown có 9 dòng.
+- Critical tests tự động pass, build/native Worker đúng artifact; không skip test thất bại để có số xanh.
+- Điện thoại thật và hosted auth journeys có evidence; nếu chưa có thì bản vẫn là release candidate, chưa nhận nghiệm thu toàn bộ.
+- Ngân sách hiệu năng được đo, regression chưa giải thích phải xử lý hoặc xin quyết định cụ thể; không dùng mỗi Lighthouse score.
+- Khu vực thiếu dữ liệu có hành trình tiếp tục; pipeline moderation, email, job và restore hoạt động.
+- Ảnh/clip cho UI chính, command/results/source SHA rõ; lỗi flake phân tích, không giấu lượt fail.
+- P2/P3 còn lại chỉ được chấp nhận khi có mô tả tác động, workaround và chủ dự án duyệt; không gọi chung là “lỗi vặt không quan trọng”.
+
+10. KHÁI TOÁN PHẠM VI VÀ CÁCH CHIA CÔNG VIỆC
+
+Đây là một đợt phát triển nhiều chặng, không phải một prompt “làm hết” rồi chờ một lần commit. Chưa ước lượng số ngày đáng tin khi chưa audit flags/migrations/infrastructure. Sau chặng A, Sol cần đưa ước lượng theo work package và dependency, không dùng số token hoặc thời gian chạy model làm thời gian nghiệm thu sản phẩm.
+
+Chặng A — Baseline và thiết kế hợp đồng
+Đầu ra: capability inventory của runtime, backlog gắn 54+32 scenario IDs, bản đồ entity/permission, audit source/file, đo V4 đúng production, quyết định field/preset/nguồn cho từng môn.
+Hoàn tất khi không còn nhầm “đã có code” với “đang mở cho user”; xác định những thay đổi hợp đồng cần migration.
+
+Chặng B — Địa điểm toàn quốc và vòng đời tham dự
+Làm SessionLocation, capacity/guest/cặp/quota, occurrence ledger và thông báo revision. Đây là dependency trước nhiều form theo môn.
+Đầu ra: ở một tỉnh chưa có venue vẫn tạo được buổi chạy và buổi sân tự khai có nhãn; chỗ cuối/cặp/đổi lịch hoạt động nguyên tử.
+
+Chặng C — Nhóm môn sân và đội
+Hoàn thiện bóng đá, cầu lông, pickleball, tennis, bóng rổ theo presets và hành vi quản lý. Làm vertical slice từng môn từ tạo→tìm→join→chốt→hủy/test, không chỉ dựng hết form rồi mới làm DB.
+Đầu ra: 30 kịch bản FB/BD/PB/TN/BB có mapping và evidence.
+
+Chặng D — Bi-a và môn theo tuyến/làn
+Bi-a, chạy, đạp, bơi. Chuẩn hóa hệ trình cục bộ, đơn vị metric và subgroup/route/public meetup. Chốt phạm vi nước mở trước coding phần đó.
+Đầu ra: 24 kịch bản BI/RN/CY/SW, không ép venue thương mại cho chạy/đạp, không lẫn metric/rating.
+
+Chặng E — Nhóm định kỳ, thông báo và vận hành
+Hoàn thiện recurring/group/team hiện có, email outbox, sổ phí nhẹ, moderation/coverage/restore. Một phần outbox triển khai sớm cùng B; chặng này đóng đủ vận hành, không để email tới cuối mới phát hiện thiếu provider.
+Đầu ra: host quản lý được lịch nhiều tuần và mọi người nhận được thay đổi; quản trị xử lý dữ liệu/sự cố được.
+
+Chặng F — Hoàn thiện UI và performance xuyên suốt
+UI guideline áp từ B; chặng này audit toàn bộ route và sửa chỗ lệch, giảm chữ rác, tối ưu icon/ảnh, field rỗng, keyboard/mobile. Đo và tối ưu đúng bottleneck; không refactor phá tính năng chỉ để code ngắn hơn.
+Đầu ra: before/after với số đo và 6 màn hình đại diện theo 6.4–6.7, audit các route còn lại, bằng chứng G29–G32; không còn lỗi tương tác đã biết. Nghiệm thu theo khả năng hoàn thành tác vụ trên mobile, không theo việc bố cục giống chữ Z/F.
+
+Chặng G — Release candidate và nghiệm thu toàn quốc
+Chạy ma trận, thử người thật, hosted auth/real device, restore drill, mở capabilities cần thiết sau preflight, rà copy production và dữ liệu demo. Quốc gia mở toàn Việt Nam; feature rollout có kiểm soát theo chất lượng, không quảng cáo capability chưa xong.
+Đầu ra: bản release candidate, danh sách pass/fail rõ, kế hoạch rollout/rollback và bằng chứng. Chỉ sau duyệt mới phát hành cho user thực.
+
+11. NHỮNG QUYẾT ĐỊNH NÊN DUYỆT CÙNG KẾ HOẠCH
+
+Đã chốt: toàn Việt Nam; đủ 9 môn hiện có; trung thực coverage.
+
+Đề xuất duyệt mặc định:
+1) Cho tạo buổi ở điểm hẹn công cộng/cơ sở host khai chưa có catalog, tách trạng thái xác minh và queue sân. Nếu không chấp nhận, mở toàn quốc sẽ bị chặn ở những nơi thiếu venue.
+2) Bắt buộc hoàn thiện ledger cá nhân/cặp/đội và lịch nhóm trong V5; không chỉ thêm trường môn.
+3) Có email giao dịch và sổ chia phí ngoài app; chưa tích hợp thanh toán/đặt sân thực. Provider/chi phí gửi cần chủ dự án chốt trước rollout.
+4) Nước mở chỉ mở buổi đăng ký khi đủ workflow riêng; nếu chưa đủ, giữ ở lời rủ/thông tin với phạm vi rõ. Bơi bể là tính năng V5 bắt buộc đầy đủ.
+5) Không thêm rating engine/giải đấu lớn/native app trong đợt này. Các thiết lập luật/điểm là quy ước buổi có version, không tự làm hệ thống trọng tài.
+6) Người dùng vị thành niên: cần quyết định sản phẩm riêng. Khuyến nghị lần mở đầu tập trung người lớn; nếu phục vụ trẻ em ngay, phải bổ sung luồng người giám hộ/đơn vị tổ chức và quyền chat/profile tương ứng trước bật, không chỉ thêm ô tuổi. Đây là đề xuất phạm vi, không tự áp một giới hạn tuổi vào app hiện tại.
+7) Ngân sách/nhân sự dữ liệu sân, moderation, email và backup phải được giao đầu mối. Không có code nào tự bảo đảm đầy đủ sân cả nước và xử lý mọi báo cáo mà không vận hành.
+
+12. BÀN GIAO CHO 6.2 SOL MAX SAU DUYỆT
+
+Đưa bản kế hoạch này cùng context repo hiện có. Không cần lặp lại lịch sử AA/V2/V3/V4 hoặc toàn bộ quy tắc môi trường trong prompt mới.
+Yêu cầu đầu tiên là chuyển phần đã duyệt thành backlog theo chặng, scenario ID, file/migration/test và dependency; nêu thay đổi phạm vi nếu có. Giữ kế hoạch gốc là chuẩn nghiệm thu, cập nhật tiến độ riêng thay vì sửa mục tiêu để hợp thức hóa phần chưa làm.
+Mỗi chặng phải có bản dùng được, test và hạn chế rõ. Kết thúc V5 bàn giao: capability matrix runtime, dữ liệu/coverage, ảnh/clip, report hiệu năng, test/restore/release receipts và hướng dẫn vận hành ngắn. Không đồng nhất “build pass” với “sẵn sàng người dùng”.
+
+TÓM TẮT ĐỀ XUẤT
+V5 nên trở thành một nền tảng tổ chức buổi chơi có chiều sâu theo môn: người dùng tìm đúng buổi, hiểu đủ trước khi tham gia, có chỗ chính xác, biết thay đổi kịp thời và muốn quay lại. Sự chuyên nghiệp đến từ các luồng và dữ liệu khớp nhau; giao diện chỉ hiển thị phần người dùng cần ở thời điểm đó.

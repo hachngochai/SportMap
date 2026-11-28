@@ -1,0 +1,311 @@
+{
+  "branch": "fix/gemini-audit",
+  "artifact": {
+    "source": "d4e99d8e7b39770654f18e37e97f62e1fd04fdba",
+    "build": "vdcEeNOW3TQJC81zEFLlt",
+    "inputs": 562,
+    "bundleSha256": "f9b32db981c1de08b6a22aa2ed6712180bf6c9fc25e3431fd40cce4427a7117b",
+    "local": [
+      {
+        "source": "fix/gemini-audit",
+        "build": "vdcEeNOW3TQJC81zEFLlt",
+        "runtime": "workerd",
+        "transport": "periodic",
+        "browser": "webkit",
+        "viewport": {
+          "width": 390,
+          "height": 664
+        },
+        "tabSwitches": 20,
+        "elapsedMs": 2116,
+        "warmRsc": 0,
+        "livePosts": 1
+      },
+      {
+        "source": "fix/gemini-audit",
+        "build": "vdcEeNOW3TQJC81zEFLlt",
+        "runtime": "workerd",
+        "transport": "periodic",
+        "browser": "chromium",
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "tabSwitches": 20,
+        "elapsedMs": 1023,
+        "warmRsc": 0,
+        "livePosts": 1
+      },
+      {
+        "source": "fix/gemini-audit",
+        "build": "vdcEeNOW3TQJC81zEFLlt",
+        "runtime": "workerd",
+        "transport": "stream",
+        "browser": "webkit",
+        "viewport": {
+          "width": 390,
+          "height": 664
+        },
+        "tabSwitches": 20,
+        "elapsedMs": 2135,
+        "warmRsc": 0,
+        "livePosts": 1
+      }
+    ]
+  },
+  "stage": {
+    "phase": "stage",
+    "source": "d4e99d8e7b39770654f18e37e97f62e1fd04fdba",
+    "buildId": "vdcEeNOW3TQJC81zEFLlt",
+    "deployment": "18b74003-c76a-4037-ae3b-98b027ab7eae",
+    "createdAt": "2026-11-23T10:58:58.950802Z",
+    "versions": [
+      {
+        "version_id": "3e86387b-8c5f-4e78-81d5-90c73bbe6d68",
+        "percentage": 100
+      },
+      {
+        "version_id": "e448a980-ef97-402f-91e5-bd24d938b240",
+        "percentage": 0
+      }
+    ],
+    "rollbackVersion": "3e86387b-8c5f-4e78-81d5-90c73bbe6d68"
+  },
+  "deployment": {
+    "phase": "promote",
+    "source": "d4e99d8e7b39770654f18e37e97f62e1fd04fdba",
+    "buildId": "vdcEeNOW3TQJC81zEFLlt",
+    "deployment": "6fdd4c66-41fd-4998-9c9e-8d4ca81283a3",
+    "createdAt": "2026-11-23T11:00:53.618192Z",
+    "versions": [
+      {
+        "version_id": "e448a980-ef97-402f-91e5-bd24d938b240",
+        "percentage": 100
+      }
+    ],
+    "rollbackVersion": "3e86387b-8c5f-4e78-81d5-90c73bbe6d68"
+  },
+  "worker": {
+    "deployment": "6fdd4c66-41fd-4998-9c9e-8d4ca81283a3",
+    "version": "e448a980-ef97-402f-91e5-bd24d938b240",
+    "percent": 100,
+    "rollbackVersion": "3e86387b-8c5f-4e78-81d5-90c73bbe6d68",
+    "crons": [
+      "*/5 * * * *"
+    ],
+    "workersDev": true,
+    "previewUrls": false
+  },
+  "http": {
+    "canary": {
+      "source": "d4e99d8e7b39770654f18e37e97f62e1fd04fdba",
+      "version": "e448a980-ef97-402f-91e5-bd24d938b240",
+      "buildId": "vdcEeNOW3TQJC81zEFLlt",
+      "phase": "canary",
+      "checkedAt": "2026-11-23T10:59:24.317Z",
+      "checks": [
+        {
+          "path": "/",
+          "status": 200,
+          "ray": "a5efa9f7be339a34-HKG",
+          "passed": true
+        },
+        {
+          "path": "/login",
+          "status": 200,
+          "ray": "a5efaa01e8549a34-HKG",
+          "passed": true
+        },
+        {
+          "path": "/register",
+          "status": 200,
+          "ray": "a5efaa02eb169a34-HKG",
+          "passed": true
+        },
+        {
+          "path": "/settings",
+          "status": 200,
+          "ray": "a5efaa03fe369a34-HKG",
+          "passed": true
+        },
+        {
+          "path": "/feedback",
+          "status": 200,
+          "ray": "a5efaa04a8619a34-HKG",
+          "passed": true
+        },
+        {
+          "path": "/players?sport=badminton",
+          "status": 307,
+          "ray": "a5efaa059b5e9a34-HKG",
+          "passed": true
+        },
+        {
+          "path": "/account/edit?from=players",
+          "status": 307,
+          "ray": "a5efaa06cc22ff7d-SIN",
+          "passed": true
+        },
+        {
+          "path": "/admin/feedback",
+          "status": 307,
+          "ray": "a5efaa0a59ce9a34-HKG",
+          "passed": true
+        },
+        {
+          "path": "/intents?sport=badminton",
+          "status": 307,
+          "ray": "a5efaa0acd49ff7d-SIN",
+          "passed": true
+        },
+        {
+          "path": "/groups?kind=team",
+          "status": 307,
+          "ray": "a5efaa0b3c839a34-HKG",
+          "passed": true
+        },
+        {
+          "path": "/api/live",
+          "status": 401,
+          "ray": "a5efaa0b9f3cff7d-SIN",
+          "passed": true
+        },
+        {
+          "path": "/v6/companion.webp",
+          "status": 200,
+          "ray": "a5efaa0c482c9a34-HKG",
+          "passed": true
+        }
+      ],
+      "failures": []
+    },
+    "production": {
+      "source": "d4e99d8e7b39770654f18e37e97f62e1fd04fdba",
+      "version": "e448a980-ef97-402f-91e5-bd24d938b240",
+      "buildId": "vdcEeNOW3TQJC81zEFLlt",
+      "phase": "production",
+      "checkedAt": "2026-11-23T11:00:59.548Z",
+      "checks": [
+        {
+          "path": "/",
+          "status": 200,
+          "ray": "a5efac488bee50fc-SIN",
+          "passed": true
+        },
+        {
+          "path": "/login",
+          "status": 200,
+          "ray": "a5efac4f791e50fc-SIN",
+          "passed": true
+        },
+        {
+          "path": "/register",
+          "status": 200,
+          "ray": "a5efac507d7350fc-SIN",
+          "passed": true
+        },
+        {
+          "path": "/settings",
+          "status": 200,
+          "ray": "a5efac51796d50fc-SIN",
+          "passed": true
+        },
+        {
+          "path": "/feedback",
+          "status": 200,
+          "ray": "a5efac528d7250fc-SIN",
+          "passed": true
+        },
+        {
+          "path": "/players?sport=badminton",
+          "status": 307,
+          "ray": "a5efac53896250fc-SIN",
+          "passed": true
+        },
+        {
+          "path": "/account/edit?from=players",
+          "status": 307,
+          "ray": "a5efac54998609e7-HKG",
+          "passed": true
+        },
+        {
+          "path": "/admin/feedback",
+          "status": 307,
+          "ray": "a5efac5aae6c50fc-SIN",
+          "passed": true
+        },
+        {
+          "path": "/intents?sport=badminton",
+          "status": 307,
+          "ray": "a5efac5afc9e09e7-HKG",
+          "passed": true
+        },
+        {
+          "path": "/groups?kind=team",
+          "status": 307,
+          "ray": "a5efac5b598450fc-SIN",
+          "passed": true
+        },
+        {
+          "path": "/api/live",
+          "status": 401,
+          "ray": "a5efac5bdeb109e7-HKG",
+          "passed": true
+        },
+        {
+          "path": "/v6/companion.webp",
+          "status": 200,
+          "ray": "a5efac5c9eb350fc-SIN",
+          "passed": true
+        }
+      ],
+      "failures": []
+    }
+  },
+  "mobile": {
+    "canary": {
+      "phase": "canary",
+      "source": "d4e99d8e7b39770654f18e37e97f62e1fd04fdba",
+      "version": "e448a980-ef97-402f-91e5-bd24d938b240",
+      "buildId": "vdcEeNOW3TQJC81zEFLlt",
+      "checkedAt": "2026-11-23T11:00:37.652Z",
+      "browser": "WebKit iPhone 13 emulation",
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "checks": [
+        "build",
+        "viewport",
+        "tap targets",
+        "map and assistant clearance",
+        "advanced filters",
+        "feedback dialog",
+        "focus return"
+      ],
+      "failures": []
+    },
+    "production": {
+      "phase": "production",
+      "source": "d4e99d8e7b39770654f18e37e97f62e1fd04fdba",
+      "version": "e448a980-ef97-402f-91e5-bd24d938b240",
+      "buildId": "vdcEeNOW3TQJC81zEFLlt",
+      "checkedAt": "2026-11-23T11:01:02.221Z",
+      "browser": "WebKit iPhone 13 emulation",
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "checks": [
+        "build",
+        "viewport",
+        "tap targets",
+        "map and assistant clearance",
+        "advanced filters",
+        "feedback dialog",
+        "focus return"
+      ],
+      "failures": []
+    }
+  }
+}

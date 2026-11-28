@@ -1,0 +1,46 @@
+[
+  {
+    "engine": "webkit",
+    "width": 390,
+    "native": false,
+    "status": "FAIL",
+    "error": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#player-search').locator('li').filter({ has: locator('#player-search').getByRole('heading', { name: 'Bạn đánh QA', exact: true }) })\u001b[22m\n\n    at connectInFinder (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-pickleball-browser.mjs:43:16)\n    at async checkPickleballSession (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-pickleball-browser.mjs:65:22)\n    at async checkSessionLocations (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-session-locations-browser.mjs:348:31)\n    at async TestContext.<anonymous> (D:\\sport_map_vibe\\apps\\web\\tests\\auth-http.test.mjs:685:7)",
+    "errors": [],
+    "failedRequests": [
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/_next/static/chunks/0-d24e77gfr8w.js",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/_next/static/chunks/3sbx1jcpy4cqo.js",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      }
+    ],
+    "navigationAtErrors": [],
+    "signInResponses": [
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      }
+    ]
+  }
+]

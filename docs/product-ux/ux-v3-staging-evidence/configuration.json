@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "v2Enabled": true,
+  "existingPlaintextVariablesPreserved": 21,
+  "protectedBindingsPreserved": true,
+  "worker": "sportmap-staging"
+}

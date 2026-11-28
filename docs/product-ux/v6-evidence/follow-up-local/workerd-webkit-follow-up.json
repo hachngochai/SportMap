@@ -1,0 +1,58 @@
+{
+  "source": "105349c28df9bf24f23a01fb6fbc24ce67963e35",
+  "build": "2ib0U9HzrjglQcJAwkISe",
+  "runtime": "workerd",
+  "browser": "webkit",
+  "browserVersion": "27.2",
+  "device": "iPhone 13",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "cases": [
+    {
+      "id": "V6-UI04",
+      "status": "PASS",
+      "checks": [
+        "long-title-320px-125-percent",
+        "Vietnamese-IME-late-suggestion-and-back",
+        "many-applied-filters",
+        "loading-error-retry-empty-with-stable-controls"
+      ]
+    },
+    {
+      "id": "V6-TH06",
+      "status": "PASS",
+      "checks": [
+        "supported-backdrop-and-reduced-motion-surface",
+        "decorations-off-keeps-map-focus-and-feedback"
+      ]
+    },
+    {
+      "id": "V6-RT05",
+      "status": "PASS",
+      "checks": [
+        "negative-client-skew-natural-expiry",
+        "positive-client-skew-stale-claim-refused"
+      ]
+    },
+    {
+      "id": "V6-RT06",
+      "status": "PASS",
+      "checks": [
+        "chat-anchor-and-single-accessible-notice",
+        "new-result-keeps-card-order-until-refresh"
+      ]
+    },
+    {
+      "id": "V6-MC03",
+      "status": "PASS",
+      "checks": [
+        "background-tab-zero-image-requests",
+        "held-image-does-not-block-onboarding",
+        "offscreen-and-pagehide-pause",
+        "resume-reuses-one-image-finite-animation"
+      ]
+    }
+  ]
+}

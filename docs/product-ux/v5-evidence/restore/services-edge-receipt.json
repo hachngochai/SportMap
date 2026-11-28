@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "environment": "isolated Supabase CLI projects with Edge Runtime, loopback-only",
+  "fromBuild": "2bc9cea173ab7528ef2d01576042fc0691c53e8f",
+  "images": [
+    "public.ecr.aws/supabase/edge-runtime:v1.77.9",
+    "public.ecr.aws/supabase/gotrue:v2.197.0",
+    "public.ecr.aws/supabase/kong:2.8.1",
+    "public.ecr.aws/supabase/mailpit:v1.31.3",
+    "public.ecr.aws/supabase/postgres:17.11.0.011",
+    "public.ecr.aws/supabase/postgrest:v16.5",
+    "public.ecr.aws/supabase/storage-api:v1.88.0"
+  ],
+  "recipientImages": [
+    "public.ecr.aws/supabase/edge-runtime:v1.77.9",
+    "public.ecr.aws/supabase/gotrue:v2.197.0",
+    "public.ecr.aws/supabase/kong:2.8.1",
+    "public.ecr.aws/supabase/mailpit:v1.31.3",
+    "public.ecr.aws/supabase/postgres:17.11.0.011",
+    "public.ecr.aws/supabase/postgrest:v16.5",
+    "public.ecr.aws/supabase/storage-api:v1.88.0"
+  ],
+  "objects": [
+    {
+      "name": "avatar",
+      "sha256": "ea9b0fb5ca2fd49dca3e8987140ed33d3d063f1187c5b04c33d70478b7d01b9e",
+      "bytes": 51
+    },
+    {
+      "name": "cover",
+      "sha256": "748e052f9a993f110e48b95ae348eb1fb30a4b06fd51325aa969210d38adb251",
+      "bytes": 50
+    },
+    {
+      "name": "edge-avatar",
+      "sha256": "482b9d2d4ada1d1cc92f7ad8b49620ab507e8aa11b5ac49776ccdd853b10219c",
+      "bytes": 340
+    }
+  ],
+  "migration": "20261119005900",
+  "databaseBytes": 2332465,
+  "configSha256": "56d5107385b775019fe540ac2f83cd25d36c2ffbf48036d0cb1a4244dfffc8c2",
+  "databaseSha256": "b01084f72fa2619d619a229a706ee5c9a8f7090d57ade8e690c99f85060244d6",
+  "elapsedMs": 11955,
+  "restoreElapsedMs": 10160,
+  "checks": [
+    "real Auth verified password and same account id",
+    "old sessions omitted",
+    "effective JWT expiry after restore",
+    "full app and Auth PostgreSQL dump with retained approvals and generated occurrences",
+    "catalog geometry and version",
+    "storage metadata, actual restored private bytes and object owners",
+    "anonymous and other-account access denied",
+    "loopback ports verified",
+    "actual Edge avatar upload normalizes PNG metadata, backup and restore preserve its bytes, owner and one active object",
+    "restored Edge denies guest and unrelated account, responses remain private and the original upload retry is idempotent"
+  ]
+}

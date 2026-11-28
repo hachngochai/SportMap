@@ -1,0 +1,95 @@
+﻿ apps/web/.env.example                              |    2 +
+ apps/web/package.json                              |    2 +-
+ apps/web/src/app/api/discovery/games/route.ts      |    2 +
+ apps/web/src/app/globals.css                       |   66 +
+ apps/web/src/config/discovery-v2.ts                |    9 +
+ apps/web/src/i18n/discovery-v2-vi.ts               |    6 +
+ apps/web/src/modules/games/contracts.ts            |    3 +-
+ apps/web/src/modules/games/game-card.tsx           |   11 +-
+ .../src/modules/games/search-criteria-picker.tsx   |   41 +
+ apps/web/src/modules/games/search-criteria.ts      |  102 ++
+ apps/web/src/modules/games/sport-domain-editor.tsx |    4 +-
+ apps/web/src/modules/games/sport-domain.ts         |    4 +-
+ apps/web/src/modules/games/sport-facts.tsx         |    4 +-
+ apps/web/src/modules/games/time-fields.tsx         |    5 +-
+ apps/web/src/modules/games/time-picker.tsx         |   18 +
+ apps/web/src/modules/map/area-filter.tsx           |   61 +-
+ apps/web/src/modules/map/discovery-contract.ts     |    1 +
+ apps/web/src/modules/map/discovery-cursor.ts       |    4 +-
+ apps/web/src/modules/map/discovery-filters.ts      |   16 +-
+ apps/web/src/modules/map/discovery-history.ts      |   18 +
+ apps/web/src/modules/map/discovery-input.ts        |    9 +-
+ apps/web/src/modules/map/discovery-query.ts        |    3 +
+ apps/web/src/modules/map/discovery-service.ts      |   11 +-
+ apps/web/src/modules/map/explore.tsx               |  230 ++-
+ apps/web/src/modules/map/map-canvas.tsx            |    5 +-
+ apps/web/src/modules/map/map-location-controls.tsx |   11 +-
+ apps/web/src/modules/map/providers/contract.ts     |    1 +
+ apps/web/src/modules/map/providers/leaflet.ts      |    2 +-
+ apps/web/src/modules/map/providers/maplibre.ts     |   25 +-
+ apps/web/src/modules/map/search.ts                 |    8 +-
+ apps/web/src/modules/ui/applied-filter.tsx         |    6 +
+ apps/web/src/modules/ui/filter-dialog.tsx          |    8 +-
+ apps/web/src/modules/ui/list-card.tsx              |    4 +-
+ apps/web/src/modules/ui/tab-bar.tsx                |    6 +-
+ apps/web/tests/auth-http.test.mjs                  |   28 +-
+ apps/web/tests/discovery-v2.test.mjs               |   92 ++
+ apps/web/tests/fixtures/aa-discovery-browser.mjs   |   27 +-
+ apps/web/tests/fixtures/aa-journeys-browser.mjs    |   22 +-
+ apps/web/tests/fixtures/aa-location-browser.mjs    |   22 +-
+ apps/web/tests/fixtures/aa-native-zoom-browser.mjs |    8 +-
+ apps/web/tests/fixtures/aa-profile-browser.mjs     |   21 +-
+ apps/web/tests/fixtures/aa-responsive-browser.mjs  |   14 +-
+ apps/web/tests/fixtures/discovery-controls.mjs     |   13 +
+ .../web/tests/fixtures/discovery-pages-browser.mjs |    7 +-
+ apps/web/tests/fixtures/discovery-v2-baseline.mjs  |   18 +
+ apps/web/tests/fixtures/discovery-v2-browser.mjs   |   85 +
+ apps/web/tests/fixtures/discovery-v2-recording.mjs |   28 +
+ .../tests/fixtures/discovery-v2-visual-data.mjs    |   11 +
+ apps/web/tests/fixtures/navigation-browser.mjs     |   26 +-
+ docs/product-ux/aa-acceptance.md                   |    4 +
+ docs/product-ux/aa-implementation-plan.md          |    4 +
+ docs/product-ux/aa-staging-release-2026-11-17.md   |    4 +
+ docs/product-ux/discovery-v2-acceptance.md         |   36 +
+ .../discovery-v2-evidence/.gitattributes           |    3 +
+ docs/product-ux/discovery-v2-evidence/README.md    |   37 +
+ .../discovery-v2-evidence/after/1440-badminton.png |  Bin 0 -> 68646 bytes
+ .../discovery-v2-evidence/after/1440-initial.png   |  Bin 0 -> 85225 bytes
+ .../discovery-v2-evidence/after/1440-map.png       |  Bin 0 -> 162652 bytes
+ .../discovery-v2-evidence/after/1440-skill.png     |  Bin 0 -> 84077 bytes
+ .../discovery-v2-evidence/after/390-badminton.png  |  Bin 0 -> 72718 bytes
+ .../discovery-v2-evidence/after/390-initial.png    |  Bin 0 -> 73321 bytes
+ .../discovery-v2-evidence/after/390-map.png        |  Bin 0 -> 108935 bytes
+ .../discovery-v2-evidence/after/390-real-map.png   |  Bin 0 -> 83551 bytes
+ .../discovery-v2-evidence/after/390-skill.png      |  Bin 0 -> 58168 bytes
+ .../discovery-v2-evidence/after/fixture.json       |   93 ++
+ .../before/1440-badminton.png                      |  Bin 0 -> 82542 bytes
+ .../discovery-v2-evidence/before/1440-initial.png  |  Bin 0 -> 76414 bytes
+ .../discovery-v2-evidence/before/1440-map.png      |  Bin 0 -> 151895 bytes
+ .../discovery-v2-evidence/before/1440-skill.png    |  Bin 0 -> 90933 bytes
+ .../discovery-v2-evidence/before/390-badminton.png |  Bin 0 -> 68684 bytes
+ .../discovery-v2-evidence/before/390-initial.png   |  Bin 0 -> 65357 bytes
+ .../discovery-v2-evidence/before/390-map.png       |  Bin 0 -> 112223 bytes
+ .../discovery-v2-evidence/before/390-skill.png     |  Bin 0 -> 51442 bytes
+ .../discovery-v2-evidence/before/fixture.json      |   93 ++
+ .../discovery-v2-journey.webm                      |  Bin 0 -> 1195113 bytes
+ .../product-ux/discovery-v2-evidence/manifest.json |  162 ++
+ .../discovery-v2-evidence/results/build.log        |   68 +
+ .../results/business-http.log                      |   13 +
+ .../discovery-v2-evidence/results/core.json        |   85 +
+ .../discovery-v2-evidence/results/core.log         |   13 +
+ .../discovery-v2-evidence/results/domain.log       |   11 +
+ .../discovery-v2-evidence/results/journey.json     |   24 +
+ .../discovery-v2-evidence/results/leaflet.log      |   11 +
+ .../discovery-v2-evidence/results/native-zoom.json |  138 ++
+ .../discovery-v2-evidence/results/profile.log      |   13 +
+ .../discovery-v2-evidence/results/regression.log   |   46 +
+ .../discovery-v2-evidence/results/responsive.json  | 1713 ++++++++++++++++++++
+ .../discovery-v2-evidence/results/typecheck.log    |    2 +
+ .../discovery-v2-evidence/results/ui.log           |   35 +
+ .../discovery-v2-evidence/results/unit.log         |  150 ++
+ docs/product-ux/discovery-v2-handoff.md            |   63 +
+ docs/product-ux/discovery-v2-plan.md               |   36 +
+ .../20261117000400_discovery_search_v2.sql         |  144 ++
+ .../20261117000400_discovery_search_v2.sql         |    5 +
+ 94 files changed, 3860 insertions(+), 276 deletions(-)

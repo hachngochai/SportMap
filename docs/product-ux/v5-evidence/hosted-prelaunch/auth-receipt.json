@@ -1,0 +1,14 @@
+{
+    "project":  "rluncgxttcxipsiufdqp",
+    "build":  "3YFckP_vyI4o2w08PCz-h",
+    "signup":  "confirmed through received OTP and logged in on QA UI",
+    "recovery":  [
+                     "password-reset OTP received and accepted by Supabase through the QA UI",
+                     "new password accepted and session ended"
+                 ],
+    "otpLength":  6,
+    "otpExpirySeconds":  600,
+    "qaEmailPerHour":  30,
+    "cooldownPerAddressSeconds":  60,
+    "testEmailActorsRemoved":  2
+}

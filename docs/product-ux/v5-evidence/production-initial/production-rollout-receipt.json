@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-11-21T12:07:12.181Z",
+  "origin": "https://sportmap.dangthanhdat2372006.workers.dev",
+  "worker": "sportmap",
+  "version": "769a0f7a-02dd-4140-8d98-b11368506e1b",
+  "artifact": "3YFckP_vyI4o2w08PCz-h",
+  "buildTreeSha256": "9b54cee65abef04a7f0e8e2dda2cd689998876b84d970d537575c7519e63982a",
+  "supabaseProject": "enxdriqjbrqqmcvlkqzn",
+  "migrations": 132,
+  "backupSha256": "bbb173450f1e4852974a4a7ca4d8c8a15cbc953903dbd56512d08a719a4dbdf5",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "matchesArtifact": true,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "matchesArtifact": true,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "path": "/register",
+      "status": 200,
+      "matchesArtifact": true,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "path": "/my-games",
+      "status": 307,
+      "redirectsToLogin": true,
+      "cacheControl": "private, no-store"
+    }
+  ],
+  "signup": "open-with-email-confirmation",
+  "signupOtpDigits": 6,
+  "authEmailPerHour": 30,
+  "sessionEmail": "disabled-pending-delivery-provider",
+  "previewUrls": false,
+  "testDataCreatedInProduction": false,
+  "fullReleaseAcceptance": "pending"
+}

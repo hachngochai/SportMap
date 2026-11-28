@@ -1,0 +1,85 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "status": "PASS",
+    "requestCount": 21,
+    "pageErrors": [],
+    "consoleErrors": [],
+    "httpErrors": [],
+    "checks": [
+      "core controls visible",
+      "one skill picker/no activation/single system",
+      "open/cancel no request/history/count change",
+      "badminton singles and doubles range parity",
+      "range restored after reload",
+      "explicit doubles predicate and late range response ignored",
+      "unknown labelled separately",
+      "one local time Apply",
+      "area-only map and scoped patch",
+      "public markers visible while real tiles held pending",
+      "empty area draft keeps public markers",
+      "loaded public markers fit viewport",
+      "pan changes no query/history",
+      "area/time concurrency on desktop",
+      "range removal preserves other criteria",
+      "running mm:ss metrics and card",
+      "Pool/Carom namespaces and sport reset",
+      "DUPR explicit format",
+      "venue source semantics",
+      "detail return and no overflow/errors"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "status": "PASS",
+    "requestCount": 20,
+    "pageErrors": [],
+    "consoleErrors": [
+      {
+        "message": "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "resource": "/"
+      },
+      {
+        "message": "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "resource": "/"
+      },
+      {
+        "message": "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "resource": "/_next/static/chunks/06d3ptpx9j8-7.js"
+      },
+      {
+        "message": "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "resource": "/_next/static/chunks/06d3ptpx9j8-7.js"
+      },
+      {
+        "message": "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "resource": "/"
+      }
+    ],
+    "httpErrors": [],
+    "checks": [
+      "core controls visible",
+      "one skill picker/no activation/single system",
+      "open/cancel no request/history/count change",
+      "badminton singles and doubles range parity",
+      "range restored after reload",
+      "explicit doubles predicate and late range response ignored",
+      "unknown labelled separately",
+      "one local time Apply",
+      "area-only map and scoped patch",
+      "public markers visible while real tiles held pending",
+      "empty area draft keeps public markers",
+      "loaded public markers fit viewport",
+      "pan changes no query/history",
+      "area/time concurrency on desktop",
+      "range removal preserves other criteria",
+      "running mm:ss metrics and card",
+      "Pool/Carom namespaces and sport reset",
+      "DUPR explicit format",
+      "venue source semantics",
+      "detail return and no overflow/errors"
+    ]
+  }
+]

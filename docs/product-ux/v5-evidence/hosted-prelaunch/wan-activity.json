@@ -1,0 +1,294 @@
+{
+  "target": "hosted-qa",
+  "workerVersion": "6c5300d6-6f07-4b35-ae6b-af796f48fa54",
+  "artifact": "3YFckP_vyI4o2w08PCz-h",
+  "browser": "157.0.4341.60",
+  "phase": "warm signed-in Explore → Activity",
+  "tap": "real pointer to rendered nav feedback",
+  "ready": "real pointer to rendered activity tabs",
+  "samplesPerProfile": 30,
+  "timestamp": "2026-11-21T09:48:25.726Z",
+  "measurements": [
+    {
+      "profile": "desktop-unthrottled",
+      "latency": 0,
+      "bytesPerSecond": -1,
+      "cpuSlowdown": 1,
+      "viewport": {
+        "width": 1440,
+        "height": 844
+      },
+      "runs": [
+        {
+          "feedbackMs": 1.6000000005587935,
+          "readyMs": 443
+        },
+        {
+          "feedbackMs": 1.7000000001862645,
+          "readyMs": 389
+        },
+        {
+          "feedbackMs": 1.7999999998137355,
+          "readyMs": 385.29999999981374
+        },
+        {
+          "feedbackMs": 1.6000000005587935,
+          "readyMs": 396.20000000018626
+        },
+        {
+          "feedbackMs": 1.699999999254942,
+          "readyMs": 389.09999999962747
+        },
+        {
+          "feedbackMs": 2,
+          "readyMs": 380.40000000037253
+        },
+        {
+          "feedbackMs": 1.7000000001862645,
+          "readyMs": 368.29999999981374
+        },
+        {
+          "feedbackMs": 2,
+          "readyMs": 360.5
+        },
+        {
+          "feedbackMs": 1.6000000005587935,
+          "readyMs": 385.1000000005588
+        },
+        {
+          "feedbackMs": 2.2000000001862645,
+          "readyMs": 361.20000000018626
+        },
+        {
+          "feedbackMs": 2,
+          "readyMs": 389.59999999962747
+        },
+        {
+          "feedbackMs": 1.5,
+          "readyMs": 455.70000000018626
+        },
+        {
+          "feedbackMs": 1.5,
+          "readyMs": 917.7000000001863
+        },
+        {
+          "feedbackMs": 2,
+          "readyMs": 367.8999999994412
+        },
+        {
+          "feedbackMs": 2.5,
+          "readyMs": 369
+        },
+        {
+          "feedbackMs": 1.900000000372529,
+          "readyMs": 373.09999999962747
+        },
+        {
+          "feedbackMs": 1.7999999998137355,
+          "readyMs": 371.59999999962747
+        },
+        {
+          "feedbackMs": 1.900000000372529,
+          "readyMs": 371.70000000018626
+        },
+        {
+          "feedbackMs": 1.199999999254942,
+          "readyMs": 355.79999999981374
+        },
+        {
+          "feedbackMs": 2,
+          "readyMs": 434.59999999962747
+        },
+        {
+          "feedbackMs": 2,
+          "readyMs": 391.90000000037253
+        },
+        {
+          "feedbackMs": 2.1000000005587935,
+          "readyMs": 363.30000000074506
+        },
+        {
+          "feedbackMs": 1.900000000372529,
+          "readyMs": 371.29999999981374
+        },
+        {
+          "feedbackMs": 1.5,
+          "readyMs": 372.5
+        },
+        {
+          "feedbackMs": 2,
+          "readyMs": 364.59999999962747
+        },
+        {
+          "feedbackMs": 2.2000000001862645,
+          "readyMs": 375.29999999981374
+        },
+        {
+          "feedbackMs": 1.6000000005587935,
+          "readyMs": 368.5
+        },
+        {
+          "feedbackMs": 1.5,
+          "readyMs": 375.8999999994412
+        },
+        {
+          "feedbackMs": 1.5,
+          "readyMs": 409.79999999981374
+        },
+        {
+          "feedbackMs": 1.7000000001862645,
+          "readyMs": 368.29999999981374
+        }
+      ],
+      "summary": {
+        "profile": "desktop-unthrottled",
+        "samples": 30,
+        "feedbackP50": 2,
+        "feedbackP95": 2,
+        "readyP50": 373,
+        "readyP95": 456
+      }
+    },
+    {
+      "profile": "mobile-constrained",
+      "latency": 90,
+      "bytesPerSecond": 200000,
+      "cpuSlowdown": 4,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "runs": [
+        {
+          "feedbackMs": 10.899999999441206,
+          "readyMs": 448.29999999981374
+        },
+        {
+          "feedbackMs": 11.899999999441206,
+          "readyMs": 440.59999999962747
+        },
+        {
+          "feedbackMs": 9.799999999813735,
+          "readyMs": 436.69999999925494
+        },
+        {
+          "feedbackMs": 12.899999999441206,
+          "readyMs": 440
+        },
+        {
+          "feedbackMs": 11.900000000372529,
+          "readyMs": 453.70000000018626
+        },
+        {
+          "feedbackMs": 11.600000000558794,
+          "readyMs": 432.20000000018626
+        },
+        {
+          "feedbackMs": 13,
+          "readyMs": 430.59999999962747
+        },
+        {
+          "feedbackMs": 11,
+          "readyMs": 435.20000000018626
+        },
+        {
+          "feedbackMs": 9.900000000372529,
+          "readyMs": 445.90000000037253
+        },
+        {
+          "feedbackMs": 9.900000000372529,
+          "readyMs": 471.90000000037253
+        },
+        {
+          "feedbackMs": 9.700000000186265,
+          "readyMs": 453
+        },
+        {
+          "feedbackMs": 11.700000000186265,
+          "readyMs": 446.09999999962747
+        },
+        {
+          "feedbackMs": 12.099999999627471,
+          "readyMs": 431.79999999981374
+        },
+        {
+          "feedbackMs": 11.600000000558794,
+          "readyMs": 423.90000000037253
+        },
+        {
+          "feedbackMs": 9,
+          "readyMs": 439.90000000037253
+        },
+        {
+          "feedbackMs": 10.799999999813735,
+          "readyMs": 445.8999999994412
+        },
+        {
+          "feedbackMs": 9,
+          "readyMs": 432.40000000037253
+        },
+        {
+          "feedbackMs": 11.299999999813735,
+          "readyMs": 436.70000000018626
+        },
+        {
+          "feedbackMs": 10.600000000558794,
+          "readyMs": 429.90000000037253
+        },
+        {
+          "feedbackMs": 9.600000000558794,
+          "readyMs": 432.40000000037253
+        },
+        {
+          "feedbackMs": 10.199999999254942,
+          "readyMs": 440.79999999981374
+        },
+        {
+          "feedbackMs": 8.899999999441206,
+          "readyMs": 439.8999999994412
+        },
+        {
+          "feedbackMs": 11,
+          "readyMs": 434.40000000037253
+        },
+        {
+          "feedbackMs": 9.200000000186265,
+          "readyMs": 443.90000000037253
+        },
+        {
+          "feedbackMs": 8.599999999627471,
+          "readyMs": 427.5
+        },
+        {
+          "feedbackMs": 9.399999999441206,
+          "readyMs": 442.5
+        },
+        {
+          "feedbackMs": 10.300000000745058,
+          "readyMs": 436.20000000018626
+        },
+        {
+          "feedbackMs": 8.5,
+          "readyMs": 449.5
+        },
+        {
+          "feedbackMs": 9.700000000186265,
+          "readyMs": 444.30000000074506
+        },
+        {
+          "feedbackMs": 8.400000000372529,
+          "readyMs": 452.40000000037253
+        }
+      ],
+      "summary": {
+        "profile": "mobile-constrained",
+        "samples": 30,
+        "feedbackP50": 10,
+        "feedbackP95": 13,
+        "readyP50": 440,
+        "readyP95": 454
+      }
+    }
+  ],
+  "status": "PASS completed measurements"
+}

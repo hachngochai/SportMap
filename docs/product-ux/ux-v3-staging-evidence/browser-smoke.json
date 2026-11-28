@@ -1,0 +1,85 @@
+{
+  "origin": "https://sportmap-staging.dangthanhdat2372006.workers.dev",
+  "source": "525ca94397279c3f2ae7f7d9bc0c109dc6d137e3",
+  "mode": "Guest/read-only discovery on real Worker + Hyperdrive + hosted DB; no account/game/profile mutations",
+  "at": "2026-11-17T15:48:25.695Z",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "height": 844,
+      "isMobile": false,
+      "hasTouch": false,
+      "status": "PASS",
+      "checks": [
+        "3355 hosted regions; real province ID/version",
+        "missing version 422",
+        "visible name search -> real SQL response -> reload",
+        "region -> map Cancel no query/history",
+        "no automatic GPS; one real map; real tiles",
+        "Apply radius replaces region and preserves name",
+        "venue tab keeps name; clear keeps radius",
+        "focus return; body unlock; no horizontal overflow",
+        "Players/profile/create/admin guest guard; no Cloudflare challenge"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "realTilesLoaded": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "hasTouch": true,
+      "status": "PASS",
+      "checks": [
+        "3355 hosted regions; real province ID/version",
+        "missing version 422",
+        "visible name search -> real SQL response -> reload",
+        "region -> map Cancel no query/history",
+        "no automatic GPS; one real map; real tiles",
+        "Apply radius replaces region and preserves name",
+        "venue tab keeps name; clear keeps radius",
+        "focus return; body unlock; no horizontal overflow",
+        "Players/profile/create/admin guest guard; no Cloudflare challenge"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "realTilesLoaded": true
+    },
+    {
+      "engine": "webkit",
+      "platform": "win32",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "hasTouch": true,
+      "status": "PASS",
+      "checks": [
+        "3355 hosted regions; real province ID/version",
+        "missing version 422",
+        "visible name search -> real SQL response -> reload",
+        "region -> map Cancel no query/history",
+        "no automatic GPS; one real map; real tiles",
+        "Apply radius replaces region and preserves name",
+        "venue tab keeps name; clear keeps radius",
+        "focus return; body unlock; no horizontal overflow",
+        "Players/profile/create/admin guest guard; no Cloudflare challenge"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [
+        "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "Viewport argument key \"interactive-widget\" not recognized and ignored."
+      ],
+      "realTilesLoaded": true
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/thanglequoc/vietnamese-provinces-database/tree/8b78ba5118715e1fa81769286724db79346abf52",
+  "version": "vn-2026-11-17-8b78ba5",
+  "archiveSha256": "3e44d87ec775fea9159b2d8625add8d81aa7ea1dc8fe0d89b772b34d488353ee",
+  "counts": {
+    "province": 34,
+    "commune": 3321
+  },
+  "outputSha256": "8923411e0ce26b8f01a2f4587fd2da680c2be5db1a0c7b8810566de1f68a3d15",
+  "familiarDistrictCoverage": 0,
+  "geometry": "reference polygons; no invented old district mapping"
+}

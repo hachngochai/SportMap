@@ -1,0 +1,240 @@
+[
+  {
+    "engine": "chromium",
+    "width": 390,
+    "native": true,
+    "status": "FAIL",
+    "error": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#player-search').locator('li').filter({ has: locator('#player-search').getByRole('heading', { name: 'Bạn chơi QA cùng trình', exact: true }) }).getByRole('link', { name: 'Xem hồ sơ', exact: true })\u001b[22m\n\n    at checkFinder (/home/datlinux/.local/sportmap-v5-native.ugkBUoZ5/apps/web/tests/fixtures/v5-finder-browser.mjs:76:23)\n    at async checkSessionLocations (/home/datlinux/.local/sportmap-v5-native.ugkBUoZ5/apps/web/tests/fixtures/v5-session-locations-browser.mjs:355:7)\n    at async TestContext.<anonymous> (/home/datlinux/.local/sportmap-v5-native.ugkBUoZ5/apps/web/tests/auth-http.test.mjs:680:7)",
+    "errors": [],
+    "failedRequests": [
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/suggestions",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      }
+    ],
+    "navigationAtErrors": [],
+    "signInResponses": [
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "native": true,
+    "status": "FAIL",
+    "error": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#player-search').locator('li').filter({ has: locator('#player-search').getByRole('heading', { name: 'Bạn chơi QA cùng trình', exact: true }) }).getByRole('link', { name: 'Xem hồ sơ', exact: true })\u001b[22m\n\n    at checkFinder (/home/datlinux/.local/sportmap-v5-native.ugkBUoZ5/apps/web/tests/fixtures/v5-finder-browser.mjs:76:23)\n    at async checkSessionLocations (/home/datlinux/.local/sportmap-v5-native.ugkBUoZ5/apps/web/tests/fixtures/v5-session-locations-browser.mjs:355:7)\n    at async TestContext.<anonymous> (/home/datlinux/.local/sportmap-v5-native.ugkBUoZ5/apps/web/tests/auth-http.test.mjs:680:7)",
+    "errors": [],
+    "failedRequests": [
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/suggestions",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      }
+    ],
+    "navigationAtErrors": [],
+    "signInResponses": [
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "native": true,
+    "status": "FAIL",
+    "error": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#player-search').locator('li').filter({ has: locator('#player-search').getByRole('heading', { name: 'Bạn chơi QA cùng trình', exact: true }) }).getByRole('link', { name: 'Xem hồ sơ', exact: true })\u001b[22m\n\n    at checkFinder (/home/datlinux/.local/sportmap-v5-native.ugkBUoZ5/apps/web/tests/fixtures/v5-finder-browser.mjs:76:23)\n    at async checkSessionLocations (/home/datlinux/.local/sportmap-v5-native.ugkBUoZ5/apps/web/tests/fixtures/v5-session-locations-browser.mjs:355:7)\n    at async TestContext.<anonymous> (/home/datlinux/.local/sportmap-v5-native.ugkBUoZ5/apps/web/tests/auth-http.test.mjs:680:7)",
+    "errors": [],
+    "failedRequests": [
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/_next/static/media/be-vietnam-pro-vietnamese-800-normal.3_w3_vxbh09qg.woff2",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/suggestions",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/profile/avatar",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      }
+    ],
+    "navigationAtErrors": [],
+    "signInResponses": [
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      }
+    ]
+  }
+]

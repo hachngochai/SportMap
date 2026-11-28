@@ -1,0 +1,9 @@
+# Lịch định kỳ tại điểm hẹn và tìm kiếm tiếng Việt
+
+- `a1c37396d9ba21fb7e72f341bea6e0357e8ee10f`, migration `20261119005100`, cho nhóm chạy bộ/đạp xe chọn điểm hẹn công cộng để lặp lại. Ghim riêng của nhóm được xác nhận công bố. Khi mở buổi vãng lai, DB đối chiếu điểm đã duyệt cùng lịch và tạo bản sao cho buổi trong cùng giao dịch giữ suất. Khi xóa nhóm, bản ghi các buổi đã công bố vẫn giữ địa điểm của chúng.
+- DB kiểm chạy/đạp, ghim ngoài tỉnh, sửa mùa lịch, quyền và nâng cấp. Luồng trình duyệt dùng một nhóm chạy bộ, xác nhận ghim ở Điện Biên, sửa tọa độ ngoài tỉnh, sinh lịch, mở buổi vãng lai và tìm buổi mới trong tỉnh. Tab Sân chơi giữ danh mục rỗng tại vùng đó. Cần kiểm thêm hành trình trình duyệt riêng cho nhóm đạp.
+- `da3085e7ac45e27fe3d3af8af2f607bc61df8240` lọc `session_kind is null` ở truy vấn sân, địa điểm và gợi ý khi schema V5 được dùng. Lượt Next ban đầu phát hiện role DB toàn quyền của fixture có thể thấy cả ghim buổi và ghim nhóm trong API danh mục. SQL hiện lọc trực tiếp và vẫn áp dụng lớp quyền reader trên Worker. Khóa cursor phân biệt hai projection V4/V5.
+- Next production Windows `BVTT8q89j9mluOUCCctgL`, bản trước bổ sung khóa cursor cuối cùng. Chromium desktop 1440, Chromium touch 390 và WebKit touch 390 kiểm địa điểm và nhóm qua cả ba. [Kết quả Next](next.json).
+- Workerd WSL `bq9dJ1SlT6wCafZjlF6Le`, SHA-256 cây OpenNext `809acaf01bcb6fa6b719a407f896f1ce3507d82a50fd1c4f9a955fdb050668b9`. Cùng ba cấu hình trình duyệt chạy trên PostgreSQL/PostGIS và Auth synthetic. Native DB 2/2; bộ V5 có chứng cứ IME giữ Enter, phản hồi Hà Nội tới muộn bị bỏ, tìm theo tỉnh + môn + text và Back phục hồi tab/filter. Bộ mobile kiểm 5 km, Cancel, Apply và focus. [Kết quả Workerd](workerd.json).
+
+[Form điểm hẹn nhóm mobile](mobile-meeting.png) · [Buổi vừa công bố trên WebKit touch](mobile-published-webkit.png) · [Buổi desktop](desktop-published.png) · [Back giữ bộ lọc trên WebKit touch](mobile-search-webkit.png).

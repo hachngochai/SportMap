@@ -1,0 +1,70 @@
+{
+    "project":  "enxdriqjbrqqmcvlkqzn",
+    "checkedAt":  "2026-11-21T08:47:19.903Z",
+    "results":  [
+                    {
+                        "endpoint":  "avatar",
+                        "method":  "GET",
+                        "expected":  401,
+                        "status":  401,
+                        "cache":  "private, no-store",
+                        "passed":  true
+                    },
+                    {
+                        "endpoint":  "finder-avatar",
+                        "method":  "GET",
+                        "expected":  401,
+                        "status":  401,
+                        "cache":  "private, no-store",
+                        "passed":  true
+                    },
+                    {
+                        "endpoint":  "game-cover",
+                        "method":  "GET",
+                        "expected":  401,
+                        "status":  401,
+                        "cache":  "private, no-store",
+                        "passed":  true
+                    },
+                    {
+                        "endpoint":  "game-cover",
+                        "method":  "GET",
+                        "expected":  401,
+                        "status":  401,
+                        "cache":  "private, no-store",
+                        "passed":  true
+                    },
+                    {
+                        "endpoint":  "group-photo",
+                        "method":  "GET",
+                        "expected":  401,
+                        "status":  401,
+                        "cache":  "private, no-store",
+                        "passed":  true
+                    },
+                    {
+                        "endpoint":  "profile-gallery",
+                        "method":  "GET",
+                        "expected":  401,
+                        "status":  401,
+                        "cache":  "private, no-store",
+                        "passed":  true
+                    },
+                    {
+                        "endpoint":  "avatar",
+                        "method":  "POST",
+                        "expected":  401,
+                        "status":  401,
+                        "cache":  "private, no-store",
+                        "passed":  true
+                    },
+                    {
+                        "endpoint":  "avatar",
+                        "method":  "POST",
+                        "expected":  204,
+                        "status":  204,
+                        "cache":  "private, no-store",
+                        "passed":  true
+                    }
+                ]
+}

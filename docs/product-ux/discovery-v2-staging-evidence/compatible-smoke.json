@@ -1,0 +1,10 @@
+{
+  "stage": "V2 off compatibility",
+  "checks": [
+    "/ 200, no challenge or render error",
+    "/login 200, no challenge or render error",
+    "AA discovery works",
+    "V2 criteria rejected while gate off"
+  ],
+  "status": "PASS"
+}

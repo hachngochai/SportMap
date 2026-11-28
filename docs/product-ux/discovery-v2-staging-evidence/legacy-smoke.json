@@ -1,0 +1,8 @@
+{
+  "origin": "https://sportmap-staging.dangthanhdat2372006.workers.dev",
+  "mode": "Read-only existing hosted legacy games; no seed or game mutations",
+  "status": "PASS",
+  "returnedRows": 2,
+  "explicitlyUnclassified": 2,
+  "check": "Legacy games are opt-in and individually labelled, not silently remapped as matching a level"
+}

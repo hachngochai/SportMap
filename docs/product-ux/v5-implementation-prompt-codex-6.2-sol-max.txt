@@ -1,0 +1,54 @@
+Triển khai SportMap V5 bằng Codex 6.2 Sol Max theo docs/product-ux/v5-plan-for-approval-2026-11-19.txt, bao gồm bổ sung bố cục ở 6.5–6.7. Context đã có trong repo: đọc SPORTMAP-HANDOFF.md và các AGENTS.md áp dụng, đối chiếu source/runtime hiện tại; không lặp lại lịch sử V2–V4.
+
+Đây là yêu cầu thực hiện V5, không chỉ lập thêm kế hoạch. Giữ bản kế hoạch làm chuẩn nghiệm thu; ghi tiến độ, quyết định và bằng chứng riêng. Mục tiêu là hành trình hoàn chỉnh cho 9 môn, mở toàn Việt Nam với coverage trung thực, ưu tiên mobile, nhanh và dễ bảo trì. Không tự cắt phạm vi, bỏ lọc trình độ, hạ tiêu chí test hoặc gọi phần dựng UI là tính năng hoàn tất.
+
+1. CHỐT NỀN TẢNG TRƯỚC KHI MỞ RỘNG
+Kiểm trạng thái repo/nhánh và baseline thực tế; bảo toàn thay đổi đang có. Phân biệt tính năng có source, đã migration, đang bật và đã được kiểm trên runtime. Chỉ đọc thêm tài liệu liên quan, không nạp lại toàn bộ lịch sử.
+Lập backlog theo dependency, gắn 54 use case theo môn và G01–G32 với phần triển khai, dữ liệu, quyền và test. Nêu các khoảng trống, thay đổi contract, migration, rủi ro và thứ tự xử lý. Đo baseline UI/hiệu năng trước khi sửa.
+Phân biệt yêu cầu V5 thay thế contract cũ với bất biến vẫn phải giữ; ghi quyết định ngắn nếu đổi mô hình dữ liệu hoặc hành vi. Những lựa chọn kỹ thuật thông thường tự xử lý. Quyết định sản phẩm/chi phí chưa chốt ở phần 11 chỉ hỏi đúng phần còn thiếu, tiếp tục phần độc lập; không tự áp giới hạn tuổi, mua dịch vụ hoặc bỏ tính năng vì thiếu cấu hình.
+Sau bước này tiếp tục triển khai, không dừng để chờ duyệt lại toàn bộ kế hoạch hoặc xin phép sau từng chặng.
+
+2. CẤU TRÚC CODE VÀ DỮ LIỆU
+Giữ kiến trúc module hiện có, cải tiến có mục đích; không viết lại toàn app hoặc tạo framework tổng quát không cần thiết.
+- UI lo trình bày và tương tác; nghiệp vụ giữ quy tắc/trạng thái; truy cập dữ liệu và dịch vụ ngoài có ranh giới rõ. Route/action mỏng, server kiểm quyền và dữ liệu ở mọi mutation.
+- Cấu hình môn tập trung cho metadata, preset, schema, trình độ, đơn vị và khả năng hỗ trợ; logic thực sự riêng từng môn đặt trong module tương ứng. Không rải sportId/if-else khắp component, không nhồi mọi môn vào một form/service khổng lồ.
+- Dùng chung thành phần có cùng ý nghĩa nghiệp vụ. Không ép hạng bi-a, NTRP, DUPR hay pace vào cùng một thang; không tạo abstraction chỉ để giảm số dòng.
+- Một nguồn sự thật cho contract và trạng thái. UI, validation, API/RPC, SQL search, cursor/cache và dữ liệu lưu phải thống nhất; có contract test nơi không thể dùng chung định nghĩa. Dùng kiểu dữ liệu rõ, tránh any, ép kiểu che lỗi, trạng thái bất khả thi và field trùng có thể lệch nhau.
+- Chỗ trống, cặp/đội, guest seats, hàng chờ, revision và lịch nhóm phải có transaction, concurrency control và idempotency phù hợp. Không cấp quyền/chỗ chỉ từ state client hoặc cache.
+- Migration tương thích dữ liệu cũ, ưu tiên mở rộng → chuyển đổi có kiểm chứng → thu gọn khi an toàn. Không sửa migration đã deploy, không tự remap hạng cũ; kiểm nâng cấp từ V4, backfill, rollback và khả năng khôi phục dữ liệu.
+- Tên rõ nghĩa, module/component có trách nhiệm cụ thể, xử lý lỗi nhất quán. Bỏ code chết trong phạm vi sửa; không để TODO/stub hoặc catch nuốt lỗi ở đường nghiệp vụ bắt buộc. Comment giải thích quyết định khó, không thuật lại code.
+
+3. THỨ TỰ TRIỂN KHAI BẮT BUỘC
+B — Nền tảng địa điểm và tham dự: SessionLocation, điểm hẹn/cơ sở chưa có catalog, seat ledger, guest/cặp/đội/quota, occurrence, đổi lịch và reconfirm. Thiết kế event/outbox, idempotency và nhu cầu provider từ đây; không đợi cuối mới xem thông báo gửi thế nào.
+C — Bóng đá → cầu lông → pickleball → tennis → bóng rổ. Mỗi môn làm một luồng xuyên suốt: preset/tạo → lưu → tìm/lọc → card/detail → tham gia/quản lý → thay đổi/hủy → test. Hoàn tất hành vi đặc thù, không chỉ thêm field.
+D — Bi-a → chạy bộ → đạp xe → bơi. Tiếp tục dùng nền tảng chung, bổ sung hạng theo nội dung chơi, đơn vị, nhóm pace, tuyến/điểm hẹn/làn theo kế hoạch. Bơi bể đầy đủ; nước mở theo điều kiện phạm vi đã nêu, không âm thầm mở luồng thiếu quy trình.
+E — Hoàn thiện lịch nhóm, email/outbox, sổ chia phí ngoài app, moderation, coverage, cấu hình và restore. Kiểm tích hợp với các môn đã làm. Không mô tả sổ phí thành thanh toán hoặc danh sách sân thành đặt sân thời gian thực.
+F — Rà toàn bộ UI và tối ưu hiệu năng. Các nguyên tắc UI/test phải áp từ B; F là vòng hoàn thiện xuyên suốt, không phải lúc mới làm mobile.
+G — Release candidate: regression đầy đủ, kiểm runtime mục tiêu, thiết bị thật, hành trình có đăng nhập, restore/rollback và báo cáo nghiệm thu. Không đồng nhất staging dùng thử với phát hành cho người dùng thật; giữ cổng phát hành của kế hoạch.
+Có thể điều chỉnh thứ tự nội bộ khi dependency thực tế cần, nhưng ghi lý do và không bỏ đầu ra. Mỗi chặng có bản dùng được, test liên quan pass và thay đổi review được; lỗi nền tảng phải xử lý trước khi nhân rộng sang các môn sau.
+
+4. UI/UX VÀ HIỆU NĂNG
+Thực hiện phần 6, đặc biệt 6.5–6.7: mobile trước, bố cục theo tác vụ, hiện đại/gọn/dễ chạm; Z/F chỉ là tham khảo. Review sớm các màn hình đại diện trước khi nhân rộng.
+Một thanh tìm kiếm chính; lọc thường dùng và trình độ theo môn dễ thấy; bản đồ dễ nhận ra và mở thao tác. Giữ thông tin card nhất quán, chi tiết đủ để quyết định, đường dẫn chủ kèo, form theo ngữ cảnh và lỗi bắt buộc dễ sửa. Giảm chữ thừa, không giấu thông tin quan trọng để làm giao diện “sạch”.
+Kiểm nút nổi, bottom nav, bàn phím, safe area, modal/focus/Back, vị trí cuộn, menu tài khoản và logout. Icon gọn nhưng vùng chạm đủ rộng; không dùng icon khó hiểu thay nhãn quan trọng.
+Đo trước/sau cùng điều kiện theo ngân sách phần 7; báo riêng phản hồi chạm và thời gian nội dung thực sự dùng được. Tối ưu đúng bottleneck query/network/bundle/render/cache, giữ logic quyền và độ mới dữ liệu. Không prefetch hàng loạt, cache dữ liệu riêng giữa tài khoản hoặc dùng animation để che độ trễ. Giữ kết quả đo thô và giải thích regression; không tuyên bố “nhanh nhất” chỉ từ cảm giác.
+
+5. TEST LÀ ĐẦU RA BẮT BUỘC
+Mỗi use case có mapping tới test/bằng chứng; cuối đợt phải đối chiếu đủ 54 kịch bản và G01–G32. Chọn tầng kiểm phù hợp, không nhân mọi tổ hợp vô ích, không chỉ test happy path hoặc viết test lặp lại implementation.
+- Unit/schema: quy tắc từng môn, đơn vị/range/pace, required theo điều kiện, unknown/legacy, chuyển môn/reset, thay đổi trạng thái.
+- Contract/DB: TS↔RPC/SQL, search/filter/pagination, quyền công khai/thành viên/host/admin, migration từ dữ liệu V4, transaction/concurrency/idempotency và rollback.
+- Tích hợp: worker/API/auth, outbox/job retry và dedupe, lịch lặp/ngoại lệ, thông báo/revision, provider lỗi và cấu hình thiếu.
+- E2E qua UI thật: khách/đăng nhập/tạo hồ sơ, tìm/chọn sân hoặc điểm hẹn, tạo/sửa kèo, xin/duyệt/rút/hàng chờ/cặp/đội, đổi lịch, hồ sơ chủ kèo, chat, report, moderation, logout/đổi tài khoản. Có hành trình đại diện của cả 9 môn.
+- Ca lỗi bắt buộc: hai người tranh chỗ cuối; cặp thiếu chỗ hoặc chưa consent; guest chuyển thành tài khoản; request lặp; mất mạng trước/sau commit; phản hồi cũ tới muộn; quyền bị thu hồi; cache/Back sau logout; đổi môn khi draft đã có dữ liệu; địa danh trùng/cũ; vùng không có sân; GPS từ chối; map/email/job lỗi. Đối chiếu phần 9 để không bỏ các tình huống còn lại.
+- Mobile: Chromium touch và WebKit, desktop, kích thước/zoom theo kế hoạch; Android/Chrome và iPhone/Safari thật cho GPS, bàn phím, Back, cuộn và khung nổi. Emulation không thay bằng chứng thiết bị thật. Dùng tài khoản/dữ liệu QA riêng, không tác động người dùng thật.
+- Hosted smoke phải có xác thực và mutation cần thiết trên môi trường test đã được cho phép, không chỉ mở trang khách. Kiểm artifact/migration/capability đúng phiên bản; không coi local pass là hosted pass.
+Chạy các lệnh chuẩn repo, tối thiểu typecheck, test, build và suite auth/UI liên quan; kiểm native Worker theo môi trường triển khai. Không tắt test, nới assertion hoặc skip lỗi để lấy kết quả xanh. Chạy test liên quan sau mỗi phần; full regression ở release candidate hoặc khi thay đổi nền tảng ảnh hưởng rộng.
+Với kiểm thử cần thiết bị, người thử, credentials hoặc dịch vụ chưa có: ghi BLOCKED/NOT RUN, yêu cầu đúng hỗ trợ còn thiếu, tiếp tục phần có thể làm. Không giả lập bằng chứng, ghi pass hoặc tuyên bố nghiệm thu toàn bộ khi chưa thực hiện. Usability với người thật phải phân biệt với tự review của model.
+
+6. TIẾN ĐỘ VÀ BÀN GIAO
+Duy trì checklist V5 ngắn trong repo: scenario → trạng thái → thay đổi → test/evidence → phần còn thiếu; có thể nhóm các scenario cùng contract. Cập nhật handoff khi cần để tiếp tục được sau đổi chat, không dùng tổng kết dài thay cho triển khai.
+Báo tiến độ theo kết quả, vấn đề và bước tiếp theo; tự sửa các lỗi thuộc phạm vi. Không dừng sau chặng A hay một vài màn hình khi còn phần độc lập có thể làm.
+Kết thúc bàn giao: tính năng thực sự bật; ma trận 54+32 với pass/fail/blocked; test và giới hạn kiểm; ảnh/clip mobile/desktop; số đo trước/sau; migration/restore/rollback; cấu hình, coverage và việc vận hành còn cần người phụ trách. Ghi rõ commit/artifact/môi trường của bằng chứng.
+Chỉ gọi V5 hoàn tất khi đạt cổng nghiệm thu phần 9.4. Build pass, UI đẹp hoặc đủ dropdown 9 môn đều chưa đủ. Nếu có phần chưa đạt, nêu chính xác tác động và điều kiện hoàn tất, không tự sửa kế hoạch gốc để hợp thức hóa thiếu sót.
+
+Bắt đầu ngay từ kiểm tra baseline và backlog dependency, sau đó triển khai theo thứ tự trên.

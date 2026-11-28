@@ -1,0 +1,61 @@
+[
+  {
+    "engine": "chromium",
+    "width": 390,
+    "native": true,
+    "status": "FAIL",
+    "error": "locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#player-search').locator('li').filter({ has: locator('#player-search').getByRole('heading', { name: 'Bạn đánh QA', exact: true }) })\u001b[22m\n\n    at connectInFinder (/home/datlinux/.local/sportmap-v5-native.JuXPLqKk/apps/web/tests/fixtures/v5-pickleball-browser.mjs:43:16)\n    at async checkPickleballSession (/home/datlinux/.local/sportmap-v5-native.JuXPLqKk/apps/web/tests/fixtures/v5-pickleball-browser.mjs:65:22)\n    at async checkSessionLocations (/home/datlinux/.local/sportmap-v5-native.JuXPLqKk/apps/web/tests/fixtures/v5-session-locations-browser.mjs:348:31)\n    at async TestContext.<anonymous> (/home/datlinux/.local/sportmap-v5-native.JuXPLqKk/apps/web/tests/auth-http.test.mjs:685:7)",
+    "errors": [],
+    "failedRequests": [
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      }
+    ],
+    "navigationAtErrors": [],
+    "signInResponses": [
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      }
+    ]
+  }
+]

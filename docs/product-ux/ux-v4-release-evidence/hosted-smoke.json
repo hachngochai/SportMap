@@ -1,0 +1,76 @@
+{
+  "origin": "https://sportmap-staging.dangthanhdat2372006.workers.dev",
+  "source": "10186f91efd2cc6f415f3e2eccba4ac7cc91e086",
+  "mode": "Guest/read-only on real Worker, Hyperdrive and hosted DB; no account/profile/game/venue mutations",
+  "at": "2026-11-19T07:31:26.074Z",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "isMobile": false,
+      "hasTouch": false,
+      "status": "PASS",
+      "checks": [
+        "3355 live regions",
+        "one visible search -> SQL -> reload -> both tabs",
+        "explicit unaccented sport + current province; no retained text or game-only criteria on venue tab",
+        "individual chip removal preserves area",
+        "map Cancel leaves query/history; Apply radius replaces province",
+        "one real map, real tiles, no automatic GPS",
+        "focus restored, body unlocked, no overflow",
+        "private-route login guards"
+      ],
+      "detailTested": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "physicalPhone": false,
+      "realTilesLoaded": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "isMobile": true,
+      "hasTouch": true,
+      "status": "PASS",
+      "checks": [
+        "3355 live regions",
+        "one visible search -> SQL -> reload -> both tabs",
+        "explicit unaccented sport + current province; no retained text or game-only criteria on venue tab",
+        "individual chip removal preserves area",
+        "map Cancel leaves query/history; Apply radius replaces province",
+        "one real map, real tiles, no automatic GPS",
+        "focus restored, body unlocked, no overflow",
+        "private-route login guards"
+      ],
+      "detailTested": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "physicalPhone": false,
+      "realTilesLoaded": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "isMobile": true,
+      "hasTouch": true,
+      "status": "PASS",
+      "checks": [
+        "3355 live regions",
+        "one visible search -> SQL -> reload -> both tabs",
+        "explicit unaccented sport + current province; no retained text or game-only criteria on venue tab",
+        "individual chip removal preserves area",
+        "map Cancel leaves query/history; Apply radius replaces province",
+        "one real map, real tiles, no automatic GPS",
+        "focus restored, body unlocked, no overflow",
+        "private-route login guards"
+      ],
+      "detailTested": true,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "physicalPhone": false,
+      "realTilesLoaded": true
+    }
+  ],
+  "transportAttempts": [],
+  "status": "PASS"
+}

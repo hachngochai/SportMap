@@ -1,0 +1,69 @@
+{
+  "source": "6a98d42a63adf72c6d07872c731486f24a90749b",
+  "build": "PDM1wY7Q9Tm2hO38IlPfA",
+  "runtime": "workerd",
+  "browser": "webkit",
+  "browserVersion": "27.2",
+  "device": "iPhone 13",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "cases": [
+    {
+      "id": "V6-ON04",
+      "status": "PASS",
+      "checks": [
+        "urgent-review-reaches-v5-validation",
+        "setup-returns-to-invitation-target",
+        "invite-only-created-after-explicit-action",
+        "incomplete-v5-profile-keeps-original-action"
+      ]
+    },
+    {
+      "id": "V6-UI04",
+      "status": "PASS",
+      "checks": [
+        "long-title-320px-125-percent",
+        "Vietnamese-IME-late-suggestion-and-back",
+        "many-applied-filters",
+        "loading-error-retry-empty-with-stable-controls"
+      ]
+    },
+    {
+      "id": "V6-TH06",
+      "status": "PASS",
+      "checks": [
+        "supported-backdrop-and-reduced-motion-surface",
+        "decorations-off-keeps-map-focus-and-feedback"
+      ]
+    },
+    {
+      "id": "V6-RT05",
+      "status": "PASS",
+      "checks": [
+        "negative-client-skew-natural-expiry",
+        "positive-client-skew-stale-claim-refused"
+      ]
+    },
+    {
+      "id": "V6-RT06",
+      "status": "PASS",
+      "checks": [
+        "chat-anchor-and-single-accessible-notice",
+        "full-game-and-title-edit-do-not-show-new-results",
+        "real-number-of-new-ranked-results-without-moving-cards"
+      ]
+    },
+    {
+      "id": "V6-MC03",
+      "status": "PASS",
+      "checks": [
+        "background-tab-zero-image-requests",
+        "held-image-does-not-block-onboarding",
+        "offscreen-and-pagehide-pause",
+        "resume-reuses-one-image-finite-animation"
+      ]
+    }
+  ]
+}

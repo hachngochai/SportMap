@@ -1,0 +1,51 @@
+[
+  {
+    "engine": "webkit",
+    "width": 390,
+    "native": false,
+    "status": "FAIL",
+    "error": "locator.tap: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tab', { name: 'Kèo bạn tổ chức', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button role=\"tab\" type=\"button\" tabindex=\"-1\" aria-selected=\"false\" id=\"tab-activity-hosting\" aria-controls=\"activity-hosting\">…</button>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n    at press (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-session-locations-browser.mjs:88:49)\n    at cancelHostedSession (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-game-lifecycle-browser.mjs:11:9)\n    at checkCyclingFormats (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-cycling-browser.mjs:285:9)\n    at async checkSessionLocations (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-session-locations-browser.mjs:365:7)\n    at async TestContext.<anonymous> (D:\\sport_map_vibe\\apps\\web\\tests\\auth-http.test.mjs:686:7)",
+    "errors": [],
+    "failedRequests": [
+      {
+        "path": "/_next/static/media/be-vietnam-pro-vietnamese-700-normal.02am7a5a9xufd.woff2",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/_next/static/media/be-vietnam-pro-vietnamese-500-normal.20bffioughox4.woff2",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/_next/static/media/be-vietnam-pro-latin-500-normal.1052sz4r89346.woff2",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/_next/static/media/be-vietnam-pro-latin-ext-800-normal.2syjgt67a99r5.woff2",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      }
+    ],
+    "navigationAtErrors": [],
+    "signInResponses": [
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      }
+    ]
+  }
+]

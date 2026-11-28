@@ -1,0 +1,32 @@
+{
+  "build": "2ib0U9HzrjglQcJAwkISe",
+  "source": "105349c28df9bf24f23a01fb6fbc24ce67963e35",
+  "runtime": "next",
+  "browser": "chromium",
+  "browserVersion": "158.0.8127.18",
+  "profile": "mobile",
+  "artifacts": [
+    "guest-feedback",
+    "companion-static-fallback",
+    "onboarding-step-retry-resume-join",
+    "recommendations-and-manual-filter",
+    "block-removes-cached-recommendation",
+    "sparse-province-and-public-fallback",
+    "responsive-shell",
+    "mobile-map-overlay-focus",
+    "appearance-failed-save-restores-preview",
+    "appearance-preview-undo-store",
+    "private-feedback-operator-reply",
+    "live-fallback-and-chat-draft",
+    "live-reconnect-revoke",
+    "logout-and-account-isolation"
+  ],
+  "liveLatency": [
+    1819,
+    1323,
+    1323,
+    1323,
+    1322
+  ],
+  "contrast": []
+}

@@ -1,0 +1,43 @@
+{
+  "applicationCommit": "105349c28df9bf24f23a01fb6fbc24ce67963e35",
+  "comparisonCommit": "ff39aa0b80199b302dfd69b8d67a9bd1586961bb",
+  "artifact": {
+    "buildId": "2ib0U9HzrjglQcJAwkISe",
+    "comparisonBuildId": "wTsMp8iELOUeac745unNj",
+    "workerEntrySha256": "981c1d59aa2e442390c43a5ac15c7d3c729735dc2ae0720c58f8b06d8661ab36",
+    "openNextWorkerSha256": "d05223bf4d44c84108a102ab62aa3bc9c5568f0c3ac2064c37be5cc65c64bc45",
+    "openNextTreeSha256": "1d0b6614ced4283ecfa5e6f3fe0f789d540b53991365972452158ecd218f69f8",
+    "dryRunGzipKiB": 3319.12
+  },
+  "environment": {
+    "target": "isolated loopback",
+    "node": "24.22.2",
+    "pnpm": "11.25.0",
+    "wrangler": "4.156.0",
+    "postgresImage": "public.ecr.aws/supabase/postgres:17.11.0.011",
+    "supabaseProject": "sportmap-v6-179531688022757",
+    "schemaThrough": "20261121000400",
+    "hostedQa": "paused"
+  },
+  "checks": [
+    {"command": "pnpm typecheck", "platform": "Windows", "status": "PASS", "localLog": "follow-up-typecheck.log"},
+    {"command": "pnpm build", "platform": "Windows", "status": "PASS", "localLog": "follow-up-build.log"},
+    {"command": "pnpm test", "platform": "Windows", "status": "PASS", "passed": 205, "failed": 0, "skipped": 0, "localLog": "follow-up-test.log"},
+    {"command": "pnpm test:auth", "platform": "Windows", "status": "FAIL", "condition": "Default 30-second timeout", "localLog": "follow-up-auth.log"},
+    {"command": "pnpm test:auth", "platform": "Ubuntu WSL", "status": "PASS", "passed": 1, "failed": 0, "skipped": 0, "localLog": "follow-up-auth-wsl.log"},
+    {"command": "pnpm cf:build", "platform": "Ubuntu WSL", "status": "PASS", "localLog": "follow-up-worker-build.log"},
+    {"command": "pnpm cf:dry-run", "platform": "Ubuntu WSL", "status": "PASS", "localLog": "follow-up-dry-run.log"},
+    {"command": "pnpm --filter @sportmap/web exec node --test tests/v5-seats.native.test.mjs tests/v5-restore.native.test.mjs tests/v6-concurrency.native.test.mjs", "platform": "Ubuntu WSL", "status": "PASS", "passed": 3, "failed": 0, "skipped": 0, "localLog": "follow-up-native-current.log"},
+    {"command": "bash apps/web/tests/qa/v6-stack.sh stop", "platform": "Ubuntu WSL", "status": "PASS", "dedicatedContainersAndNetworkRemoved": true}
+  ],
+  "browserReceipts": [
+    "workerd-chromium-follow-up.json",
+    "workerd-webkit-follow-up.json",
+    "next-chromium-mobile.json",
+    "workerd-chromium-desktop.json",
+    "workerd-webkit-mobile.json",
+    "session-lifecycle.json"
+  ],
+  "measurementReceipts": ["performance-loopback.json", "live-concurrency.json"],
+  "v5RegressionReceipt": "v5-regression.json"
+}

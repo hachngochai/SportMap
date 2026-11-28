@@ -1,0 +1,12 @@
+{
+  "owner": "sportmap-qa-v1",
+  "target": "hosted",
+  "origin": "https://sportmap-staging.dangthanhdat2372006.workers.dev",
+  "supabaseUrl": "https://mcrdupewchjcerfsjegz.supabase.co",
+  "projectRef": "mcrdupewchjcerfsjegz",
+  "publishableKey": "sb_publishable_REPLACE_LOCALLY",
+  "adminKey": "sb_secret_OPERATOR_ONLY_REPLACE_LOCALLY",
+  "supabaseCli": "/path/to/supabase",
+  "quota": null,
+  "mediaSmoke": null
+}

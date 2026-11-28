@@ -1,0 +1,2 @@
+$ pnpm --filter @sportmap/web typecheck
+$ tsc --noEmit

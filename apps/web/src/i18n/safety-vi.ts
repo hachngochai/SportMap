@@ -1,0 +1,23 @@
+export const safetyVi = {
+  report: "Báo cáo",
+  reportContent: "Báo cáo nội dung này",
+  reportCover: "Báo cáo ảnh bìa",
+  reason: "Lý do báo cáo",
+  choose: "Chọn lý do",
+  submit: "Gửi báo cáo",
+  sending: "Đang gửi…",
+  help: "Báo cáo được gửi riêng cho người quản lý SportMap. Người bị báo cáo không thấy danh tính người gửi.",
+  saved: "Đã ghi nhận báo cáo để kiểm tra.",
+  limited: "Bạn đã gửi nhiều báo cáo hôm nay. Hãy thử lại sau.",
+  failed: "Chưa gửi được báo cáo. Hãy thử lại.",
+  reasons: {
+    harassment: "Quấy rối hoặc đe dọa",
+    spam: "Tin rác hoặc quảng cáo",
+    fraud: "Nghi ngờ lừa đảo",
+    unsafe_location: "Địa điểm hẹn không an toàn",
+    incorrect_details: "Thông tin kèo hoặc sân không đúng",
+    image_rights: "Ảnh dùng sai quyền hoặc có người xuất hiện",
+    sensitive_image: "Ảnh nhạy cảm hoặc liên quan đến trẻ em",
+    other: "Vấn đề khác",
+  },
+} as const;

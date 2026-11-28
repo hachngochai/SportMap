@@ -1,0 +1,9 @@
+{
+    "worker":  "sportmap",
+    "version":  "769a0f7a-02dd-4140-8d98-b11368506e1b",
+    "project":  "enxdriqjbrqqmcvlkqzn",
+    "schedule":  "*/5 * * * *",
+    "scheduledTime":  "2026-11-21T10:00:27.0670000+00:00",
+    "outcome":  "ok",
+    "handler":  "SportMap media cleanup completed"
+}

@@ -1,0 +1,205 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "native": true,
+    "status": "FAIL",
+    "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 4\n\n- Array []\n+ Array [\n+   \"Failed to load resource: net::ERR_CONNECTION_CLOSED\",\n+   \"Failed to load resource: net::ERR_CONNECTION_CLOSED\",\n+ ]\n    at captureRawStack (/home/datlinux/.local/sportmap-v5-native.ua7u3euI/node_modules/.pnpm/playwright-core@1.65.0/node_modules/playwright-core/lib/coreBundle.js:9551:17)\n    at callMatcherAsStep (/home/datlinux/.local/sportmap-v5-native.ua7u3euI/node_modules/.pnpm/playwright@1.65.0/node_modules/playwright/lib/matchers/expect.js:13342:57)\n    at Object.toEqual (/home/datlinux/.local/sportmap-v5-native.ua7u3euI/node_modules/.pnpm/playwright@1.65.0/node_modules/playwright/lib/matchers/expect.js:13334:23)\n    at checkSessionLocations (/home/datlinux/.local/sportmap-v5-native.ua7u3euI/apps/web/tests/fixtures/v5-session-locations-browser.mjs:391:22)\n    at async TestContext.<anonymous> (/home/datlinux/.local/sportmap-v5-native.ua7u3euI/apps/web/tests/auth-http.test.mjs:689:7)",
+    "errors": [
+      "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+      "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+    ],
+    "failedRequests": [
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/games/game-b413874e-5462-4419-a049-513d944a0c43",
+        "rsc": true,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/suggestions",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      }
+    ],
+    "navigationAtErrors": [
+      {
+        "at": "http://127.0.0.1:40281/?filters=%7B%22version%22%3A2%2C%22collection%22%3A%22games%22%2C%22areaLabel%22%3A%22%22%2C%22venue%22%3Anull%2C%22scroll%22%3A0%2C%22query%22%3A%7B%22area%22%3A%7B%22mode%22%3A%22bounds%22%2C%22bounds%22%3A%7B%22west%22%3A101.8%2C%22east%22%3A116%2C%22south%22%3A7.8%2C%22north%22%3A23.5%7D%7D%2C%22sportId%22%3A%22football%22%7D%7D",
+        "recent": [
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/"
+        ],
+        "pending": [
+          "/api/discovery/places"
+        ]
+      },
+      {
+        "at": "http://127.0.0.1:40281/?filters=%7B%22version%22%3A2%2C%22collection%22%3A%22games%22%2C%22areaLabel%22%3A%22S%C3%A2n+m%E1%BA%ABu+%C2%B7+H%C3%A0+N%E1%BB%99i+%C2%B7+H%C3%A0+N%E1%BB%99i%22%2C%22venue%22%3Anull%2C%22scroll%22%3A0%2C%22query%22%3A%7B%22area%22%3A%7B%22mode%22%3A%22radius%22%2C%22center%22%3A%7B%22lng%22%3A105.824%2C%22lat%22%3A21.031%7D%2C%22radiusKm%22%3A5%7D%2C%22sportId%22%3A%22football%22%7D%7D",
+        "recent": [
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/",
+          "/"
+        ],
+        "pending": []
+      }
+    ],
+    "signInResponses": [
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      }
+    ]
+  }
+]

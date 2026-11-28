@@ -1,0 +1,37 @@
+{
+  "source": "46957d5f3890d64bcf6c117419b29b173015248d",
+  "target": "https://sportmap-staging.dangthanhdat2372006.workers.dev",
+  "at": "2026-11-17T03:34:27.532Z",
+  "checks": [
+    "Live Worker guest discovery/login access and invalid horizon 400/no-store",
+    "Real Supabase password login, Secure/HttpOnly cookies, profile Server Action v4 saves running pace and weekly hours",
+    "Two real member sessions: public projection excludes owner email/private note/auth ID; guest denied; hiding revokes current access",
+    "Signed-in Players/Activity/Inbox render; ordinary account cannot access Admin",
+    "Nine sport choices checked: forms for actual supported venues, honest empty-catalog fallback otherwise; no test games or venues created",
+    "Live Hyperdrive/PostGIS quantitative tomorrow 18–21 query returns HTTP 200 with correct request and valid results",
+    "Desktop Chrome: hosted list-first discovery, four nav links, filter-map dialog/Escape, no horizontal overflow",
+    "iPhone 13: hosted list-first discovery, four nav links, filter-map dialog/Escape, no horizontal overflow",
+    "No unhandled browser page errors in smoke flows"
+  ],
+  "cleanup": true,
+  "limitations": [
+    "Two synthetic accounts only; no email delivery, real-user password, hosted load or real-device test",
+    "Read-only nine-sport creation forms, no test games posted to public discovery"
+  ],
+  "hostedVenueCoverage": {
+    "availableForms": [
+      "badminton",
+      "pickleball",
+      "football",
+      "swimming"
+    ],
+    "noVenue": [
+      "billiards",
+      "tennis",
+      "basketball",
+      "running",
+      "cycling"
+    ]
+  },
+  "status": "PASS"
+}

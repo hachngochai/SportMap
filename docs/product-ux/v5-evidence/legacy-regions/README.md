@@ -1,0 +1,11 @@
+# Vùng tìm kiếm theo tên cũ
+
+Quận 1 trước sắp xếp có ID tìm kiếm `vn:familiar:quan-1-cu`. Bản nhập `vn-familiar-1685-8b78ba5-v1` dùng hợp của bốn polygon hiện hành trong nguồn đã ghim, gồm Sài Gòn, Tân Định, Bến Thành và Cầu Ông Lãnh. Phạm vi tham khảo dùng để lọc sân, buổi chơi và tâm ô vùng chơi. Nó giữ đếm riêng với 34 tỉnh/thành và 3.321 xã/phường. Các tên cũ chưa có ánh xạ đã đối chiếu vẫn dùng đường tìm theo tên hiện hành hoặc ghim và bán kính. [Nghị quyết 1685/NQ-UBTVQH15, Điều 1 khoản 1–4](https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/1685-nq.signed.pdf) · [Nguồn polygon đã ghim](https://github.com/thanglequoc/vietnamese-provinces-database/tree/8b78ba5118715e1fa81769286724db79346abf52).
+
+`apps/web/scripts/import-search-regions.mjs` kiểm SHA-256 nguồn, ID, tên phường, tỉnh cha và phiên bản trước khi nhập vùng cũ. Chạy thử tham số `--with-familiar` để xem vùng sẽ nhập. Thêm `--apply-local` trong đích cô lập thực hiện cả lần nhập trong một giao dịch. Import lại giữ ID/version và không thêm dòng thứ hai. Fixture ứng dụng V5 nhập cùng dữ liệu. Report staging V4 vẫn là số đo riêng ngày 19/11.
+
+Lượt PGlite đã nhập nguồn đủ 3.355 đơn vị hành chính, xác nhận polygon vùng cũ hợp lệ, bao phủ điểm trung tâm được chọn và loại điểm ở Thảo Điền. Đây là phép kiểm geometry với hai điểm mẫu. PostgreSQL native phát hiện bộ nhập ban đầu truyền mảng sai kiểu qua driver. Mốc `308939e` đổi tham số thành JSON được đọc theo cặp ID/tên và chạy lại tích hợp. [Bằng chứng PGlite](pglite-import.json).
+
+Mốc `fc4661b` thêm ba vùng tham khảo. Quận 3 dùng Bàn Cờ, Xuân Hoà và Nhiêu Lộc. Quận 4 dùng Xóm Chiếu, Khánh Hội và Vĩnh Hội. Quận 5 dùng Chợ Quán, An Đông và Chợ Lớn. Bản nhập đối chiếu ID và đúng cách viết của nguồn polygon. Quận 6 cần nguồn ranh cũ chi tiết vì phường Bình Phú hiện có phần thuộc Quận 8 trước sắp xếp. [Nghị quyết 1685/NQ-UBTVQH15, Điều 1 khoản 5–16](https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/1685-nq.signed.pdf).
+
+PGlite kiểm bốn polygon hợp lệ, có diện tích và nhập lại giữ nguyên. Điểm gần biên Quận 1 và Quận 3 thuộc đúng vùng hàng xóm. Finder từ khóa `Q3` chọn đúng vùng và giữ ID khi nạp dữ liệu trên Next và Workerd. [Dữ liệu nhập mở rộng](pglite-expanded-import.json) · [Kiểm trình duyệt](../mobile-sport-overview/README.md).

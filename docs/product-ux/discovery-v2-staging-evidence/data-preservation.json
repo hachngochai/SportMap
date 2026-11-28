@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "checks": {
+    "auth.users": {
+      "preExistingRowsPreserved": 68,
+      "mismatches": 0
+    },
+    "sportmap.player_profiles": {
+      "preExistingRowsPreserved": 61,
+      "mismatches": 0
+    },
+    "sportmap.player_sports": {
+      "preExistingRowsPreserved": 241,
+      "mismatches": 0
+    },
+    "sportmap.games": {
+      "preExistingRowsPreserved": 44,
+      "mismatches": 0
+    },
+    "sportmap.avatar_uploads": {
+      "preExistingRowsPreserved": 2,
+      "mismatches": 0
+    },
+    "sportmap.administrators": {
+      "preExistingRowsPreserved": 1,
+      "mismatches": 0
+    },
+    "sportmap.moderators": {
+      "preExistingRowsPreserved": 1,
+      "mismatches": 0
+    }
+  },
+  "currentCounts": [
+    {
+      "users": 68,
+      "games": 44,
+      "profiles": 61,
+      "temporary_roles": 0
+    }
+  ],
+  "aaCapability": {
+    "ready": true,
+    "version": 1,
+    "timeVersion": 1,
+    "domainVersion": 1
+  },
+  "v2Capability": {
+    "ready": true,
+    "version": 2
+  }
+}

@@ -1,0 +1,33 @@
+{
+    "query":  "nationwide discovery bounds",
+    "source":  "https://sportmap-staging.dangthanhdat2372006.workers.dev",
+    "administrativeRegionCount":  3355,
+    "environment":  "staging guest public read",
+    "checkedAt":  "2026-11-19T13:05:35.5083362Z",
+    "provinces":  [
+                      {
+                          "sports":  [
+                                         {
+                                             "id":  "pickleball",
+                                             "count":  5
+                                         },
+                                         {
+                                             "id":  "swimming",
+                                             "count":  2
+                                         },
+                                         {
+                                             "id":  "football",
+                                             "count":  2
+                                         },
+                                         {
+                                             "id":  "badminton",
+                                             "count":  2
+                                         }
+                                     ],
+                          "count":  11,
+                          "cityId":  "ho-chi-minh-city"
+                      }
+                  ],
+    "pages":  1,
+    "venueCount":  11
+}

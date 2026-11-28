@@ -1,0 +1,21 @@
+[Unit]
+Description=SportMap reminder and expiry worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=sportmap-jobs
+Group=sportmap-jobs
+WorkingDirectory=/opt/sportmap/current/apps/web
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/sportmap/jobs.env
+ExecStartPre=/usr/bin/node scripts/check-pilot.mjs jobs
+ExecStart=/usr/bin/node scripts/run-jobs.mjs
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

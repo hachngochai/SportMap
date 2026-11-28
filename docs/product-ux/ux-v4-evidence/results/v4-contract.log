@@ -1,0 +1,15 @@
+✔ V4 recognizes only explicit sport aliases, keeps remainder and never invents an old district (5766.7035ms)
+✔ V4 suggestions query the catalog before LIMIT, disambiguate parent and include a venue with no game (70.149ms)
+✔ V4 organizer context reveals only consented current profile, hides blocked/hidden and returns no auth ID (41.4768ms)
+✔ V4 proposal is private, idempotent and cannot publish without verified admin review (39.4216ms)
+✔ V4 reviewer rejects duplicate or incompatible changes atomically; published records remain intact (63.3637ms)
+✔ V4 rechecks account restrictions, missing host profiles and proposal quota without sharing identities (15.4991ms)
+✔ V4 rollback revokes only new RPC, retains approved source and old APIs (9.1042ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6569.393

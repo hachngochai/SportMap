@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "transport": "PostgreSQL TCP/TLS verify-full",
+  "temporaryReaderCleaned": true,
+  "temporaryCatalogOperatorCleaned": true,
+  "existingReaderPasswordChanged": false,
+  "v2": {
+    "capability": {
+      "ready": true,
+      "version": 2
+    },
+    "actualBadmintonRows": 2,
+    "matched": 0
+  },
+  "v3": {
+    "catalog": {
+      "total": 3355,
+      "provinces": 34,
+      "communes": 3321
+    },
+    "region": {
+      "far_inside": true
+    },
+    "guards": {
+      "profile_read": false,
+      "find_execute": false,
+      "import_policies": 0
+    }
+  }
+}

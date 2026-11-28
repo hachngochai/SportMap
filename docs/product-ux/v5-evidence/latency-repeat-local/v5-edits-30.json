@@ -1,0 +1,1535 @@
+{
+  "label": "candidate",
+  "head": "a1ece807cd748aeaac1afc1cb30cbee63a54c2ad",
+  "buildId": "ZGBoQ988AhJtLuWyTb8iu",
+  "runtime": "Next production, synthetic Auth and PGlite/PostGIS, loopback",
+  "method": "Pointer start to DOM readiness and the following rendered-frame opportunity. Includes the Playwright readiness sample for comparison.",
+  "workflow": "Repeat kickoff edits on one confirmed football session per profile and verify each reconfirmation",
+  "chromium": "158.0.8127.18",
+  "samples": 30,
+  "profiles": [
+    {
+      "name": "desktop",
+      "context": {
+        "viewport": {
+          "width": 1440,
+          "height": 844
+        }
+      },
+      "latency": 0,
+      "bytesPerSecond": -1,
+      "cpu": 1
+    },
+    {
+      "name": "mobile",
+      "context": {
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "screen": {
+          "width": 412,
+          "height": 915
+        },
+        "deviceScaleFactor": 2.625,
+        "isMobile": true,
+        "hasTouch": true,
+        "defaultBrowserType": "chromium"
+      },
+      "latency": 90,
+      "bytesPerSecond": 200000,
+      "cpu": 4
+    }
+  ],
+  "rows": [
+    {
+      "profile": "desktop",
+      "index": 0,
+      "warmth": "first-route-open",
+      "reschedule": {
+        "feedbackMs": 5.5,
+        "clickListenerMs": 0.8000000007450581,
+        "domUsableMs": 542.8000000007451,
+        "nextFrameMs": 545.2000000001863,
+        "routeSkeletonMs": 225.90000000037253,
+        "usableMs": 608.3000000007451,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 167.344,
+            "completeMs": 273.016,
+            "afterPointerMs": 5.89892578125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 1,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 5.7000000001862645,
+        "clickListenerMs": 1.1000000005587935,
+        "domUsableMs": 473.1000000005588,
+        "nextFrameMs": 475.40000000037253,
+        "routeSkeletonMs": 163.80000000074506,
+        "usableMs": 541.4000000003725,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 91.568,
+            "completeMs": 214.543,
+            "afterPointerMs": 6.0380859375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 2,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 6.2000000001862645,
+        "clickListenerMs": 0.900000000372529,
+        "domUsableMs": 457.5,
+        "nextFrameMs": 459.59999999962747,
+        "routeSkeletonMs": 151.09999999962747,
+        "usableMs": 526.2000000001863,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 87.79,
+            "completeMs": 204.094,
+            "afterPointerMs": 6.56591796875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 3,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 5.5,
+        "clickListenerMs": 0.900000000372529,
+        "domUsableMs": 466.30000000074506,
+        "nextFrameMs": 476.20000000018626,
+        "routeSkeletonMs": 163.5,
+        "usableMs": 541.9000000003725,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 88.63,
+            "completeMs": 223.334,
+            "afterPointerMs": 5.64697265625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 4,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 6.5,
+        "clickListenerMs": 1.099999999627471,
+        "domUsableMs": 466.20000000018626,
+        "nextFrameMs": 473.59999999962747,
+        "routeSkeletonMs": 163.09999999962747,
+        "usableMs": 540.5,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 89.232,
+            "completeMs": 212.554,
+            "afterPointerMs": 6.65576171875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 5,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 4.2000000001862645,
+        "clickListenerMs": 0.7000000001862645,
+        "domUsableMs": 467.6000000005588,
+        "nextFrameMs": 477,
+        "routeSkeletonMs": 154.40000000037253,
+        "usableMs": 544.7000000001863,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 82.859,
+            "completeMs": 218.963,
+            "afterPointerMs": 4.389892578125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 6,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 4.400000000372529,
+        "clickListenerMs": 0.7999999998137355,
+        "domUsableMs": 441.90000000037253,
+        "nextFrameMs": 445.6000000005588,
+        "routeSkeletonMs": 130.70000000018626,
+        "usableMs": 509.20000000018626,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 53.923,
+            "completeMs": 200.593,
+            "afterPointerMs": 4.739990234375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 7,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 4.2000000001862645,
+        "clickListenerMs": 0.40000000037252903,
+        "domUsableMs": 469.20000000018626,
+        "nextFrameMs": 478.1000000005588,
+        "routeSkeletonMs": 156.70000000018626,
+        "usableMs": 544.6000000005588,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 81.767,
+            "completeMs": 206.049,
+            "afterPointerMs": 4.330810546875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 8,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 3.5,
+        "clickListenerMs": 0.599999999627471,
+        "domUsableMs": 461.29999999981374,
+        "nextFrameMs": 464,
+        "routeSkeletonMs": 152.79999999981374,
+        "usableMs": 546.1999999992549,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 73.866,
+            "completeMs": 231.759,
+            "afterPointerMs": 3.7265625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 9,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 4.400000000372529,
+        "clickListenerMs": 0.7000000001862645,
+        "domUsableMs": 451,
+        "nextFrameMs": 458.70000000018626,
+        "routeSkeletonMs": 141.40000000037253,
+        "usableMs": 525.4000000003725,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 71.855,
+            "completeMs": 207.089,
+            "afterPointerMs": 4.628173828125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 10,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 9.900000000372529,
+        "clickListenerMs": 1.2000000001862645,
+        "domUsableMs": 448.70000000018626,
+        "nextFrameMs": 456.70000000018626,
+        "routeSkeletonMs": 145.80000000074506,
+        "usableMs": 523.4000000003725,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 75.963,
+            "completeMs": 208.278,
+            "afterPointerMs": 8.91015625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 11,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 5.199999999254942,
+        "clickListenerMs": 0.599999999627471,
+        "domUsableMs": 444.5,
+        "nextFrameMs": 458.8999999994412,
+        "routeSkeletonMs": 128.29999999981374,
+        "usableMs": 492.5,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 71.082,
+            "completeMs": 182.056,
+            "afterPointerMs": 5.493896484375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 12,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 6,
+        "clickListenerMs": 0.8000000007450581,
+        "domUsableMs": 457.5,
+        "nextFrameMs": 460.6000000005588,
+        "routeSkeletonMs": 150.40000000037253,
+        "usableMs": 526.7000000001863,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 68.947,
+            "completeMs": 200.998,
+            "afterPointerMs": 6.1669921875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 13,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 6.099999999627471,
+        "clickListenerMs": 1,
+        "domUsableMs": 453.29999999981374,
+        "nextFrameMs": 457.79999999981374,
+        "routeSkeletonMs": 138.90000000037253,
+        "usableMs": 524.2999999998137,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 68.792,
+            "completeMs": 182.936,
+            "afterPointerMs": 6.278076171875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 14,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 5.599999999627471,
+        "clickListenerMs": 0.8999999994412065,
+        "domUsableMs": 434.79999999981374,
+        "nextFrameMs": 443.70000000018626,
+        "routeSkeletonMs": 127.70000000018626,
+        "usableMs": 508.70000000018626,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 67.637,
+            "completeMs": 171.381,
+            "afterPointerMs": 5.9169921875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 15,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 6,
+        "clickListenerMs": 1,
+        "domUsableMs": 439.8999999994412,
+        "nextFrameMs": 442.59999999962747,
+        "routeSkeletonMs": 125.09999999962747,
+        "usableMs": 475.5,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 66.178,
+            "completeMs": 169.174,
+            "afterPointerMs": 6.31787109375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 16,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 5.6000000005587935,
+        "clickListenerMs": 0.8000000007450581,
+        "domUsableMs": 445.1000000005588,
+        "nextFrameMs": 447.90000000037253,
+        "routeSkeletonMs": 136.5,
+        "usableMs": 508.40000000037253,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 65.425,
+            "completeMs": 188.446,
+            "afterPointerMs": 5.8271484375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 17,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 10.299999999813735,
+        "clickListenerMs": 0.599999999627471,
+        "domUsableMs": 457.09999999962747,
+        "nextFrameMs": 461.29999999981374,
+        "routeSkeletonMs": 139.59999999962747,
+        "usableMs": 494.5,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 76.179,
+            "completeMs": 180.965,
+            "afterPointerMs": 10.2109375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 18,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 6,
+        "clickListenerMs": 1,
+        "domUsableMs": 435.90000000037253,
+        "nextFrameMs": 442.70000000018626,
+        "routeSkeletonMs": 130.5,
+        "usableMs": 508.90000000037253,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 63.257,
+            "completeMs": 176.067,
+            "afterPointerMs": 6.046142578125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 19,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 4.599999999627471,
+        "clickListenerMs": 0.7000000001862645,
+        "domUsableMs": 457.29999999981374,
+        "nextFrameMs": 459.59999999962747,
+        "routeSkeletonMs": 143.59999999962747,
+        "usableMs": 542.3999999994412,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 66.247,
+            "completeMs": 196.234,
+            "afterPointerMs": 4.839111328125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 20,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 4.599999999627471,
+        "clickListenerMs": 0.7999999998137355,
+        "domUsableMs": 442,
+        "nextFrameMs": 444.70000000018626,
+        "routeSkeletonMs": 128.59999999962747,
+        "usableMs": 509.09999999962747,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 64.153,
+            "completeMs": 177.41,
+            "afterPointerMs": 4.820068359375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 21,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 4.2999999998137355,
+        "clickListenerMs": 0.6999999992549419,
+        "domUsableMs": 429,
+        "nextFrameMs": 441.8999999994412,
+        "routeSkeletonMs": 120.09999999962747,
+        "usableMs": 475.19999999925494,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 53.946,
+            "completeMs": 180.15,
+            "afterPointerMs": 4.684326171875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 22,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 4.6000000005587935,
+        "clickListenerMs": 0.7000000001862645,
+        "domUsableMs": 471,
+        "nextFrameMs": 475.20000000018626,
+        "routeSkeletonMs": 157.80000000074506,
+        "usableMs": 525.6000000005588,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 92.531,
+            "completeMs": 222.185,
+            "afterPointerMs": 4.946044921875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 23,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 4.2999999998137355,
+        "clickListenerMs": 0.6999999992549419,
+        "domUsableMs": 440.09999999962747,
+        "nextFrameMs": 443.29999999981374,
+        "routeSkeletonMs": 132.5,
+        "usableMs": 493.29999999981374,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 64.765,
+            "completeMs": 187.09,
+            "afterPointerMs": 4.5380859375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 24,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 6.2000000001862645,
+        "clickListenerMs": 1.2000000001862645,
+        "domUsableMs": 439.70000000018626,
+        "nextFrameMs": 442.20000000018626,
+        "routeSkeletonMs": 128.79999999981374,
+        "usableMs": 506.5,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 68.755,
+            "completeMs": 175.384,
+            "afterPointerMs": 6.39404296875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 25,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 5.599999999627471,
+        "clickListenerMs": 1.099999999627471,
+        "domUsableMs": 427.90000000037253,
+        "nextFrameMs": 441.90000000037253,
+        "routeSkeletonMs": 117.59999999962747,
+        "usableMs": 473.90000000037253,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 61.95,
+            "completeMs": 163.086,
+            "afterPointerMs": 5.764892578125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 26,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 5.599999999627471,
+        "clickListenerMs": 1.099999999627471,
+        "domUsableMs": 431,
+        "nextFrameMs": 440.20000000018626,
+        "routeSkeletonMs": 119.59999999962747,
+        "usableMs": 507.09999999962747,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 62.942,
+            "completeMs": 160.057,
+            "afterPointerMs": 5.967041015625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 27,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 5.400000000372529,
+        "clickListenerMs": 0.900000000372529,
+        "domUsableMs": 427.20000000018626,
+        "nextFrameMs": 429.29999999981374,
+        "routeSkeletonMs": 110.6000000005588,
+        "usableMs": 492.5,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 55.777,
+            "completeMs": 163.774,
+            "afterPointerMs": 5.61279296875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 28,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 5.2999999998137355,
+        "clickListenerMs": 0.900000000372529,
+        "domUsableMs": 419.20000000018626,
+        "nextFrameMs": 428.79999999981374,
+        "routeSkeletonMs": 112.29999999981374,
+        "usableMs": 493.29999999981374,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 59.326,
+            "completeMs": 152.721,
+            "afterPointerMs": 5.571044921875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 29,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 8.5,
+        "clickListenerMs": 1.099999999627471,
+        "domUsableMs": 437.5,
+        "nextFrameMs": 441.40000000037253,
+        "routeSkeletonMs": 132.09999999962747,
+        "usableMs": 508.09999999962747,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 63.406,
+            "completeMs": 235.408,
+            "afterPointerMs": 6.876953125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 30,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 6.800000000745058,
+        "clickListenerMs": 0.40000000037252903,
+        "domUsableMs": 363.80000000074506,
+        "nextFrameMs": 366,
+        "routeSkeletonMs": 60.40000000037253,
+        "usableMs": 396.90000000037253,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-6cb8a9bc-ce70-4f78-b4ea-66c7c42a2b4e/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 31.691,
+            "completeMs": 86.864,
+            "afterPointerMs": 4.29736328125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 0,
+      "warmth": "first-route-open",
+      "reschedule": {
+        "feedbackMs": 13.100000000558794,
+        "clickListenerMs": 6,
+        "domUsableMs": 500.20000000018626,
+        "nextFrameMs": 504.20000000018626,
+        "routeSkeletonMs": 178.1000000005588,
+        "usableMs": 565.9000000003725,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 134.165,
+            "completeMs": 152.497,
+            "afterPointerMs": 13.202880859375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 1,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 12.299999999813735,
+        "clickListenerMs": 4.900000000372529,
+        "domUsableMs": 224.40000000037253,
+        "nextFrameMs": 232.29999999981374,
+        "routeSkeletonMs": 178.90000000037253,
+        "usableMs": 281.90000000037253,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 136.348,
+            "completeMs": 162.613,
+            "afterPointerMs": 12.060302734375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 2,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 11.299999999813735,
+        "clickListenerMs": 4.7999999998137355,
+        "domUsableMs": 233.59999999962747,
+        "nextFrameMs": 238.70000000018626,
+        "routeSkeletonMs": 178.29999999981374,
+        "usableMs": 282.5,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 137.976,
+            "completeMs": 161.173,
+            "afterPointerMs": 11.47900390625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 3,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 14.599999999627471,
+        "clickListenerMs": 5.7999999998137355,
+        "domUsableMs": 211.29999999981374,
+        "nextFrameMs": 241.70000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 248.40000000037253,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 118.919,
+            "completeMs": 151.041,
+            "afterPointerMs": 14.5
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 4,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 16.200000000186265,
+        "clickListenerMs": 7.900000000372529,
+        "domUsableMs": 238.40000000037253,
+        "nextFrameMs": 259.6000000005588,
+        "routeSkeletonMs": null,
+        "usableMs": 265.20000000018626,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 132.878,
+            "completeMs": 157.438,
+            "afterPointerMs": 16.515869140625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 5,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 25.5,
+        "clickListenerMs": 7.3999999994412065,
+        "domUsableMs": 289.3999999994412,
+        "nextFrameMs": 297.19999999925494,
+        "routeSkeletonMs": 204.19999999925494,
+        "usableMs": 328.8999999994412,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 142.797,
+            "completeMs": 173.157,
+            "afterPointerMs": 26.14697265625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 6,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 12.700000000186265,
+        "clickListenerMs": 5.5,
+        "domUsableMs": 221.90000000037253,
+        "nextFrameMs": 235.80000000074506,
+        "routeSkeletonMs": 178.90000000037253,
+        "usableMs": 297.90000000037253,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 127.265,
+            "completeMs": 160.167,
+            "afterPointerMs": 12.84619140625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 7,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 10.299999999813735,
+        "clickListenerMs": 3.7000000001862645,
+        "domUsableMs": 213.5,
+        "nextFrameMs": 231.5,
+        "routeSkeletonMs": 173,
+        "usableMs": 264.79999999981374,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 136.995,
+            "completeMs": 156.66,
+            "afterPointerMs": 10.215087890625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 8,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 10.700000000186265,
+        "clickListenerMs": 4,
+        "domUsableMs": 215.6000000005588,
+        "nextFrameMs": 229.5,
+        "routeSkeletonMs": 169.6000000005588,
+        "usableMs": 295.1000000005588,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 131.506,
+            "completeMs": 147.359,
+            "afterPointerMs": 10.738037109375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 9,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 9.799999999813735,
+        "clickListenerMs": 4,
+        "domUsableMs": 212.69999999925494,
+        "nextFrameMs": 229,
+        "routeSkeletonMs": 175.3999999994412,
+        "usableMs": 262.69999999925494,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 131.08,
+            "completeMs": 157.981,
+            "afterPointerMs": 9.9541015625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 10,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 10.299999999813735,
+        "clickListenerMs": 4.3999999994412065,
+        "domUsableMs": 198.19999999925494,
+        "nextFrameMs": 215.69999999925494,
+        "routeSkeletonMs": null,
+        "usableMs": 231.59999999962747,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 133.007,
+            "completeMs": 154.553,
+            "afterPointerMs": 10.488037109375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 11,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 11.099999999627471,
+        "clickListenerMs": 4.8999999994412065,
+        "domUsableMs": 217.29999999981374,
+        "nextFrameMs": 225.69999999925494,
+        "routeSkeletonMs": 170.19999999925494,
+        "usableMs": 265,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 133.433,
+            "completeMs": 152.637,
+            "afterPointerMs": 11.14111328125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 12,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 9.900000000372529,
+        "clickListenerMs": 4.2999999998137355,
+        "domUsableMs": 492.79999999981374,
+        "nextFrameMs": 497.5,
+        "routeSkeletonMs": 174.20000000018626,
+        "usableMs": 564.7999999998137,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 136.881,
+            "completeMs": 159.703,
+            "afterPointerMs": 9.812255859375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 13,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 11.700000000186265,
+        "clickListenerMs": 4.900000000372529,
+        "domUsableMs": 524.2000000001863,
+        "nextFrameMs": 527.9000000003725,
+        "routeSkeletonMs": 173.5,
+        "usableMs": 550.9000000003725,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 120.431,
+            "completeMs": 156.404,
+            "afterPointerMs": 11.865234375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 14,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 12.400000000372529,
+        "clickListenerMs": 4.7000000001862645,
+        "domUsableMs": 541.2000000001863,
+        "nextFrameMs": 554.2000000001863,
+        "routeSkeletonMs": 180,
+        "usableMs": 1064.2000000001863,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 136.865,
+            "completeMs": 162.792,
+            "afterPointerMs": 12.43603515625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 15,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 11,
+        "clickListenerMs": 5.099999999627471,
+        "domUsableMs": 215.29999999981374,
+        "nextFrameMs": 231.70000000018626,
+        "routeSkeletonMs": 175.5,
+        "usableMs": 265.20000000018626,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 127.966,
+            "completeMs": 160.828,
+            "afterPointerMs": 11.083984375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 16,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 18.899999999441206,
+        "clickListenerMs": 10.599999999627471,
+        "domUsableMs": 230,
+        "nextFrameMs": 234,
+        "routeSkeletonMs": 179.09999999962747,
+        "usableMs": 264.19999999925494,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 119.526,
+            "completeMs": 155.232,
+            "afterPointerMs": 19.19091796875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 17,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 11.200000000186265,
+        "clickListenerMs": 5.2000000001862645,
+        "domUsableMs": 210.8999999994412,
+        "nextFrameMs": 224.3999999994412,
+        "routeSkeletonMs": null,
+        "usableMs": 248.20000000018626,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 151.003,
+            "completeMs": 173.671,
+            "afterPointerMs": 11.3232421875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 18,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 10.300000000745058,
+        "clickListenerMs": 3.900000000372529,
+        "domUsableMs": 184.6000000005588,
+        "nextFrameMs": 200,
+        "routeSkeletonMs": null,
+        "usableMs": 215.30000000074506,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 114.715,
+            "completeMs": 140.679,
+            "afterPointerMs": 10.453857421875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 19,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 10.200000000186265,
+        "clickListenerMs": 3.5,
+        "domUsableMs": 211.79999999981374,
+        "nextFrameMs": 230.20000000018626,
+        "routeSkeletonMs": 171.20000000018626,
+        "usableMs": 264.40000000037253,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 135.666,
+            "completeMs": 156.686,
+            "afterPointerMs": 10.238037109375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 20,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 14.099999999627471,
+        "clickListenerMs": 5.3999999994412065,
+        "domUsableMs": 184.70000000018626,
+        "nextFrameMs": 202.70000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 215.09999999962747,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 131.422,
+            "completeMs": 147.656,
+            "afterPointerMs": 14.291259765625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 21,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 9.700000000186265,
+        "clickListenerMs": 4.099999999627471,
+        "domUsableMs": 207.09999999962747,
+        "nextFrameMs": 219.29999999981374,
+        "routeSkeletonMs": 170.29999999981374,
+        "usableMs": 283,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 134.585,
+            "completeMs": 154.336,
+            "afterPointerMs": 9.88623046875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 22,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 9.099999999627471,
+        "clickListenerMs": 3.599999999627471,
+        "domUsableMs": 533,
+        "nextFrameMs": 536.8999999994412,
+        "routeSkeletonMs": 180.70000000018626,
+        "usableMs": 562.5999999996275,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 135.785,
+            "completeMs": 166.21,
+            "afterPointerMs": 9.343994140625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 23,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 12.299999999813735,
+        "clickListenerMs": 6.400000000372529,
+        "domUsableMs": 212.79999999981374,
+        "nextFrameMs": 231.79999999981374,
+        "routeSkeletonMs": 173.20000000018626,
+        "usableMs": 279.29999999981374,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 131.24,
+            "completeMs": 154.649,
+            "afterPointerMs": 12.518798828125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 24,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 11.599999999627471,
+        "clickListenerMs": 3.7999999998137355,
+        "domUsableMs": 188.09999999962747,
+        "nextFrameMs": 200,
+        "routeSkeletonMs": null,
+        "usableMs": 215.29999999981374,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 134.229,
+            "completeMs": 150.953,
+            "afterPointerMs": 11.985107421875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 25,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 12.700000000186265,
+        "clickListenerMs": 7.1000000005587935,
+        "domUsableMs": 216.30000000074506,
+        "nextFrameMs": 232.90000000037253,
+        "routeSkeletonMs": 175.70000000018626,
+        "usableMs": 282.1000000005588,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 127.545,
+            "completeMs": 158.292,
+            "afterPointerMs": 12.76513671875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 26,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 16.200000000186265,
+        "clickListenerMs": 3.900000000372529,
+        "domUsableMs": 243.70000000018626,
+        "nextFrameMs": 249.40000000037253,
+        "routeSkeletonMs": 191.79999999981374,
+        "usableMs": 297.20000000018626,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 142.497,
+            "completeMs": 160.646,
+            "afterPointerMs": 16.379638671875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 27,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 9.400000000372529,
+        "clickListenerMs": 3.7000000001862645,
+        "domUsableMs": 497.59999999962747,
+        "nextFrameMs": 501.59999999962747,
+        "routeSkeletonMs": 176.40000000037253,
+        "usableMs": 564.5999999996275,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 135.231,
+            "completeMs": 162.368,
+            "afterPointerMs": 9.302978515625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 28,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 9.200000000186265,
+        "clickListenerMs": 3.5,
+        "domUsableMs": 215,
+        "nextFrameMs": 229.1000000005588,
+        "routeSkeletonMs": 178.40000000037253,
+        "usableMs": 296.1000000005588,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 135.48,
+            "completeMs": 158.929,
+            "afterPointerMs": 9.468017578125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 29,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 9.200000000186265,
+        "clickListenerMs": 3.599999999627471,
+        "domUsableMs": 224.29999999981374,
+        "nextFrameMs": 230.09999999962747,
+        "routeSkeletonMs": 178.20000000018626,
+        "usableMs": 264.59999999962747,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 133.764,
+            "completeMs": 154.509,
+            "afterPointerMs": 9.40283203125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 30,
+      "warmth": "warm",
+      "reschedule": {
+        "feedbackMs": 9.899999999441206,
+        "clickListenerMs": 3.599999999627471,
+        "domUsableMs": 201.59999999962747,
+        "nextFrameMs": 216.79999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 232.59999999962747,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/games/game-f533ea5d-9677-4fc3-a86c-151899505040/edit",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 126,
+            "completeMs": 154.487,
+            "afterPointerMs": 10.064208984375
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+$ pnpm --filter @sportmap/web test:auth
+$ node --test tests/auth-http.test.mjs
+Password recovery HTTP passed: origin, enumeration, rate/provider errors, validation before OTP, wrong/expired/reused code, update failure, first password, isolated recovery session, password login
+Signup HTTP passed: validation, origin, rate/provider errors, no secrets, unconfirmed login denied, wrong/reused OTP, resend, confirmation, password login, safe destination
+✔ invited users sign in, create, discover, request and approve a real PostGIS game (9521.483188ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9686.748133

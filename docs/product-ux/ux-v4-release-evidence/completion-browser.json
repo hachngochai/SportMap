@@ -1,0 +1,50 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "isMobile": false,
+    "hasTouch": false,
+    "status": "PASS",
+    "checks": [
+      "proposal UI -> admin invalid review keeps pending -> publish -> DB/provenance -> venue search/reload",
+      "non-admin cannot use review queue",
+      "last context also closes venue through UI and removes it from search",
+      "avatar upload uses production processor and DB, Storage transport in memory; consent and revoked ETag honored",
+      "native browser geolocation grant/revoke/re-grant, no callback mock, no exact GPS request"
+    ],
+    "physicalPhone": false,
+    "hosted": false
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "isMobile": true,
+    "hasTouch": true,
+    "status": "PASS",
+    "checks": [
+      "proposal UI -> admin invalid review keeps pending -> publish -> DB/provenance -> venue search/reload",
+      "non-admin cannot use review queue",
+      "last context also closes venue through UI and removes it from search",
+      "avatar upload uses production processor and DB, Storage transport in memory; consent and revoked ETag honored",
+      "native browser geolocation grant/revoke/re-grant, no callback mock, no exact GPS request"
+    ],
+    "physicalPhone": false,
+    "hosted": false
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "isMobile": true,
+    "hasTouch": true,
+    "status": "PASS",
+    "checks": [
+      "proposal UI -> admin invalid review keeps pending -> publish -> DB/provenance -> venue search/reload",
+      "non-admin cannot use review queue",
+      "last context also closes venue through UI and removes it from search",
+      "avatar upload uses production processor and DB, Storage transport in memory; consent and revoked ETag honored",
+      "native browser geolocation grant/revoke/re-grant, no callback mock, no exact GPS request"
+    ],
+    "physicalPhone": false,
+    "hosted": false
+  }
+]

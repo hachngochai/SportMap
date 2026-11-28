@@ -1,0 +1,59 @@
+{
+  "method": "Playwright Chromium 1440; một click, một thay đổi select, một lần nhập field hoặc Back = một thao tác; không tính setup, assertions, cuộn và hộp thoại quyền hệ điều hành. Dữ liệu tổng hợp local; không phải usability test.",
+  "journeys": [
+    {
+      "name": "Tìm cầu lông tối mai gần sân",
+      "actions": 9,
+      "steps": [
+        "Chọn cầu lông",
+        "Chọn ngày mai",
+        "Mở bộ lọc",
+        "Giờ bắt đầu từ 18:00",
+        "Đến trước 21:00",
+        "Nhập sân trong catalog",
+        "Tìm trong catalog",
+        "Chọn sân",
+        "Áp dụng một lần"
+      ],
+      "outcome": "Query đúng môn/ngày/giờ/tâm; không khẳng định có kết quả khi fixture không có kèo phù hợp."
+    },
+    {
+      "name": "Đổi vùng rồi quay lại",
+      "actions": 4,
+      "steps": [
+        "Mở bộ lọc",
+        "Đổi sang Toàn Việt Nam",
+        "Áp dụng",
+        "Back"
+      ],
+      "outcome": "Khôi phục đúng vùng và thời gian đã áp dụng."
+    },
+    {
+      "name": "Sửa trình độ bi-a",
+      "actions": 3,
+      "steps": [
+        "Sửa phần thể thao",
+        "Chọn từ hạng B trong hệ Pool đang khai",
+        "Lưu hồ sơ"
+      ],
+      "outcome": "Lưu hạng do chủ hồ sơ chọn trong SportMap Pool v1, không quy đổi legacy."
+    },
+    {
+      "name": "Ẩn hồ sơ",
+      "actions": 1,
+      "steps": [
+        "Ẩn hồ sơ"
+      ],
+      "outcome": "Backend xác nhận hidden."
+    },
+    {
+      "name": "Xem vị trí của tôi",
+      "actions": 2,
+      "steps": [
+        "Mở khu vực/bản đồ",
+        "Về vị trí của tôi"
+      ],
+      "outcome": "Marker và vòng sai số riêng, chưa áp dụng tìm quanh đây; mô phỏng quyền trình duyệt đã cấp."
+    }
+  ]
+}

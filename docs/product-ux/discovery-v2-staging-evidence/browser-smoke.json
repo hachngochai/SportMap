@@ -1,0 +1,54 @@
+{
+  "target": "https://sportmap-staging.dangthanhdat2372006.workers.dev",
+  "source": "77bee8c627ed759424b5a3464458f30974a0d378",
+  "at": "2026-11-17T06:28:02.627Z",
+  "mode": "Anonymous, real Worker/Hyperdrive/PostGIS; no seeded games/users, no participation actions",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "status": "PASS",
+      "initialRows": 2,
+      "rangeRows": 0,
+      "doublesRows": 0,
+      "appliedMarkers": 2,
+      "detailChecked": true,
+      "realTilesLoaded": true,
+      "checks": [
+        "All core controls visible before advanced; list-first; V2 disabled without sport",
+        "One visible skill picker; no default format or activation; Cancel does not query or change history",
+        "Real V2 range query HTTP 200, no implicit format, only matched/open results",
+        "Explicit doubles predicate; one time Apply; removing skill preserves date/time",
+        "Reload restores filters",
+        "Real map tiles; single instance; locate only camera; draft hides old markers; explicit coarse area query HTTP 200",
+        "Synthetic exact GPS absent from application bodies/storage/history",
+        "Venue source keeps area/sport and hides game-only criteria",
+        "No horizontal overflow or unhandled page errors"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "status": "PASS",
+      "initialRows": 2,
+      "rangeRows": 0,
+      "doublesRows": 0,
+      "appliedMarkers": 2,
+      "detailChecked": true,
+      "realTilesLoaded": true,
+      "checks": [
+        "All core controls visible before advanced; list-first; V2 disabled without sport",
+        "One visible skill picker; no default format or activation; Cancel does not query or change history",
+        "Real V2 range query HTTP 200, no implicit format, only matched/open results",
+        "Explicit doubles predicate; one time Apply; removing skill preserves date/time",
+        "Reload restores filters",
+        "Real map tiles; single instance; locate only camera; draft hides old markers; explicit coarse area query HTTP 200",
+        "Synthetic exact GPS absent from application bodies/storage/history",
+        "Venue source keeps area/sport and hides game-only criteria",
+        "No horizontal overflow or unhandled page errors"
+      ]
+    }
+  ],
+  "guestAdminGuard": "PASS",
+  "status": "PASS"
+}

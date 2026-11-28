@@ -1,0 +1,81 @@
+[
+  {
+    "engine": "chromium",
+    "width": 390,
+    "native": true,
+    "status": "FAIL",
+    "error": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByRole('combobox', { name: 'Hệ trình độ', exact: true })\u001b[22m\n\n    at caromFilter (/home/datlinux/.local/sportmap-v5-native.ua7u3euI/apps/web/tests/fixtures/v5-billiards-browser.mjs:211:85)\n    at async checkBilliardsSession (/home/datlinux/.local/sportmap-v5-native.ua7u3euI/apps/web/tests/fixtures/v5-billiards-browser.mjs:219:3)\n    at async checkSessionLocations (/home/datlinux/.local/sportmap-v5-native.ua7u3euI/apps/web/tests/fixtures/v5-session-locations-browser.mjs:365:7)\n    at async TestContext.<anonymous> (/home/datlinux/.local/sportmap-v5-native.ua7u3euI/apps/web/tests/auth-http.test.mjs:689:7)",
+    "errors": [],
+    "failedRequests": [
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/games/game-4e945717-fbca-48ca-a411-0088f4fe1678",
+        "rsc": true,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "net::ERR_ABORTED"
+      }
+    ],
+    "navigationAtErrors": [],
+    "signInResponses": [
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      }
+    ]
+  }
+]

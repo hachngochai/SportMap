@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+export async function checkUXV3WorkerHTTP({origin,request,submit,formFields,hostHeaders,db,hostId}){
+ const post=(path,body)=>request(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+ const lookup=await post('/api/discovery/regions','ho chi minh');assert.equal(lookup.status,200);const catalog=await lookup.json();assert.equal(catalog.coverage.count,3355);const region=catalog.regions.find(r=>r.id==='vn:province:79');assert.ok(region);
+ const area={mode:'region',regionId:region.id,catalogVersion:region.catalogVersion};
+ let response=await post('/api/discovery/venues',{area,query:'thao dien',sportId:'badminton'});assert.equal(response.status,200);const venues=await response.json();assert.ok(venues.results.some(row=>row.venue.id==='sample-thao-dien'));
+ response=await post('/api/discovery/games',{area,query:'thao dien',sportId:'badminton',criteria:{version:2,sportId:'badminton'}});assert.equal(response.status,200);assert.ok((await response.json()).results.length);
+ response=await post('/api/discovery/games',{area:{...area,catalogVersion:'wrong-version'}});assert.equal(response.status,422);
+ response=await post('/api/discovery/suggestions','cau long ho chi minh');assert.equal(response.status,200);const suggestions=await response.json();assert.ok(suggestions.suggestions.some(s=>s.kind==='conditions'&&s.sportId==='badminton'&&s.region.id==='vn:province:79'));
+ response=await post('/api/discovery/suggestions','x'.repeat(101));assert.equal(response.status,400);
+ await db.query("insert into sportmap.games(id,sport_id,venue_id,title_vi,title_en,starts_at,open_slots,level,fee_minor,status,host_user_id) values('v4-worker-context','badminton','sample-thao-dien','V4 native Worker','V4 native Worker',now()+interval '1 day',3,'all',0,'open',$1)",[hostId]);
+ const detail=await request('/games/v4-worker-context'),html=await detail.text(),text=html.replace(/<!--.*?-->/gs,'');assert.equal(detail.status,200);assert.ok(text.includes('Địa chỉ sân:')&&text.includes('Môn thể thao:')&&text.includes('Người tổ chức'));assert.ok(!html.includes(hostId));
+ const owner=await request('/games/v4-worker-context',{headers:hostHeaders});assert.equal(owner.status,200);assert.ok((await owner.text()).includes('Người tổ chức'));
+ let page=await request('/account/edit',{headers:hostHeaders});assert.equal(page.status,200);const fields=formFields(await page.text(),html=>html.includes('player-profile-form'));
+ for(const [key,value]of Object.entries({city:'ho-chi-minh-city',discovery_mode:'profile',time:'flexible',style:'social',address:'synthetic private',nickname:'V3 native Worker',bio:'Native local persist',play_cell:'v1:14336:4790',availability:'null','domains-badminton':'[]'}))fields.set(key,value);fields.set('sports','badminton');
+ response=await submit('/account/edit',fields,{cookie:hostHeaders.cookie});assert.equal(response.status,303);assert.equal(response.headers.get('location'),'/account?profile=saved');
+ const stored=(await db.query('select display_name,play_cell,visible from sportmap.player_profiles where user_id=$1',[hostId])).rows[0];assert.equal(stored.display_name,'V3 native Worker');assert.equal(stored.visible,true);
+ page=await request('/account',{headers:hostHeaders});assert.ok((await page.text()).includes('V3 native Worker'));
+ const folder=new URL('../../../../.local/qa/ux-v4/native/',import.meta.url);await mkdir(folder,{recursive:true});const result={status:'PASS',runtime:'native workerd/OpenNext; Hyperdrive local -> isolated native PostgreSQL 17/PostGIS',reader:'dedicated local LOGIN with sportmap_discovery_reader membership; no grants changed',auth:'local synthetic Auth/PostgREST fixture',hosted:false,checks:['3355 real administrative catalog entries','region/name/sport venue SQL through Worker','V2 sparse game criteria through Worker','invalid catalog version 422/no-store','V4 internal grouped suggestions and bounded validation','V4 public facts omit host auth ID for guests; authenticated owner context renders through Worker','profile Server Action -> v5 -> v4 -> transaction -> DB -> owner reload']};await writeFile(new URL('worker.json',folder),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+}

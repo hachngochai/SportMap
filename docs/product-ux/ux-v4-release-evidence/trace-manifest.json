@@ -1,0 +1,116 @@
+[
+  {
+    "path": ".local/qa/ux-v4/completion/chromium-1440-owner-trace.zip",
+    "bytes": 1542266,
+    "sha256": "0c28782f98ec6841db09c094c53cece4833db39dee7754f9287694819c30a2e0",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/completion/chromium-1440-permission-trace.zip",
+    "bytes": 1958004,
+    "sha256": "ec4643d7c6bae2f0626b509ed5c8ff0550d75ccafdc17540891fdbd45c7cbf93",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/completion/chromium-1440-viewer-trace.zip",
+    "bytes": 1155100,
+    "sha256": "c6bb8d49b01fd8a1432deace09fbdb7dc9656de2008cfa64f5ce1eb72ce99e1a",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/completion/chromium-390-owner-trace.zip",
+    "bytes": 2363325,
+    "sha256": "bb5559e68f1b4a0cdd10be2786f30a9507eef5526d2c3a4299ee04d8a29057fe",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/completion/chromium-390-permission-trace.zip",
+    "bytes": 1977450,
+    "sha256": "29a0a620e74e2c95889a649f9dd2297b3f4a81ba30a5d41a6f5e8c18a568ba23",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/completion/chromium-390-viewer-trace.zip",
+    "bytes": 2159354,
+    "sha256": "2dd204a7a839dd59922b83355e61e4c3a9f9c1aa186707ddf3cbee20bbcdaaec",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/completion/webkit-390-owner-trace.zip",
+    "bytes": 2224175,
+    "sha256": "fa6920460bbbc62d2b655f997536157e7b76323b169bbd833761f7d576cad4ca",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/completion/webkit-390-permission-trace.zip",
+    "bytes": 1352236,
+    "sha256": "aa75b47f13a5ed659521d497c356a7a1568f4b4dab096706051c0d4f7d207a37",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/completion/webkit-390-viewer-trace.zip",
+    "bytes": 2275389,
+    "sha256": "ac4ec4da1e4c3b964819ab0d1419aa16c470fd889c6caabdae670894a6653ea8",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/browser/chromium-1440-trace.zip",
+    "bytes": 6973003,
+    "sha256": "f0c58cfe0989f422180beaa0e7b6dc314cd6d26438c91d4be99af367bf97bc12",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/browser/chromium-390-trace.zip",
+    "bytes": 11042018,
+    "sha256": "3025e63112da05b52262045bfc2b4d51e0ad636aa517f65626ea41411e65c42c",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/browser/webkit-390-trace.zip",
+    "bytes": 8635699,
+    "sha256": "4f0d70e80c8a4865f84423d2dd9f8e1b40c19f3ecc39274c3d067365e8ed6a12",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/release/chromium-1440-trace.zip",
+    "bytes": 5457152,
+    "sha256": "e4bfaeff7941b43b6ad7010ec42b7b054216744597fa8b16eae526c6219a099c",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/release/chromium-390-trace.zip",
+    "bytes": 7168663,
+    "sha256": "3fbae3c670e47552f7d3bfe8b8f49fd7c4cea83cd150b3b77b4b55c752b75d1c",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/release/webkit-390-tls-failure-trace.zip",
+    "bytes": 6538,
+    "sha256": "78f43275d5aa72e600ad8aeebf012694336c9dbbe908b143ba372bfd13005d4e",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/release/webkit-390-trace.zip",
+    "bytes": 4718716,
+    "sha256": "8568fc703029f32afb5c856cb0935bec1c2e8268c6ce5b1a0e66c9a2428abf2c",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/leaflet-repo/.local/qa/ux-v4/leaflet/chromium-1440-trace.zip",
+    "bytes": 6586966,
+    "sha256": "26c55eb36cd187fe7c6efc4c74aca4af4d9534c9cecd6fcf48872160603f9a4d",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/leaflet-repo/.local/qa/ux-v4/leaflet/chromium-390-trace.zip",
+    "bytes": 10279462,
+    "sha256": "25fb9b2e09f60c54be786ae5a8a970cf753cd9cdf2c1387953bfdeb04888866a",
+    "syntheticSessionOrGuestOnly": true
+  },
+  {
+    "path": ".local/qa/ux-v4/leaflet-repo/.local/qa/ux-v4/leaflet/webkit-390-trace.zip",
+    "bytes": 7951565,
+    "sha256": "6671bbdf22994d4190b44b0f8f83a840d285882763dbb99ced75770d8ea05d0e",
+    "syntheticSessionOrGuestOnly": true
+  }
+]

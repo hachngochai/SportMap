@@ -1,0 +1,580 @@
+{
+  "incident": {
+    "ray": "a5e5ef00bc850958",
+    "reportedAtUtc": "2026-11-22T06:38:51Z",
+    "journey": "opened a suggested player, as reported by the user",
+    "perRayWorkerLog": "unavailable; aggregate metrics and the user report establish the timing",
+    "analyticsAtIncident": {
+      "period": "second-1102",
+      "from": "2026-11-22T06:37:30Z",
+      "through": "2026-11-22T06:39:34Z",
+      "statusCounts": [
+        {
+          "dimensions": {
+            "status": "exceededResources"
+          },
+          "quantiles": {
+            "cpuTimeP50": 16884,
+            "cpuTimeP99": 26327
+          },
+          "sum": {
+            "errors": 5,
+            "requests": 5,
+            "subrequests": 18
+          }
+        },
+        {
+          "dimensions": {
+            "status": "success"
+          },
+          "quantiles": {
+            "cpuTimeP50": 4466,
+            "cpuTimeP99": 58722
+          },
+          "sum": {
+            "errors": 0,
+            "requests": 11,
+            "subrequests": 28
+          }
+        }
+      ]
+    },
+    "analyticsOnPriorVersion": {
+      "period": "profile-fix-before",
+      "from": "2026-11-22T06:19:48Z",
+      "through": "2026-11-22T07:07:00Z",
+      "statusCounts": [
+        {
+          "dimensions": {
+            "status": "exceededResources"
+          },
+          "quantiles": {
+            "cpuTimeP50": 12580,
+            "cpuTimeP99": 39005
+          },
+          "sum": {
+            "errors": 8,
+            "requests": 8,
+            "subrequests": 31
+          }
+        },
+        {
+          "dimensions": {
+            "status": "clientDisconnected"
+          },
+          "quantiles": {
+            "cpuTimeP50": 75282,
+            "cpuTimeP99": 177968
+          },
+          "sum": {
+            "errors": 0,
+            "requests": 3,
+            "subrequests": 24
+          }
+        },
+        {
+          "dimensions": {
+            "status": "success"
+          },
+          "quantiles": {
+            "cpuTimeP50": 5465,
+            "cpuTimeP99": 335017
+          },
+          "sum": {
+            "errors": 0,
+            "requests": 261,
+            "subrequests": 856
+          }
+        }
+      ]
+    }
+  },
+  "production": {
+    "origin": "https://sportmap.dangthanhdat2372006.workers.dev",
+    "stage": {
+      "stage": "stage",
+      "source": "955090d143994abf45b7a8de2e2f7534a9821047",
+      "buildId": "4M8udhOsICkdzz4LYAW50",
+      "deployment": "420cffe4-bcde-4ee7-ad31-881d893a626a",
+      "createdAt": "2026-11-22T07:13:57.981043Z",
+      "versions": [
+        {
+          "version_id": "91303d24-158d-46a4-b580-6db531136976",
+          "percentage": 100
+        },
+        {
+          "version_id": "315f79c5-1db0-4ca2-99fa-8a0746f13272",
+          "percentage": 0
+        }
+      ]
+    },
+    "rollout": {
+      "stage": "promote",
+      "source": "955090d143994abf45b7a8de2e2f7534a9821047",
+      "buildId": "4M8udhOsICkdzz4LYAW50",
+      "deployment": "b17c1821-3036-4a7e-afd0-4cb1d178735f",
+      "createdAt": "2026-11-22T07:15:32.382085Z",
+      "versions": [
+        {
+          "version_id": "315f79c5-1db0-4ca2-99fa-8a0746f13272",
+          "percentage": 100
+        }
+      ]
+    },
+    "canarySmoke": {
+      "through": "2026-11-22T07:14:37.223Z",
+      "from": "2026-11-22T07:14:22.835Z",
+      "urlChecks": 27,
+      "failures": 0,
+      "scope": "unauthenticated, read-only"
+    },
+    "productionSmoke": {
+      "through": "2026-11-22T07:16:14.488Z",
+      "from": "2026-11-22T07:16:03.101Z",
+      "urlChecks": 27,
+      "failures": 0,
+      "scope": "unauthenticated, read-only"
+    },
+    "first30Minutes": {
+      "period": "profile-after-30min",
+      "from": "2026-11-22T07:15:33Z",
+      "through": "2026-11-22T07:45:33Z",
+      "statusCounts": [
+        {
+          "dimensions": {
+            "status": "success"
+          },
+          "quantiles": {
+            "cpuTimeP50": 1295,
+            "cpuTimeP99": 335187
+          },
+          "sum": {
+            "errors": 0,
+            "requests": 36,
+            "subrequests": 32
+          }
+        }
+      ]
+    },
+    "extendedObservation": {
+      "period": "profile-after-extended",
+      "from": "2026-11-22T07:15:33Z",
+      "through": "2026-11-22T07:55:55Z",
+      "statusCounts": [
+        {
+          "dimensions": {
+            "status": "success"
+          },
+          "quantiles": {
+            "cpuTimeP50": 1002,
+            "cpuTimeP99": 335187
+          },
+          "sum": {
+            "errors": 0,
+            "requests": 38,
+            "subrequests": 34
+          }
+        }
+      ]
+    },
+    "settings": {
+      "workersDev": {
+        "enabled": true,
+        "previews_enabled": false
+      },
+      "schedule": [
+        "*/5 * * * *"
+      ],
+      "bindingTypes": [
+        {
+          "name": "APP_ORIGIN",
+          "type": "plain_text"
+        },
+        {
+          "name": "ASSETS",
+          "type": "assets"
+        },
+        {
+          "name": "DISCOVERY_COUNTRY_CODE",
+          "type": "plain_text"
+        },
+        {
+          "name": "DISCOVERY_SOURCE",
+          "type": "plain_text"
+        },
+        {
+          "name": "DISCOVERY_WAITLIST_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "GEOCODER_PROVIDER",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_AA_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_AUTH_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_AVATAR_CLEANUP_TOKEN",
+          "type": "secret_text"
+        },
+        {
+          "name": "SPORTMAP_AVATAR_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_DB",
+          "type": "hyperdrive"
+        },
+        {
+          "name": "SPORTMAP_DISCOVERY_V2_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_FINDER_AVATAR_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_GALLERY_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_GAME_COVER_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_GROUP_PHOTOS_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_GROUPS_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_MEDIA_CLEANUP_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_MEDIA_PROJECT_REF",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_OTP_LIMIT",
+          "type": "ratelimit"
+        },
+        {
+          "name": "SPORTMAP_PILOT",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_PUBLIC_GAME_COVER_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_REQUEST_METRICS_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_RUNTIME",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_SEARCH_LIMIT",
+          "type": "ratelimit"
+        },
+        {
+          "name": "SPORTMAP_SESSION_EMAIL_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_SESSION_LOCATIONS_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_V6_APP_VERSION",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_V6_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_V6_FEEDBACK_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_V6_FEEDBACK_SECRET",
+          "type": "secret_text"
+        },
+        {
+          "name": "SPORTMAP_V6_LIVE_ENABLED",
+          "type": "plain_text"
+        },
+        {
+          "name": "SPORTMAP_V6_LIVE_TRANSPORT",
+          "type": "plain_text"
+        },
+        {
+          "name": "SUPABASE_PUBLISHABLE_KEY",
+          "type": "plain_text"
+        },
+        {
+          "name": "SUPABASE_URL",
+          "type": "plain_text"
+        }
+      ],
+      "liveTransport": "periodic",
+      "v6": true,
+      "live": true,
+      "feedback": true
+    },
+    "migration": {
+      "through": "20261122000300",
+      "count": 139,
+      "archiveBytes": 95925224,
+      "archiveSha256": "d7451f497ba534234859c2f85289b071114554b25ce9bc047fb561a4254a487d"
+    },
+    "testedWithProductionAccount": false
+  },
+  "local": {
+    "buildId": "4M8udhOsICkdzz4LYAW50",
+    "sourceCommit": "955090d143994abf45b7a8de2e2f7534a9821047",
+    "testHarnessCommit": "d13065fe0285b25456be59531c1aab6b3666dc00",
+    "openNextTreeSha256": "a1d97e27abca149c41d3fb3682303693fd97d2a6cde88a31786fae493a351ad4",
+    "workerEntrySha256": "21c5f7c97a3b5eb7fd194e34d310a42a0ee9703622fd7e0c6be19b8294d9cd59",
+    "typecheck": "pass",
+    "nextBuild": "pass",
+    "openNextBuild": "pass",
+    "workerDryRun": "pass",
+    "unitAndDb": {
+      "passed": 206,
+      "failed": 0,
+      "skipped": 0
+    },
+    "nativeConcurrencyAndRestore": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "authWithV5Smoke": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "aaNativeWorkerUiAndHttp": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser": [
+      {
+        "source": "955090d143994abf45b7a8de2e2f7534a9821047",
+        "build": "4M8udhOsICkdzz4LYAW50",
+        "runtime": "workerd",
+        "browser": "chromium",
+        "browserVersion": "158.0.8127.18",
+        "visibleAfterClickMs": [
+          100,
+          92,
+          61,
+          54
+        ],
+        "cases": [
+          "explore-suggestion-open-four-times",
+          "contact-available",
+          "back-to-explore",
+          "signed-direct-link",
+          "profile-request-refreshes-auth-cookie",
+          "block-rechecked-on-reload",
+          "visibility-rechecked-on-reload",
+          "restricted-account-gets-access-screen",
+          "expired-session-signs-in-and-returns",
+          "guest-edge-redirect",
+          "guest-returns-to-original-destination"
+        ]
+      },
+      {
+        "source": "955090d143994abf45b7a8de2e2f7534a9821047",
+        "build": "4M8udhOsICkdzz4LYAW50",
+        "runtime": "workerd",
+        "browser": "chromium",
+        "browserVersion": "158.0.8127.18",
+        "queuedNavigations": [
+          "/players",
+          "/notifications"
+        ],
+        "sharedSnapshot": true,
+        "track": [
+          "guest-direct-redirect",
+          "signed-in-players-invite-and-explore",
+          "rapid-taps-last-intent-and-back-preserve-invites",
+          "twelve-signed-in-tab-transitions",
+          "legacy-stream-falls-back-to-one-authenticated-snapshot",
+          "two-tabs-and-session-expiry"
+        ]
+      },
+      {
+        "source": "955090d143994abf45b7a8de2e2f7534a9821047",
+        "build": "4M8udhOsICkdzz4LYAW50",
+        "runtime": "workerd",
+        "browser": "webkit",
+        "browserVersion": "27.2",
+        "visibleAfterClickMs": [
+          178,
+          98,
+          68,
+          65
+        ],
+        "cases": [
+          "explore-suggestion-open-four-times",
+          "contact-available",
+          "back-to-explore",
+          "signed-direct-link",
+          "profile-request-refreshes-auth-cookie",
+          "block-rechecked-on-reload",
+          "visibility-rechecked-on-reload",
+          "restricted-account-gets-access-screen",
+          "expired-session-signs-in-and-returns",
+          "guest-edge-redirect",
+          "guest-returns-to-original-destination"
+        ]
+      },
+      {
+        "source": "955090d143994abf45b7a8de2e2f7534a9821047",
+        "build": "4M8udhOsICkdzz4LYAW50",
+        "runtime": "workerd",
+        "browser": "webkit",
+        "browserVersion": "27.2",
+        "queuedNavigations": [
+          "/players",
+          "/notifications"
+        ],
+        "sharedSnapshot": true,
+        "track": [
+          "guest-direct-redirect",
+          "signed-in-players-invite-and-explore",
+          "rapid-taps-last-intent-and-back-preserve-invites",
+          "twelve-signed-in-tab-transitions",
+          "legacy-stream-falls-back-to-one-authenticated-snapshot",
+          "two-tabs-and-session-expiry"
+        ]
+      }
+    ],
+    "v6Journey": {
+      "build": "4M8udhOsICkdzz4LYAW50",
+      "source": "955090d143994abf45b7a8de2e2f7534a9821047",
+      "runtime": "workerd",
+      "browser": "chromium",
+      "browserVersion": "158.0.8127.18",
+      "profile": "mobile",
+      "artifacts": [
+        "guest-feedback",
+        "companion-static-fallback",
+        "onboarding-disconnect-before-and-after-commit",
+        "onboarding-step-retry-resume-join",
+        "companion-reacts-to-save-keeps-resume-and-back-static",
+        "recommendations-and-manual-filter",
+        "block-removes-cached-recommendation",
+        "sparse-province-explicit-time-and-area-controls",
+        "sparse-province-and-public-fallback",
+        "responsive-shell",
+        "mobile-map-overlay-focus",
+        "appearance-failed-save-restores-preview",
+        "appearance-preview-undo-store",
+        "private-feedback-operator-reply",
+        "live-fallback-first-snapshot-1609ms",
+        "live-fallback-and-chat-draft",
+        "live-reconnect-revoke",
+        "feedback-draft-erased-on-session-change-outside-launcher",
+        "logout-and-account-isolation"
+      ],
+      "liveLatency": [
+        1801,
+        1298,
+        1299,
+        1301,
+        1816
+      ],
+      "contrast": []
+    },
+    "benchmark": {
+      "scope": "after five warmups per route, sequential Worker requests with an isolated signed-in fixture",
+      "cpu": "mean process CPU including local Workerd overhead, not a per-invocation edge metric",
+      "before": {
+        "source": "9b020e532d5a2e6fb43d60ea7d553395c347e383",
+        "build": "ul1Dm45pZBm8zhYWSzWJk",
+        "runtime": "local workerd in WSL",
+        "html": {
+          "count": 32,
+          "cpuMeanMs": 23.13,
+          "httpP50Ms": 52.51,
+          "httpP95Ms": 57.9,
+          "rpcs": {
+            "sportmap_my_player_details_v5": 32,
+            "sportmap_v6_capability": 32,
+            "sportmap_account_access": 32,
+            "sportmap_aa_capability": 32,
+            "sportmap_v6_my_preferences": 32,
+            "sportmap_is_moderator": 32,
+            "sportmap_my_play_area": 32,
+            "sportmap_my_player_profile": 32,
+            "sportmap_is_admin": 32,
+            "sportmap_public_player_profile": 32
+          }
+        },
+        "rsc": {
+          "count": 32,
+          "cpuMeanMs": 17.81,
+          "httpP50Ms": 44.04,
+          "httpP95Ms": 51.34,
+          "rpcs": {
+            "sportmap_account_access": 32,
+            "sportmap_aa_capability": 32,
+            "sportmap_my_play_area": 32,
+            "sportmap_my_player_profile": 32,
+            "sportmap_public_player_profile": 32
+          }
+        }
+      },
+      "after": {
+        "source": "955090d143994abf45b7a8de2e2f7534a9821047",
+        "build": "4M8udhOsICkdzz4LYAW50",
+        "runtime": "local workerd in WSL",
+        "html": {
+          "count": 32,
+          "cpuMeanMs": 16.88,
+          "httpP50Ms": 29.98,
+          "httpP95Ms": 35.8,
+          "rpcs": {
+            "sportmap_my_web_shell": 32,
+            "sportmap_v6_capability": 32,
+            "sportmap_account_access": 32,
+            "sportmap_player_profile_page": 32
+          }
+        },
+        "rsc": {
+          "count": 32,
+          "cpuMeanMs": 9.38,
+          "httpP50Ms": 14.63,
+          "httpP95Ms": 15.85,
+          "rpcs": {
+            "sportmap_player_profile_page": 32
+          }
+        }
+      }
+    }
+  },
+  "evidenceImages": [
+    "player_profile_desktop.png",
+    "player_profile_iphone_simulated.png"
+  ],
+  "open": [
+    "signed-in production and cold CPU over real networks",
+    "physical iPhone and Android",
+    "paused hosted QA"
+  ]
+}

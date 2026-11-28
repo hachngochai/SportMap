@@ -1,0 +1,348 @@
+SPORTMAP V6 — CÁ NHÂN HÓA, THIẾT KẾ VÀ TRẢI NGHIỆM SỐNG ĐỘNG
+Ngày: 21/11/2026. Trạng thái: kế hoạch đề xuất để chủ dự án duyệt; chưa triển khai ứng dụng hay thay đổi production.
+Nền tảng: nhánh sportmap/v5. Đọc cùng SPORTMAP-HANDOFF.md, AGENTS.md và các hợp đồng V5 hiện hành.
+
+1. ĐỊNH HƯỚNG SẢN PHẨM
+
+V6 phải giúp người dùng đi từ “mở app” đến “thấy một buổi chơi phù hợp và biết làm gì tiếp” với ít suy nghĩ, ít nhập liệu và ít thao tác hơn. Đột phá không chỉ ở đổi màu: cấu trúc nội dung, khởi tạo hồ sơ, gợi ý, cập nhật trạng thái và phản hồi tương tác phải cùng thay đổi.
+
+Ba lớp tạo cảm giác app đang sống:
+- Dữ liệu thật: chỗ trống, lời mời, tin nhắn, thay đổi lịch và buổi sắp tới cập nhật rõ ràng.
+- Phản hồi: nút, thẻ, khung nổi và chuyển màn hình phản hồi ngay, giữ ngữ cảnh.
+- Cá tính: màu sắc, ảnh thể thao, minh họa và linh vật có chuyển động chọn lọc.
+Không làm giả người online, kèo mới, độ tương thích, thông báo, huy hiệu, lượt tham gia hay số đếm để tạo cảm giác đông vui. Khi ít dữ liệu, thiết kế đường tiếp tục hữu ích thay vì che giấu tình trạng đó.
+
+Phạm vi bắt buộc: onboarding và hồ sơ tối thiểu; trải nghiệm khám phá cá nhân hóa; bố cục mở/thu đúng ngữ cảnh; 5 theme; cập nhật sống có trạng thái kết nối; góp ý có quy trình xử lý; linh vật nhẹ có thể tắt; đo hiệu năng và kiểm thử đầy đủ.
+Ngoài phạm vi mặc định: viết lại nghiệp vụ 9 môn, social feed vô hạn, game nuôi thú, tiền thưởng/streak gây áp lực, AI chatbot hoặc ML recommender, theo dõi GPS liên tục, native app, thanh toán/đặt sân thực. Không tự mở lại các phạm vi ngoài V5 chỉ vì ảnh tham khảo có minh họa.
+
+2. HIỆN TRẠNG ĐÃ ĐỐI CHIẾU
+
+2.1. Repo và production
+- Local đang ở sportmap/v5, HEAD b9eff42 tại lần đọc. Hai tài liệu V5 tạo trong cuộc trao đổi trước vẫn là file chưa commit; không ghi đè hoặc bỏ chúng.
+- Biên nhận production ghi app 4d9852257e6ddc2fa0c6d921cac3cb568354e861, Worker 769a0f7a-02dd-4140-8d98-b11368506e1b, migration tới 20261119006000. Đây là mốc tài liệu, chưa phải kiểm độc lập phiên bản Worker qua API trong lần rà soát này.
+- Đã xem giao diện công khai thực tế tại https://sportmap.dangthanhdat2372006.workers.dev/ và khung mobile 390 × 844: Khám phá không có kèo ở truy vấn mặc định tại thời điểm xem; Sân chơi tải 11 địa điểm; Bạn chơi chuyển khách tới đăng nhập. Không đăng nhập, tạo tài khoản hay gửi dữ liệu production trong lần rà soát này.
+- Màn mobile dành nhiều chiều cao cho ô tìm, trợ giúp và các nút lọc trước khi tới kết quả. Thông báo trống chưa chỉ ra bước tiếp theo đủ rõ. Các thẻ sân công khai thiên về chữ, thiếu điểm nhấn thị giác. Đây là quan sát ở các màn đã xem, không phải kết luận mọi màn V5 đều như vậy.
+
+2.2. Nền tảng có thể tái sử dụng
+- preferences/theme.ts và settings hiện hỗ trợ light/dark/system bằng cookie. globals.css đã có biến màu nhưng vẫn có màu CTA cố định và alias màu Tailwind; không thể thêm 5 theme chỉ bằng đổi background.
+- players/compatibility.ts đã có lý do phù hợp theo lịch, trình độ và phong cách. Cần phát triển thành gợi ý có hợp đồng rõ, không dựng bộ “ghép đôi AI” song song.
+- Profile hiện chọn 1–5 môn, có khu vực chơi, discovery mode, trình độ theo môn và lịch. Public discovery cần play cell hợp lệ. Onboarding không được gửi form thiếu rồi giả định RPC hiện tại sẽ nhận.
+- ChatRefresh đang refresh khi trang hiện mỗi 10 giây; WaitlistRefresh mỗi 20 giây. ReadyRadar đã có trạng thái sẵn sàng chơi có hạn. Chưa thể coi mọi trạng thái này là push realtime hay người online.
+- Signup hiện nhập email/mật khẩu, xác minh OTP rồi quay về login. Thiết kế onboarding phải nối vào phiên đăng nhập đã xác thực, bảo toàn đích quay lại; không tự sửa kiến trúc Auth chỉ để bớt một màn.
+- Biên nhận V5 ghi 198/198 regression và 54/54 ca môn, 26/32 ca chung đạt local. Email buổi chơi tắt; thiết bị thật, usability, restore hosted đầy đủ và WAN/CWV còn phần chưa có bằng chứng. V6 kế thừa danh sách này, không đặt lại thành “đã xong”. QA hosted đang tạm dừng theo yêu cầu chủ dự án; không dùng production làm nơi seed/test ghi dữ liệu.
+
+Nguồn repo chính: SPORTMAP-HANDOFF.md; docs/product-ux/v5-implementation.md; docs/product-ux/v5-evidence/production-initial/README.md; apps/web/src/modules/preferences/; modules/players/{actions,types,compatibility,ready-radar}; modules/chat/chat-refresh.tsx; modules/games/waitlist-refresh.tsx; modules/auth/signup-actions.ts; app/globals.css.
+
+3. CHỌN NGÔN NGỮ THỊ GIÁC TỪ ẢNH THAM KHẢO
+
+Người dùng gửi 5 bảng giao diện và 1 bảng phong cách linh vật. Chúng là tham khảo mỹ thuật; chữ, tính năng, số liệu và các tỷ lệ trong ảnh không phải đặc tả nghiệp vụ.
+Ảnh gốc được sao chép nguyên vẹn vào docs/product-ux/v6-reference-images/ để chat triển khai sau vẫn xem được: 01-forest-trail.png, 02-glass-mint.png, 03-warm-ivory.png, 04-ocean-surf.png, 05-emerald-bento.png, 06-mascot-styles.png. Đây là tài liệu tham khảo do chủ dự án cung cấp, không phải asset đã duyệt để đưa nguyên vào giao diện production.
+
+3.1. Một sản phẩm, năm phong cách
+Giữ một bộ component, một cấu trúc điều hướng và một hành vi. Theme thay màu và chất liệu có giới hạn; không tạo năm app hoặc đổi vị trí nút khi thay màu. Không đổi logo theo theme hay môn, để nhận diện không bị chia nhỏ.
+
+Năm palette đề xuất, các mã dưới đây là điểm xuất phát thiết kế, chưa phải kết quả nghiệm thu tương phản:
+A. SportMap Emerald — mặc định, lấy ảnh 5 làm hướng bố cục: nền #F5F8F6, surface #FFFFFF, chữ #122B24, primary #006B50, tint #E2F3EB. Khối nội dung có phân cấp, một thẻ nổi bật, các hàng thông tin gọn; dùng ảnh/đồ họa thể thao thay cho dashboard đầy số vô nghĩa.
+B. Forest Trail — ảnh 1: nền kem #F6F1E7, chữ #203B2C, primary #2D6346, tint #E4EBD9, accent đất #B56935. Đường đồng mức cực nhẹ chỉ ở khu vực minh họa; không phủ texture dưới văn bản, không biến cả app thành trekking.
+C. Ocean Surf — ảnh 4: nền #F2FAFB, chữ #14334A, primary #006D77, tint #DDF4F1, accent #1976A3. Nhịp sóng và nét đường cong ở minh họa; không nhuộm bản đồ làm mất thông tin đường/địa danh.
+D. Warm Ivory — ảnh 3: nền #FBF5EC, chữ #303A33, primary #3E6049, surface #FFFCF6, accent #94623E. Dùng cho người thích yên tĩnh, sáng rõ; vẫn có ảnh, hierarchy và chuyển động chức năng, không quay lại những bảng chữ nhỏ khô cứng.
+E. Glass Mint — ảnh 2: nền #EDF5F0, chữ #13382B, primary #00694C, tint #D6EEE2. Hiệu ứng kính dùng ở thanh điều hướng/khung nổi nhỏ, có nền đủ đặc để đọc. Thẻ nội dung chính vẫn rõ nét; không phủ blur toàn màn, không dùng neumorphism khiến nút lẫn vào nền.
+
+Mỗi palette có biến thể sáng/tối, cộng lựa chọn theo hệ thống. “Phong cách màu” và “Sáng/Tối/Hệ thống” là hai thiết lập riêng; không dùng chế độ tối như theme thứ sáu. Người dùng cũ giữ lựa chọn sáng/tối và nhận palette mặc định, không bắt chọn lại.
+
+3.2. Thiết kế thành hệ thống
+- Semantic tokens cho background/surface/raised/text/muted/border/primary/on-primary/focus/success/warning/danger, cả trạng thái hover/pressed/disabled/selected. Màu trạng thái có nghĩa ổn định, không lấy màu theme thay cho mọi cảnh báo.
+- Typography giữ hỗ trợ tiếng Việt tốt. Mốc thiết kế ban đầu: nội dung 15–16px, nhãn phụ 12–13px, tiêu đề màn mobile 24–28px; không thu nhỏ thông tin quan trọng để nhét nhiều khối.
+- Spacing theo hệ 4/8px; card 16–20px radius, nút 10–14px, chip tròn; bóng nhẹ theo cấp độ. Không bo tròn mọi thứ cùng mức hoặc bọc từng dòng vào một card.
+- Một bộ icon nét đồng nhất; icon 18–24px có vùng chạm ít nhất 44 × 44 CSS px cho thao tác chính. Icon môn có thể được minh họa riêng nhưng phải nhận ra khi nhỏ. Nút quan trọng có nhãn và accessible name.
+- Ảnh thật của sân/buổi có quyền sử dụng; thiếu ảnh dùng artwork theo môn với nhãn phù hợp, không giả ảnh địa điểm. Responsive image có kích thước cố định để tránh nhảy layout.
+- Kính, gradient nhẹ, mesh hoặc topographic chỉ là điểm nhấn ở surface phù hợp; không cộng tất cả vào một màn. Motion/3D không được cạnh tranh tài nguyên liên tục với bản đồ.
+- Theme áp ngay khi preview, có Hoàn tác; lưu thành công mới ghi trạng thái đồng bộ. SSR dùng cùng theme với client, tránh flash sai màu/hydration lỗi. Có fallback opaque khi blur/WebGL không hỗ trợ.
+
+4. ONBOARDING TẠO HỒ SƠ CÓ ÍCH NGAY
+
+4.1. Thời điểm và trạng thái
+Khách vẫn xem kèo/sân trước. Sau đăng nhập lần đầu chưa có hồ sơ, mở luồng thiết lập ngắn. Không mở tour nhiều slide giải thích nút bấm. Mục tiêu thử nghiệm: phần thiết yếu hoàn thành trong khoảng 60 giây, đo bằng người thật, chưa coi là số bảo đảm.
+Phân biệt not_started / in_progress / ready / deferred và onboarding_version. Lưu tiến độ sau mỗi bước đã xác nhận, có retry/idempotency, Back không mất dữ liệu. Reload hay đăng nhập thiết bị khác có thể tiếp tục; không tạo hai hồ sơ.
+Có “Khám phá trước” để rời luồng với hồ sơ nháp. Chưa đủ dữ liệu thì không xuất hiện như hồ sơ hoàn chỉnh trong Bạn chơi. Khi người dùng xin suất/đăng kèo/gửi lời mời, chỉ hỏi phần tối thiểu còn thiếu cho thao tác đó rồi quay lại đúng đích an toàn. Không lặp onboarding ở mỗi lần login hoặc chặn xem lời mời sắp hết hạn bằng các câu hỏi tùy chọn.
+
+4.2. Ba bước ngắn, các mục không thiết yếu có thể bỏ qua
+Bước 1 — “Bạn muốn chơi gì?”
+- Tên hiển thị: bắt buộc để hoàn thành hồ sơ; tên thân mật được, không cần tên pháp lý, không lấy phần trước email làm tên công khai mặc định.
+- Chọn ít nhất một môn, theo giới hạn 1–5 hiện tại; gợi ý chọn 1–3 môn thường chơi. Hiển thị icon 9 môn để nhận biết nhanh, không hỏi trình độ cả 9 môn. Tăng giới hạn cần cập nhật contract/DB/test riêng, không tự đổi chỉ ở UI.
+- Mục tiêu giao lưu/luyện tập/tìm nhóm/người mới: tùy chọn. Không dùng tuổi/giới tính hoặc avatar để suy đoán môn và trình độ.
+Bước 2 — “Bạn thường chơi ở đâu?”
+- Chọn khu vực chơi thường dùng: bắt buộc để hoàn thành cá nhân hóa theo khu vực; đây là nơi muốn chơi, không phải địa chỉ nhà. Search địa danh trước, bản đồ xác nhận vùng khi cần; không bắt biết tọa độ.
+- Có nút “Dùng vị trí để gợi ý quanh đây”, yêu cầu quyền sau khi bấm. Có lựa chọn nhập khu vực thủ công với giá trị sử dụng tương đương; từ chối GPS không chặn hoàn tất.
+- Khu vực cấp tỉnh đủ để gợi ý theo tỉnh. Muốn gợi ý gần chính xác hơn hoặc xuất hiện trong Bạn chơi thì xác nhận vùng chơi phù hợp contract; không lấy tâm tỉnh làm nơi người đó đang đứng.
+- Tóm tắt ngắn dữ liệu sẽ xuất hiện trên hồ sơ; giữ discovery mode người dùng cũ. Người mới có lựa chọn hiển thị hồ sơ dễ hiểu ngay tại bước này, không thêm tour quyền riêng tư dài và không tự công khai hồ sơ còn nháp.
+Bước 3 — “Kèo nào hợp với bạn?” (có Bỏ qua rõ ràng)
+- Giờ/ngày thường rảnh: quick choices rồi tùy chỉnh; lịch theo môn chỉ mở khi cần.
+- Trình độ theo từng môn đã chọn: hỏi lần lượt hoặc theo khối gọn; “Chưa rõ trình độ” là giá trị hợp lệ, không gán thấp nhất. Dùng hệ V5, không quy đổi các hệ; bi-a hỏi nội dung Pool/Carom trước hệ hạng, chạy/đạp/bơi chỉ hỏi thông số nếu người dùng biết.
+- Avatar, giới thiệu, thông số chi tiết, giá mong muốn và theme đều có thể làm sau. Không bắt nhập số điện thoại, ngày sinh, giới tính, nghề nghiệp, địa chỉ nhà cho onboarding này.
+Cuối luồng: “Khám phá kèo phù hợp”. Hồ sơ đã có thông tin vừa khai, không yêu cầu điền lại ở /account. Không hiện phần trăm hoàn thiện chỉ để thúc ép tải ảnh hoặc khai dữ liệu không cần thiết.
+
+4.3. Hợp đồng hồ sơ
+Tách sở thích cá nhân hóa riêng tư, hồ sơ hiển thị và vùng tìm hiện tại. Xem kèo gần một nơi khi đi du lịch không tự sửa khu vực thường chơi hoặc công khai vị trí mới.
+Source hiện yêu cầu nhiều trường cùng lúc. Cần hợp đồng lưu nháp/onboarding mới hoặc adapter rõ ràng với server validation, không lách bằng city/cell/trình độ giả. Trường chưa biết lưu unknown/null đúng nghĩa; lựa chọn giao lưu/lịch linh hoạt không được giả là khai báo của người dùng.
+Tài khoản V5 có hồ sơ: suy trạng thái ready từ dữ liệu hợp lệ, không ghi đè nickname/trình độ/visibility; chỉ gợi ý bổ sung phần mới một lần và có thể bỏ qua. Xóa môn ưu tiên không xóa lịch sử buổi chơi, suất đang có hay hồ sơ đánh giá mà chưa giải thích.
+
+5. KHÁM PHÁ CÁ NHÂN HÓA: ÍT CHỌN HƠN NHƯNG VẪN CÓ QUYỀN KIỂM SOÁT
+
+5.1. Giữ điều hướng quen thuộc
+Giữ Khám phá, Bạn chơi, Hoạt động, Hộp thư; tài khoản/avatar ở vị trí cố định. Không thêm tab “Dành cho bạn” thành mục điều hướng toàn cục thứ năm; đó là chế độ trong Khám phá.
+Khám phá vẫn phân biệt Kèo chơi/Sân chơi. Trong Kèo chơi, có Dành cho bạn và Tất cả; mặc định gợi ý cho người đủ sở thích, khách vẫn có điểm bắt đầu đơn giản. Đừng lồng ba hàng tab: thiết kế mode switch gọn trong tiêu đề kết quả hoặc nút sắp xếp.
+Ưu tiên chip các môn đang chơi, có “Thêm môn/Tất cả môn” nhìn thấy. Các môn khác thu gọn chứ không bị khóa; tìm kiếm vẫn tìm được chúng. Link được chia sẻ và bộ lọc người dùng chủ động chọn luôn được ưu tiên hơn mặc định cá nhân hóa.
+
+5.2. Thứ tự nội dung mobile
+- Header nhỏ: nhận diện, vùng đang xem có thể đổi, avatar; không hero chào hỏi lớn.
+- Một thanh tìm kiếm, chip môn và điều kiện thiết yếu. Khi chọn môn, trình độ luôn có đường chỉnh trực tiếp; không nhét lại toàn bộ filter vào sheet. Hướng dẫn tìm kiếm chỉ xuất hiện khi cần, không chiếm hai dòng cố định.
+- Nếu có việc khẩn liên quan trực tiếp: một thẻ nhỏ “Cần xác nhận đổi giờ” hoặc “Suất của bạn đang chờ nhận”. Không biến trang thành hộp thư thứ hai.
+- “Phù hợp với bạn”: 3–5 kèo tốt nhất ban đầu và Xem thêm. Mỗi card có 1–2 lý do ngắn, ví dụ “Đúng tối Tư · Cùng mức cầu lông”. Không tạo nhiều carousel ngang chỉ để đẹp.
+- “Buổi tiếp theo của bạn” hiển thị khi có; không chen cả nhóm, thống kê và mọi thông báo trước kết quả chính.
+- Một cụm Bạn chơi phù hợp gọn nếu có dữ liệu và quyền; mục Bạn chơi riêng vẫn là nơi tìm sâu. Không hiển thị cùng profile/kèo lặp ở mọi khối.
+- Sân gần khu vực là nội dung tiếp theo hoặc tab Sân chơi, không suy ra sân còn lịch trống từ việc có sân trong catalog.
+Desktop dùng rộng hơn cho danh sách/bản đồ và một cột ngữ cảnh khi có ích. Không dựng dashboard dày đặc số liệu như ảnh mẫu cho người mới chỉ muốn tìm kèo.
+
+5.3. Gợi ý có lý do và không bịa sự chính xác
+Giai đoạn V6 dùng quy tắc minh bạch trước, không cần ML hoặc LLM:
+- Bước eligibility: quyền hiển thị/block, trạng thái buổi, thời gian, điều kiện bắt buộc và khả năng tham gia; không đưa buổi đã hủy vào “Tham gia ngay”.
+- Sau đó xếp hạng bằng môn/hình thức người dùng thích, trùng giờ rảnh, trình độ cùng hệ, vùng chơi/khoảng cách có cơ sở và sở thích chơi. Mỗi đặc trưng có trạng thái match / mismatch / unknown và reason code; unknown không được coi là match.
+- Tách điều kiện cứng người dùng đang lọc với tín hiệu ưu tiên. Gợi ý không được tự nới bộ lọc rồi trình bày như kết quả đúng. Nới vùng/lịch chỉ qua hành động rõ ràng.
+- Định nghĩa ổn định điểm xếp hạng nội bộ, tie-break, snapshot thời gian và cursor trước LIMIT; không lấy một trang bất kỳ rồi sắp xếp client để gọi là “phù hợp nhất”. Profile/preference version đổi phải làm hết hiệu lực kết quả cũ.
+- Card có lý do dễ hiểu thay “94% hợp nhau” chưa kiểm chứng. Trình độ tự khai có nhãn phù hợp, không giả xếp hạng chính thức; uy tín tham dự không phải kỹ năng.
+- Khoảng cách đến sân/điểm hẹn có thể tính từ tâm tìm được chấp thuận; khoảng cách tới người dùng khác chỉ dựa vùng chơi công khai ở độ chính xác được phép, không vẽ chấm GPS hay ghi “cách 800m” như vị trí trực tiếp.
+- Sẵn sàng chơi là trạng thái chủ động có hạn từ ReadyRadar, khác online và khác lịch rảnh. Không suy sẵn sàng từ việc vừa mở app.
+- “Ít gợi ý kiểu này”, “Sửa sở thích”, “Xem tất cả” và tắt cá nhân hóa nằm ở vị trí dễ tìm. Không tự mời người, xin suất hoặc gửi tin nhắn.
+- Không giấu kèo môn khác mà người dùng đã tham gia hoặc đang tổ chức trong Hoạt động/Hộp thư.
+
+5.4. Các tình huống ít dữ liệu
+Chưa có vị trí: hỏi chọn khu vực gọn, vẫn xem được nội dung công khai; không tự suy vị trí bằng IP.
+Có tỉnh nhưng chưa vùng cụ thể: ghi “Trong tỉnh/khu vực bạn chọn”, không gắn nhãn gần bạn ở khoảng cách giả.
+Không có kèo: một lời giải thích ngắn, các đường “Đổi thời gian”, “Mở rộng khu vực”, “Tạo lời rủ”; có thể giới thiệu sân thật phù hợp nếu có.
+Không có sân catalog: tiếp tục dùng điểm hẹn/cơ sở tự khai theo V5. Công bố thiếu dữ liệu ở vị trí liên quan, không chèn cảnh báo dài khắp màn hình.
+Thiếu trình độ/lịch: gợi ý theo tín hiệu đã có, không yêu cầu hoàn thành form mới xem; người dùng có thể bổ sung để gợi ý tốt hơn.
+
+6. HIỆN PHẦN CẦN THIẾT, MỞ RỘNG THEO NGỮ CẢNH
+
+Mỗi màn phân loại thành ba lớp, không mặc định mọi thứ ít dùng đều vào menu ba chấm:
+Lớp 1 luôn thấy: thông tin quyết định/hành động chính/trạng thái hiện tại. Với kèo: môn, giờ, nơi, trình, phí, chỗ, người tổ chức, điều kiện quan trọng. Với hồ sơ: tên, môn, vùng chơi và cách kết nối.
+Lớp 2 mở theo yêu cầu: danh sách thành viên đầy đủ, thể thức chi tiết, các tùy chọn nâng cao, giải thích lý do gợi ý. Có nhãn cụ thể và tóm tắt lựa chọn hiện tại, không chỉ “Xem thêm” lặp vô nghĩa.
+Lớp 3 xuất hiện theo điều kiện: quota vị trí khi tuyển, xác nhận lại khi đổi lịch, câu hỏi Pool/Carom, thông số pace; tự mở nếu có lỗi bắt buộc.
+
+Không được thu gọn: lỗi ngăn lưu, thay đổi giờ/phí cần xác nhận, trạng thái đầy chỗ/hủy, điều kiện tham gia, quyền truy cập hết hạn. Không xóa trường V5 chỉ vì không vừa thiết kế mới.
+Mở/thu giữ focus và vị trí đọc; Enter/Space/keyboard dùng được. Nhớ trạng thái phù hợp trong phiên, không làm user mới gặp toàn bộ khối mở do sở thích tài khoản khác. Cho chỉnh tất cả trong trang riêng khi form phức tạp.
+Tạo kèo: mục đích/môn → nơi/giờ → tuyển người/phí → xem trước; preset điền có giải thích, phần đặc thù chỉ hiện khi liên quan. Không để một “wizard đẹp” làm mất khả năng sửa nhanh của host quen dùng.
+
+7. CẬP NHẬT SỐNG TỪ DỮ LIỆU THẬT
+
+7.1. Ưu tiên sự kiện có giá trị
+P0: tin nhắn mới theo quyền; nhận/chấp nhận/hết hạn suất; đổi lịch cần xác nhận; kèo hủy; số chỗ và yêu cầu mới cho host; unread badge.
+P1: có kết quả mới phù hợp khi đang xem danh sách; hoạt động nhóm liên quan; phản hồi góp ý của chính người dùng.
+Không cần làm toàn bộ bản đồ nhấp nháy hoặc hiển thị hiện diện online của mọi tài khoản. Nếu bổ sung typing/presence sau này, phải có TTL, quyền, hành vi tab nền và lựa chọn riêng; không đưa nó thành phụ thuộc của V6.
+
+7.2. Cách hiển thị
+- Số chỗ cập nhật tại card đang xem; nếu hết chỗ thì đổi hành động đúng nghiệp vụ, không vẫn cho cảm giác chắc chắn còn suất.
+- Kết quả mới: thanh “Có 3 kèo mới” để người dùng chủ động chèn; không tự nhảy thứ tự hoặc cuộn về đầu khi đang đọc.
+- Chat chỉ auto-scroll khi người dùng đã ở gần cuối; nếu đang đọc cũ thì có chip tin mới. Không phát âm thanh mặc định, không để screen reader đọc lại cả lịch sử.
+- Hoạt động có dòng thời gian việc thật liên quan đến mình; bỏ trống nếu chưa có, không sinh social feed giả.
+- Đếm ngược cho offer thật hoặc buổi sắp diễn ra, không rải đồng hồ giây trên mọi card. Khi về 0 phải đối chiếu trạng thái server; không tự cấp/rút chỗ chỉ do đồng hồ máy người dùng.
+- Có trạng thái “Đang kết nối”, “Đang kết nối lại”, “Cập nhật định kỳ” hoặc thời điểm cập nhật cuối khi có vấn đề. Không hiện chấm LIVE khi chỉ dùng dữ liệu cũ hoặc kết nối đã rớt.
+
+7.3. Thiết kế kỹ thuật
+Đánh giá một transport push phù hợp hạ tầng hiện có, ưu tiên thử Supabase private Broadcast hoặc endpoint được xác thực trước khi thêm dịch vụ mới. Chốt bằng prototype khả năng kiểm quyền, độ trễ, reconnect và chi phí; không mặc định miễn phí hoặc đủ tải quốc gia.
+Sự kiện phát sau DB commit, có event ID, entity/revision, tối thiểu nội dung cần thiết. Notification event chỉ là tín hiệu refetch qua API/RPC có quyền, không trở thành nguồn sự thật để quyết định suất hoặc chat. Không mở replication cả schema riêng tư để tiện làm realtime.
+Channel scope theo user/buổi/phòng đã được cho phép. Khi block/thu hồi suất/logout/đổi tài khoản phải thu hồi hiển thị và không tiếp tục lộ payload qua channel cũ; không chỉ kiểm quyền lần subscribe rồi coi là đủ. Có cơ chế reauthorize/TTL và test thu hồi thực sự ở server, không chỉ đóng UI.
+Client quản lý subscription tập trung trong session, tháo khi unmount/logout, coalesce refetch, bỏ revision cũ, dedupe sự kiện, giới hạn số channel. Rớt mạng rồi nối lại phải lấy snapshot chính xác, không tin đã nhận đủ event.
+Fallback polling có backoff/jitter, dừng khi tab ẩn/offline, refresh khi trở lại; không refresh toàn route mỗi sự kiện hoặc mỗi giây. Không chạy song song timer cũ 10/20 giây với hệ mới mà không kiểm soát.
+Mục tiêu đề xuất trên mạng kiểm thử ổn định: p95 từ DB commit đến hiển thị trạng thái nhỏ ≤3 giây với push; fallback ≤30 giây khi trang đang mở. Phải đo thật, ghi điều kiện và không quảng cáo SLA chung. Quyền/capacity luôn kiểm lại khi mutation dù chưa nhận event.
+Realtime trong app không thay email khi người dùng đóng app. G20 V5 vẫn cần dịch vụ email và bằng chứng riêng.
+
+8. MOTION VÀ LINH VẬT SPORTMAP
+
+8.1. Motion có mục đích
+Đề xuất token: press/focus 100–160ms; expand/card feedback 160–240ms; sheet/route 220–320ms. Đây là mốc thử nghiệm, không thời gian chờ ép buộc trước navigation.
+Dùng transform/opacity cho di chuyển/hiện, tránh animate kích thước/blur lớn liên tục. Giữ kích thước nội dung và skeleton tương đương; không dùng animation dài để che API chậm. Transition có fallback, reduced motion vẫn thấy đầy đủ thay đổi trạng thái.
+Chuyển động đi cùng hành động: chọn môn đổi accent nhỏ; mở sheet rõ nguồn xuất hiện; tick xác nhận sau server thành công; thanh số chỗ đổi nhẹ; avatar/ảnh tải không làm nhảy card. Không pulse mọi nút hoặc shimmer vô hạn.
+
+8.2. Đề xuất linh vật
+Một nhân vật nguyên bản dạng “bạn đồng hành thể thao”, thân/hoodie gợi hình ghim bản đồ, nét tròn thân thiện, có phụ kiện của 9 môn. Lấy độ mềm/chiều sâu của ảnh 3D/clay, hình dáng đơn giản dễ nhận ra ở 40–56px. Không sao chép nhân vật/nhận diện của thương hiệu trong chữ chú thích ảnh mẫu; không mặc định chỉ phục vụ trẻ em vì minh họa dễ thương.
+Không cần nuôi hai nhân vật cùng lúc hoặc triển khai cả 6 phong cách linh vật. Chọn một art direction, giữ silhouette và biểu cảm thống nhất giữa theme.
+Đề xuất triển khai:
+- V6 bắt buộc có linh vật nhẹ: ảnh render cảm giác 3D/2.5D hoặc asset hoạt họa tối ưu, có fallback tĩnh. Chuyển động ngắn chào, chạy vài bước trong vùng của nó, ăn mừng khi hoàn tất và cảm ơn góp ý.
+- Nếu cần tương tác 3D thật: thêm viewer tải theo yêu cầu trong màn chào/preview linh vật, dùng model GLB/glTF có animation; không nạp engine 3D toàn app. Cần asset có quyền, tối ưu texture/polycount, xử lý WebGL context lost và fallback. Đây là hạng mục nâng cao có cổng hiệu năng, không được gọi ảnh render là model 3D tương tác.
+- Có thể chọn Rive cho trạng thái tương tác, dotLottie cho clip dựng sẵn hoặc sprite/render cho mascot 3D nhẹ. Benchmark một phương án phù hợp rồi chọn; không cài cả ba runtime. Chi phí asset và runtime phải tính vào ngân sách tải.
+
+8.3. Vị trí, hành vi và quyền tắt
+Mobile: linh vật ở onboarding, empty state và trong nút Góp ý có thể thu gọn. Không bay qua nút đăng ký, bàn phím hoặc đuổi theo con trỏ. Desktop có thể di chuyển ngắn trong vùng riêng, không chạy tự do khắp nội dung.
+Các state cần có: idle tĩnh; hello một lần; reacting sau thao tác; thanks; hidden. Không tạo biểu cảm “thành công” khi server còn pending hoặc lỗi.
+Chế độ chuyển động: Theo hệ thống / Giảm / Tắt trang trí. Reduced motion của hệ thống luôn được tôn trọng; có Ẩn linh vật, vẫn giữ đường Góp ý. Dừng animation khi tab nền/offscreen, khi mở bản đồ nặng, trong form nhạy cảm hoặc khi tài nguyên không đủ. Không yêu cầu sound, camera hoặc GPS để mascot hoạt động.
+Nếu animation tự chạy quá 5 giây cạnh nội dung, cung cấp pause/stop/hide. Ưu tiên clip ngắn theo sự kiện thay vòng lặp bay/chạy không ngừng.
+
+9. GÓP Ý NỔI: GỬI ĐƯỢC, THEO DÕI ĐƯỢC, CÓ NGƯỜI XỬ LÝ
+
+Điểm vào luôn có trong Cài đặt và một launcher gọn trên màn chính. Có thể dùng mascot + nhãn “Góp ý”, nhưng không biến nhãn thành câu thoại dài. Khi đã có nút Bản đồ và CTA đáy, dùng vùng hành động nổi có ưu tiên/điểm neo khác, không xếp ba FAB đè nhau; sheet/bàn phím mở thì thu launcher trang trí. Không ẩn Góp ý chỉ vì người dùng tắt mascot.
+Mở sheet ngắn: một ô “Bạn muốn cải thiện điều gì?” bắt buộc; loại Góp ý/Báo lỗi tùy chọn; ảnh và cho phép liên hệ lại tùy chọn. Guest có thể gửi với kiểm soát spam; thành viên không phải nhập lại thông tin liên hệ. Không công khai bài góp ý mặc định.
+Context gửi kèm tối thiểu: route đã bỏ query nhạy cảm, app version, theme và loại thiết bị ở độ chi tiết phục vụ sửa lỗi; hiển thị phần này để người gửi biết. Không tự thu screenshot, nội dung chat, vị trí, token, email hoặc toàn bộ log. Ảnh đính kèm do người dùng chủ động chọn, xem trước/xóa; xử lý MIME/size/EXIF và quyền tải.
+Backend validate/rate-limit/dedupe/idempotency; mất mạng giữ nháp theo phiên/tài khoản, retry không gửi hai góp ý. Không hiển thị “Đã gửi” trước khi lưu. Tách báo cáo người dùng/kèo khỏi góp ý sản phẩm, có đường chuyển đúng nơi nếu cần.
+Admin có inbox góp ý: mới/đã phân loại/đang xử lý/đã giải quyết/không thực hiện, phân công, tag màn hình/môn/theme, gộp trùng, ghi chú nội bộ và phản hồi cho người gửi. Người gửi đã đăng nhập xem trạng thái của mình; guest không phải đăng ký mới gửi, nhưng không hứa theo dõi phản hồi nếu không có kênh liên hệ hợp lệ.
+Không hứa trả lời trong 24 giờ khi chưa có người vận hành. Nêu người phụ trách, lịch đọc và thời hạn lưu/xóa góp ý trước rollout. “Ý tưởng đã được cập nhật” chỉ thông báo cho đúng người liên quan khi có thay đổi thật.
+
+10. KIẾN TRÚC, HIỆU NĂNG VÀ DỮ LIỆU
+
+10.1. Ranh giới module
+Đề xuất mở rộng modules/preferences cho appearance/motion và sở thích; onboarding điều phối dùng lại profile domain; recommendations cho eligibility/ranking/reasons; live cho transport và invalidation; feedback cho gửi/theo dõi/admin; UI primitives cho theme/sheet/card/motion và companion chỉ trình bày.
+Đây là ranh giới trách nhiệm, không bắt tạo đủ thư mục nếu module hiện tại đã phù hợp. Không nhân bản profile schema hay quy tắc 9 môn; không đặt thuật toán xếp hạng trong component hoặc gom toàn V6 vào globals.css.
+Store tối thiểu dự kiến: onboarding state/version/draft; preference version; appearance/motion; feedback/status audit; event metadata khi cần. Tận dụng queue/outbox V5 phù hợp; không dùng outbox gửi email làm kho event vô hạn.
+Migration additive, dữ liệu V5 đọc được sau deploy; thứ tự triển khai schema → code tương thích → bật capability. Tắt V6 vẫn tìm/tạo/join được theo V5; rollback giữ sở thích/góp ý đã tạo.
+Nguồn dữ liệu và quyền phía server; không cache profile/recommendation qua tài khoản. Cache công khai và theo người tách biệt, invalidate theo preference/visibility/block/revision. Logout xóa state nhạy cảm, subscription và draft của phiên cũ.
+
+10.2. Ngân sách đề xuất cần xác nhận bằng đo
+- Giữ mục tiêu field p75 LCP ≤2,5s, INP ≤200ms, CLS ≤0,1; đo mobile/desktop riêng. Lab không thay field, 30 lượt không được gọi là dữ liệu người dùng thật.
+- Tải ban đầu không gồm engine mascot 3D/animation chưa dùng; theme chủ yếu bằng token, không bundle năm bộ UI. Ngân sách tăng JS nén ban đầu mục tiêu ≤30KB so với V5 cùng cấu hình; nếu khác phải giải thích và tối ưu trước nghiệm thu.
+- Asset companion tải thêm mục tiêu ≤500KB cho phiên bản nhẹ gồm chi phí asset/runtime liên quan; cần đo thực tế, không chỉ file ảnh. 3D thật theo yêu cầu có ngân sách riêng được duyệt sau prototype; không lấy nó làm điều kiện mở trang.
+- Tối đa một bản đồ hoạt động; không preload map cho mọi tab. Trang ẩn dừng animation/polling; kết nối quản lý rõ, giới hạn query/rate và số channel; thử nhiều tab để tránh nhân tải vô ý.
+- Đo main-thread, frame timing và bộ nhớ khi map + sheet + live + mascot cùng hiện. So sánh V5/V6 cùng thiết bị/network/dữ liệu; tắt hiệu ứng trang trí nếu gây regression thực tế, không bỏ chức năng core.
+- Đo query gợi ý trên dataset đủ lớn và vùng thưa; index geospatial/time/sport phù hợp, không N+1 theo từng card. Không khẳng định đủ tải toàn quốc chỉ từ test vài tài khoản.
+
+10.3. Đo kết quả trải nghiệm
+Theo dõi tỷ lệ và thời gian hoàn tất onboarding; nơi bỏ dở; thời gian đến kèo phù hợp đầu tiên; từ xem chi tiết đến xin suất; tỷ lệ cần sửa filter ngay; dùng bản đồ; lỗi form; số góp ý có phản hồi. Tách user mới/cũ và vùng dữ liệu thưa/dày.
+Không tối ưu thời gian ở lại app hoặc số lần click làm mục tiêu chính. Không thu raw search, vị trí chính xác hoặc nội dung góp ý vào analytics chung. Dùng event tối thiểu, quyền truy cập và retention rõ; cỡ mẫu nhỏ phải ghi giới hạn, không suy tỷ lệ thành công từ dữ liệu giả.
+
+11. THỨ TỰ TRIỂN KHAI VÀ ĐẦU RA REVIEW
+
+A — Kiểm hiện trạng và prototype thiết kế
+Đối chiếu runtime/source, kế thừa các blocker V5. Chốt taxonomy nội dung luôn hiện/thu gọn, schema onboarding/preference và mô hình cập nhật sống. Làm prototype 390px trước, rồi desktop; 5 theme trên cùng 3 màn quan trọng, không chỉ bảng màu.
+Đầu ra cần review: onboarding; Khám phá Dành cho bạn có dữ liệu; Khám phá rỗng; card/detail; Bạn chơi; Hoạt động có thay đổi; Settings đổi theme; sheet Góp ý; states linh vật. Dữ liệu mẫu phải ghi là mẫu, không đưa vào production. Có thể gom thành prototype tương tác, không phải chỉ một ảnh trang chủ đẹp.
+
+B — Hệ thiết kế và onboarding/profile
+Semantic tokens, component primitives, stable shell, trạng thái focus/error/loading; tích hợp onboarding mới/cũ/deferred và return destination. Triển khai một palette mặc định end-to-end trước khi mở đủ theme. Test profile/migration trước mọi gợi ý.
+
+C — Gợi ý và cấu trúc nội dung
+Eligibility/ranking/reasons, khu vực được chọn, giữ manual search; thiết kế Khám phá/Bạn chơi/cold start và progressive disclosure. Test các môn có hệ trình khác nhau, dữ liệu thiếu và filter không bị ghi đè.
+
+D — Live và phản hồi thao tác
+Chứng minh transport/authorization/revoke/reconnect trên môi trường cô lập; tích hợp các sự kiện P0, UI không nhảy, dọn refresh trùng. Sau đó mới mở P1 và motion cho số liệu thay đổi.
+
+E — Góp ý, theme còn lại và linh vật
+Góp ý phải đi hết gửi → admin → trạng thái người gửi. Hoàn thiện 5 palette × sáng/tối + hệ thống; asset/mascot nhẹ, ẩn/tắt/reduced motion. Nếu làm 3D thật, benchmark riêng rồi quyết định bật theo yêu cầu; không chặn core UX vì chưa có model.
+
+F — Nghiệm thu và phát hành có kiểm soát
+Full regression V5 + V6, ảnh/clip đúng build, WAN/performance, thiết bị thật và tác vụ người thật, migration/rollback. Production đã có người dùng: không seed, gửi email thử hàng loạt hoặc chạy QA mutations vào dữ liệu thật. Chuẩn bị môi trường QA cô lập; nếu cần khôi phục QA đang tạm dừng thì chốt thao tác hạ tầng trước khi thực hiện.
+Triển khai qua capability flags/cohort nội bộ rồi mở rộng sau kiểm. Không bật đồng thời mọi hiệu ứng/realtime trên toàn user mà chưa biết tải. Ghi release receipts, lỗi còn lại và người phụ trách vận hành.
+
+12. MA TRẬN KIỂM THỬ V6 — 48 CA BỔ SUNG
+
+Các ID có tiền tố V6 để không trùng FB của bóng đá V5. Mỗi ca cần tầng kiểm, artifact/môi trường, kết quả và bằng chứng; không bắt mỗi ID là một E2E nếu unit/DB kiểm đúng hơn. Kế thừa toàn bộ regression V5 và 54+32 mapping; không cần nhân mọi môn × mọi theme × mọi lỗi thành số test vô ích.
+
+Onboarding
+V6-ON01. User mới sau xác thực: trường thiết yếu, optional/skip, lưu hồ sơ đúng và tới gợi ý.
+V6-ON02. Back/reload/mất mạng trước-sau commit/retry: tiếp tục draft, không tạo trùng hoặc báo lưu giả.
+V6-ON03. User V5 hồ sơ đầy đủ/thiếu/hidden: không bị reset hoặc công khai lại, không bị hỏi lặp.
+V6-ON04. Join/invite/deep link qua login/onboarding: quay đúng đích allowlist, không bypass quyền hoặc redirect ra ngoài.
+V6-ON05. Bỏ qua trình/lịch, một/nhiều môn, đổi/xóa môn: unknown đúng nghĩa, dữ liệu riêng từng môn không lẫn.
+V6-ON06. GPS fresh/granted/denied/revoked/timeout; manual area/tỉnh không play cell: luồng tiếp tục hợp lệ, không lưu GPS chính xác.
+
+Personalization
+V6-PE01. Môn/trình/format/pace và unknown: lý do đúng, không trộn Pool/Carom hoặc NTRP/DUPR.
+V6-PE02. Quyền/block/hidden/kèo hủy/đầy chỗ: eligibility và API truy cập đúng, không leak từ recommendation/cache.
+V6-PE03. Khu vực chưa có kèo/sân, tỉnh chưa tâm, biên vùng, thiếu profile: fallback trung thực và tiếp tục được.
+V6-PE04. Manual filter/URL/back/chuyển tab thắng mặc định; hiện môn khác, tắt gợi ý, sửa sở thích có hiệu lực đúng.
+V6-PE05. Ranking trước LIMIT, phân trang ổn định, ties/revision/cache key; đổi sở thích không trộn hai snapshot.
+V6-PE06. Multi-account/travel/ready TTL: không lẫn vùng thường chơi với GPS tạm, không suy online thành sẵn sàng.
+
+Layout và thao tác
+V6-UI01. Khám phá, Sân chơi, Bạn chơi, Hoạt động, Hộp thư, Account, Settings trên 320/360/390/430px và desktop.
+V6-UI02. Thu/mở, summary, focus/keyboard/Back/scroll; lỗi trường bắt buộc tự lộ đúng chỗ.
+V6-UI03. Map FAB + góp ý + CTA + bottom nav + bàn phím/safe area không che nhau; không mất hit target.
+V6-UI04. Tên dài/chữ lớn/IME/many chips/loading/error/empty không vỡ layout, không dời nút khi đang bấm.
+V6-UI05. Card/link chủ kèo/nút phụ/form theo preset giữ đầy đủ 9 môn và quy tắc V5.
+V6-UI06. Người thật làm tìm kèo, đổi khu vực, xem lý do, xin suất, chỉnh profile, đổi theme, góp ý; ghi nơi phải trợ giúp.
+
+Theme và khả năng tiếp cận
+V6-TH01. Năm palette × sáng/tối: tokens, trạng thái lỗi/selected/disabled/focus, icon/chart/map legibility.
+V6-TH02. SSR/cookie/user preference/system: không flash sai theme/hydration lỗi; thiếu storage vẫn dùng được.
+V6-TH03. Preview/lưu/hoàn tác/thất bại/reload và nhiều tab/tài khoản không áp nhầm preference.
+V6-TH04. Tương phản chữ thường ≥4,5:1; chữ lớn ≥3:1; kiểm thành phần UI và focus phù hợp, không chỉ đo palette swatch.
+V6-TH05. Screen reader/keyboard/zoom/reduced motion; trạng thái không chỉ bằng màu, accessible name đầy đủ.
+V6-TH06. Không có backdrop-filter/asset lỗi/chế độ tiết kiệm hiệu ứng: surface vẫn rõ, không mất nút hoặc chức năng.
+
+Realtime
+V6-RT01. DB commit → client trạng thái đúng, đo độ trễ; không phát thành công cho transaction rollback.
+V6-RT02. Event trùng/sai thứ tự/bỏ lỡ/reconnect: revision không lùi, snapshot hội tụ, không nhân tin/notice.
+V6-RT03. Logout/đổi account/block/thu hồi suất/token hết hạn: channel cũ không tiếp tục lộ dữ liệu.
+V6-RT04. Offline/tab nền/multiple tabs/dispose: không timer/subscription leak hoặc retry storm, reconnect có backoff.
+V6-RT05. Chỗ cuối/offer hết hạn/server clock skew: live UI không thay server authority, countdown không tự cấp suất.
+V6-RT06. Kết quả mới/chat khi đang đọc/đang nhập: không nhảy cuộn, mất draft hay screen-reader spam; fallback có nhãn thật.
+
+Góp ý
+V6-FB01. Guest/member gửi, chọn loại tùy ý, validation, lưu thành công và trạng thái đúng.
+V6-FB02. Retry/double tap/mất mạng/rate limit: không trùng, giữ nháp đúng tài khoản, lỗi có đường sửa.
+V6-FB03. Ảnh/MIME/size/EXIF/XSS và quyền tải; không tự thu screenshot hoặc gửi query/credential/private chat.
+V6-FB04. Admin phân loại/assign/gộp/chuyển trạng thái, audit, quyền user không sửa được ticket người khác.
+V6-FB05. Thành viên xem phản hồi của mình; guest không có liên hệ không nhận hứa hẹn giả; report nội dung đi đúng nơi.
+V6-FB06. Hide mascot/keyboard/modal/map vẫn có đường góp ý; retention/xóa ticket/attachment có quy trình.
+
+Mascot và motion
+V6-MC01. State hello/react/thanks chỉ theo sự kiện đúng, không ăn mừng thao tác thất bại.
+V6-MC02. Hide/pause/reduced motion/system change: dừng trang trí, vẫn thao tác và gửi góp ý được.
+V6-MC03. Lazy load/slow network/offscreen/background: không chặn nội dung, không chạy render loop vô ích.
+V6-MC04. Touch/keyboard/focus/z-index: mascot không bắt nhầm click, không đè CTA hoặc làm thay đổi cuộn.
+V6-MC05. Runtime/model/texture tải lỗi hoặc WebGL context lost nếu có 3D: fallback nhẹ, cleanup memory đúng.
+V6-MC06. Map + live + companion trên máy mobile tầm trung: frame timing/memory/JS/network trong ngân sách.
+
+Release và bảo toàn nghiệp vụ
+V6-RE01. Nâng cấp DB từ V5 có tài khoản thật dạng fixture, feature flag off, backfill/rollback giữ profile và ticket.
+V6-RE02. Full regression V5, build/typecheck, native Worker, auth/DB/UI phù hợp; không skip để lấy kết quả xanh.
+V6-RE03. Android/Chrome và iPhone/Safari thật cho quyền, bàn phím, background/resume, login/logout và thay theme.
+V6-RE04. Hosted QA có đăng nhập và mutation bằng user thử; artifact/migration/capability khớp, không dùng production seed.
+V6-RE05. Đo WAN/cold/warm/CWV, ngân sách JS/asset/query và load subscriptions; so V5 cùng điều kiện, lưu mẫu thô.
+V6-RE06. Kế thừa blocker V5: email thông báo, restore hosted, usability/thiết bị thật; báo pass/fail/blocked và người chịu trách nhiệm.
+
+13. ĐIỀU KIỆN ĐỂ GỌI V6 ĐẠT
+
+- User mới tạo được hồ sơ tối thiểu, skip optional, thấy gợi ý có cơ sở và không phải nhập lại; user cũ không mất cấu hình hoặc mắc onboarding.
+- 5 theme thật sự áp xuyên app, không chỉ trang Settings. Layout mobile được review có nội dung và khi trống; tìm/lọc/bản đồ vẫn dễ thấy.
+- Cá nhân hóa không làm mất khả năng xem môn khác, tìm thủ công hay xử lý hoạt động hiện có. Gợi ý có lý do đúng, không score/online giả.
+- Cập nhật sống có quyền, reconnect và fallback; không mất draft, sai capacity, leak session hay nhảy kết quả.
+- Góp ý có backend/admin và người xử lý; mascot có thể tắt mà mọi chức năng còn nguyên.
+- 48 ca V6 truy vết đủ, regression V5 pass trong phạm vi đã kiểm, không giấu blocked. Các kiểm tra cần thiết bị/người thật/provider chưa chạy thì ghi rõ, không tự nhận chứng minh.
+- Đạt ngân sách hiệu năng được đo và không có lỗi đã biết gây mất dữ liệu, lộ dữ liệu, đăng ký sai hoặc chặn hành trình chính. Vấn đề còn lại nêu cụ thể, không gọi chung “lỗi vặt”.
+
+14. NGHIÊN CỨU VÀ CÁCH ÁP DỤNG
+
+Các nguồn được đọc ngày 21/11/2026. Chúng giải thích nguyên tắc/capability, không chứng minh layout đề xuất đã được người dùng SportMap kiểm nghiệm.
+[S1] NN/g — Progressive Disclosure: https://www.nngroup.com/articles/progressive-disclosure/
+Áp dụng: đưa tùy chọn ít dùng vào lớp thứ hai có nhãn và đường mở rõ; giữ thông tin quyết định ở lớp đầu. Không hiểu thành ẩn mọi bộ lọc.
+[S2] NN/g — Onboarding Tutorials vs. Contextual Help: https://www.nngroup.com/articles/onboarding-tutorials/
+Áp dụng: ưu tiên thiết lập có kết quả và trợ giúp đúng lúc, giảm tour giảng giải; quyết định trường bắt buộc là đề xuất sản phẩm riêng trong phần 4.
+[S3] web.dev — High-performance CSS animations: https://web.dev/articles/animations-guide
+Áp dụng: ưu tiên transform/opacity, đo tác động rendering và tránh hiệu ứng tốn layout/paint kéo dài. Các thời lượng ở phần 8 là đề xuất để thử, không phải chuẩn từ nguồn.
+[S4] W3C — Pause, Stop, Hide: https://www.w3.org/WAI/WCAG21/Understanding/pause-stop-hide.html
+Áp dụng: chuyển động tự chạy kéo dài cạnh nội dung cần cơ chế dừng/ẩn; mascot không được hoạt động ngoài kiểm soát người dùng.
+[S5] W3C — Contrast Minimum: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+Áp dụng: đo tương phản chữ trên surface thật, gồm glass/dark/selected; palette đẹp chưa chứng minh đạt.
+[S6] MDN — prefers-reduced-motion: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion
+[S7] MDN — Page Visibility API: https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API
+Áp dụng: điều khiển motion/tab nền theo trạng thái thực, không suy background chỉ từ mất focus.
+[S8] MDN — backdrop-filter: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter
+Áp dụng: glass có fallback opaque, không dùng hiệu ứng nền như điều kiện để đọc/navigating.
+[S9] Rive Web: https://rive.app/docs/runtimes/web/web-js
+[S10] LottieFiles developer docs: https://docs.lottiefiles.com/en
+[S11] model-viewer: https://modelviewer.dev/
+Áp dụng: chọn runtime theo loại asset và benchmark. Rive/dotLottie/ảnh render không tự biến thành 3D tương tác; model-viewer là một lựa chọn hiển thị model thật, không phải bắt buộc thêm framework 3D.
+[S12] Supabase Realtime Authorization: https://supabase.com/docs/guides/realtime/authorization
+Áp dụng: private channels có authorization; phải thiết kế và test thêm vòng đời revoke/reconnect trên hệ quyền SportMap. Tài liệu không bảo đảm cấu hình hiện tại đã an toàn hoặc đủ tải.
+[S13] Core Web Vitals: https://web.dev/articles/vitals
+Áp dụng: giữ mục tiêu LCP/INP/CLS và phân biệt lab với field.
+
+15. NHỮNG ĐỀ XUẤT NÊN CHỐT KHI DUYỆT
+
+1) Emerald hiện đại làm mặc định; Forest/Ocean/Ivory/Glass là lựa chọn trên cùng bố cục và semantic tokens.
+2) Hồ sơ sẵn sàng cần tên hiển thị, ít nhất một môn và khu vực chơi; các thông số/ảnh/lịch chi tiết có thể skip. Vẫn có Khám phá trước với draft, không buộc GPS.
+3) Cá nhân hóa mặc định khi đủ dữ liệu do người dùng khai, luôn có Xem tất cả/Sửa sở thích; không tự lọc cứng mất kết quả.
+4) Linh vật nguyên bản phong cách soft 3D/clay, bản nhẹ dùng thường ngày; 3D tương tác thật chỉ tải theo yêu cầu sau benchmark. Không bay tự do che nội dung.
+5) Live P0 + góp ý có quản trị là tính năng bắt buộc, không thay bằng hiệu ứng. Cần người phụ trách góp ý và xác định ngân sách/kênh cập nhật trước rollout.
+6) Chưa tự đổi Auth, chính sách vị thành niên, quyền public/private của hồ sơ cũ hay cấp hạ tầng. Các quyết định đó không được suy từ ảnh tham khảo.
+
+Đầu ra tiếp theo sau duyệt là prompt triển khai V6 theo chặng A–F và prototype thiết kế có tương tác. Kế hoạch này không tuyên bố V6 đã được xây, kiểm thử hoặc phát hành.

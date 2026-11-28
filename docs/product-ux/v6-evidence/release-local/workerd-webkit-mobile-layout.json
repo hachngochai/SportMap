@@ -1,0 +1,51 @@
+{
+  "source": "0a8a8aa1dd94517ad225077a5c63341368037a11",
+  "build": "zl71cf0aJryq_MQbX81Ov",
+  "runtime": "workerd",
+  "browser": "webkit",
+  "browserVersion": "27.2",
+  "device": "iPhone 13",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scope": "Simulated visual viewport and safe area. Physical OS keyboard, screen reader audio and device gestures are outside this run.",
+  "checks": [
+    "V6-UI03 visual viewport keeps map and feedback sheet controls usable",
+    "V6-TH05 keyboard loop, escape return, accessible labels and 200% text",
+    "V6-FB06 submit through the map-to-feedback flow with mascot hidden"
+  ],
+  "keyboard": {
+    "height": 355,
+    "offsetTop": 46,
+    "safeBottom": 28
+  },
+  "mapLayout": {
+    "viewportTop": 46,
+    "viewportBottom": 401,
+    "panelTop": 58,
+    "panelBottom": 401,
+    "bodyTop": 136,
+    "bodyBottom": 295,
+    "fieldTop": 183.796875,
+    "fieldBottom": 229.796875,
+    "footerBottom": 400,
+    "footerPadding": 44,
+    "actionHeight": 44,
+    "actionHit": true
+  },
+  "feedbackLayout": {
+    "viewportTop": 46,
+    "viewportBottom": 401,
+    "panelTop": 58,
+    "panelBottom": 401,
+    "bodyTop": 136,
+    "bodyBottom": 295,
+    "fieldTop": 168.59375,
+    "fieldBottom": 287.78125,
+    "footerBottom": 400,
+    "footerPadding": 44,
+    "actionHeight": 44,
+    "actionHit": true
+  }
+}

@@ -1,0 +1,8 @@
+# Nhóm trình tại sân cầu lông và pickleball
+
+- Code `cda62c4d925b8a32f6213713e150856abe9d0c22`, migration `20261119005000`. Chủ buổi đặt tên nhóm, gắn sân và xếp người đã có suất. Gợi ý mỗi lượt chia đúng nhóm và ưu tiên nhóm đủ người có ít lượt đã chơi hơn khi giới hạn số sân đồng thời. Chủ buổi có thể chỉnh gợi ý. Bảng luyện tập dùng cùng roster và giữ số suất của buổi. PB hiển thị DUPR tự khai đúng thể thức, NR và chưa khai riêng cho chủ buổi.
+- DB kiểm xếp cặp cố định cùng nhóm, chặn người ngoài/địa chỉ sân không hợp lệ, retry, đổi bảng trong khi đang đánh và đọc từ phía thành viên. Gợi ý hai nhóm cạnh tranh một sân được kiểm bằng unit. Repo 191/191, 0 skip.
+- UI cầu lông tạo hai sân, duyệt, lưu nhóm tại sân thứ hai, check-in và chơi ở đúng sân đó. Sau khi giảm còn một sân, người đã được duyệt xác nhận lại. Lượt cũ vẫn nằm trong lịch sử. UI pickleball khai NR qua tài khoản, chủ buổi xem NR riêng với DUPR tự khai và lưu hai người đã chấp thuận đánh cặp vào cùng nhóm. Thành viên không đọc được nhóm trình riêng của chủ buổi. Kiểm chiều ngang 320 px, cùng Chromium desktop/touch và WebKit touch trên cả hai runtime. [Next](next.json) · [Workerd](workerd.json).
+- Next production `7vJJSSYZjayWR9edzmBHv`, Workerd `Utq0kLkmSMHcgZmy6Uzxp`, SHA-256 cây OpenNext `e5b529eeda8089316f47943cc43bfa46b0e01e2a00f3a35bf0f16662d6deee88`. Native PostgreSQL 2/2. Fixture `ced8f77` đọc dòng trạng thái check-in sau lần chạy đầu khớp nhầm option trong select. Log lỗi còn tại `.local/qa/v5/`.
+
+[Cầu lông mobile](mobile-badminton.png) · [Pickleball mobile](mobile-pickleball.png) · [Pickleball desktop](desktop-pickleball.png).

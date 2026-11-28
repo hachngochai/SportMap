@@ -1,0 +1,18 @@
+{
+    "target":  "hosted",
+    "origin":  "https://sportmap-v5-qa.dangthanhdat2372006.workers.dev",
+    "buildId":  "3YFckP_vyI4o2w08PCz-h",
+    "at":  "2026-11-21T09:33:59.756Z",
+    "browser":  "Chromium touch 390x844",
+    "status":  "PASS",
+    "checks":  [
+                   "exact app build, three project-verified sessions and moderator access",
+                   "publish a meeting without a catalog venue",
+                   "discover, request and approve the last seat",
+                   "revise kickoff and reconfirm in another session",
+                   "send and moderate a session chat report",
+                   "withdraw, revoke chat access and sign out"
+               ],
+    "cleanup":  "cancelled",
+    "game":  "game-f6682a4e-564b-47b7-a9f8-cb1c300b0e64"
+}

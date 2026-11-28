@@ -1,0 +1,70 @@
+$ pnpm --filter @sportmap/web build
+$ next build
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 84ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.7s
+  Running TypeScript ...
+  Finished TypeScript in 6.1s ...
+  Collecting page data using 31 workers ...
+  Generating static pages using 31 workers (0/29) ...
+  Generating static pages using 31 workers (7/29)
+  Generating static pages using 31 workers (14/29)
+  Generating static pages using 31 workers (21/29)
+✓ Generating static pages using 31 workers (29/29) in 177ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /account
+├ ƒ /account/delete
+├ ƒ /account/edit
+├ ƒ /account/restricted
+├ ƒ /admin
+├ ƒ /api/discovery/games
+├ ƒ /api/discovery/geocode
+├ ƒ /api/discovery/places
+├ ƒ /api/discovery/play-area
+├ ƒ /api/discovery/regions
+├ ƒ /api/discovery/venues
+├ ƒ /api/games/[gameId]/cover
+├ ƒ /api/games/[gameId]/public-cover/[version]
+├ ƒ /api/groups/[groupId]/photo
+├ ƒ /api/moderation/cover-review/[version]
+├ ƒ /api/moderation/covers/[reportId]
+├ ƒ /api/moderation/group-photos/[version]
+├ ƒ /api/pilot/game-view
+├ ƒ /api/players/avatar/[profileId]/[sport]
+├ ƒ /api/profile/avatar
+├ ƒ /api/profile/gallery/[slot]
+├ ƒ /forgot-password
+├ ƒ /games/[gameId]
+├ ƒ /games/[gameId]/attendance
+├ ƒ /games/[gameId]/calendar.ics
+├ ƒ /games/[gameId]/chat
+├ ƒ /games/[gameId]/contact
+├ ƒ /games/[gameId]/cover
+├ ƒ /games/[gameId]/edit
+├ ƒ /games/[gameId]/join
+├ ƒ /games/new
+├ ƒ /groups
+├ ƒ /groups/[groupId]
+├ ƒ /intents
+├ ƒ /login
+├ ƒ /moderation
+├ ƒ /my-games
+├ ƒ /notifications
+├ ƒ /players
+├ ƒ /players/[profileId]
+├ ƒ /players/chat/[id]
+├ ƒ /players/profile
+├ ƒ /privacy
+├ ƒ /register
+└ ƒ /settings
+
+
+ƒ Proxy (Middleware)
+
+ƒ  (Dynamic)  server-rendered on demand

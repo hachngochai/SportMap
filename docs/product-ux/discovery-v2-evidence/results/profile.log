@@ -1,0 +1,13 @@
+$ pnpm --filter @sportmap/web test:auth
+$ node --test tests/auth-http.test.mjs
+AA profile/domain UI passed: Desktop Chrome; new public save, nine sport forms, pace roundtrip, scoped search, hidden projection and unsaved navigation
+AA profile/domain UI passed: iPhone 13; new public save, nine sport forms, pace roundtrip, scoped search, hidden projection and unsaved navigation
+✔ invited users sign in, create, discover, request and approve a real PostGIS game (25989.4204ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26153.110143

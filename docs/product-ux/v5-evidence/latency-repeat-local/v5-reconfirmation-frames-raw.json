@@ -1,0 +1,1844 @@
+{
+  "label": "candidate",
+  "head": "5308823887b4873cdad197a0b668369aac71980b",
+  "buildId": "HXaed5GxmQcxCIo50-Gtp",
+  "runtime": "Next production, synthetic Auth and PGlite/PostGIS, loopback",
+  "method": "Pointer start to DOM readiness and the following rendered-frame opportunity. Includes the Playwright readiness sample for comparison.",
+  "chromium": "158.0.8127.18",
+  "samples": 30,
+  "profiles": [
+    {
+      "name": "desktop",
+      "context": {
+        "viewport": {
+          "width": 1440,
+          "height": 844
+        }
+      },
+      "latency": 0,
+      "bytesPerSecond": -1,
+      "cpu": 1
+    },
+    {
+      "name": "mobile",
+      "context": {
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "screen": {
+          "width": 412,
+          "height": 915
+        },
+        "deviceScaleFactor": 2.625,
+        "isMobile": true,
+        "hasTouch": true,
+        "defaultBrowserType": "chromium"
+      },
+      "latency": 90,
+      "bytesPerSecond": 200000,
+      "cpu": 4
+    }
+  ],
+  "rows": [
+    {
+      "profile": "desktop",
+      "index": 0,
+      "warmth": "first-route-open",
+      "detail": {
+        "feedbackMs": 2.600000001490116,
+        "domUsableMs": 29.5,
+        "nextFrameMs": 47.5,
+        "usableMs": 64.60000000149012
+      },
+      "back": {
+        "feedbackMs": 1.2999999970197678,
+        "domUsableMs": 26.799999997019768,
+        "nextFrameMs": 46.29999999701977,
+        "usableMs": 62.399999998509884
+      },
+      "players": {
+        "feedbackMs": 1.7999999970197678,
+        "domUsableMs": 327.5,
+        "nextFrameMs": 331.5,
+        "usableMs": 362.1000000014901
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 22.19999999552965,
+        "nextFrameMs": 84.29999999701977,
+        "usableMs": 113.60000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 1,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.6999999955296516,
+        "domUsableMs": 32.5,
+        "nextFrameMs": 41.19999999552965,
+        "usableMs": 57.600000001490116
+      },
+      "back": {
+        "feedbackMs": 0.7999999970197678,
+        "domUsableMs": 22.5,
+        "nextFrameMs": 44.5,
+        "usableMs": 44.5
+      },
+      "players": {
+        "feedbackMs": 1,
+        "domUsableMs": 315.20000000298023,
+        "nextFrameMs": 323.30000000447035,
+        "usableMs": 356.70000000298023
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8.800000004470348,
+        "nextFrameMs": 29.600000001490116,
+        "usableMs": 111.10000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 2,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 2.2999999970197678,
+        "domUsableMs": 36.5,
+        "nextFrameMs": 53.100000001490116,
+        "usableMs": 69.70000000298023
+      },
+      "back": {
+        "feedbackMs": 0.3999999985098839,
+        "domUsableMs": 37.5,
+        "nextFrameMs": 47,
+        "usableMs": 64.39999999850988
+      },
+      "players": {
+        "feedbackMs": 1.5,
+        "domUsableMs": 325.8999999985099,
+        "nextFrameMs": 333.79999999701977,
+        "usableMs": 365
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8.600000001490116,
+        "nextFrameMs": 29.899999998509884,
+        "usableMs": 109
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 3,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.8999999985098839,
+        "domUsableMs": 35.20000000298023,
+        "nextFrameMs": 55.20000000298023,
+        "usableMs": 72.20000000298023
+      },
+      "back": {
+        "feedbackMs": 1.1999999955296516,
+        "domUsableMs": 49.600000001490116,
+        "nextFrameMs": 77.89999999850988,
+        "usableMs": 77.89999999850988
+      },
+      "players": {
+        "feedbackMs": 2,
+        "domUsableMs": 335.6000000014901,
+        "nextFrameMs": 342.79999999701977,
+        "usableMs": 375.19999999552965
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8.299999997019768,
+        "nextFrameMs": 28.099999994039536,
+        "usableMs": 69.19999999552965
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 4,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5,
+        "domUsableMs": 53.79999999701977,
+        "nextFrameMs": 71.39999999850988,
+        "usableMs": 104.79999999701977
+      },
+      "back": {
+        "feedbackMs": 1,
+        "domUsableMs": 39.5,
+        "nextFrameMs": 47.100000001490116,
+        "usableMs": 79.89999999850988
+      },
+      "players": {
+        "feedbackMs": 2,
+        "domUsableMs": 337.5,
+        "nextFrameMs": 343.5,
+        "usableMs": 375.70000000298023
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8.399999998509884,
+        "nextFrameMs": 27.100000001490116,
+        "usableMs": 65.39999999850988
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 5,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.8999999985098839,
+        "domUsableMs": 60.29999999701977,
+        "nextFrameMs": 83.29999999701977,
+        "usableMs": 99.70000000298023
+      },
+      "back": {
+        "feedbackMs": 1,
+        "domUsableMs": 56.899999998509884,
+        "nextFrameMs": 74.5,
+        "usableMs": 91.70000000298023
+      },
+      "players": {
+        "feedbackMs": 2,
+        "domUsableMs": 325.1000000014901,
+        "nextFrameMs": 329.20000000298023,
+        "usableMs": 361.8999999985099
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8.300000004470348,
+        "nextFrameMs": 29.700000002980232,
+        "usableMs": 96.10000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 6,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.8000000044703484,
+        "domUsableMs": 28.200000002980232,
+        "nextFrameMs": 52.400000005960464,
+        "usableMs": 69.30000000447035
+      },
+      "back": {
+        "feedbackMs": 1,
+        "domUsableMs": 42,
+        "nextFrameMs": 44.70000000298023,
+        "usableMs": 76.70000000298023
+      },
+      "players": {
+        "feedbackMs": 1.8999999985098839,
+        "domUsableMs": 333.79999999701977,
+        "nextFrameMs": 344.3999999985099,
+        "usableMs": 360.79999999701977
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 6.399999998509884,
+        "nextFrameMs": 28.799999997019768,
+        "usableMs": 83.20000000298023
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 7,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.8999999985098839,
+        "domUsableMs": 34.70000000298023,
+        "nextFrameMs": 56.100000001490116,
+        "usableMs": 71.70000000298023
+      },
+      "back": {
+        "feedbackMs": 1.1000000014901161,
+        "domUsableMs": 38.79999999701977,
+        "nextFrameMs": 42.79999999701977,
+        "usableMs": 59.600000001490116
+      },
+      "players": {
+        "feedbackMs": 2,
+        "domUsableMs": 338.80000000447035,
+        "nextFrameMs": 359.1000000014901,
+        "usableMs": 876.2000000029802
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8.299999997019768,
+        "nextFrameMs": 28.5,
+        "usableMs": 97.19999999552965
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 8,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.6000000014901161,
+        "domUsableMs": 18.900000005960464,
+        "nextFrameMs": 38.400000005960464,
+        "usableMs": 54.600000001490116
+      },
+      "back": {
+        "feedbackMs": 0.8999999985098839,
+        "domUsableMs": 49.100000001490116,
+        "nextFrameMs": 75.89999999850988,
+        "usableMs": 75.89999999850988
+      },
+      "players": {
+        "feedbackMs": 1.7999999970197678,
+        "domUsableMs": 337.5,
+        "nextFrameMs": 344.8999999985099,
+        "usableMs": 378.69999999552965
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8.5,
+        "nextFrameMs": 30.799999997019768,
+        "usableMs": 134.20000000298023
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 9,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.6000000014901161,
+        "domUsableMs": 26.200000002980232,
+        "nextFrameMs": 44,
+        "usableMs": 71
+      },
+      "back": {
+        "feedbackMs": 1.3999999985098839,
+        "domUsableMs": 58.19999999552965,
+        "nextFrameMs": 61.399999998509884,
+        "usableMs": 91.69999999552965
+      },
+      "players": {
+        "feedbackMs": 1.7000000029802322,
+        "domUsableMs": 324.1000000014901,
+        "nextFrameMs": 327.80000000447035,
+        "usableMs": 361.20000000298023
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 7.5,
+        "nextFrameMs": 30.19999999552965,
+        "usableMs": 119.69999999552965
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 10,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.5,
+        "domUsableMs": 29.299999997019768,
+        "nextFrameMs": 49.69999999552965,
+        "usableMs": 66.89999999850988
+      },
+      "back": {
+        "feedbackMs": 0.5,
+        "domUsableMs": 19.899999998509884,
+        "nextFrameMs": 46.70000000298023,
+        "usableMs": 46.79999999701977
+      },
+      "players": {
+        "feedbackMs": 1,
+        "domUsableMs": 321.20000000298023,
+        "nextFrameMs": 332.20000000298023,
+        "usableMs": 364.1000000014901
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8.600000001490116,
+        "nextFrameMs": 28,
+        "usableMs": 96.30000000447035
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 11,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.7000000029802322,
+        "domUsableMs": 32.70000000298023,
+        "nextFrameMs": 52.70000000298023,
+        "usableMs": 69.39999999850988
+      },
+      "back": {
+        "feedbackMs": 1.7000000029802322,
+        "domUsableMs": 49.900000005960464,
+        "nextFrameMs": 52.900000005960464,
+        "usableMs": 79.70000000298023
+      },
+      "players": {
+        "feedbackMs": 1.8999999985098839,
+        "domUsableMs": 325.69999999552965,
+        "nextFrameMs": 329.79999999701977,
+        "usableMs": 362
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 3.2999999970197678,
+        "nextFrameMs": 30.299999997019768,
+        "usableMs": 55.600000001490116
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 12,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.6000000014901161,
+        "domUsableMs": 36.5,
+        "nextFrameMs": 56,
+        "usableMs": 72.70000000298023
+      },
+      "back": {
+        "feedbackMs": 1.1000000014901161,
+        "domUsableMs": 53.5,
+        "nextFrameMs": 78.40000000596046,
+        "usableMs": 78.5
+      },
+      "players": {
+        "feedbackMs": 1.7000000029802322,
+        "domUsableMs": 321.8999999985099,
+        "nextFrameMs": 328.6000000014901,
+        "usableMs": 362.8999999985099
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8.399999998509884,
+        "nextFrameMs": 30.200000002980232,
+        "usableMs": 126.70000000298023
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 13,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.6000000014901161,
+        "domUsableMs": 36.29999999701977,
+        "nextFrameMs": 55.20000000298023,
+        "usableMs": 86.29999999701977
+      },
+      "back": {
+        "feedbackMs": 0.8999999985098839,
+        "domUsableMs": 42.79999999701977,
+        "nextFrameMs": 44.899999998509884,
+        "usableMs": 78.5
+      },
+      "players": {
+        "feedbackMs": 2,
+        "domUsableMs": 339.5,
+        "nextFrameMs": 346,
+        "usableMs": 377.79999999701977
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 7.399999998509884,
+        "nextFrameMs": 29.69999999552965,
+        "usableMs": 82.5
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 14,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.4000000059604645,
+        "domUsableMs": 31.400000005960464,
+        "nextFrameMs": 50.30000000447035,
+        "usableMs": 67.5
+      },
+      "back": {
+        "feedbackMs": 1.2000000029802322,
+        "domUsableMs": 37.900000005960464,
+        "nextFrameMs": 42.80000000447035,
+        "usableMs": 59.900000005960464
+      },
+      "players": {
+        "feedbackMs": 2.3000000044703484,
+        "domUsableMs": 336.70000000298023,
+        "nextFrameMs": 341.90000000596046,
+        "usableMs": 376.20000000298023
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8,
+        "nextFrameMs": 37.20000000298023,
+        "usableMs": 108.29999999701977
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 15,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1,
+        "domUsableMs": 18.5,
+        "nextFrameMs": 34.600000001490116,
+        "usableMs": 67.79999999701977
+      },
+      "back": {
+        "feedbackMs": 0.8999999985098839,
+        "domUsableMs": 32.29999999701977,
+        "nextFrameMs": 43.899999998509884,
+        "usableMs": 61
+      },
+      "players": {
+        "feedbackMs": 1.7000000029802322,
+        "domUsableMs": 321,
+        "nextFrameMs": 328.8999999985099,
+        "usableMs": 363.3999999985099
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 9.600000001490116,
+        "nextFrameMs": 34.900000005960464,
+        "usableMs": 118.60000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 16,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.6000000014901161,
+        "domUsableMs": 23.5,
+        "nextFrameMs": 39.600000001490116,
+        "usableMs": 73.10000000149012
+      },
+      "back": {
+        "feedbackMs": 0.3999999985098839,
+        "domUsableMs": 19.5,
+        "nextFrameMs": 47.600000001490116,
+        "usableMs": 47.600000001490116
+      },
+      "players": {
+        "feedbackMs": 0.8999999985098839,
+        "domUsableMs": 319.30000000447035,
+        "nextFrameMs": 330.5,
+        "usableMs": 347.6000000014901
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 9.200000002980232,
+        "nextFrameMs": 34.399999998509884,
+        "usableMs": 128
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 17,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.7999999970197678,
+        "domUsableMs": 45.69999999552965,
+        "nextFrameMs": 72.29999999701977,
+        "usableMs": 96.10000000149012
+      },
+      "back": {
+        "feedbackMs": 1,
+        "domUsableMs": 50.399999998509884,
+        "nextFrameMs": 60.79999999701977,
+        "usableMs": 78.89999999850988
+      },
+      "players": {
+        "feedbackMs": 2.5,
+        "domUsableMs": 325.30000000447035,
+        "nextFrameMs": 348,
+        "usableMs": 365.6000000014901
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 4.5,
+        "nextFrameMs": 43,
+        "usableMs": 127.10000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 18,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.6999999955296516,
+        "domUsableMs": 18.799999997019768,
+        "nextFrameMs": 41.5,
+        "usableMs": 41.5
+      },
+      "back": {
+        "feedbackMs": 1,
+        "domUsableMs": 32.899999998509884,
+        "nextFrameMs": 59.79999999701977,
+        "usableMs": 59.79999999701977
+      },
+      "players": {
+        "feedbackMs": 2.4000000059604645,
+        "domUsableMs": 337.20000000298023,
+        "nextFrameMs": 344.40000000596046,
+        "usableMs": 376.30000000447035
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 6.9000000059604645,
+        "nextFrameMs": 29.100000001490116,
+        "usableMs": 83.40000000596046
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 19,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.1000000014901161,
+        "domUsableMs": 26.399999998509884,
+        "nextFrameMs": 45.899999998509884,
+        "usableMs": 63
+      },
+      "back": {
+        "feedbackMs": 1.0999999940395355,
+        "domUsableMs": 42.5,
+        "nextFrameMs": 46.099999994039536,
+        "usableMs": 76.5
+      },
+      "players": {
+        "feedbackMs": 1.7000000029802322,
+        "domUsableMs": 337.30000000447035,
+        "nextFrameMs": 344.20000000298023,
+        "usableMs": 360.80000000447035
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 7.799999997019768,
+        "nextFrameMs": 32.29999999701977,
+        "usableMs": 110.39999999850988
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 20,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.6000000014901161,
+        "domUsableMs": 40.5,
+        "nextFrameMs": 68.30000000447035,
+        "usableMs": 68.30000000447035
+      },
+      "back": {
+        "feedbackMs": 1,
+        "domUsableMs": 45,
+        "nextFrameMs": 75,
+        "usableMs": 75
+      },
+      "players": {
+        "feedbackMs": 1,
+        "domUsableMs": 329.5,
+        "nextFrameMs": 336.8999999985099,
+        "usableMs": 369.6000000014901
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8,
+        "nextFrameMs": 34.100000001490116,
+        "usableMs": 110.79999999701977
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 21,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.5,
+        "domUsableMs": 33,
+        "nextFrameMs": 53.100000001490116,
+        "usableMs": 70.39999999850988
+      },
+      "back": {
+        "feedbackMs": 1.3000000044703484,
+        "domUsableMs": 41.100000001490116,
+        "nextFrameMs": 42.80000000447035,
+        "usableMs": 75.30000000447035
+      },
+      "players": {
+        "feedbackMs": 1.0999999940395355,
+        "domUsableMs": 326.8999999985099,
+        "nextFrameMs": 332.79999999701977,
+        "usableMs": 366.3999999985099
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 7.700000002980232,
+        "nextFrameMs": 29.600000001490116,
+        "usableMs": 79.80000000447035
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 22,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.6000000014901161,
+        "domUsableMs": 35,
+        "nextFrameMs": 55,
+        "usableMs": 72.70000000298023
+      },
+      "back": {
+        "feedbackMs": 0.7999999970197678,
+        "domUsableMs": 46,
+        "nextFrameMs": 48.79999999701977,
+        "usableMs": 78.10000000149012
+      },
+      "players": {
+        "feedbackMs": 1.2999999970197678,
+        "domUsableMs": 313,
+        "nextFrameMs": 317.6000000014901,
+        "usableMs": 351.79999999701977
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 9.100000001490116,
+        "nextFrameMs": 29.399999998509884,
+        "usableMs": 95.10000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 23,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.2999999970197678,
+        "domUsableMs": 33,
+        "nextFrameMs": 53,
+        "usableMs": 76.20000000298023
+      },
+      "back": {
+        "feedbackMs": 1.1999999955296516,
+        "domUsableMs": 41.899999998509884,
+        "nextFrameMs": 43.399999998509884,
+        "usableMs": 77.19999999552965
+      },
+      "players": {
+        "feedbackMs": 1.1999999955296516,
+        "domUsableMs": 313.5,
+        "nextFrameMs": 319.79999999701977,
+        "usableMs": 354
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 7.899999998509884,
+        "nextFrameMs": 26.30000000447035,
+        "usableMs": 64.80000000447035
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 24,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5,
+        "domUsableMs": 40.5,
+        "nextFrameMs": 54.5,
+        "usableMs": 81.19999999552965
+      },
+      "back": {
+        "feedbackMs": 0.5,
+        "domUsableMs": 21,
+        "nextFrameMs": 46.79999999701977,
+        "usableMs": 46.79999999701977
+      },
+      "players": {
+        "feedbackMs": 0.8999999985098839,
+        "domUsableMs": 319.5,
+        "nextFrameMs": 331.09999999403954,
+        "usableMs": 347.5
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 3.600000001490116,
+        "nextFrameMs": 31.5,
+        "usableMs": 31.5
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 25,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.2000000029802322,
+        "domUsableMs": 55.400000005960464,
+        "nextFrameMs": 81.20000000298023,
+        "usableMs": 112
+      },
+      "back": {
+        "feedbackMs": 1,
+        "domUsableMs": 42,
+        "nextFrameMs": 43.69999999552965,
+        "usableMs": 76.69999999552965
+      },
+      "players": {
+        "feedbackMs": 1.8000000044703484,
+        "domUsableMs": 327.80000000447035,
+        "nextFrameMs": 338.70000000298023,
+        "usableMs": 354.80000000447035
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 5,
+        "nextFrameMs": 30.099999994039536,
+        "usableMs": 84.89999999850988
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 26,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.8999999985098839,
+        "domUsableMs": 84.5,
+        "nextFrameMs": 100.89999999850988,
+        "usableMs": 118.29999999701977
+      },
+      "back": {
+        "feedbackMs": 0.7999999970197678,
+        "domUsableMs": 41.099999994039536,
+        "nextFrameMs": 46.399999998509884,
+        "usableMs": 62.899999998509884
+      },
+      "players": {
+        "feedbackMs": 1.7000000029802322,
+        "domUsableMs": 321.5,
+        "nextFrameMs": 329.30000000447035,
+        "usableMs": 361.1000000014901
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8.5,
+        "nextFrameMs": 28.600000001490116,
+        "usableMs": 95.5
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 27,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.5,
+        "domUsableMs": 19.30000000447035,
+        "nextFrameMs": 34.80000000447035,
+        "usableMs": 68.40000000596046
+      },
+      "back": {
+        "feedbackMs": 1,
+        "domUsableMs": 34.69999999552965,
+        "nextFrameMs": 43.79999999701977,
+        "usableMs": 59.899999998509884
+      },
+      "players": {
+        "feedbackMs": 1.5,
+        "domUsableMs": 322.69999999552965,
+        "nextFrameMs": 328.3999999985099,
+        "usableMs": 361.3999999985099
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 7.100000001490116,
+        "nextFrameMs": 30.100000001490116,
+        "usableMs": 87.90000000596046
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 28,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.5999999940395355,
+        "domUsableMs": 19.69999999552965,
+        "nextFrameMs": 38.399999998509884,
+        "usableMs": 54.79999999701977
+      },
+      "back": {
+        "feedbackMs": 1,
+        "domUsableMs": 43.599999994039536,
+        "nextFrameMs": 46.29999999701977,
+        "usableMs": 77.79999999701977
+      },
+      "players": {
+        "feedbackMs": 0.6999999955296516,
+        "domUsableMs": 324,
+        "nextFrameMs": 332.29999999701977,
+        "usableMs": 364.5
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8.700000002980232,
+        "nextFrameMs": 28.200000002980232,
+        "usableMs": 97.10000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 29,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.6000000014901161,
+        "domUsableMs": 30.600000001490116,
+        "nextFrameMs": 51.70000000298023,
+        "usableMs": 67.20000000298023
+      },
+      "back": {
+        "feedbackMs": 1.5,
+        "domUsableMs": 47,
+        "nextFrameMs": 76.59999999403954,
+        "usableMs": 76.59999999403954
+      },
+      "players": {
+        "feedbackMs": 1.9000000059604645,
+        "domUsableMs": 335.70000000298023,
+        "nextFrameMs": 344.40000000596046,
+        "usableMs": 360.80000000447035
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 8.5,
+        "nextFrameMs": 29.700000002980232,
+        "usableMs": 98.60000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 30,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.5,
+        "domUsableMs": 30.700000002980232,
+        "nextFrameMs": 51.30000000447035,
+        "usableMs": 67.60000000149012
+      },
+      "back": {
+        "feedbackMs": 1.2000000029802322,
+        "domUsableMs": 40.30000000447035,
+        "nextFrameMs": 44.399999998509884,
+        "usableMs": 76
+      },
+      "players": {
+        "feedbackMs": 2.100000001490116,
+        "domUsableMs": 340.3999999985099,
+        "nextFrameMs": 344.29999999701977,
+        "usableMs": 877.5
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 9.100000001490116,
+        "nextFrameMs": 34,
+        "usableMs": 115.5
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 0,
+      "warmth": "first-route-open",
+      "detail": {
+        "feedbackMs": 23.700000002980232,
+        "domUsableMs": 392.5,
+        "nextFrameMs": 398,
+        "usableMs": 428.20000000298023
+      },
+      "back": {
+        "feedbackMs": 8.300000004470348,
+        "domUsableMs": 188.5,
+        "nextFrameMs": 211.70000000298023,
+        "usableMs": 232.39999999850988
+      },
+      "players": {
+        "feedbackMs": 8.700000002980232,
+        "domUsableMs": 478.3999999985099,
+        "nextFrameMs": 488.5,
+        "usableMs": 978.8000000044703
+      },
+      "map": {
+        "feedbackMs": 207.29999999701977,
+        "domUsableMs": 209.70000000298023,
+        "nextFrameMs": 231.29999999701977,
+        "usableMs": 248.5
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 1,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 8.699999995529652,
+        "domUsableMs": 167,
+        "nextFrameMs": 182.29999999701977,
+        "usableMs": 199.69999999552965
+      },
+      "back": {
+        "feedbackMs": 4.5,
+        "domUsableMs": 202.89999999850988,
+        "nextFrameMs": 217,
+        "usableMs": 229.69999999552965
+      },
+      "players": {
+        "feedbackMs": 6.799999997019768,
+        "domUsableMs": 449.69999999552965,
+        "nextFrameMs": 453.29999999701977,
+        "usableMs": 480.59999999403954
+      },
+      "map": {
+        "feedbackMs": 25.30000000447035,
+        "domUsableMs": 26.399999998509884,
+        "nextFrameMs": 32.600000001490116,
+        "usableMs": 66.39999999850988
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 2,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 8.5,
+        "domUsableMs": 208.10000000149012,
+        "nextFrameMs": 232.70000000298023,
+        "usableMs": 232.89999999850988
+      },
+      "back": {
+        "feedbackMs": 6.4000000059604645,
+        "domUsableMs": 181.30000000447035,
+        "nextFrameMs": 193,
+        "usableMs": 215
+      },
+      "players": {
+        "feedbackMs": 5.5,
+        "domUsableMs": 464.29999999701977,
+        "nextFrameMs": 468.8999999985099,
+        "usableMs": 979.2999999970198
+      },
+      "map": {
+        "feedbackMs": 25.400000005960464,
+        "domUsableMs": 27,
+        "nextFrameMs": 128.40000000596046,
+        "usableMs": 161.20000000298023
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 3,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 5.200000002980232,
+        "domUsableMs": 155.20000000298023,
+        "nextFrameMs": 181.80000000447035,
+        "usableMs": 181.80000000447035
+      },
+      "back": {
+        "feedbackMs": 4.799999997019768,
+        "domUsableMs": 167.5,
+        "nextFrameMs": 182.89999999850988,
+        "usableMs": 193.39999999850988
+      },
+      "players": {
+        "feedbackMs": 4.399999998509884,
+        "domUsableMs": 479.19999999552965,
+        "nextFrameMs": 480.69999999552965,
+        "usableMs": 998.8999999985099
+      },
+      "map": {
+        "feedbackMs": 29,
+        "domUsableMs": 31.600000001490116,
+        "nextFrameMs": 68.30000000447035,
+        "usableMs": 230.5
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 4,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 5.600000001490116,
+        "domUsableMs": 152.10000000149012,
+        "nextFrameMs": 160.39999999850988,
+        "usableMs": 179.80000000447035
+      },
+      "back": {
+        "feedbackMs": 10,
+        "domUsableMs": 173.69999999552965,
+        "nextFrameMs": 186.29999999701977,
+        "usableMs": 215.39999999850988
+      },
+      "players": {
+        "feedbackMs": 6.199999995529652,
+        "domUsableMs": 480.8999999985099,
+        "nextFrameMs": 484,
+        "usableMs": 997.1000000014901
+      },
+      "map": {
+        "feedbackMs": 26.399999998509884,
+        "domUsableMs": 26.600000001490116,
+        "nextFrameMs": 67.70000000298023,
+        "usableMs": 197.30000000447035
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 5,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 7.300000004470348,
+        "domUsableMs": 144.5,
+        "nextFrameMs": 165.30000000447035,
+        "usableMs": 181.60000000149012
+      },
+      "back": {
+        "feedbackMs": 5.5,
+        "domUsableMs": 158.89999999850988,
+        "nextFrameMs": 172,
+        "usableMs": 198.5
+      },
+      "players": {
+        "feedbackMs": 6.399999998509884,
+        "domUsableMs": 467.1000000014901,
+        "nextFrameMs": 470.5,
+        "usableMs": 979.7000000029802
+      },
+      "map": {
+        "feedbackMs": 23.600000001490116,
+        "domUsableMs": 25,
+        "nextFrameMs": 61.29999999701977,
+        "usableMs": 197
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 6,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 7.200000002980232,
+        "domUsableMs": 153.39999999850988,
+        "nextFrameMs": 165.89999999850988,
+        "usableMs": 182.79999999701977
+      },
+      "back": {
+        "feedbackMs": 4.699999995529652,
+        "domUsableMs": 174.79999999701977,
+        "nextFrameMs": 187.19999999552965,
+        "usableMs": 215.5
+      },
+      "players": {
+        "feedbackMs": 6.299999997019768,
+        "domUsableMs": 458.29999999701977,
+        "nextFrameMs": 462.3999999985099,
+        "usableMs": 978.5
+      },
+      "map": {
+        "feedbackMs": 31.099999994039536,
+        "domUsableMs": 32.5,
+        "nextFrameMs": 79.39999999850988,
+        "usableMs": 216.89999999850988
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 7,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 8.5,
+        "domUsableMs": 143.19999999552965,
+        "nextFrameMs": 150.39999999850988,
+        "usableMs": 184.89999999850988
+      },
+      "back": {
+        "feedbackMs": 4.200000002980232,
+        "domUsableMs": 151.60000000149012,
+        "nextFrameMs": 164.89999999850988,
+        "usableMs": 182
+      },
+      "players": {
+        "feedbackMs": 5.600000001490116,
+        "domUsableMs": 464.1000000014901,
+        "nextFrameMs": 467.1000000014901,
+        "usableMs": 981
+      },
+      "map": {
+        "feedbackMs": 26.5,
+        "domUsableMs": 28.100000001490116,
+        "nextFrameMs": 64.30000000447035,
+        "usableMs": 188.70000000298023
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 8,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 7.5,
+        "domUsableMs": 152.10000000149012,
+        "nextFrameMs": 158.39999999850988,
+        "usableMs": 181.19999999552965
+      },
+      "back": {
+        "feedbackMs": 3.9000000059604645,
+        "domUsableMs": 160.5,
+        "nextFrameMs": 172,
+        "usableMs": 199.70000000298023
+      },
+      "players": {
+        "feedbackMs": 4.700000002980232,
+        "domUsableMs": 460.80000000447035,
+        "nextFrameMs": 465,
+        "usableMs": 978.8999999985099
+      },
+      "map": {
+        "feedbackMs": 26.30000000447035,
+        "domUsableMs": 27.5,
+        "nextFrameMs": 65,
+        "usableMs": 184.20000000298023
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 9,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 6,
+        "domUsableMs": 148.89999999850988,
+        "nextFrameMs": 167,
+        "usableMs": 182.29999999701977
+      },
+      "back": {
+        "feedbackMs": 17.899999998509884,
+        "domUsableMs": 181,
+        "nextFrameMs": 192.89999999850988,
+        "usableMs": 210.60000000149012
+      },
+      "players": {
+        "feedbackMs": 5.399999998509884,
+        "domUsableMs": 449.8999999985099,
+        "nextFrameMs": 453.1000000014901,
+        "usableMs": 965
+      },
+      "map": {
+        "feedbackMs": 21,
+        "domUsableMs": 22.100000001490116,
+        "nextFrameMs": 55.899999998509884,
+        "usableMs": 175.79999999701977
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 10,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 8.799999997019768,
+        "domUsableMs": 152.5,
+        "nextFrameMs": 159.29999999701977,
+        "usableMs": 181.19999999552965
+      },
+      "back": {
+        "feedbackMs": 5.300000004470348,
+        "domUsableMs": 166.5,
+        "nextFrameMs": 170.10000000149012,
+        "usableMs": 180
+      },
+      "players": {
+        "feedbackMs": 4.700000002980232,
+        "domUsableMs": 159.89999999850988,
+        "nextFrameMs": 164.70000000298023,
+        "usableMs": 197.60000000149012
+      },
+      "map": {
+        "feedbackMs": 24,
+        "domUsableMs": 25.30000000447035,
+        "nextFrameMs": 60.100000001490116,
+        "usableMs": 186.10000000149012
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 11,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 6,
+        "domUsableMs": 149,
+        "nextFrameMs": 155.79999999701977,
+        "usableMs": 180.79999999701977
+      },
+      "back": {
+        "feedbackMs": 6.100000001490116,
+        "domUsableMs": 180.5,
+        "nextFrameMs": 198.70000000298023,
+        "usableMs": 215.10000000149012
+      },
+      "players": {
+        "feedbackMs": 5.600000001490116,
+        "domUsableMs": 448.20000000298023,
+        "nextFrameMs": 451.30000000447035,
+        "usableMs": 965.1000000014901
+      },
+      "map": {
+        "feedbackMs": 26.899999998509884,
+        "domUsableMs": 27.899999998509884,
+        "nextFrameMs": 64.29999999701977,
+        "usableMs": 192.20000000298023
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 12,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 11.600000001490116,
+        "domUsableMs": 157.20000000298023,
+        "nextFrameMs": 166.60000000149012,
+        "usableMs": 196.10000000149012
+      },
+      "back": {
+        "feedbackMs": 5.899999998509884,
+        "domUsableMs": 176.10000000149012,
+        "nextFrameMs": 188.39999999850988,
+        "usableMs": 215.60000000149012
+      },
+      "players": {
+        "feedbackMs": 4.899999998509884,
+        "domUsableMs": 478.70000000298023,
+        "nextFrameMs": 482.5,
+        "usableMs": 996.5
+      },
+      "map": {
+        "feedbackMs": 24.69999999552965,
+        "domUsableMs": 25.799999997019768,
+        "nextFrameMs": 65.10000000149012,
+        "usableMs": 186.79999999701977
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 13,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 5.600000001490116,
+        "domUsableMs": 144,
+        "nextFrameMs": 163.39999999850988,
+        "usableMs": 179
+      },
+      "back": {
+        "feedbackMs": 5.5,
+        "domUsableMs": 159.5,
+        "nextFrameMs": 170.90000000596046,
+        "usableMs": 196.60000000149012
+      },
+      "players": {
+        "feedbackMs": 5.4000000059604645,
+        "domUsableMs": 156.10000000149012,
+        "nextFrameMs": 161.30000000447035,
+        "usableMs": 194.80000000447035
+      },
+      "map": {
+        "feedbackMs": 27.899999998509884,
+        "domUsableMs": 29.100000001490116,
+        "nextFrameMs": 69.30000000447035,
+        "usableMs": 241.5
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 14,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 6.300000004470348,
+        "domUsableMs": 158.70000000298023,
+        "nextFrameMs": 166.10000000149012,
+        "usableMs": 193.39999999850988
+      },
+      "back": {
+        "feedbackMs": 4.700000002980232,
+        "domUsableMs": 175.70000000298023,
+        "nextFrameMs": 188,
+        "usableMs": 216.60000000149012
+      },
+      "players": {
+        "feedbackMs": 7.899999998509884,
+        "domUsableMs": 464.70000000298023,
+        "nextFrameMs": 468.1000000014901,
+        "usableMs": 981.6000000014901
+      },
+      "map": {
+        "feedbackMs": 25.900000005960464,
+        "domUsableMs": 27,
+        "nextFrameMs": 63.100000001490116,
+        "usableMs": 190.5
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 15,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 9.299999997019768,
+        "domUsableMs": 163.39999999850988,
+        "nextFrameMs": 170.89999999850988,
+        "usableMs": 196.60000000149012
+      },
+      "back": {
+        "feedbackMs": 4.699999995529652,
+        "domUsableMs": 166.79999999701977,
+        "nextFrameMs": 178.69999999552965,
+        "usableMs": 211.79999999701977
+      },
+      "players": {
+        "feedbackMs": 7.800000004470348,
+        "domUsableMs": 158.30000000447035,
+        "nextFrameMs": 164.20000000298023,
+        "usableMs": 196.89999999850988
+      },
+      "map": {
+        "feedbackMs": 30.700000002980232,
+        "domUsableMs": 31.700000002980232,
+        "nextFrameMs": 71,
+        "usableMs": 200.10000000149012
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 16,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 7.600000001490116,
+        "domUsableMs": 145.10000000149012,
+        "nextFrameMs": 168.60000000149012,
+        "usableMs": 182.19999999552965
+      },
+      "back": {
+        "feedbackMs": 8.299999997019768,
+        "domUsableMs": 170.29999999701977,
+        "nextFrameMs": 183.69999999552965,
+        "usableMs": 213
+      },
+      "players": {
+        "feedbackMs": 9.300000004470348,
+        "domUsableMs": 468.30000000447035,
+        "nextFrameMs": 472,
+        "usableMs": 980.3999999985099
+      },
+      "map": {
+        "feedbackMs": 27.69999999552965,
+        "domUsableMs": 28.69999999552965,
+        "nextFrameMs": 69.69999999552965,
+        "usableMs": 204.89999999850988
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 17,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 11.799999997019768,
+        "domUsableMs": 141.39999999850988,
+        "nextFrameMs": 159.29999999701977,
+        "usableMs": 177
+      },
+      "back": {
+        "feedbackMs": 5.5,
+        "domUsableMs": 171.90000000596046,
+        "nextFrameMs": 183.80000000447035,
+        "usableMs": 213.5
+      },
+      "players": {
+        "feedbackMs": 4.899999998509884,
+        "domUsableMs": 470,
+        "nextFrameMs": 472.8999999985099,
+        "usableMs": 997.3999999985099
+      },
+      "map": {
+        "feedbackMs": 23,
+        "domUsableMs": 24.299999997019768,
+        "nextFrameMs": 60.79999999701977,
+        "usableMs": 186.60000000149012
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 18,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 9.699999995529652,
+        "domUsableMs": 151.39999999850988,
+        "nextFrameMs": 158.60000000149012,
+        "usableMs": 179
+      },
+      "back": {
+        "feedbackMs": 7.300000004470348,
+        "domUsableMs": 168.20000000298023,
+        "nextFrameMs": 181.10000000149012,
+        "usableMs": 196.39999999850988
+      },
+      "players": {
+        "feedbackMs": 5.300000004470348,
+        "domUsableMs": 462.6000000014901,
+        "nextFrameMs": 466.20000000298023,
+        "usableMs": 979.2000000029802
+      },
+      "map": {
+        "feedbackMs": 24.099999994039536,
+        "domUsableMs": 25.5,
+        "nextFrameMs": 64.69999999552965,
+        "usableMs": 190.79999999701977
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 19,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 8.5,
+        "domUsableMs": 148.69999999552965,
+        "nextFrameMs": 155.69999999552965,
+        "usableMs": 183.09999999403954
+      },
+      "back": {
+        "feedbackMs": 8,
+        "domUsableMs": 168.10000000149012,
+        "nextFrameMs": 179.10000000149012,
+        "usableMs": 198.5
+      },
+      "players": {
+        "feedbackMs": 7.300000004470348,
+        "domUsableMs": 463.3999999985099,
+        "nextFrameMs": 466.5,
+        "usableMs": 980.1000000014901
+      },
+      "map": {
+        "feedbackMs": 20.30000000447035,
+        "domUsableMs": 21.400000005960464,
+        "nextFrameMs": 59.20000000298023,
+        "usableMs": 212.70000000298023
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 20,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 6.600000001490116,
+        "domUsableMs": 141,
+        "nextFrameMs": 151.29999999701977,
+        "usableMs": 188.70000000298023
+      },
+      "back": {
+        "feedbackMs": 6.100000001490116,
+        "domUsableMs": 166,
+        "nextFrameMs": 178.5,
+        "usableMs": 207.30000000447035
+      },
+      "players": {
+        "feedbackMs": 8.300000004470348,
+        "domUsableMs": 470.90000000596046,
+        "nextFrameMs": 474.90000000596046,
+        "usableMs": 980.5
+      },
+      "map": {
+        "feedbackMs": 29.299999997019768,
+        "domUsableMs": 30.69999999552965,
+        "nextFrameMs": 69,
+        "usableMs": 259.19999999552965
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 21,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 6.399999998509884,
+        "domUsableMs": 159.60000000149012,
+        "nextFrameMs": 166.80000000447035,
+        "usableMs": 196.5
+      },
+      "back": {
+        "feedbackMs": 8.399999998509884,
+        "domUsableMs": 170.89999999850988,
+        "nextFrameMs": 182.5,
+        "usableMs": 183.5
+      },
+      "players": {
+        "feedbackMs": 5.699999995529652,
+        "domUsableMs": 468.09999999403954,
+        "nextFrameMs": 471.29999999701977,
+        "usableMs": 980.7999999970198
+      },
+      "map": {
+        "feedbackMs": 29.399999998509884,
+        "domUsableMs": 30.700000002980232,
+        "nextFrameMs": 69.10000000149012,
+        "usableMs": 213.89999999850988
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 22,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 7.799999997019768,
+        "domUsableMs": 153.5,
+        "nextFrameMs": 164.60000000149012,
+        "usableMs": 196.10000000149012
+      },
+      "back": {
+        "feedbackMs": 8.800000004470348,
+        "domUsableMs": 165.60000000149012,
+        "nextFrameMs": 179.89999999850988,
+        "usableMs": 212.70000000298023
+      },
+      "players": {
+        "feedbackMs": 5.5999999940395355,
+        "domUsableMs": 465.59999999403954,
+        "nextFrameMs": 471.59999999403954,
+        "usableMs": 981.3999999985099
+      },
+      "map": {
+        "feedbackMs": 28.599999994039536,
+        "domUsableMs": 30,
+        "nextFrameMs": 70.59999999403954,
+        "usableMs": 200.89999999850988
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 23,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 6,
+        "domUsableMs": 195.60000000149012,
+        "nextFrameMs": 204.39999999850988,
+        "usableMs": 226.89999999850988
+      },
+      "back": {
+        "feedbackMs": 8.300000004470348,
+        "domUsableMs": 173.5,
+        "nextFrameMs": 186.40000000596046,
+        "usableMs": 214.90000000596046
+      },
+      "players": {
+        "feedbackMs": 5.899999998509884,
+        "domUsableMs": 165.89999999850988,
+        "nextFrameMs": 181.29999999701977,
+        "usableMs": 213.69999999552965
+      },
+      "map": {
+        "feedbackMs": 27.900000005960464,
+        "domUsableMs": 29.100000001490116,
+        "nextFrameMs": 67.5,
+        "usableMs": 201.70000000298023
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 24,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 6.899999998509884,
+        "domUsableMs": 157.89999999850988,
+        "nextFrameMs": 181.10000000149012,
+        "usableMs": 181.20000000298023
+      },
+      "back": {
+        "feedbackMs": 5.399999998509884,
+        "domUsableMs": 170.60000000149012,
+        "nextFrameMs": 182.80000000447035,
+        "usableMs": 197.20000000298023
+      },
+      "players": {
+        "feedbackMs": 4.700000002980232,
+        "domUsableMs": 462.70000000298023,
+        "nextFrameMs": 468.29999999701977,
+        "usableMs": 979.1000000014901
+      },
+      "map": {
+        "feedbackMs": 28.80000000447035,
+        "domUsableMs": 30.100000001490116,
+        "nextFrameMs": 66.10000000149012,
+        "usableMs": 196
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 25,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 7.899999998509884,
+        "domUsableMs": 154.5,
+        "nextFrameMs": 170.89999999850988,
+        "usableMs": 180.60000000149012
+      },
+      "back": {
+        "feedbackMs": 7.399999998509884,
+        "domUsableMs": 165.60000000149012,
+        "nextFrameMs": 178.19999999552965,
+        "usableMs": 197
+      },
+      "players": {
+        "feedbackMs": 6.899999998509884,
+        "domUsableMs": 467.1000000014901,
+        "nextFrameMs": 470,
+        "usableMs": 982.1000000014901
+      },
+      "map": {
+        "feedbackMs": 28,
+        "domUsableMs": 28.899999998509884,
+        "nextFrameMs": 68.60000000149012,
+        "usableMs": 217.10000000149012
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 26,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 8.299999997019768,
+        "domUsableMs": 144.10000000149012,
+        "nextFrameMs": 151.10000000149012,
+        "usableMs": 177.5
+      },
+      "back": {
+        "feedbackMs": 4.899999998509884,
+        "domUsableMs": 170,
+        "nextFrameMs": 182.5,
+        "usableMs": 196.29999999701977
+      },
+      "players": {
+        "feedbackMs": 8,
+        "domUsableMs": 168.19999999552965,
+        "nextFrameMs": 181.79999999701977,
+        "usableMs": 211.19999999552965
+      },
+      "map": {
+        "feedbackMs": 33.5,
+        "domUsableMs": 35.100000001490116,
+        "nextFrameMs": 77.89999999850988,
+        "usableMs": 224.20000000298023
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 27,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 6.100000001490116,
+        "domUsableMs": 147.39999999850988,
+        "nextFrameMs": 155.10000000149012,
+        "usableMs": 179.60000000149012
+      },
+      "back": {
+        "feedbackMs": 2.5999999940395355,
+        "domUsableMs": 160.79999999701977,
+        "nextFrameMs": 174.19999999552965,
+        "usableMs": 196.89999999850988
+      },
+      "players": {
+        "feedbackMs": 5.799999997019768,
+        "domUsableMs": 472.5,
+        "nextFrameMs": 477.69999999552965,
+        "usableMs": 977.8999999985099
+      },
+      "map": {
+        "feedbackMs": 28.299999997019768,
+        "domUsableMs": 29.69999999552965,
+        "nextFrameMs": 72.39999999850988,
+        "usableMs": 203.10000000149012
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 28,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 7.899999998509884,
+        "domUsableMs": 143.20000000298023,
+        "nextFrameMs": 151.60000000149012,
+        "usableMs": 181.70000000298023
+      },
+      "back": {
+        "feedbackMs": 4.199999995529652,
+        "domUsableMs": 177.79999999701977,
+        "nextFrameMs": 193.19999999552965,
+        "usableMs": 212.29999999701977
+      },
+      "players": {
+        "feedbackMs": 9.100000001490116,
+        "domUsableMs": 164.10000000149012,
+        "nextFrameMs": 173.30000000447035,
+        "usableMs": 196.90000000596046
+      },
+      "map": {
+        "feedbackMs": 35.80000000447035,
+        "domUsableMs": 37,
+        "nextFrameMs": 73.60000000149012,
+        "usableMs": 200.89999999850988
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 29,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 6.899999998509884,
+        "domUsableMs": 142.5,
+        "nextFrameMs": 164.39999999850988,
+        "usableMs": 164.39999999850988
+      },
+      "back": {
+        "feedbackMs": 4.899999998509884,
+        "domUsableMs": 158.09999999403954,
+        "nextFrameMs": 169.29999999701977,
+        "usableMs": 198.39999999850988
+      },
+      "players": {
+        "feedbackMs": 5.800000004470348,
+        "domUsableMs": 484.20000000298023,
+        "nextFrameMs": 487.6000000014901,
+        "usableMs": 999
+      },
+      "map": {
+        "feedbackMs": 31.5,
+        "domUsableMs": 33.5,
+        "nextFrameMs": 71.39999999850988,
+        "usableMs": 192.59999999403954
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 30,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 7,
+        "domUsableMs": 147.70000000298023,
+        "nextFrameMs": 154.60000000149012,
+        "usableMs": 181.60000000149012
+      },
+      "back": {
+        "feedbackMs": 5,
+        "domUsableMs": 169.29999999701977,
+        "nextFrameMs": 181,
+        "usableMs": 216.19999999552965
+      },
+      "players": {
+        "feedbackMs": 6.199999995529652,
+        "domUsableMs": 483.09999999403954,
+        "nextFrameMs": 486.69999999552965,
+        "usableMs": 996
+      },
+      "map": {
+        "feedbackMs": 23.700000002980232,
+        "domUsableMs": 24.700000002980232,
+        "nextFrameMs": 64.10000000149012,
+        "usableMs": 207.10000000149012
+      }
+    }
+  ]
+}

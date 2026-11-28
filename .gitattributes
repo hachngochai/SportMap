@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Preserve the original bytes of the V5 acceptance plan and task brief.
+docs/product-ux/v5-plan-for-approval-2026-11-19.txt -text whitespace=cr-at-eol
+docs/product-ux/v5-implementation-prompt-codex-6.2-sol-max.txt -text whitespace=cr-at-eol

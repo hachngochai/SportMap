@@ -1,0 +1,8 @@
+# Xem trước buổi, chat và phục hồi mẫu riêng
+
+- Ứng dụng `c74affbcce71fb5078acda961442a816d6d02338`. Màn xem trước dùng giá trị thực của form để hiện tên, giờ, nguồn địa điểm, suất và phí. Xem hoặc đóng khung giữ bản nháp, chưa ghi DB. Nút Đăng trong khung đi qua cùng action/RPC và mở chi tiết sau commit. Kiểm focus, CSS 390 px, khung ngang 844×390 và desktop.
+- Vòng tennis vẫn giữ quy tắc trình và suất. Người chưa có suất bị từ chối ở chat. Sau duyệt, chủ buổi và người có suất gửi tin, người chơi báo cáo, moderator mở hàng chờ và xử lý. DB thấy một thông báo cho người báo cáo. Sau đổi thời lượng, đường dẫn chat cũ mất quyền cho đến khi xác nhận lại suất. Ca avatar, block và thu hồi hồ sơ trước khi mở vẫn theo G17.
+- Native restore dựng donor và recipient PostgreSQL/PostGIS độc lập, kiểm ghim, guest, participation, email outbox và mẫu riêng. Sau khôi phục, chủ mẫu đọc cùng cấu hình, tài khoản khác bị từ chối. Tắt capability chặn sử dụng mẫu và vẫn giữ dòng dữ liệu. Đây là rollback/restore DB cô lập. Bằng chứng dịch vụ Auth/Storage của mốc trước lưu riêng. [Restore dịch vụ](../restore/README.md).
+- Next Windows `xlKtfC-yzt_1Jkjb-5Cri`. Workerd WSL `i4XRxrndlfEusD0ybG2eF`, SHA-256 cây OpenNext `a61e9f7d902f1f77fbb65cfd312e22670351993f96b5f3b709dc4f9f0e5fa575`. Qua Chromium touch, Chromium desktop và WebKit touch ở hai runtime, native DB 2/2. [Next](next.json) · [Workerd](workerd.json).
+
+[Xem trước WebKit touch](mobile-review.png) · [Xem trước khung ngang](landscape-review.png) · [Xem trước desktop](desktop-review.png) · [Báo cáo chat mobile](mobile-chat-report.png) · [Focus lỗi hồ sơ mobile](mobile-profile-required.png).

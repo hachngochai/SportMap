@@ -1,0 +1,8 @@
+{
+  "browser": "158.0.8127.18",
+  "source": "7c653ec1615db300580933fdc30c9dc713a9782c",
+  "checks": [
+    "mobile-onboarding-back-skip-game-detail-empty-error-search",
+    "five-palettes-across-three-screens-activity-confirm-feedback-escape"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "sportmap",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @sportmap/web dev",
+    "review:ux-v3":"pnpm --filter @sportmap/web exec node --test scripts/review-ux-v3.mjs",
+    "build": "pnpm --filter @sportmap/web build",
+    "start": "pnpm --filter @sportmap/web start",
+    "typecheck": "pnpm --filter @sportmap/web typecheck",
+    "cf:build": "pnpm --filter @sportmap/web cf:build",
+    "cf:dry-run": "pnpm --filter @sportmap/web cf:dry-run",
+    "check:pilot:web": "pnpm --filter @sportmap/web exec node scripts/check-pilot.mjs web",
+    "check:pilot:jobs": "pnpm --filter @sportmap/web exec node scripts/check-pilot.mjs jobs",
+    "smoke:discovery": "node scripts/smoke-discovery-load.mjs",
+    "test:auth": "pnpm --filter @sportmap/web test:auth",
+    "test": "pnpm --filter @sportmap/web test",
+    "qa:sessions": "node apps/web/tests/qa/runner.mjs sessions",
+    "qa:core": "node apps/web/tests/qa/runner.mjs core",
+    "qa:staging:load": "node apps/web/tests/qa/runner.mjs staging:load",
+    "qa:prepare": "node apps/web/tests/qa/runner.mjs prepare",
+    "qa:load:local": "node apps/web/tests/qa/runner.mjs load:local",
+    "qa:cleanup": "node apps/web/tests/qa/runner.mjs cleanup",
+    "qa:report": "node apps/web/tests/qa/runner.mjs report",
+    "qa:access": "node apps/web/tests/qa/runner.mjs access",
+    "qa:staging:smoke": "node apps/web/tests/qa/runner.mjs staging:smoke",
+    "qa:v5:smoke": "node apps/web/tests/qa/runner.mjs v5:smoke",
+    "qa:staging:media": "node apps/web/tests/qa/runner.mjs staging:media",
+    "qa:browser": "node apps/web/tests/qa/runner.mjs browser",
+    "qa:staging:workflow": "node apps/web/tests/qa/runner.mjs staging:workflow"
+  }
+}

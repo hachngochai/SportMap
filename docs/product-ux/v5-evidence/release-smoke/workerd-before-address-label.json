@@ -1,0 +1,16 @@
+{
+  "target": "local",
+  "origin": "http://127.0.0.1:44655",
+  "buildId": "BiZBCOltxP1iIyY3WvFyP",
+  "at": "2026-11-21T06:03:22.085Z",
+  "browser": "Chromium touch 390x844",
+  "status": "PASS",
+  "checks": [
+    "exact app build, three project-verified sessions and moderator access",
+    "publish a meeting without a catalog venue",
+    "discover, request and approve the last seat",
+    "revise kickoff and reconfirm in another session"
+  ],
+  "cleanup": "cancelled",
+  "game": "game-20c8f333-6a69-458e-b5d4-a3db7e47a718"
+}

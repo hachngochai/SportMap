@@ -1,0 +1,17 @@
+{
+  "provider": "leaflet",
+  "liveTiles": false,
+  "device": "Desktop Chrome",
+  "assertions": [
+    "decoded tile fixture",
+    "self marker",
+    "accuracy ring",
+    "44px controls",
+    "no implicit query",
+    "explicit coarse center",
+    "denied/timeout/unavailable/outside/imprecise",
+    "late callback ignored",
+    "GPS absent from API/storage/history",
+    "real provider tile-error leaves list usable"
+  ]
+}

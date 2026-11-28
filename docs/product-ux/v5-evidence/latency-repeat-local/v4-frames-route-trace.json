@@ -1,0 +1,2194 @@
+{
+  "label": "baseline",
+  "head": "664e1da9a0a58fbd3bde2f26db256dd58d3ca568",
+  "buildId": "NG2wSaOAOJlxHZKzEuuGg",
+  "runtime": "Next production, synthetic Auth and PGlite/PostGIS, loopback",
+  "method": "Pointer start to DOM readiness and the following rendered-frame opportunity. Includes the Playwright readiness sample for comparison.",
+  "chromium": "158.0.8127.18",
+  "samples": 8,
+  "profiles": [
+    {
+      "name": "desktop",
+      "context": {
+        "viewport": {
+          "width": 1440,
+          "height": 844
+        }
+      },
+      "latency": 0,
+      "bytesPerSecond": -1,
+      "cpu": 1
+    },
+    {
+      "name": "mobile",
+      "context": {
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "screen": {
+          "width": 412,
+          "height": 915
+        },
+        "deviceScaleFactor": 2.625,
+        "isMobile": true,
+        "hasTouch": true,
+        "defaultBrowserType": "chromium"
+      },
+      "latency": 90,
+      "bytesPerSecond": 200000,
+      "cpu": 4
+    }
+  ],
+  "rows": [
+    {
+      "profile": "desktop",
+      "index": 0,
+      "warmth": "first-route-open",
+      "detail": {
+        "feedbackMs": 4.600000001490116,
+        "domUsableMs": 123.40000000596046,
+        "nextFrameMs": 128.60000000149012,
+        "routeSkeletonMs": null,
+        "usableMs": 162.10000000149012,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 22.52,
+            "completeMs": 91.787,
+            "afterPointerMs": 4.968994140625
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 1,
+        "domUsableMs": 57.69999999552965,
+        "nextFrameMs": 80.69999999552965,
+        "routeSkeletonMs": null,
+        "usableMs": 80.69999999552965,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 12.331,
+            "completeMs": 50.983,
+            "afterPointerMs": 1.447021484375
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 2.100000001490116,
+        "domUsableMs": 393.3999999985099,
+        "nextFrameMs": 396,
+        "routeSkeletonMs": 69.5,
+        "usableMs": 460.70000000298023,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 57.409,
+            "completeMs": 209.743,
+            "afterPointerMs": 2.60302734375
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 98,
+        "nextFrameMs": 115.89999999850988,
+        "routeSkeletonMs": null,
+        "usableMs": 142,
+        "routeRequests": []
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 1,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 11.5,
+        "domUsableMs": 108.5,
+        "nextFrameMs": 128.69999999552965,
+        "routeSkeletonMs": null,
+        "usableMs": 146.19999999552965,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 22.413,
+            "completeMs": 87.133,
+            "afterPointerMs": 13.5400390625
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 2,
+        "domUsableMs": 97.79999999701977,
+        "nextFrameMs": 115.5,
+        "routeSkeletonMs": null,
+        "usableMs": 232.69999999552965,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 15.374,
+            "completeMs": 67.33,
+            "afterPointerMs": 2.928955078125
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 3.7999999970197678,
+        "domUsableMs": 340.6000000014901,
+        "nextFrameMs": 343.1000000014901,
+        "routeSkeletonMs": 31.899999998509884,
+        "usableMs": 391.69999999552965,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 17.871,
+            "completeMs": 141.143,
+            "afterPointerMs": 4.89794921875
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 21.099999994039536,
+        "nextFrameMs": 128.5,
+        "routeSkeletonMs": null,
+        "usableMs": 173.29999999701977,
+        "routeRequests": []
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 2,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 2.600000001490116,
+        "domUsableMs": 134.79999999701977,
+        "nextFrameMs": 154.89999999850988,
+        "routeSkeletonMs": null,
+        "usableMs": 175.29999999701977,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 21.137,
+            "completeMs": 121.183,
+            "afterPointerMs": 3.75
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 1.3000000044703484,
+        "domUsableMs": 79.20000000298023,
+        "nextFrameMs": 86.30000000447035,
+        "routeSkeletonMs": null,
+        "usableMs": 127,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 11.732,
+            "completeMs": 50.551,
+            "afterPointerMs": 2.299072265625
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 4.399999998509884,
+        "domUsableMs": 344,
+        "nextFrameMs": 359.1000000014901,
+        "routeSkeletonMs": 34.100000001490116,
+        "usableMs": 395.19999999552965,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 20.576,
+            "completeMs": 127.418,
+            "afterPointerMs": 5.412109375
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 16.30000000447035,
+        "nextFrameMs": 57.100000001490116,
+        "routeSkeletonMs": null,
+        "usableMs": 92.70000000298023,
+        "routeRequests": []
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 3,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 3.2999999970197678,
+        "domUsableMs": 85.19999999552965,
+        "nextFrameMs": 100.39999999850988,
+        "routeSkeletonMs": null,
+        "usableMs": 123.69999999552965,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 18.404,
+            "completeMs": 72.709,
+            "afterPointerMs": 4.566162109375
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 2,
+        "domUsableMs": 85.90000000596046,
+        "nextFrameMs": 90.70000000298023,
+        "routeSkeletonMs": null,
+        "usableMs": 124.80000000447035,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 15.577,
+            "completeMs": 55.121,
+            "afterPointerMs": 3.247314453125
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 4,
+        "domUsableMs": 350.30000000447035,
+        "nextFrameMs": 358.30000000447035,
+        "routeSkeletonMs": 34.5,
+        "usableMs": 390.20000000298023,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 20.36,
+            "completeMs": 130.6,
+            "afterPointerMs": 5.175048828125
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 18.5,
+        "nextFrameMs": 56.20000000298023,
+        "routeSkeletonMs": null,
+        "usableMs": 90.5,
+        "routeRequests": []
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 4,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 2.600000001490116,
+        "domUsableMs": 94.40000000596046,
+        "nextFrameMs": 111,
+        "routeSkeletonMs": null,
+        "usableMs": 125.30000000447035,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 21.308,
+            "completeMs": 80.498,
+            "afterPointerMs": 3.998046875
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 1.5999999940395355,
+        "domUsableMs": 126,
+        "nextFrameMs": 144,
+        "routeSkeletonMs": null,
+        "usableMs": 174.69999999552965,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 22.17,
+            "completeMs": 82.077,
+            "afterPointerMs": 3.3720703125
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 3.899999998509884,
+        "domUsableMs": 345.5,
+        "nextFrameMs": 357,
+        "routeSkeletonMs": 40.29999999701977,
+        "usableMs": 455.79999999701977,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 3057.043,
+            "completeMs": 3064.295,
+            "afterPointerMs": -2903.814208984375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 1847.506,
+            "completeMs": 1848.965,
+            "afterPointerMs": -1695.890869140625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 697.273,
+            "completeMs": 698.79,
+            "afterPointerMs": -544.6689453125
+          },
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 20.368,
+            "completeMs": 164.606,
+            "afterPointerMs": 6.049072265625
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 18.600000001490116,
+        "nextFrameMs": 57.5,
+        "routeSkeletonMs": null,
+        "usableMs": 272.1000000014901,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.156,
+            "completeMs": 4.114,
+            "afterPointerMs": 44.22412109375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 5,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 2,
+        "domUsableMs": 228.5,
+        "nextFrameMs": 262.20000000298023,
+        "routeSkeletonMs": null,
+        "usableMs": 288.6000000014901,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 271.673,
+            "completeMs": 300.331,
+            "afterPointerMs": -529.498046875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 267.459,
+            "completeMs": 315.267,
+            "afterPointerMs": -528.025146484375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 262.888,
+            "completeMs": 329.585,
+            "afterPointerMs": -525.383056640625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 264.036,
+            "completeMs": 319.314,
+            "afterPointerMs": -524.946044921875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 238.097,
+            "completeMs": 247.368,
+            "afterPointerMs": -322.263916015625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 246.57,
+            "completeMs": 267.728,
+            "afterPointerMs": -321.75341796875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 250.347,
+            "completeMs": 269.967,
+            "afterPointerMs": -321.984130859375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 239.617,
+            "completeMs": 278.222,
+            "afterPointerMs": -241.16796875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 230.84,
+            "completeMs": 286.16,
+            "afterPointerMs": -237.76708984375
+          },
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 19.278,
+            "completeMs": 65.74,
+            "afterPointerMs": 3.344970703125
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 1.5999999940395355,
+        "domUsableMs": 71.39999999850988,
+        "nextFrameMs": 77.79999999701977,
+        "routeSkeletonMs": null,
+        "usableMs": 113.79999999701977,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 12.06,
+            "completeMs": 45.742,
+            "afterPointerMs": 2.520263671875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 234.203,
+            "completeMs": 237.158,
+            "afterPointerMs": -139.7041015625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 238.199,
+            "completeMs": 246.585,
+            "afterPointerMs": -140.006103515625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 239.735,
+            "completeMs": 246.282,
+            "afterPointerMs": -138.508056640625
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 3.600000001490116,
+        "domUsableMs": 334,
+        "nextFrameMs": 343.3999999985099,
+        "routeSkeletonMs": 31,
+        "usableMs": 374.3999999985099,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 246.413,
+            "completeMs": 249.132,
+            "afterPointerMs": -291.7431640625
+          },
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 18.443,
+            "completeMs": 154.245,
+            "afterPointerMs": 4.7119140625
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 14.800000004470348,
+        "nextFrameMs": 52.900000005960464,
+        "routeSkeletonMs": null,
+        "usableMs": 231.90000000596046,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.165,
+            "completeMs": 1.249,
+            "afterPointerMs": 38.147216796875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.182,
+            "completeMs": 1.562,
+            "afterPointerMs": 86.598876953125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.134,
+            "completeMs": 3.144,
+            "afterPointerMs": 88.732177734375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.133,
+            "completeMs": 1.519,
+            "afterPointerMs": 90.174072265625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.168,
+            "completeMs": 1.438,
+            "afterPointerMs": 114.3720703125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.136,
+            "completeMs": 1.687,
+            "afterPointerMs": 115.4189453125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.151,
+            "completeMs": 2.238,
+            "afterPointerMs": 116.39404296875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.999,
+            "completeMs": 4.238,
+            "afterPointerMs": 117.553955078125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.482,
+            "completeMs": 3.282,
+            "afterPointerMs": 118.328125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.289,
+            "completeMs": 4.385,
+            "afterPointerMs": 120.194091796875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 6,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 2.2999999970197678,
+        "domUsableMs": 482.3999999985099,
+        "nextFrameMs": 514.6000000014901,
+        "routeSkeletonMs": null,
+        "usableMs": 548.2000000029802,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.217,
+            "completeMs": 2.197,
+            "afterPointerMs": -120.115234375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.154,
+            "completeMs": 3.126,
+            "afterPointerMs": -118.26123046875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.162,
+            "completeMs": 4.074,
+            "afterPointerMs": -116.818115234375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.668,
+            "completeMs": 7.954,
+            "afterPointerMs": -115.4052734375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.816,
+            "completeMs": 5.799,
+            "afterPointerMs": -114.93408203125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 3.209,
+            "completeMs": 10.887,
+            "afterPointerMs": -111.02001953125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.157,
+            "completeMs": 12.086,
+            "afterPointerMs": -106.063232421875
+          },
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 29.266,
+            "completeMs": 84.102,
+            "afterPointerMs": 3.35791015625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 249.965,
+            "completeMs": 263.47,
+            "afterPointerMs": -115.2119140625
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 1.7000000029802322,
+        "domUsableMs": 85.10000000149012,
+        "nextFrameMs": 92.10000000149012,
+        "routeSkeletonMs": null,
+        "usableMs": 123.5,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 19.14,
+            "completeMs": 58.345,
+            "afterPointerMs": 2.762939453125
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 3.6999999955296516,
+        "domUsableMs": 348.79999999701977,
+        "nextFrameMs": 358.3999999985099,
+        "routeSkeletonMs": 33.100000001490116,
+        "usableMs": 391.5,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 19.486,
+            "completeMs": 139.043,
+            "afterPointerMs": 5.10107421875
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 17.5,
+        "nextFrameMs": 57.79999999701977,
+        "routeSkeletonMs": null,
+        "usableMs": 257.29999999701977,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.158,
+            "completeMs": 3.845,
+            "afterPointerMs": 42.904052734375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.215,
+            "completeMs": 1.557,
+            "afterPointerMs": 93.9150390625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.134,
+            "completeMs": 1.949,
+            "afterPointerMs": 95.01025390625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.233,
+            "completeMs": 1.428,
+            "afterPointerMs": 98.7080078125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.321,
+            "completeMs": 2.529,
+            "afterPointerMs": 126.65087890625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.381,
+            "completeMs": 3.807,
+            "afterPointerMs": 128.52392578125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.539,
+            "completeMs": 3.605,
+            "afterPointerMs": 128.68603515625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.625,
+            "completeMs": 5.979,
+            "afterPointerMs": 130.7119140625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.756,
+            "completeMs": 5.031,
+            "afterPointerMs": 130.965087890625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.794,
+            "completeMs": 4.781,
+            "afterPointerMs": 131.154052734375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 7,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 2.899999998509884,
+        "domUsableMs": 164.29999999701977,
+        "nextFrameMs": 186.69999999552965,
+        "routeSkeletonMs": null,
+        "usableMs": 202.5,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.237,
+            "completeMs": 2.141,
+            "afterPointerMs": -631.719970703125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.185,
+            "completeMs": 3.321,
+            "afterPointerMs": -629.93994140625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.613,
+            "completeMs": 6.483,
+            "afterPointerMs": -628.256103515625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 1.059,
+            "completeMs": 6.766,
+            "afterPointerMs": -628.118896484375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 1.421,
+            "completeMs": 7.97,
+            "afterPointerMs": -627.943115234375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.195,
+            "completeMs": 12.227,
+            "afterPointerMs": -619.734130859375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.4,
+            "completeMs": 14.715,
+            "afterPointerMs": -617.80908203125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.87,
+            "completeMs": 14.557,
+            "afterPointerMs": -617.624267578125
+          },
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 37.268,
+            "completeMs": 136.473,
+            "afterPointerMs": 4.177978515625
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 1.1999999955296516,
+        "domUsableMs": 95.10000000149012,
+        "nextFrameMs": 113.60000000149012,
+        "routeSkeletonMs": null,
+        "usableMs": 128.10000000149012,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 12.083,
+            "completeMs": 61.407,
+            "afterPointerMs": 1.994140625
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 4,
+        "domUsableMs": 341.90000000596046,
+        "nextFrameMs": 350.20000000298023,
+        "routeSkeletonMs": 32.20000000298023,
+        "usableMs": 382.30000000447035,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 18.779,
+            "completeMs": 135.437,
+            "afterPointerMs": 5.863037109375
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 16.100000001490116,
+        "nextFrameMs": 49.600000001490116,
+        "routeSkeletonMs": null,
+        "usableMs": 226.30000000447035,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.149,
+            "completeMs": 4.805,
+            "afterPointerMs": 37.564208984375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.188,
+            "completeMs": 1.371,
+            "afterPointerMs": 82.71484375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.154,
+            "completeMs": 1.825,
+            "afterPointerMs": 83.667236328125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.181,
+            "completeMs": 1.011,
+            "afterPointerMs": 87.079833984375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.247,
+            "completeMs": 1.514,
+            "afterPointerMs": 109.879150390625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.142,
+            "completeMs": 2.069,
+            "afterPointerMs": 111.028076171875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.503,
+            "completeMs": 3.736,
+            "afterPointerMs": 112.010986328125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.607,
+            "completeMs": 3.78,
+            "afterPointerMs": 112.18701171875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.711,
+            "completeMs": 2.931,
+            "afterPointerMs": 112.333984375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.114,
+            "completeMs": 3.867,
+            "afterPointerMs": 114.35595703125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 8,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 2.100000001490116,
+        "domUsableMs": 586.7999999970198,
+        "nextFrameMs": 623.7999999970198,
+        "routeSkeletonMs": null,
+        "usableMs": 654.8999999985099,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.224,
+            "completeMs": 2.162,
+            "afterPointerMs": -113.944091796875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.164,
+            "completeMs": 3.297,
+            "afterPointerMs": -112.239013671875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.747,
+            "completeMs": 6.654,
+            "afterPointerMs": -110.56591796875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 1.175,
+            "completeMs": 11.17,
+            "afterPointerMs": -110.265869140625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 1.624,
+            "completeMs": 11.077,
+            "afterPointerMs": -110.090087890625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.188,
+            "completeMs": 12.161,
+            "afterPointerMs": -101.592041015625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.367,
+            "completeMs": 14.682,
+            "afterPointerMs": -100.0439453125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.797,
+            "completeMs": 14.559,
+            "afterPointerMs": -99.8408203125
+          },
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 15.454,
+            "completeMs": 63.33,
+            "afterPointerMs": 3.06201171875
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 1.6999999955296516,
+        "domUsableMs": 126.79999999701977,
+        "nextFrameMs": 143.09999999403954,
+        "routeSkeletonMs": null,
+        "usableMs": 158.09999999403954,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 13.826,
+            "completeMs": 100.024,
+            "afterPointerMs": 2.885009765625
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 4.200000002980232,
+        "domUsableMs": 351.40000000596046,
+        "nextFrameMs": 356,
+        "routeSkeletonMs": 33.30000000447035,
+        "usableMs": 388.20000000298023,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 19.017,
+            "completeMs": 129.65,
+            "afterPointerMs": 5.293212890625
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": null,
+        "domUsableMs": 16.100000001490116,
+        "nextFrameMs": 53.600000001490116,
+        "routeSkeletonMs": null,
+        "usableMs": 262.19999999552965,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.191,
+            "completeMs": 4.508,
+            "afterPointerMs": 40.594970703125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.19,
+            "completeMs": 1.396,
+            "afterPointerMs": 87.60693359375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.125,
+            "completeMs": 1.757,
+            "afterPointerMs": 88.531005859375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.147,
+            "completeMs": 1.166,
+            "afterPointerMs": 91.3349609375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.209,
+            "completeMs": 1.613,
+            "afterPointerMs": 115.507080078125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.139,
+            "completeMs": 2.031,
+            "afterPointerMs": 116.638916015625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.327,
+            "completeMs": 3.193,
+            "afterPointerMs": 117.468017578125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.446,
+            "completeMs": 3.211,
+            "afterPointerMs": 117.6669921875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.316,
+            "completeMs": 3.956,
+            "afterPointerMs": 119.484130859375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.374,
+            "completeMs": 3.757,
+            "afterPointerMs": 119.644287109375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 0,
+      "warmth": "first-route-open",
+      "detail": {
+        "feedbackMs": 42.399999998509884,
+        "domUsableMs": 422.30000000447035,
+        "nextFrameMs": 436,
+        "routeSkeletonMs": null,
+        "usableMs": 471,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 116.696,
+            "completeMs": 130.564,
+            "afterPointerMs": 43.921630859375
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 30.799999997019768,
+        "domUsableMs": 611.5999999940395,
+        "nextFrameMs": 754.5999999940395,
+        "routeSkeletonMs": null,
+        "usableMs": 792,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 112.234,
+            "completeMs": 130.261,
+            "afterPointerMs": 34.98974609375
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 58.70000000298023,
+        "domUsableMs": 794,
+        "nextFrameMs": 830.4000000059605,
+        "routeSkeletonMs": 300.90000000596046,
+        "usableMs": 870.1000000014901,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 115.948,
+            "completeMs": 187.824,
+            "afterPointerMs": 63.798828125
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": 277.69999999552965,
+        "domUsableMs": 283,
+        "nextFrameMs": 312.19999999552965,
+        "routeSkeletonMs": null,
+        "usableMs": 330.29999999701977,
+        "routeRequests": []
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 1,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 10.400000005960464,
+        "domUsableMs": 169.70000000298023,
+        "nextFrameMs": 180.80000000447035,
+        "routeSkeletonMs": null,
+        "usableMs": 214,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 108.462,
+            "completeMs": 139.416,
+            "afterPointerMs": 11.823974609375
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 7.100000001490116,
+        "domUsableMs": 211.30000000447035,
+        "nextFrameMs": 229.80000000447035,
+        "routeSkeletonMs": null,
+        "usableMs": 232,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 111.228,
+            "completeMs": 158.393,
+            "afterPointerMs": 8.070068359375
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 6.899999998509884,
+        "domUsableMs": 457.30000000447035,
+        "nextFrameMs": 469,
+        "routeSkeletonMs": 141.80000000447035,
+        "usableMs": 497.30000000447035,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 110.723,
+            "completeMs": 174.255,
+            "afterPointerMs": 8.21875
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": 34.099999994039536,
+        "domUsableMs": 35.599999994039536,
+        "nextFrameMs": 42.69999999552965,
+        "routeSkeletonMs": null,
+        "usableMs": 82.39999999850988,
+        "routeRequests": []
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 2,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 8.5,
+        "domUsableMs": 155.89999999850988,
+        "nextFrameMs": 166.39999999850988,
+        "routeSkeletonMs": null,
+        "usableMs": 181.09999999403954,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 118.144,
+            "completeMs": 134.144,
+            "afterPointerMs": 9.53466796875
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 6,
+        "domUsableMs": 165.59999999403954,
+        "nextFrameMs": 180.79999999701977,
+        "routeSkeletonMs": null,
+        "usableMs": 217.09999999403954,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 107.539,
+            "completeMs": 123.514,
+            "afterPointerMs": 7.23486328125
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 7.5,
+        "domUsableMs": 469.79999999701977,
+        "nextFrameMs": 474.3999999985099,
+        "routeSkeletonMs": 138.10000000149012,
+        "usableMs": 981.1000000014901,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 117.366,
+            "completeMs": 149.531,
+            "afterPointerMs": 9.156982421875
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": 116,
+        "domUsableMs": 125.89999999850988,
+        "nextFrameMs": 686.1999999955297,
+        "routeSkeletonMs": null,
+        "usableMs": 2058.5,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 173.478,
+            "completeMs": 235.791,
+            "afterPointerMs": 367.138916015625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 113.344,
+            "completeMs": 116.049,
+            "afterPointerMs": 1274.0869140625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 252.065,
+            "completeMs": 254.75,
+            "afterPointerMs": 1276.967041015625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 3,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 21,
+        "domUsableMs": 249.69999999552965,
+        "nextFrameMs": 276.1000000014901,
+        "routeSkeletonMs": null,
+        "usableMs": 295.1000000014901,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 108.723,
+            "completeMs": 170.429,
+            "afterPointerMs": 23.5888671875
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 26.799999997019768,
+        "domUsableMs": 370.79999999701977,
+        "nextFrameMs": 468.29999999701977,
+        "routeSkeletonMs": null,
+        "usableMs": 497.69999999552965,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 131.528,
+            "completeMs": 1011.466,
+            "afterPointerMs": -1045.549072265625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 139.674,
+            "completeMs": 1084.12,
+            "afterPointerMs": -1046.189208984375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 145.952,
+            "completeMs": 1151.813,
+            "afterPointerMs": -1044.926025390625
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 107.243,
+            "completeMs": 123.736,
+            "afterPointerMs": 29.216796875
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 41.100000001490116,
+        "domUsableMs": 298.80000000447035,
+        "nextFrameMs": 330.6000000014901,
+        "routeSkeletonMs": 214.80000000447035,
+        "usableMs": 340.30000000447035,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 120.144,
+            "completeMs": 147.131,
+            "afterPointerMs": 42.56103515625
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": 153.79999999701977,
+        "domUsableMs": 162.89999999850988,
+        "nextFrameMs": 504.70000000298023,
+        "routeSkeletonMs": null,
+        "usableMs": 1501.2999999970198,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.183,
+            "completeMs": 4.323,
+            "afterPointerMs": 311.70703125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.128,
+            "completeMs": 2.503,
+            "afterPointerMs": 930.10693359375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.074,
+            "completeMs": 0.907,
+            "afterPointerMs": 932.2109375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 4,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 101.70000000298023,
+        "domUsableMs": 268.1000000014901,
+        "nextFrameMs": 315.20000000298023,
+        "routeSkeletonMs": null,
+        "usableMs": 336.3999999985099,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 113.618,
+            "completeMs": 130.3,
+            "afterPointerMs": 103.146728515625
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 23,
+        "domUsableMs": 326.80000000447035,
+        "nextFrameMs": 366.8999999985099,
+        "routeSkeletonMs": null,
+        "usableMs": 378.8999999985099,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 114.027,
+            "completeMs": 131.63,
+            "afterPointerMs": 24.35693359375
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 83.10000000149012,
+        "domUsableMs": 389.3999999985099,
+        "nextFrameMs": 415.1000000014901,
+        "routeSkeletonMs": null,
+        "usableMs": 438.3999999985099,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 118.559,
+            "completeMs": 168.28,
+            "afterPointerMs": 88.788818359375
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": 124.89999999850988,
+        "domUsableMs": 146.69999999552965,
+        "nextFrameMs": 576,
+        "routeSkeletonMs": null,
+        "usableMs": 1417.8999999985099,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.185,
+            "completeMs": 2.844,
+            "afterPointerMs": 310.8427734375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.19,
+            "completeMs": 2.243,
+            "afterPointerMs": 863.225830078125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.222,
+            "completeMs": 2.811,
+            "afterPointerMs": 864.20166015625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.19,
+            "completeMs": 2.15,
+            "afterPointerMs": 878.2548828125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 123.369,
+            "completeMs": 329.932,
+            "afterPointerMs": 948.02490234375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 5,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 46.70000000298023,
+        "domUsableMs": 278.80000000447035,
+        "nextFrameMs": 310,
+        "routeSkeletonMs": null,
+        "usableMs": 340.5,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 121.474,
+            "completeMs": 130.339,
+            "afterPointerMs": 52.3408203125
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 29.30000000447035,
+        "domUsableMs": 488.5,
+        "nextFrameMs": 541.9000000059605,
+        "routeSkeletonMs": null,
+        "usableMs": 552.1000000014901,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 110.306,
+            "completeMs": 128.39,
+            "afterPointerMs": 35.906005859375
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 42.19999999552965,
+        "domUsableMs": 329.8999999985099,
+        "nextFrameMs": 365.29999999701977,
+        "routeSkeletonMs": null,
+        "usableMs": 410.6000000014901,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 110.7,
+            "completeMs": 134.73,
+            "afterPointerMs": 47.44970703125
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": 181.29999999701977,
+        "domUsableMs": 191.5,
+        "nextFrameMs": 506.19999999552965,
+        "routeSkeletonMs": null,
+        "usableMs": 1374.5999999940395,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.222,
+            "completeMs": 4.172,
+            "afterPointerMs": 298.4677734375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.197,
+            "completeMs": 3.69,
+            "afterPointerMs": 872.080810546875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.173,
+            "completeMs": 4.038,
+            "afterPointerMs": 877.78759765625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.166,
+            "completeMs": 3.272,
+            "afterPointerMs": 898.03173828125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.21,
+            "completeMs": 2.543,
+            "afterPointerMs": 971.5478515625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.116,
+            "completeMs": 3.387,
+            "afterPointerMs": 976.11572265625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 6,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 41.100000001490116,
+        "domUsableMs": 325.20000000298023,
+        "nextFrameMs": 359.5,
+        "routeSkeletonMs": null,
+        "usableMs": 393.3999999985099,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 119.505,
+            "completeMs": 137.954,
+            "afterPointerMs": 43.490966796875
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 35.20000000298023,
+        "domUsableMs": 586.5,
+        "nextFrameMs": 673.8000000044703,
+        "routeSkeletonMs": null,
+        "usableMs": 709,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 106.525,
+            "completeMs": 125.513,
+            "afterPointerMs": 41.496826171875
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 45.899999998509884,
+        "domUsableMs": 479.70000000298023,
+        "nextFrameMs": 518.5,
+        "routeSkeletonMs": 233.30000000447035,
+        "usableMs": 554.8000000044703,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 115.153,
+            "completeMs": 166.054,
+            "afterPointerMs": 53.4248046875
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": 308.19999999552965,
+        "domUsableMs": 315.3999999985099,
+        "nextFrameMs": 541.3999999985099,
+        "routeSkeletonMs": null,
+        "usableMs": 1643.6000000014901,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.211,
+            "completeMs": 3.269,
+            "afterPointerMs": 429.081787109375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.208,
+            "completeMs": 5.424,
+            "afterPointerMs": 1130.10009765625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.154,
+            "completeMs": 3.931,
+            "afterPointerMs": 1135.27587890625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.247,
+            "completeMs": 3.531,
+            "afterPointerMs": 1162.43212890625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.463,
+            "completeMs": 9.792,
+            "afterPointerMs": 1243.60595703125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.156,
+            "completeMs": 7.902,
+            "afterPointerMs": 1243.10791015625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.318,
+            "completeMs": 8.934,
+            "afterPointerMs": 1243.996826171875
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.47,
+            "completeMs": 8.739,
+            "afterPointerMs": 1244.1748046875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 7,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 34.20000000298023,
+        "domUsableMs": 271.8999999985099,
+        "nextFrameMs": 307.29999999701977,
+        "routeSkeletonMs": null,
+        "usableMs": 324.5,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 118.034,
+            "completeMs": 135.507,
+            "afterPointerMs": 39.7822265625
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 21.299999997019768,
+        "domUsableMs": 418.3999999985099,
+        "nextFrameMs": 468.1000000014901,
+        "routeSkeletonMs": null,
+        "usableMs": 500.3999999985099,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 111.365,
+            "completeMs": 132.71,
+            "afterPointerMs": 26.804931640625
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 46.399999998509884,
+        "domUsableMs": 404.69999999552965,
+        "nextFrameMs": 420.1000000014901,
+        "routeSkeletonMs": 228.79999999701977,
+        "usableMs": 444.8999999985099,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 108.387,
+            "completeMs": 149.265,
+            "afterPointerMs": 49.4619140625
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": 112.5,
+        "domUsableMs": 130.80000000447035,
+        "nextFrameMs": 400.70000000298023,
+        "routeSkeletonMs": null,
+        "usableMs": 1451.8000000044703,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.194,
+            "completeMs": 4.547,
+            "afterPointerMs": 243.51806640625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.24,
+            "completeMs": 3.074,
+            "afterPointerMs": 918.87890625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.167,
+            "completeMs": 4.786,
+            "afterPointerMs": 925.604736328125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.201,
+            "completeMs": 4.897,
+            "afterPointerMs": 957.18603515625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.149,
+            "completeMs": 3.814,
+            "afterPointerMs": 1036.886962890625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.349,
+            "completeMs": 4.75,
+            "afterPointerMs": 1044.336181640625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 8,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 59.19999999552965,
+        "domUsableMs": 356,
+        "nextFrameMs": 396.8999999985099,
+        "routeSkeletonMs": null,
+        "usableMs": 418.69999999552965,
+        "routeRequests": [
+          {
+            "path": "/games/sample-badminton",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 121.166,
+            "completeMs": 140.15,
+            "afterPointerMs": 62.395751953125
+          }
+        ]
+      },
+      "back": {
+        "feedbackMs": 33.19999999552965,
+        "domUsableMs": 526.5,
+        "nextFrameMs": 643.5,
+        "routeSkeletonMs": null,
+        "usableMs": 672.8999999985099,
+        "routeRequests": [
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 111.494,
+            "completeMs": 128.271,
+            "afterPointerMs": 36.55078125
+          }
+        ]
+      },
+      "players": {
+        "feedbackMs": 30.100000001490116,
+        "domUsableMs": 650.3999999985099,
+        "nextFrameMs": 672.5,
+        "routeSkeletonMs": 261.5,
+        "usableMs": 775.7000000029802,
+        "routeRequests": [
+          {
+            "path": "/players",
+            "kind": "rsc",
+            "prefetch": false,
+            "firstByteMs": 107.503,
+            "completeMs": 231.828,
+            "afterPointerMs": 31.281005859375
+          }
+        ]
+      },
+      "map": {
+        "feedbackMs": 201.80000000447035,
+        "domUsableMs": 213.70000000298023,
+        "nextFrameMs": 301.80000000447035,
+        "routeSkeletonMs": null,
+        "usableMs": 1300.3000000044703,
+        "routeRequests": [
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.184,
+            "completeMs": 1.957,
+            "afterPointerMs": 254.56298828125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.215,
+            "completeMs": 2.164,
+            "afterPointerMs": 737.094970703125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.165,
+            "completeMs": 2.381,
+            "afterPointerMs": 741.489990234375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.219,
+            "completeMs": 4.479,
+            "afterPointerMs": 764.93603515625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.256,
+            "completeMs": 2.357,
+            "afterPointerMs": 867.6328125
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.139,
+            "completeMs": 2.186,
+            "afterPointerMs": 868.9677734375
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.167,
+            "completeMs": 2.657,
+            "afterPointerMs": 873.431884765625
+          },
+          {
+            "path": "tiles.openfreemap.org",
+            "kind": "map-provider",
+            "prefetch": false,
+            "firstByteMs": 0.162,
+            "completeMs": 3.621,
+            "afterPointerMs": 878.838134765625
+          }
+        ]
+      }
+    }
+  ]
+}

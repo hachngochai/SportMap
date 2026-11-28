@@ -1,0 +1,24 @@
+{
+  "steps": [
+    "Chọn Cầu lông",
+    "Mở trình độ",
+    "Chọn TB−",
+    "Đến TB+",
+    "Áp dụng trình",
+    "Mở ngày giờ",
+    "Chọn ngày mai",
+    "Áp dụng ngày",
+    "Mở map",
+    "Tìm sân trong catalog",
+    "Chọn tâm",
+    "Áp dụng vùng",
+    "Mở chi tiết",
+    "Quay lại"
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "realTiles": true,
+  "noParticipationAction": true
+}

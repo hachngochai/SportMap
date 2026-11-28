@@ -1,0 +1,19 @@
+{
+  "source": "77bee8c627ed759424b5a3464458f30974a0d378",
+  "workerVersion": "db026f1a-ea88-4926-946d-78a27e134f10",
+  "files": {
+    ".gitattributes": "c089985639038cc07dc37c07a8d0d543df7ddf9b1873a948000494a6e230530d",
+    "browser-smoke.json": "a8a05b903b4eae72ac032dfdefad7295c8632f3334ea52eef0ceb0f94e99527b",
+    "compatible-smoke.json": "7bfbfbd5e83d4f3708fd5494062b5298ef1162dab55fa3890a334fe07cb98988",
+    "compatible-worker.json": "8f009edc5c6b192949cc8dead20c7d0125480ff0853669590a60f44930243a89",
+    "configuration.json": "53123cefa4c84a7a18a3d79aacccefe6c588ed3e2c77273c1e762e41f70556da",
+    "data-preservation.json": "1b8ce2f15e2c6053705c3daa9d101a72850dd236c4d436f453988cf831585250",
+    "legacy-smoke.json": "199cec7c041257fecab48858b75aac8f76e96469a4622066f413ad28c89b01fe",
+    "release.json": "f01f204f9b469d5ffa9912b210d8f112c7d803c0ff4d89986420adf2e88f365d",
+    "staging-v2-1440-controls.png": "e93bde60fd22ef51c7044ee891104221183a24baac1ac31db54a82016c5fffba",
+    "staging-v2-390-controls.png": "0be562966a911c869527d94b06d2677705971194aae99a83618c41b46e0c5ebe",
+    "staging-v2-390-legacy-labels.png": "722ecb7c841797dec0b581c2b1bb891694deef19b6383734a37a7a3df94c449c",
+    "staging-v2-390-map.png": "02d881261b41cf2b468597d2b90c58dd8a73149fd4a4dc49f35a1479f2c9598a",
+    "verification.json": "3b9851186efd95e7677eb0722eabdad41b903133da4de8da3694703a45f8babd"
+  }
+}

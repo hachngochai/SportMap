@@ -1,0 +1,65 @@
+[
+  {
+    "provider": "leaflet",
+    "attribution": [
+      {
+        "name": "OpenStreetMap",
+        "hit": true
+      }
+    ],
+    "engine": "chromium",
+    "width": 1440,
+    "isMobile": false,
+    "hasTouch": false,
+    "status": "PASS",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "notes": [
+      "familiar region and venue are synthetic fixtures, not nationwide coverage",
+      "GPS/permission callbacks simulated; real provider with blank mocked style",
+      "No hosted writes; all Auth and DB ephemeral"
+    ]
+  },
+  {
+    "provider": "leaflet",
+    "attribution": [
+      {
+        "name": "OpenStreetMap",
+        "hit": true
+      }
+    ],
+    "engine": "chromium",
+    "width": 390,
+    "isMobile": true,
+    "hasTouch": true,
+    "status": "PASS",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "notes": [
+      "familiar region and venue are synthetic fixtures, not nationwide coverage",
+      "GPS/permission callbacks simulated; real provider with blank mocked style",
+      "No hosted writes; all Auth and DB ephemeral"
+    ]
+  },
+  {
+    "provider": "leaflet",
+    "attribution": [
+      {
+        "name": "OpenStreetMap",
+        "hit": true
+      }
+    ],
+    "engine": "webkit",
+    "width": 390,
+    "isMobile": true,
+    "hasTouch": true,
+    "status": "PASS",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "notes": [
+      "familiar region and venue are synthetic fixtures, not nationwide coverage",
+      "GPS/permission callbacks simulated; real provider with blank mocked style",
+      "No hosted writes; all Auth and DB ephemeral"
+    ]
+  }
+]

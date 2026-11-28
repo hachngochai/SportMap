@@ -1,0 +1,19 @@
+pnpm.exe : $ pnpm --filter @sportmap/web test:auth
+At D:\vibe_coding\tools\npm\pnpm.ps1:14 char:3
++   & "$basedir/node_modules/pnpm/pnpm.exe"   $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ pnpm --filter @sportmap/web test:auth:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+$ node --test tests/auth-http.test.mjs
+Password recovery HTTP passed: origin, enumeration, rate/provider errors, validation before OTP, wrong/expired/reused code, update failure, first password, isolated recovery session, password login
+Signup HTTP passed: validation, origin, rate/provider errors, no secrets, unconfirmed login denied, wrong/reused OTP, resend, confirmation, password login, safe destination
+✔ invited users sign in, create, discover, request and approve a real PostGIS game (26331.2892ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26749.5707

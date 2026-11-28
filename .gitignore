@@ -1,0 +1,23 @@
+/.local/
+# Browser traces contain disposable synthetic sessions; keep them local.
+/docs/product-ux/ux-v3-evidence/traces/
+node_modules/
+.next/
+out/
+coverage/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+supabase/.temp/
+supabase/.branches/
+
+/deploy/azure/*.env
+
+.open-next/
+.wrangler/
+.dev.vars*
+apps/web/wrangler.pilot.jsonc
+apps/web/wrangler.local.jsonc

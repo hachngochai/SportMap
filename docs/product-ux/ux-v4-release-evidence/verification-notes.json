@@ -1,0 +1,20 @@
+{
+  "finalApplication": "10186f91efd2cc6f415f3e2eccba4ac7cc91e086",
+  "allChecksRunWithoutSkipOrRelaxedAssertion": true,
+  "earlierAttempts": [
+    {
+      "stage": "Hosted WebKit on Windows, application ad86af2",
+      "outcome": "SSL connect error before initial HTTP page response; full same journey rerun passed with normal HTTPS verification",
+      "retainedTrace": ".local/qa/ux-v4/release/webkit-390-tls-failure-trace.zip"
+    },
+    {
+      "stage": "First Linux pnpm test for application 10186f9 while other browser jobs ran",
+      "outcome": "150/151, existing 20.001-second SQL/JS TTL assertion failed; cause not conclusively established. Test and TTL were unchanged; isolated full rerun passed 151/151",
+      "log": "unit-ttl-first-attempt.log"
+    },
+    {
+      "stage": "Earlier WebKit console and logout regression",
+      "outcome": "Unsupported viewport directive was observed, then restricted to Chromium; trace showed speculative register/recovery RSC requests failing across logout, and those form prefetches were disabled. Final V3/V4 and hosted contexts report zero page/console errors."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+AA location passed: Desktop Chrome; self/search separation, explicit coarse search, no GPS in payload/storage/URLs/browser console, failures and late callbacks
+AA location passed: iPhone 13; self/search separation, explicit coarse search, no GPS in payload/storage/URLs/browser console, failures and late callbacks
+✔ invited users sign in, create, discover, request and approve a real PostGIS game (12584.844266ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12751.045082

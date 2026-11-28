@@ -1,0 +1,46 @@
+$ pnpm --filter @sportmap/web test:auth
+$ node --test tests/auth-http.test.mjs
+AA location passed: Desktop Chrome; self/search separation, explicit coarse search, no GPS in payload/storage/URLs/browser console, failures and late callbacks
+AA location passed: iPhone 13; self/search separation, explicit coarse search, no GPS in payload/storage/URLs/browser console, failures and late callbacks
+Navigation feedback passed: Desktop Chrome; immediate active, slow-RPC skeleton, repeated navigation, reduced motion
+Navigation feedback passed: Pixel 7; immediate active, slow-RPC skeleton, repeated navigation, reduced motion
+Navigation feedback passed: iPhone 13; immediate active, slow-RPC skeleton, repeated navigation, reduced motion
+Direct contact browser passed: Desktop Chrome; host before joining, one opener, consent/reply, automatic refresh, block and Finder
+Direct contact browser passed: Pixel 7; host before joining, one opener, consent/reply, automatic refresh, block and Finder
+Direct contact browser passed: iPhone 13; host before joining, one opener, consent/reply, automatic refresh, block and Finder
+AA discovery passed: Desktop Chrome; atomic draft/apply/cancel, null center, one refresh, history/pages/detail, stale response, venues and map failure fallback
+AA discovery passed: Pixel 7; atomic draft/apply/cancel, null center, one refresh, history/pages/detail, stale response, venues and map failure fallback
+AA discovery passed: iPhone 13; atomic draft/apply/cancel, null center, one refresh, history/pages/detail, stale response, venues and map failure fallback
+Discovery pagination browser passed: Desktop Chrome, both collections, expired cursor and stale page abort
+Discovery pagination browser passed: Pixel 7, both collections, expired cursor and stale page abort
+Discovery pagination browser passed: iPhone 13, both collections, expired cursor and stale page abort
+P0 direct radius passed: chromium-desktop; one search, same selected center
+Navigation browser passed: chromium-desktop
+P0 direct radius passed: chromium-mobile; one search, same selected center
+Navigation browser passed: chromium-mobile
+P0 direct radius passed: webkit-mobile; one search, same selected center
+Navigation browser passed: webkit-mobile
+P0 pending actions passed: Desktop Chrome; accept/decline/withdraw/block intent, double-click and error retry
+P0 pending actions passed: Pixel 7; accept/decline/withdraw/block intent, double-click and error retry
+P0 pending actions passed: iPhone 13; accept/decline/withdraw/block intent, double-click and error retry
+P0 pair-only refresh passed: zero before 20 seconds; one existing interval refresh
+P0 pair offer countdown passed: Desktop Chrome; one expiry refresh
+P0 pair offer countdown passed: Pixel 7; one expiry refresh
+P0 pair offer countdown passed: iPhone 13; one expiry refresh
+P0 offer deadline passed: Desktop Chrome; 0 requests while counting; 1 expiry refresh
+P0 resume authoritative deadline passed: Desktop Chrome; focus/visibility/waitlist coalesced to one refresh
+P0 offer deadline passed: Pixel 7; 0 requests while counting; 1 expiry refresh
+P0 resume authoritative deadline passed: Pixel 7; focus/visibility/waitlist coalesced to one refresh
+P0 offer deadline passed: iPhone 13; 0 requests while counting; 1 expiry refresh
+P0 resume authoritative deadline passed: iPhone 13; focus/visibility/waitlist coalesced to one refresh
+Password recovery HTTP passed: origin, enumeration, rate/provider errors, validation before OTP, wrong/expired/reused code, update failure, first password, isolated recovery session, password login
+Signup HTTP passed: validation, origin, rate/provider errors, no secrets, unconfirmed login denied, wrong/reused OTP, resend, confirmation, password login, safe destination
+✔ invited users sign in, create, discover, request and approve a real PostGIS game (144727.023028ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144906.487581

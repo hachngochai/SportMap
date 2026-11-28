@@ -1,0 +1,30 @@
+{
+  "build": "zl71cf0aJryq_MQbX81Ov",
+  "source": "0a8a8aa1dd94517ad225077a5c63341368037a11",
+  "runtime": "workerd",
+  "browser": "webkit",
+  "browserVersion": "27.2",
+  "profile": "mobile",
+  "artifacts": [
+    "onboarding-step-retry-resume-join",
+    "recommendations-and-manual-filter",
+    "block-removes-cached-recommendation",
+    "sparse-province-explicit-time-and-area-controls",
+    "sparse-province-and-public-fallback",
+    "responsive-shell",
+    "mobile-map-overlay-focus",
+    "appearance-preview-undo-store",
+    "private-feedback-operator-reply",
+    "live-fallback-and-chat-draft",
+    "live-reconnect-revoke",
+    "logout-and-account-isolation"
+  ],
+  "liveLatency": [
+    1808,
+    1317,
+    1315,
+    1325,
+    1327
+  ],
+  "contrast": []
+}

@@ -1,0 +1,24 @@
+pnpm.exe : $ pnpm --filter @sportmap/web test:auth
+At D:\vibe_coding\tools\npm\pnpm.ps1:14 char:3
++   & "$basedir/node_modules/pnpm/pnpm.exe"   $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ pnpm --filter @sportmap/web test:auth:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+$ node --test tests/auth-http.test.mjs
+(node:17536) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/sport_map_vibe/supabase/functions/_shared/profile-media.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\sport_map_vibe\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS V4 completion chromium-1440
+PASS V4 completion chromium-390
+PASS V4 completion webkit-390
+✔ invited users sign in, create, discover, request and approve a real PostGIS game (88242.9636ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88507.3112

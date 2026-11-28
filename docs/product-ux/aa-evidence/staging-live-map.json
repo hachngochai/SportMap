@@ -1,0 +1,65 @@
+{
+  "target": "https://sportmap-staging.dangthanhdat2372006.workers.dev",
+  "device": "Chromium desktop",
+  "location": "Synthetic browser location, not user GPS",
+  "at": "2026-11-17T03:35:49.765Z",
+  "status": "PASS",
+  "checks": [
+    "Real hosted MapLibre self marker and distinct search marker",
+    "Locate changes camera only, no discovery request",
+    "Explicit Find Around Here + Apply sends rounded search center and returns HTTP 200",
+    "Synthetic exact GPS absent from application request bodies and storage/history"
+  ],
+  "realProviderResponses": [
+    {
+      "status": 200,
+      "path": "/styles/liberty"
+    },
+    {
+      "status": 200,
+      "path": "/planet"
+    },
+    {
+      "status": 200,
+      "path": "/sprites/ofm_f384/ofm.json"
+    },
+    {
+      "status": 200,
+      "path": "/sprites/ofm_f384/ofm.png"
+    },
+    {
+      "status": 200,
+      "path": "/planet/20261115_080022_pt/12/3261/1924.pbf"
+    },
+    {
+      "status": 200,
+      "path": "/planet/20261115_080022_pt/12/3262/1924.pbf"
+    },
+    {
+      "status": 200,
+      "path": "/fonts/Noto%20Sans%20Italic/0-255.pbf"
+    },
+    {
+      "status": 200,
+      "path": "/fonts/Noto%20Sans%20Italic/256-511.pbf"
+    },
+    {
+      "status": 200,
+      "path": "/fonts/Noto%20Sans%20Regular/7680-7935.pbf"
+    },
+    {
+      "status": 200,
+      "path": "/fonts/Noto%20Sans%20Italic/7680-7935.pbf"
+    },
+    {
+      "status": 200,
+      "path": "/fonts/Noto%20Sans%20Regular/256-511.pbf"
+    },
+    {
+      "status": 200,
+      "path": "/fonts/Noto%20Sans%20Regular/0-255.pbf"
+    }
+  ],
+  "liveStyleLoaded": true,
+  "liveTileLoaded": true
+}

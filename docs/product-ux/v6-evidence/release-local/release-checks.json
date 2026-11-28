@@ -1,0 +1,41 @@
+{
+  "applicationCommit": "0a8a8aa1dd94517ad225077a5c63341368037a11",
+  "artifact": {
+    "buildId": "zl71cf0aJryq_MQbX81Ov",
+    "workerEntrySha256": "981c1d59aa2e442390c43a5ac15c7d3c729735dc2ae0720c58f8b06d8661ab36",
+    "openNextWorkerSha256": "d05223bf4d44c84108a102ab62aa3bc9c5568f0c3ac2064c37be5cc65c64bc45",
+    "openNextTreeSha256": "333130701042a5173a5d57b17e8e2e168e8dc2e397e8fdc33efaf6779e919935",
+    "dryRunGzipKiB": 3319.06
+  },
+  "comparisonCommit": "ff39aa0b80199b302dfd69b8d67a9bd1586961bb",
+  "comparisonBuild": "wTsMp8iELOUeac745unNj",
+  "environment": {
+    "target": "isolated loopback",
+    "supabaseProject": "sportmap-v6-179531896629884",
+    "postgresImage": "public.ecr.aws/supabase/postgres:17.11.0.011",
+    "schemaThrough": "20261121000400",
+    "hostedQa": "paused"
+  },
+  "commands": [
+    {"name": "pnpm typecheck", "platform": "Windows", "status": "PASS", "localLog": "release-gates-win-typecheck.log"},
+    {"name": "pnpm build", "platform": "Windows", "status": "PASS", "localLog": "release-gates-win-build.log"},
+    {"name": "pnpm test", "platform": "Windows", "status": "PASS", "passed": 205, "skipped": 0, "localLog": "release-gates-win-test.log"},
+    {"name": "pnpm test:auth", "platform": "Ubuntu WSL", "status": "PASS", "passed": 1, "skipped": 0, "localLog": "release-gates-auth-wsl.log"},
+    {"name": "pnpm cf:build", "platform": "Ubuntu WSL", "status": "PASS", "localLog": "release-gates-worker-build-exact.log"},
+    {"name": "pnpm cf:dry-run", "platform": "Ubuntu WSL", "status": "PASS", "localLog": "release-gates-worker-dry-run.log"},
+    {"name": "pnpm --filter @sportmap/web exec node --test tests/v5-seats.native.test.mjs tests/v5-restore.native.test.mjs tests/v6-concurrency.native.test.mjs tests/v6-restore.native.test.mjs", "platform": "Ubuntu WSL", "status": "PASS", "passed": 4, "skipped": 0, "localLog": "release-gates-native-final.log"},
+    {"name": "Isolated V6 fixture teardown", "platform": "Ubuntu WSL", "status": "PASS", "containerAndNetworkRemovalVerified": true}
+  ],
+  "browserReceipts": [
+    "workerd-chromium-mobile-layout.json",
+    "workerd-webkit-mobile-layout.json",
+    "next-chromium-mobile.json",
+    "workerd-webkit-mobile.json",
+    "workerd-chromium-desktop.json",
+    "workerd-chromium-follow-up.json",
+    "workerd-webkit-follow-up.json",
+    "session-lifecycle.json"
+  ],
+  "measurementReceipts": ["live-sustained.json", "performance-throttled.json", "performance-overlay.json"],
+  "v5RegressionReceipt": "v5-regression.json"
+}

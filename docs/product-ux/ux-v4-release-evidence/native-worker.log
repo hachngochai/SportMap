@@ -1,0 +1,12 @@
+$ pnpm --filter @sportmap/web test:auth
+$ node --test tests/auth-http.test.mjs
+{"status":"PASS","runtime":"native workerd/OpenNext; Hyperdrive local -> isolated native PostgreSQL 17/PostGIS","reader":"dedicated local LOGIN with sportmap_discovery_reader membership; no grants changed","auth":"local synthetic Auth/PostgREST fixture","hosted":false,"checks":["3355 real administrative catalog entries","region/name/sport venue SQL through Worker","V2 sparse game criteria through Worker","invalid catalog version 422/no-store","V4 internal grouped suggestions and bounded validation","V4 public facts omit host auth ID for guests; authenticated owner context renders through Worker","profile Server Action -> v5 -> v4 -> transaction -> DB -> owner reload"]}
+✔ invited users sign in, create, discover, request and approve a real PostGIS game (38169.744855ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38277.633984

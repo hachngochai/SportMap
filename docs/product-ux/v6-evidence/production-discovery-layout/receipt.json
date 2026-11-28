@@ -1,0 +1,136 @@
+{
+  "sourceCommit": "630e79b2e9cc103092025c0de55bfa2293dfd070",
+  "buildId": "X_7szjcCcE1XFl79SJdpP",
+  "worker": "sportmap",
+  "version": "eb8c5897-4383-49cc-9894-20c8aed41beb",
+  "deployment": "666d3505-3709-4aad-bac6-665b8396a310",
+  "trafficPercent": 100,
+  "deployedAtUtc": "2026-11-22T08:19:06.42179Z",
+  "deploymentStatusCheckedAtUtc": "2026-11-22T09:10:02Z",
+  "rollbackWorkerVersion": "315f79c5-1db0-4ca2-99fa-8a0746f13272",
+  "migration": "20261122000300",
+  "local": {
+    "typecheck": "pass",
+    "nextBuild": "pass",
+    "openNextBuild": "pass",
+    "workerDryRun": "pass",
+    "unitAndDb": {
+      "passed": 206,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser": [
+      {
+        "run": "workerd-chromium-desktop",
+        "cases": [
+          "legacy-kept",
+          "recommendations-and-manual-filter",
+          "responsive-shell",
+          "desktop-discovery-uses-full-width-when-map-is-closed",
+          "five-palettes-contrast",
+          "appearance-preview-undo-store"
+        ],
+        "liveLatencyMs": []
+      },
+      {
+        "run": "workerd-webkit-mobile",
+        "cases": [
+          "onboarding-step-retry-resume-join",
+          "companion-reacts-to-save-keeps-resume-and-back-static",
+          "recommendations-and-manual-filter",
+          "block-removes-cached-recommendation",
+          "sparse-province-explicit-time-and-area-controls",
+          "sparse-province-and-public-fallback",
+          "responsive-shell",
+          "mobile-map-overlay-focus",
+          "appearance-preview-undo-store",
+          "private-feedback-operator-reply",
+          "live-fallback-first-snapshot-1230ms",
+          "live-fallback-and-chat-draft",
+          "live-reconnect-revoke",
+          "feedback-draft-erased-on-session-change-outside-launcher",
+          "logout-and-account-isolation"
+        ],
+        "liveLatencyMs": [
+          1813,
+          1301,
+          1306,
+          1296,
+          1302
+        ]
+      }
+    ]
+  },
+  "production": {
+    "scope": "read-only guest probes",
+    "public": [
+      {
+        "phase": "canary",
+        "checkedAtUtc": "2026-11-22T08:18:47.288Z",
+        "checks": [
+          {
+            "path": "/",
+            "status": 200,
+            "pass": true
+          },
+          {
+            "path": "/v6/court.webp",
+            "status": 404,
+            "pass": true
+          },
+          {
+            "path": "/v6/companion.webp",
+            "status": 200,
+            "pass": true
+          },
+          {
+            "path": "/players",
+            "status": 307,
+            "pass": true
+          },
+          {
+            "path": "/admin/feedback",
+            "status": 307,
+            "pass": true
+          }
+        ]
+      },
+      {
+        "phase": "production",
+        "checkedAtUtc": "2026-11-22T08:19:19.726Z",
+        "checks": [
+          {
+            "path": "/",
+            "status": 200,
+            "pass": true
+          },
+          {
+            "path": "/v6/court.webp",
+            "status": 404,
+            "pass": true
+          },
+          {
+            "path": "/v6/companion.webp",
+            "status": 200,
+            "pass": true
+          },
+          {
+            "path": "/players",
+            "status": 307,
+            "pass": true
+          },
+          {
+            "path": "/admin/feedback",
+            "status": 307,
+            "pass": true
+          }
+        ]
+      }
+    ]
+  },
+  "images": {
+    "scope": "isolated synthetic accounts and games",
+    "desktop": "discovery_desktop.png",
+    "mobile": "discovery_mobile_simulated.png"
+  }
+}

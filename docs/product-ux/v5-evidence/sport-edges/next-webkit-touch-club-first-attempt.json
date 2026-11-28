@@ -1,0 +1,41 @@
+[
+  {
+    "engine": "webkit",
+    "width": 390,
+    "native": false,
+    "status": "FAIL",
+    "error": "locator.tap: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Gửi yêu cầu xin suất', exact: true })\u001b[22m\n\n    at press (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-session-locations-browser.mjs:92:22)\n    at async checkBadmintonClub (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-badminton-browser.mjs:310:5)\n    at async checkSessionLocations (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-session-locations-browser.mjs:366:7)\n    at async TestContext.<anonymous> (D:\\sport_map_vibe\\apps\\web\\tests\\auth-http.test.mjs:689:7)",
+    "errors": [],
+    "failedRequests": [
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/_next/static/media/be-vietnam-pro-vietnamese-700-normal.02am7a5a9xufd.woff2",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      }
+    ],
+    "navigationAtErrors": [],
+    "signInResponses": [
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      }
+    ]
+  }
+]

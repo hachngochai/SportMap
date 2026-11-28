@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "source": "77bee8c627ed759424b5a3464458f30974a0d378",
+  "workerBuild": true,
+  "actualConfigDryRun": true,
+  "typecheck": true,
+  "productionBuild": true,
+  "unit": {
+    "pass": 132,
+    "fail": 0,
+    "skip": 0
+  },
+  "isolatedBusinessHttp": true,
+  "nativeDatabasePreflight": {
+    "status": "PASS",
+    "temporaryReaderCleaned": true,
+    "v2": {
+      "capability": {
+        "ready": true,
+        "version": 2
+      },
+      "actualBadmintonRows": 2,
+      "matched": 0
+    },
+    "transport": "PostgreSQL TCP/TLS verify-full, existing discovery-reader membership; no existing password changed"
+  },
+  "migration": {
+    "files": {
+      "20261117000400_discovery_search_v2.sql": "1a0369dde2556413302c6adbb64046354e6e129cea37a05e649475f196d93655"
+    },
+    "capability": [
+      {
+        "singleton": true,
+        "version": 1,
+        "domain_version": 1,
+        "time_version": 1,
+        "search_version": 2,
+        "ready": true,
+        "profile_policy": true,
+        "search_ready": false
+      }
+    ]
+  },
+  "backup": {
+    "scope": "Private logical data snapshot of sportmap/migration tables plus auth users/identities, existing function definitions and schema metadata. Not a pg_dump or Storage object backup. No destructive restore performed.",
+    "tableCount": 53,
+    "dataSha256": "03c599f37c2581a4cd2b2098ac7d53a8390e641921560deffe7880a85015e392",
+    "pitr": false,
+    "providerBackupCount": 0
+  },
+  "hostedGamesOrUsersCreated": 0,
+  "realParticipationActions": 0
+}

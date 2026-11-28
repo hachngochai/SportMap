@@ -1,0 +1,153 @@
+ AGENTS.md                                          |    2 +-
+ ARCHITECTURE.md                                    |    8 +-
+ README.md                                          |   14 +-
+ SECURITY.md                                        |    4 +-
+ SPORTMAP-PLAN.md                                   |    2 +-
+ apps/web/.env.example                              |    2 +
+ apps/web/package.json                              |    2 +-
+ apps/web/scripts/check-pilot-features.mjs          |   17 +-
+ apps/web/src/app/account-menu.tsx                  |   25 +-
+ apps/web/src/app/account/edit/page.tsx             |  109 ++
+ apps/web/src/app/account/loading.tsx               |    3 +
+ apps/web/src/app/account/page.tsx                  |  121 +-
+ apps/web/src/app/api/discovery/games/route.ts      |    7 +-
+ apps/web/src/app/form-history-guard.tsx            |   63 +
+ apps/web/src/app/games/[gameId]/edit/page.tsx      |   13 +-
+ apps/web/src/app/games/[gameId]/page.tsx           |    2 +
+ apps/web/src/app/games/new/page.tsx                |   11 +-
+ apps/web/src/app/globals.css                       |   36 +-
+ apps/web/src/app/layout.tsx                        |    5 +-
+ apps/web/src/app/my-games/page.tsx                 |    9 +-
+ apps/web/src/app/notifications/page.tsx            |   10 +-
+ apps/web/src/app/page-back-button.tsx              |    9 +-
+ apps/web/src/app/players/[profileId]/page.tsx      |   30 +
+ apps/web/src/app/players/page.tsx                  |   25 +-
+ apps/web/src/app/players/profile/page.tsx          |   97 +-
+ apps/web/src/app/route-skeleton.tsx                |    9 +-
+ apps/web/src/app/settings/page.tsx                 |    7 +-
+ apps/web/src/app/site-header.tsx                   |   15 +-
+ apps/web/src/app/tab-scroll-restorer.tsx           |    2 +
+ apps/web/src/app/unsaved-form.tsx                  |   10 +
+ apps/web/src/config/aa.ts                          |   12 +
+ apps/web/src/i18n/aa-vi.ts                         |   13 +
+ apps/web/src/i18n/device-location-vi.ts            |    7 +-
+ apps/web/src/i18n/game-time.ts                     |   10 +
+ apps/web/src/i18n/product-vi.ts                    |    2 +-
+ apps/web/src/i18n/profile-vi.ts                    |   19 +
+ apps/web/src/i18n/sport-domain-vi.json             |   21 +
+ apps/web/src/i18n/time-domain-vi.ts                |    6 +
+ apps/web/src/i18n/vi.ts                            |    4 +-
+ apps/web/src/modules/auth/destination.ts           |    7 +
+ apps/web/src/modules/games/contracts.ts            |    1 +
+ apps/web/src/modules/games/creation-actions.ts     |   13 +-
+ apps/web/src/modules/games/creation-form.tsx       |   11 +-
+ apps/web/src/modules/games/domain-filter.tsx       |    8 +
+ apps/web/src/modules/games/game-card.tsx           |   10 +-
+ apps/web/src/modules/games/game-results.tsx        |    6 +-
+ apps/web/src/modules/games/profile-sports.tsx      |   25 +-
+ apps/web/src/modules/games/public-game.ts          |    5 +-
+ apps/web/src/modules/games/schedule-actions.ts     |    6 +-
+ apps/web/src/modules/games/schedule-form.tsx       |    6 +-
+ apps/web/src/modules/games/session-fields.tsx      |   10 +-
+ apps/web/src/modules/games/sport-domain-editor.tsx |   65 +
+ apps/web/src/modules/games/sport-domain.ts         |   92 ++
+ apps/web/src/modules/games/sport-facts.tsx         |    4 +
+ apps/web/src/modules/games/time-domain.ts          |   60 +
+ apps/web/src/modules/games/time-fields.tsx         |   40 +
+ apps/web/src/modules/map/area-filter.tsx           |   38 +
+ apps/web/src/modules/map/device-location.ts        |   10 +-
+ apps/web/src/modules/map/discovery-contract.ts     |    1 +
+ apps/web/src/modules/map/discovery-cursor.ts       |    4 +-
+ apps/web/src/modules/map/discovery-filters.ts      |   26 +
+ apps/web/src/modules/map/discovery-input.ts        |    8 +-
+ apps/web/src/modules/map/discovery-memory.tsx      |   65 +-
+ apps/web/src/modules/map/discovery-query.ts        |    8 +-
+ apps/web/src/modules/map/discovery-service.ts      |   10 +-
+ apps/web/src/modules/map/endurance-fields.tsx      |   26 +-
+ apps/web/src/modules/map/explore.tsx               |  613 ++-----
+ apps/web/src/modules/map/location-types.ts         |   12 +
+ apps/web/src/modules/map/map-location-controls.tsx |   18 +
+ apps/web/src/modules/map/providers/contract.ts     |    4 +-
+ apps/web/src/modules/map/providers/leaflet.ts      |   22 +-
+ apps/web/src/modules/map/providers/maplibre.ts     |   13 +
+ apps/web/src/modules/map/search.ts                 |   10 +-
+ apps/web/src/modules/map/use-device-location.ts    |   16 +-
+ apps/web/src/modules/map/use-discovery-results.ts  |    1 +
+ apps/web/src/modules/media/profile-avatar.tsx      |   11 +
+ apps/web/src/modules/players/actions.ts            |   49 +-
+ .../src/modules/players/availability-summary.tsx   |    6 +
+ apps/web/src/modules/players/compatibility.ts      |    8 +-
+ .../src/modules/players/discovery-visibility.tsx   |   14 +
+ apps/web/src/modules/players/finder.tsx            |   68 +-
+ apps/web/src/modules/players/play-area-picker.tsx  |   11 +-
+ apps/web/src/modules/players/profile-edit-form.tsx |   29 +
+ apps/web/src/modules/players/profile-field.tsx     |   36 +
+ apps/web/src/modules/players/profile-summary.tsx   |   24 +
+ apps/web/src/modules/players/types.ts              |    4 +-
+ .../modules/players/visibility-quick-toggle.tsx    |   14 +
+ apps/web/src/modules/ui/filter-dialog.tsx          |   33 +
+ apps/web/src/modules/ui/page.tsx                   |    7 +
+ apps/web/src/modules/ui/use-route-scroll.ts        |   20 +
+ apps/web/tests/aa-domain-postgis.test.mjs          |   84 +
+ apps/web/tests/aa-profile-postgis.test.mjs         |   38 +
+ apps/web/tests/aa-time-postgis.test.mjs            |   58 +
+ apps/web/tests/auth-http.test.mjs                  |   97 +-
+ apps/web/tests/fixtures/aa-baseline.mjs            |   23 +
+ apps/web/tests/fixtures/aa-discovery-browser.mjs   |   53 +
+ apps/web/tests/fixtures/aa-journeys-browser.mjs    |   39 +
+ apps/web/tests/fixtures/aa-location-browser.mjs    |   68 +
+ apps/web/tests/fixtures/aa-native-zoom-browser.mjs |   35 +
+ apps/web/tests/fixtures/aa-postgres-runtime.mjs    |   37 +
+ apps/web/tests/fixtures/aa-profile-browser.mjs     |  121 ++
+ apps/web/tests/fixtures/aa-responsive-browser.mjs  |   55 +
+ apps/web/tests/fixtures/aa-worker-runtime.mjs      |   45 +
+ apps/web/tests/fixtures/db.mjs                     |    4 +-
+ .../web/tests/fixtures/discovery-pages-browser.mjs |    7 +-
+ .../tests/fixtures/discovery-recovery-browser.mjs  |  119 +-
+ apps/web/tests/fixtures/navigation-browser.mjs     |   52 +-
+ .../tests/fixtures/navigation-feedback-browser.mjs |   12 +-
+ apps/web/tests/fixtures/responsive-browser.mjs     |    6 +-
+ apps/web/tests/fixtures/serial-socket.mjs          |   23 +
+ apps/web/tests/map-search.test.mjs                 |   18 +-
+ apps/web/tests/product-ux.test.mjs                 |    5 +
+ apps/web/tests/qa-harness.test.mjs                 |   12 +
+ apps/web/tests/qa/demo-data.mjs                    |    4 +-
+ apps/web/tests/socket-fixture.test.mjs             |   24 +
+ apps/web/tsconfig.json                             |    1 +
+ docs/product-ux/aa-acceptance.md                   |   42 +
+ .../after-chromium-1440-discover-dark.png          |  Bin 0 -> 85749 bytes
+ .../after-chromium-1440-discover-viewport.png      |  Bin 0 -> 83842 bytes
+ .../after-chromium-1440-profile-viewport.png       |  Bin 0 -> 72500 bytes
+ .../after-chromium-390-profile-viewport.png        |  Bin 0 -> 159361 bytes
+ .../aa-evidence/after-journeys-after.json          |   59 +
+ .../product-ux/aa-evidence/after-measurements.json | 1713 ++++++++++++++++++++
+ .../after-webkit-390-discover-viewport.png         |  Bin 0 -> 246454 bytes
+ .../aa-evidence/after-webkit-390-filters.png       |  Bin 0 -> 237973 bytes
+ .../aa-evidence/before-chromium-1440-account.png   |  Bin 0 -> 68354 bytes
+ .../aa-evidence/before-chromium-1440-discovery.png |  Bin 0 -> 172073 bytes
+ .../aa-evidence/before-journeys-before.json        |   52 +
+ .../aa-evidence/before-measurements.json           |  106 ++
+ .../aa-evidence/before-webkit-390-discovery.png    |  Bin 0 -> 248230 bytes
+ .../aa-evidence/before-webkit-390-editor.png       |  Bin 0 -> 183429 bytes
+ .../chromium-native-zoom-200-filters.png           |  Bin 0 -> 79398 bytes
+ .../leaflet-Desktop-Chrome-location.json           |   17 +
+ .../leaflet-Desktop-Chrome-mock-self.png           |  Bin 0 -> 59249 bytes
+ .../aa-evidence/leaflet-iPhone-13-location.json    |   17 +
+ docs/product-ux/aa-evidence/native-zoom.json       |  138 ++
+ .../aa-evidence/profile-field-errors-desktop.png   |  Bin 0 -> 46587 bytes
+ .../aa-evidence/profile-field-errors-webkit.png    |  Bin 0 -> 193495 bytes
+ docs/product-ux/aa-evidence/test-results.json      |   99 ++
+ .../aa-evidence/worker-profile-desktop.png         |  Bin 0 -> 61282 bytes
+ .../aa-evidence/worker-runtime-results.json        |   18 +
+ docs/product-ux/aa-handoff.md                      |  128 ++
+ docs/product-ux/aa-implementation-plan.md          |  109 ++
+ docs/product-ux/aa-prompt.txt                      |  363 +++++
+ docs/product-ux/aa-wireframes.html                 |   14 +
+ docs/testing.md                                    |   37 +-
+ .../20261117000100_aa_profile_policy.sql           |  344 ++++
+ .../migrations/20261117000200_aa_sport_domains.sql |  226 +++
+ .../20261117000300_aa_time_availability.sql        |  213 +++
+ .../rollback/20261117000100_aa_profile_policy.sql  |    8 +
+ .../rollback/20261117000200_aa_sport_domains.sql   |    5 +
+ .../20261117000300_aa_time_availability.sql        |    4 +
+ 152 files changed, 6052 insertions(+), 1071 deletions(-)

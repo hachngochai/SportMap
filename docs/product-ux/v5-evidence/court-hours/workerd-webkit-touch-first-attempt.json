@@ -1,0 +1,71 @@
+[
+  {
+    "engine": "webkit",
+    "width": 390,
+    "native": true,
+    "status": "FAIL",
+    "error": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator: locator('section').filter({ has: getByRole('heading', { name: 'Chọn đội đại diện', exact: true }) }).getByRole('link', { name: 'Bóng rổ nhà QA webkit-390', exact: true })\nExpected pattern: /\\/groups\\/e10eeb2c-8f97-4015-812f-404d88b97eb0\\/matches\\/new\\?opponent=/\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('section').filter({ has: getByRole('heading', { name: 'Chọn đội đại diện', exact: true }) }).getByRole('link', { name: 'Bóng rổ nhà QA webkit-390', exact: true }) with timeout 5000ms\n  - waiting for locator('section').filter({ has: getByRole('heading', { name: 'Chọn đội đại diện', exact: true }) }).getByRole('link', { name: 'Bóng rổ nhà QA webkit-390', exact: true })\n\n    at captureRawStack (/home/datlinux/.local/sportmap-v5-native.GWGDozCb/node_modules/.pnpm/playwright-core@1.65.0/node_modules/playwright-core/lib/coreBundle.js:9551:17)\n    at callMatcherAsStep (/home/datlinux/.local/sportmap-v5-native.GWGDozCb/node_modules/.pnpm/playwright@1.65.0/node_modules/playwright/lib/matchers/expect.js:13342:57)\n    at Object.toHaveAttribute (/home/datlinux/.local/sportmap-v5-native.GWGDozCb/node_modules/.pnpm/playwright@1.65.0/node_modules/playwright/lib/matchers/expect.js:13334:23)\n    at checkBasketballSession (/home/datlinux/.local/sportmap-v5-native.GWGDozCb/apps/web/tests/fixtures/v5-basketball-browser.mjs:142:27)\n    at async checkSessionLocations (/home/datlinux/.local/sportmap-v5-native.GWGDozCb/apps/web/tests/fixtures/v5-session-locations-browser.mjs:355:7)\n    at async TestContext.<anonymous> (/home/datlinux/.local/sportmap-v5-native.GWGDozCb/apps/web/tests/auth-http.test.mjs:686:7)",
+    "errors": [],
+    "failedRequests": [
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/games",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      }
+    ],
+    "navigationAtErrors": [],
+    "signInResponses": [
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,646 @@
+{
+  "mode": "after",
+  "runtime": "Next production / PGlite PostGIS / synthetic Auth / local loopback",
+  "chromium": "158.0.8127.18",
+  "samples": 3,
+  "profiles": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 844
+      },
+      "latency": 0,
+      "rate": -1,
+      "cpu": 1
+    },
+    {
+      "name": "mobile-slow",
+      "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36",
+      "viewport": {
+        "width": 412,
+        "height": 839
+      },
+      "screen": {
+        "width": 412,
+        "height": 915
+      },
+      "deviceScaleFactor": 2.625,
+      "isMobile": true,
+      "hasTouch": true,
+      "defaultBrowserType": "chromium",
+      "latency": 90,
+      "rate": 200000,
+      "cpu": 4
+    }
+  ],
+  "rows": [
+    {
+      "profile": "desktop",
+      "member": false,
+      "sample": 0,
+      "warmth": "cold",
+      "open": {
+        "feedbackMs": 4.099999997764826,
+        "contentMs": 125.79999999701977
+      },
+      "back": {
+        "feedbackMs": 1.800000000745058,
+        "contentMs": 151.69999999925494
+      },
+      "nav": {
+        "feedbackMs": 1.4000000022351742,
+        "contentMs": 80.69999999925494
+      },
+      "search": {
+        "feedbackMs": 3.600000001490116,
+        "contentMs": 189.69999999925494
+      },
+      "initialJsBytes": 758274,
+      "requests": 16,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "desktop",
+      "member": false,
+      "sample": 0,
+      "warmth": "warm",
+      "open": {
+        "feedbackMs": 6,
+        "contentMs": 108.39999999850988
+      },
+      "back": {
+        "feedbackMs": 1.699999999254942,
+        "contentMs": 145.19999999925494
+      },
+      "nav": {
+        "feedbackMs": 1.8999999985098839,
+        "contentMs": 80
+      },
+      "search": {
+        "feedbackMs": 16.399999998509884,
+        "contentMs": 66.10000000149012
+      },
+      "initialJsBytes": 758274,
+      "requests": 16,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "desktop",
+      "member": false,
+      "sample": 1,
+      "warmth": "cold",
+      "open": {
+        "feedbackMs": 5.800000000745058,
+        "contentMs": 105.40000000223517
+      },
+      "back": {
+        "feedbackMs": 1.5999999977648258,
+        "contentMs": 158.19999999925494
+      },
+      "nav": {
+        "feedbackMs": 1.699999999254942,
+        "contentMs": 95.10000000149012
+      },
+      "search": {
+        "feedbackMs": 6.699999999254942,
+        "contentMs": 80
+      },
+      "initialJsBytes": 758274,
+      "requests": 16,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "desktop",
+      "member": false,
+      "sample": 1,
+      "warmth": "warm",
+      "open": {
+        "feedbackMs": 7.599999997764826,
+        "contentMs": 105.89999999850988
+      },
+      "back": {
+        "feedbackMs": 1.199999999254942,
+        "contentMs": 80
+      },
+      "nav": {
+        "feedbackMs": 1.6000000014901161,
+        "contentMs": 93.69999999925494
+      },
+      "search": {
+        "feedbackMs": 5.800000000745058,
+        "contentMs": 72.30000000074506
+      },
+      "initialJsBytes": 758274,
+      "requests": 16,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "desktop",
+      "member": false,
+      "sample": 2,
+      "warmth": "cold",
+      "open": {
+        "feedbackMs": 5.400000002235174,
+        "contentMs": 124.90000000223517
+      },
+      "back": {
+        "feedbackMs": 2.199999999254942,
+        "contentMs": 78.09999999776483
+      },
+      "nav": {
+        "feedbackMs": 1.8999999985098839,
+        "contentMs": 93.69999999925494
+      },
+      "search": {
+        "feedbackMs": 3.800000000745058,
+        "contentMs": 69.30000000074506
+      },
+      "initialJsBytes": 758274,
+      "requests": 16,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "desktop",
+      "member": false,
+      "sample": 2,
+      "warmth": "warm",
+      "open": {
+        "feedbackMs": 4.799999997019768,
+        "contentMs": 118.79999999701977
+      },
+      "back": {
+        "feedbackMs": 1.5999999977648258,
+        "contentMs": 94.89999999850988
+      },
+      "nav": {
+        "feedbackMs": 1.800000000745058,
+        "contentMs": 79.60000000149012
+      },
+      "search": {
+        "feedbackMs": 5.600000001490116,
+        "contentMs": 64.5
+      },
+      "initialJsBytes": 758274,
+      "requests": 16,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "desktop",
+      "member": true,
+      "sample": 0,
+      "warmth": "cold",
+      "open": {
+        "feedbackMs": 7,
+        "contentMs": 453.3999999985099
+      },
+      "back": {
+        "feedbackMs": 1.699999999254942,
+        "contentMs": 160.19999999925494
+      },
+      "nav": {
+        "feedbackMs": 1.699999999254942,
+        "contentMs": 394.19999999925494
+      },
+      "search": {
+        "feedbackMs": 9.099999997764826,
+        "contentMs": 91.39999999850988
+      },
+      "initialJsBytes": 758274,
+      "requests": 10,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "desktop",
+      "member": true,
+      "sample": 0,
+      "warmth": "warm",
+      "open": {
+        "feedbackMs": 14.5,
+        "contentMs": 481.4000000022352
+      },
+      "back": {
+        "feedbackMs": 2.199999999254942,
+        "contentMs": 162.80000000074506
+      },
+      "nav": {
+        "feedbackMs": 4,
+        "contentMs": 390
+      },
+      "search": {
+        "feedbackMs": 20.700000002980232,
+        "contentMs": 117
+      },
+      "initialJsBytes": 758274,
+      "requests": 10,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "desktop",
+      "member": true,
+      "sample": 1,
+      "warmth": "cold",
+      "open": {
+        "feedbackMs": 4.899999998509884,
+        "contentMs": 439.0999999977648
+      },
+      "back": {
+        "feedbackMs": 1.6000000014901161,
+        "contentMs": 160.20000000298023
+      },
+      "nav": {
+        "feedbackMs": 1.8999999985098839,
+        "contentMs": 377.19999999925494
+      },
+      "search": {
+        "feedbackMs": 5.399999998509884,
+        "contentMs": 84.39999999850988
+      },
+      "initialJsBytes": 758274,
+      "requests": 10,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "desktop",
+      "member": true,
+      "sample": 1,
+      "warmth": "warm",
+      "open": {
+        "feedbackMs": 14.699999999254942,
+        "contentMs": 482.8999999985099
+      },
+      "back": {
+        "feedbackMs": 2,
+        "contentMs": 162
+      },
+      "nav": {
+        "feedbackMs": 2.800000000745058,
+        "contentMs": 388.0999999977648
+      },
+      "search": {
+        "feedbackMs": 19,
+        "contentMs": 106.80000000074506
+      },
+      "initialJsBytes": 758274,
+      "requests": 10,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "desktop",
+      "member": true,
+      "sample": 2,
+      "warmth": "cold",
+      "open": {
+        "feedbackMs": 4.400000002235174,
+        "contentMs": 424.5
+      },
+      "back": {
+        "feedbackMs": 2,
+        "contentMs": 123.89999999850988
+      },
+      "nav": {
+        "feedbackMs": 2.199999999254942,
+        "contentMs": 377.5
+      },
+      "search": {
+        "feedbackMs": 4.899999998509884,
+        "contentMs": 59.19999999925494
+      },
+      "initialJsBytes": 758274,
+      "requests": 10,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "desktop",
+      "member": true,
+      "sample": 2,
+      "warmth": "warm",
+      "open": {
+        "feedbackMs": 15.199999999254942,
+        "contentMs": 468.69999999925494
+      },
+      "back": {
+        "feedbackMs": 2.400000002235174,
+        "contentMs": 160.19999999925494
+      },
+      "nav": {
+        "feedbackMs": 2.2000000029802322,
+        "contentMs": 392.30000000074506
+      },
+      "search": {
+        "feedbackMs": 18.299999997019768,
+        "contentMs": 89.79999999701977
+      },
+      "initialJsBytes": 758274,
+      "requests": 10,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "mobile-slow",
+      "member": false,
+      "sample": 0,
+      "warmth": "cold",
+      "open": {
+        "feedbackMs": 31.800000000745058,
+        "contentMs": 1174.1000000014901
+      },
+      "back": {
+        "feedbackMs": 3,
+        "contentMs": 393.80000000074506
+      },
+      "nav": {
+        "feedbackMs": 6,
+        "contentMs": 585.0999999977648
+      },
+      "search": {
+        "feedbackMs": 35.19999999925494,
+        "contentMs": 213.69999999925494
+      },
+      "initialJsBytes": 758274,
+      "requests": 14,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "mobile-slow",
+      "member": false,
+      "sample": 0,
+      "warmth": "warm",
+      "open": {
+        "feedbackMs": 20.699999999254942,
+        "contentMs": 374.69999999925494
+      },
+      "back": {
+        "feedbackMs": 3.5,
+        "contentMs": 252.30000000074506
+      },
+      "nav": {
+        "feedbackMs": 4.300000000745058,
+        "contentMs": 348.30000000074506
+      },
+      "search": {
+        "feedbackMs": 37.20000000298023,
+        "contentMs": 293.30000000074506
+      },
+      "initialJsBytes": 758274,
+      "requests": 14,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "mobile-slow",
+      "member": false,
+      "sample": 1,
+      "warmth": "cold",
+      "open": {
+        "feedbackMs": 37,
+        "contentMs": 1172.300000000745
+      },
+      "back": {
+        "feedbackMs": 3,
+        "contentMs": 224.09999999776483
+      },
+      "nav": {
+        "feedbackMs": 4.199999999254942,
+        "contentMs": 519.2999999970198
+      },
+      "search": {
+        "feedbackMs": 36.900000002235174,
+        "contentMs": 262.19999999925494
+      },
+      "initialJsBytes": 758274,
+      "requests": 16,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "mobile-slow",
+      "member": false,
+      "sample": 1,
+      "warmth": "warm",
+      "open": {
+        "feedbackMs": 23,
+        "contentMs": 350
+      },
+      "back": {
+        "feedbackMs": 4.099999997764826,
+        "contentMs": 230.09999999776483
+      },
+      "nav": {
+        "feedbackMs": 4.5,
+        "contentMs": 449.1000000014901
+      },
+      "search": {
+        "feedbackMs": 25.300000000745058,
+        "contentMs": 199.60000000149012
+      },
+      "initialJsBytes": 758274,
+      "requests": 14,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "mobile-slow",
+      "member": false,
+      "sample": 2,
+      "warmth": "cold",
+      "open": {
+        "feedbackMs": 29.099999997764826,
+        "contentMs": 1171.0999999977648
+      },
+      "back": {
+        "feedbackMs": 3.100000001490116,
+        "contentMs": 253.30000000074506
+      },
+      "nav": {
+        "feedbackMs": 5,
+        "contentMs": 568.5
+      },
+      "search": {
+        "feedbackMs": 30.400000002235174,
+        "contentMs": 213.5
+      },
+      "initialJsBytes": 758274,
+      "requests": 14,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "mobile-slow",
+      "member": false,
+      "sample": 2,
+      "warmth": "warm",
+      "open": {
+        "feedbackMs": 29.5,
+        "contentMs": 379.5999999977648
+      },
+      "back": {
+        "feedbackMs": 4.100000001490116,
+        "contentMs": 236.69999999925494
+      },
+      "nav": {
+        "feedbackMs": 5.700000002980232,
+        "contentMs": 439.9000000022352
+      },
+      "search": {
+        "feedbackMs": 29,
+        "contentMs": 227
+      },
+      "initialJsBytes": 758274,
+      "requests": 14,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "mobile-slow",
+      "member": true,
+      "sample": 0,
+      "warmth": "cold",
+      "open": {
+        "feedbackMs": 49,
+        "contentMs": 416.0999999977648
+      },
+      "back": {
+        "feedbackMs": 3.100000001490116,
+        "contentMs": 235.30000000074506
+      },
+      "nav": {
+        "feedbackMs": 4.699999999254942,
+        "contentMs": 1052.199999999255
+      },
+      "search": {
+        "feedbackMs": 42.900000002235174,
+        "contentMs": 234.30000000074506
+      },
+      "initialJsBytes": 758274,
+      "requests": 10,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "mobile-slow",
+      "member": true,
+      "sample": 0,
+      "warmth": "warm",
+      "open": {
+        "feedbackMs": 31.5,
+        "contentMs": 347.5
+      },
+      "back": {
+        "feedbackMs": 2.899999998509884,
+        "contentMs": 251.09999999776483
+      },
+      "nav": {
+        "feedbackMs": 7.800000000745058,
+        "contentMs": 323.5999999977648
+      },
+      "search": {
+        "feedbackMs": 31.399999998509884,
+        "contentMs": 237.19999999925494
+      },
+      "initialJsBytes": 758274,
+      "requests": 10,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "mobile-slow",
+      "member": true,
+      "sample": 1,
+      "warmth": "cold",
+      "open": {
+        "feedbackMs": 29.799999997019768,
+        "contentMs": 644
+      },
+      "back": {
+        "feedbackMs": 6.300000000745058,
+        "contentMs": 251.60000000149012
+      },
+      "nav": {
+        "feedbackMs": 5.800000000745058,
+        "contentMs": 564.5
+      },
+      "search": {
+        "feedbackMs": 22.5,
+        "contentMs": 231.5
+      },
+      "initialJsBytes": 758274,
+      "requests": 10,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "mobile-slow",
+      "member": true,
+      "sample": 1,
+      "warmth": "warm",
+      "open": {
+        "feedbackMs": 39.400000002235174,
+        "contentMs": 401.20000000298023
+      },
+      "back": {
+        "feedbackMs": 8.600000001490116,
+        "contentMs": 285.30000000074506
+      },
+      "nav": {
+        "feedbackMs": 12.800000000745058,
+        "contentMs": 255.30000000074506
+      },
+      "search": {
+        "feedbackMs": 28,
+        "contentMs": 234.5
+      },
+      "initialJsBytes": 758274,
+      "requests": 10,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "mobile-slow",
+      "member": true,
+      "sample": 2,
+      "warmth": "cold",
+      "open": {
+        "feedbackMs": 29.600000001490116,
+        "contentMs": 644.4000000022352
+      },
+      "back": {
+        "feedbackMs": 2.5,
+        "contentMs": 242
+      },
+      "nav": {
+        "feedbackMs": 2.5,
+        "contentMs": 547.3000000007451
+      },
+      "search": {
+        "feedbackMs": 32.69999999925494,
+        "contentMs": 212.80000000074506
+      },
+      "initialJsBytes": 758274,
+      "requests": 10,
+      "responseHeaderBytes": 0
+    },
+    {
+      "profile": "mobile-slow",
+      "member": true,
+      "sample": 2,
+      "warmth": "warm",
+      "open": {
+        "feedbackMs": 50.30000000074506,
+        "contentMs": 364.3999999985099
+      },
+      "back": {
+        "feedbackMs": 3.7000000029802322,
+        "contentMs": 242.80000000074506
+      },
+      "nav": {
+        "feedbackMs": 2.900000002235174,
+        "contentMs": 1063.800000000745
+      },
+      "search": {
+        "feedbackMs": 30.600000001490116,
+        "contentMs": 310.30000000074506
+      },
+      "initialJsBytes": 758274,
+      "requests": 10,
+      "responseHeaderBytes": 0
+    }
+  ],
+  "notes": [
+    "Response bytes use Content-Length headers, excludes chunked bodies",
+    "Cold/new context then warm same context; member login preloads shared shell",
+    "Browser network throttled, DB/Auth loopback not WAN; no physical device",
+    "feedback null = no detected intermediate visual feedback",
+    "No arbitrary delay or external map in navigation measurements"
+  ]
+}

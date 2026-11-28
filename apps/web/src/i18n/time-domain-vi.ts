@@ -1,0 +1,6 @@
+export const timeDomainVi={
+ clockHelp:"Nhập giờ 24 tiếng dạng HH:mm, ví dụ 18:30. Mốc kết thúc có thể là 24:00.",
+ label:"Thời gian",presets:{upcoming:"Sắp tới",today:"Hôm nay",tomorrow:"Ngày mai",weekend:"Cuối tuần này",date:"Chọn ngày",range:"Khoảng ngày"},
+ startDate:"Ngày bắt đầu",endDate:"Đến hết ngày",start:"Giờ bắt đầu từ",end:"Đến trước",overnight:"Qua nửa đêm, kết thúc vào ngày kế tiếp",help:"Lọc giờ bắt đầu của buổi theo múi giờ sân; không kiểm tra toàn bộ thời lượng. Tối đa 30 ngày sắp tới.",invalid:"Kiểm tra ngày và giờ; khoảng qua nửa đêm cần được xác nhận.",
+ availability:"Lịch thường rảnh",flexible:"Linh hoạt",timezone:"Múi giờ lịch",days:["Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy","Chủ nhật"],add:"Thêm khoảng rảnh",remove:"Bỏ khoảng này",unknown:"Chưa có lịch giờ cụ thể",legacy:"Lựa chọn lịch cũ",legacyHelp:"Lịch cũ chưa có giờ cụ thể; chỉ bổ sung khi bạn chọn. Lịch rảnh không phải cam kết tham gia.",edit:"Bổ sung lịch giờ cụ thể",keep:"Giữ lịch cũ",overlap:"Có khoảng rảnh trùng",noOverlap:"Chưa có khoảng rảnh trùng trong tuần tới",unknownOverlap:"Chưa đủ lịch để so sánh",after:"Từ",before:"Đến trước",filter:"Chỉ xem người có khoảng rảnh trùng lịch của tôi",clear:"Bỏ lọc thời gian",ownSchedule:"Lịch của bạn",needSchedule:"Bổ sung lịch giờ cụ thể để so sánh; người chưa có lịch vẫn có thể xuất hiện khi bạn bỏ bộ lọc này.",
+};

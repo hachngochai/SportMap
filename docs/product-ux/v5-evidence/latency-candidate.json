@@ -1,0 +1,1347 @@
+{
+  "label": "candidate",
+  "head": "3db679b0cf9c4b51eaa409e969e50509059ce91e",
+  "buildId": "QNy563d9aQSyPe_diPjdx",
+  "runtime": "Next production, synthetic Auth and PGlite/PostGIS, loopback",
+  "chromium": "158.0.8127.18",
+  "samples": 30,
+  "profiles": [
+    {
+      "name": "desktop",
+      "context": {
+        "viewport": {
+          "width": 1440,
+          "height": 844
+        }
+      },
+      "latency": 0,
+      "bytesPerSecond": -1,
+      "cpu": 1
+    },
+    {
+      "name": "mobile",
+      "context": {
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "screen": {
+          "width": 412,
+          "height": 915
+        },
+        "deviceScaleFactor": 2.625,
+        "isMobile": true,
+        "hasTouch": true,
+        "defaultBrowserType": "chromium"
+      },
+      "latency": 90,
+      "bytesPerSecond": 200000,
+      "cpu": 4
+    }
+  ],
+  "rows": [
+    {
+      "profile": "desktop",
+      "index": 0,
+      "warmth": "first-route-open",
+      "detail": {
+        "feedbackMs": 4.900000002235174,
+        "usableMs": 129.80000000074506
+      },
+      "back": {
+        "feedbackMs": 1.2000000029802322,
+        "usableMs": 111.40000000223517
+      },
+      "players": {
+        "feedbackMs": 1.5999999977648258,
+        "usableMs": 390.79999999701977
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 89.69999999925494
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 1,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5,
+        "usableMs": 136.30000000074506
+      },
+      "back": {
+        "feedbackMs": 1,
+        "usableMs": 131
+      },
+      "players": {
+        "feedbackMs": 2,
+        "usableMs": 373.8999999985099
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 58.69999999925494
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 2,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 125.09999999776483
+      },
+      "back": {
+        "feedbackMs": 0.8999999985098839,
+        "usableMs": 125.5
+      },
+      "players": {
+        "feedbackMs": 6.199999999254942,
+        "usableMs": 387
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 74.90000000223517
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 3,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 0.8999999985098839,
+        "usableMs": 117.89999999850988
+      },
+      "back": {
+        "feedbackMs": 1.1000000014901161,
+        "usableMs": 150.69999999925494
+      },
+      "players": {
+        "feedbackMs": 3.899999998509884,
+        "usableMs": 389.30000000074506
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 266.80000000074506
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 4,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 121.5
+      },
+      "back": {
+        "feedbackMs": 1.1000000014901161,
+        "usableMs": 133
+      },
+      "players": {
+        "feedbackMs": 1.6000000014901161,
+        "usableMs": 374.30000000074506
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 213.10000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 5,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.4000000022351742,
+        "usableMs": 273.30000000074506
+      },
+      "back": {
+        "feedbackMs": 0.6999999992549419,
+        "usableMs": 125.09999999776483
+      },
+      "players": {
+        "feedbackMs": 2,
+        "usableMs": 374
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 215
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 6,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.699999999254942,
+        "usableMs": 169.30000000074506
+      },
+      "back": {
+        "feedbackMs": 1.2000000029802322,
+        "usableMs": 125.40000000223517
+      },
+      "players": {
+        "feedbackMs": 1.8999999985098839,
+        "usableMs": 361.8999999985099
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 222.30000000074506
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 7,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.2000000029802322,
+        "usableMs": 577.5
+      },
+      "back": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 123.69999999925494
+      },
+      "players": {
+        "feedbackMs": 1.5999999977648258,
+        "usableMs": 359.5
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 198.60000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 8,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5,
+        "usableMs": 162.69999999925494
+      },
+      "back": {
+        "feedbackMs": 0.7999999970197678,
+        "usableMs": 142.5
+      },
+      "players": {
+        "feedbackMs": 2.899999998509884,
+        "usableMs": 372.30000000074506
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 209.5
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 9,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.3999999985098839,
+        "usableMs": 128.80000000074506
+      },
+      "back": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 125.10000000149012
+      },
+      "players": {
+        "feedbackMs": 2.699999999254942,
+        "usableMs": 374.30000000074506
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 219.39999999850988
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 10,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.300000000745058,
+        "usableMs": 167.19999999925494
+      },
+      "back": {
+        "feedbackMs": 0.9000000022351742,
+        "usableMs": 126.90000000223517
+      },
+      "players": {
+        "feedbackMs": 4.599999997764826,
+        "usableMs": 406
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 213
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 11,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.8999999985098839,
+        "usableMs": 591.8999999985099
+      },
+      "back": {
+        "feedbackMs": 1,
+        "usableMs": 111.20000000298023
+      },
+      "players": {
+        "feedbackMs": 1.3999999985098839,
+        "usableMs": 376
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 224.59999999776483
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 12,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.1000000014901161,
+        "usableMs": 130.60000000149012
+      },
+      "back": {
+        "feedbackMs": 1,
+        "usableMs": 127.19999999925494
+      },
+      "players": {
+        "feedbackMs": 1.4000000022351742,
+        "usableMs": 360.6000000014901
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 211.60000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 13,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.7999999970197678,
+        "usableMs": 620.8999999985099
+      },
+      "back": {
+        "feedbackMs": 1.2999999970197678,
+        "usableMs": 126.69999999925494
+      },
+      "players": {
+        "feedbackMs": 2.600000001490116,
+        "usableMs": 566.6000000014901
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 201.10000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 14,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.800000000745058,
+        "usableMs": 419.1000000014901
+      },
+      "back": {
+        "feedbackMs": 0.9000000022351742,
+        "usableMs": 112.30000000074506
+      },
+      "players": {
+        "feedbackMs": 3.100000001490116,
+        "usableMs": 371.9000000022352
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 215.19999999925494
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 15,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.1000000014901161,
+        "usableMs": 613.9000000022352
+      },
+      "back": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 117.69999999925494
+      },
+      "players": {
+        "feedbackMs": 2.899999998509884,
+        "usableMs": 371.80000000074506
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 200.30000000074506
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 16,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.699999999254942,
+        "usableMs": 622.6999999992549
+      },
+      "back": {
+        "feedbackMs": 1,
+        "usableMs": 121.60000000149012
+      },
+      "players": {
+        "feedbackMs": 2.600000001490116,
+        "usableMs": 371.1000000014901
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 213.10000000149012
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 17,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.3999999985098839,
+        "usableMs": 116
+      },
+      "back": {
+        "feedbackMs": 1.1000000014901161,
+        "usableMs": 110.90000000223517
+      },
+      "players": {
+        "feedbackMs": 1.699999999254942,
+        "usableMs": 375.69999999925494
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 129.69999999925494
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 18,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5,
+        "usableMs": 691.1999999992549
+      },
+      "back": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 95.19999999925494
+      },
+      "players": {
+        "feedbackMs": 4.600000001490116,
+        "usableMs": 370.80000000074506
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 222.39999999850988
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 19,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5,
+        "usableMs": 604.8999999985099
+      },
+      "back": {
+        "feedbackMs": 1.300000000745058,
+        "usableMs": 106.30000000074506
+      },
+      "players": {
+        "feedbackMs": 2.399999998509884,
+        "usableMs": 367.1000000014901
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 216
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 20,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 609.1999999992549
+      },
+      "back": {
+        "feedbackMs": 1.1000000014901161,
+        "usableMs": 146.90000000223517
+      },
+      "players": {
+        "feedbackMs": 4.599999997764826,
+        "usableMs": 371.0999999977648
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 210.30000000074506
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 21,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5,
+        "usableMs": 561.7999999970198
+      },
+      "back": {
+        "feedbackMs": 1,
+        "usableMs": 114.69999999925494
+      },
+      "players": {
+        "feedbackMs": 1.699999999254942,
+        "usableMs": 368.80000000074506
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 223.89999999850988
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 22,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.699999999254942,
+        "usableMs": 622
+      },
+      "back": {
+        "feedbackMs": 1.2999999970197678,
+        "usableMs": 106.79999999701977
+      },
+      "players": {
+        "feedbackMs": 1.5999999977648258,
+        "usableMs": 360.30000000074506
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 220.09999999776483
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 23,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 214.5
+      },
+      "back": {
+        "feedbackMs": 1.0999999977648258,
+        "usableMs": 109.69999999925494
+      },
+      "players": {
+        "feedbackMs": 3,
+        "usableMs": 372
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 207.80000000074506
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 24,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.3999999985098839,
+        "usableMs": 83.89999999850988
+      },
+      "back": {
+        "feedbackMs": 0.9000000022351742,
+        "usableMs": 116.5
+      },
+      "players": {
+        "feedbackMs": 2,
+        "usableMs": 374.5
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 225.40000000223517
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 25,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 585.6999999992549
+      },
+      "back": {
+        "feedbackMs": 1,
+        "usableMs": 96.30000000074506
+      },
+      "players": {
+        "feedbackMs": 2.800000000745058,
+        "usableMs": 389.8999999985099
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 205
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 26,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.3999999985098839,
+        "usableMs": 412.0999999977648
+      },
+      "back": {
+        "feedbackMs": 0.9000000022351742,
+        "usableMs": 109.30000000074506
+      },
+      "players": {
+        "feedbackMs": 2,
+        "usableMs": 359.0999999977648
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 221.19999999925494
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 27,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 2,
+        "usableMs": 662.8999999985099
+      },
+      "back": {
+        "feedbackMs": 0.7999999970197678,
+        "usableMs": 125
+      },
+      "players": {
+        "feedbackMs": 2.300000000745058,
+        "usableMs": 372.1000000014901
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 216.39999999850988
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 28,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 544.1999999992549
+      },
+      "back": {
+        "feedbackMs": 1.1000000014901161,
+        "usableMs": 108.69999999925494
+      },
+      "players": {
+        "feedbackMs": 1.9000000022351742,
+        "usableMs": 372
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 226.89999999850988
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 29,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5,
+        "usableMs": 444.6000000014901
+      },
+      "back": {
+        "feedbackMs": 0.8999999985098839,
+        "usableMs": 108.89999999850988
+      },
+      "players": {
+        "feedbackMs": 1.5999999977648258,
+        "usableMs": 359.80000000074506
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 211.69999999925494
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 30,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.300000000745058,
+        "usableMs": 107.60000000149012
+      },
+      "back": {
+        "feedbackMs": 1,
+        "usableMs": 112.09999999776483
+      },
+      "players": {
+        "feedbackMs": 3.100000001490116,
+        "usableMs": 370.6000000014901
+      },
+      "map": {
+        "feedbackMs": null,
+        "usableMs": 206.09999999776483
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 0,
+      "warmth": "first-route-open",
+      "detail": {
+        "feedbackMs": 17.699999999254942,
+        "usableMs": 374.80000000074506
+      },
+      "back": {
+        "feedbackMs": 2.199999999254942,
+        "usableMs": 235.69999999925494
+      },
+      "players": {
+        "feedbackMs": 5.199999999254942,
+        "usableMs": 1016
+      },
+      "map": {
+        "feedbackMs": 274.0999999977648,
+        "usableMs": 329.79999999701977
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 1,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 2.2000000029802322,
+        "usableMs": 194.10000000149012
+      },
+      "back": {
+        "feedbackMs": 1.5,
+        "usableMs": 314.30000000074506
+      },
+      "players": {
+        "feedbackMs": 3.699999999254942,
+        "usableMs": 350.3999999985099
+      },
+      "map": {
+        "feedbackMs": 22.399999998509884,
+        "usableMs": 277.19999999925494
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 2,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 2.199999999254942,
+        "usableMs": 173.10000000149012
+      },
+      "back": {
+        "feedbackMs": 1.1000000014901161,
+        "usableMs": 200.69999999925494
+      },
+      "players": {
+        "feedbackMs": 7.800000000745058,
+        "usableMs": 1053.6000000014901
+      },
+      "map": {
+        "feedbackMs": 22.900000002235174,
+        "usableMs": 446
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 3,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.6000000014901161,
+        "usableMs": 165.90000000223517
+      },
+      "back": {
+        "feedbackMs": 9.099999997764826,
+        "usableMs": 277.5999999977648
+      },
+      "players": {
+        "feedbackMs": 8.699999999254942,
+        "usableMs": 241.10000000149012
+      },
+      "map": {
+        "feedbackMs": 20.800000000745058,
+        "usableMs": 485.80000000074506
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 4,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5,
+        "usableMs": 176.70000000298023
+      },
+      "back": {
+        "feedbackMs": 0.8999999985098839,
+        "usableMs": 203.89999999850988
+      },
+      "players": {
+        "feedbackMs": 10.799999997019768,
+        "usableMs": 308.5999999977648
+      },
+      "map": {
+        "feedbackMs": 21.5,
+        "usableMs": 388.4000000022352
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 5,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5,
+        "usableMs": 258.0999999977648
+      },
+      "back": {
+        "feedbackMs": 5.100000001490116,
+        "usableMs": 345
+      },
+      "players": {
+        "feedbackMs": 23.100000001490116,
+        "usableMs": 351.70000000298023
+      },
+      "map": {
+        "feedbackMs": 21.100000001490116,
+        "usableMs": 423.70000000298023
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 6,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.4000000022351742,
+        "usableMs": 176.80000000074506
+      },
+      "back": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 196.29999999701977
+      },
+      "players": {
+        "feedbackMs": 2.800000000745058,
+        "usableMs": 298
+      },
+      "map": {
+        "feedbackMs": 21.900000002235174,
+        "usableMs": 584.4000000022352
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 7,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5999999977648258,
+        "usableMs": 172.39999999850988
+      },
+      "back": {
+        "feedbackMs": 7.5,
+        "usableMs": 207.60000000149012
+      },
+      "players": {
+        "feedbackMs": 3.300000000745058,
+        "usableMs": 264.69999999925494
+      },
+      "map": {
+        "feedbackMs": 22.599999997764826,
+        "usableMs": 475.30000000074506
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 8,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.8999999985098839,
+        "usableMs": 168
+      },
+      "back": {
+        "feedbackMs": 0.9000000022351742,
+        "usableMs": 190.60000000149012
+      },
+      "players": {
+        "feedbackMs": 10.599999997764826,
+        "usableMs": 1023.0999999977648
+      },
+      "map": {
+        "feedbackMs": 23.800000000745058,
+        "usableMs": 366.3999999985099
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 9,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 10,
+        "usableMs": 189.5
+      },
+      "back": {
+        "feedbackMs": 0.8999999985098839,
+        "usableMs": 201.60000000149012
+      },
+      "players": {
+        "feedbackMs": 6.699999999254942,
+        "usableMs": 225.69999999925494
+      },
+      "map": {
+        "feedbackMs": 19.600000001490116,
+        "usableMs": 371.6000000014901
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 10,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 3,
+        "usableMs": 186.90000000223517
+      },
+      "back": {
+        "feedbackMs": 4.5,
+        "usableMs": 230.30000000074506
+      },
+      "players": {
+        "feedbackMs": 6.099999997764826,
+        "usableMs": 381.5999999977648
+      },
+      "map": {
+        "feedbackMs": 45.900000002235174,
+        "usableMs": 993.6000000014901
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 11,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 11.699999999254942,
+        "usableMs": 281.6000000014901
+      },
+      "back": {
+        "feedbackMs": 1,
+        "usableMs": 303.30000000074506
+      },
+      "players": {
+        "feedbackMs": 16.899999998509884,
+        "usableMs": 393.5
+      },
+      "map": {
+        "feedbackMs": 31.399999998509884,
+        "usableMs": 647
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 12,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.3999999985098839,
+        "usableMs": 188
+      },
+      "back": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 183.59999999776483
+      },
+      "players": {
+        "feedbackMs": 5.5,
+        "usableMs": 230.90000000223517
+      },
+      "map": {
+        "feedbackMs": 23.800000000745058,
+        "usableMs": 615.2000000029802
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 13,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 2,
+        "usableMs": 228.80000000074506
+      },
+      "back": {
+        "feedbackMs": 0.8000000007450581,
+        "usableMs": 197.60000000149012
+      },
+      "players": {
+        "feedbackMs": 3.300000000745058,
+        "usableMs": 1034.5
+      },
+      "map": {
+        "feedbackMs": 63,
+        "usableMs": 470.1000000014901
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 14,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.300000000745058,
+        "usableMs": 184.39999999850988
+      },
+      "back": {
+        "feedbackMs": 3.199999999254942,
+        "usableMs": 215.69999999925494
+      },
+      "players": {
+        "feedbackMs": 2.699999999254942,
+        "usableMs": 1008.0999999977648
+      },
+      "map": {
+        "feedbackMs": 23.300000000745058,
+        "usableMs": 427.80000000074506
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 15,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5,
+        "usableMs": 156.5
+      },
+      "back": {
+        "feedbackMs": 0.8999999985098839,
+        "usableMs": 213.39999999850988
+      },
+      "players": {
+        "feedbackMs": 3.699999999254942,
+        "usableMs": 1048.800000000745
+      },
+      "map": {
+        "feedbackMs": 20.899999998509884,
+        "usableMs": 604.5
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 16,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.3999999985098839,
+        "usableMs": 182.80000000074506
+      },
+      "back": {
+        "feedbackMs": 1.2000000029802322,
+        "usableMs": 186.10000000149012
+      },
+      "players": {
+        "feedbackMs": 12.5,
+        "usableMs": 1014
+      },
+      "map": {
+        "feedbackMs": 21.400000002235174,
+        "usableMs": 446.80000000074506
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 17,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 5.700000002980232,
+        "usableMs": 155.60000000149012
+      },
+      "back": {
+        "feedbackMs": 1,
+        "usableMs": 228.19999999925494
+      },
+      "players": {
+        "feedbackMs": 2.800000000745058,
+        "usableMs": 239
+      },
+      "map": {
+        "feedbackMs": 20.100000001490116,
+        "usableMs": 627.6000000014901
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 18,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.3999999985098839,
+        "usableMs": 172.5
+      },
+      "back": {
+        "feedbackMs": 1.800000000745058,
+        "usableMs": 234.80000000074506
+      },
+      "players": {
+        "feedbackMs": 2.199999999254942,
+        "usableMs": 228
+      },
+      "map": {
+        "feedbackMs": 97.40000000223517,
+        "usableMs": 888.1999999992549
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 19,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 21.900000002235174,
+        "usableMs": 230.5
+      },
+      "back": {
+        "feedbackMs": 3.5,
+        "usableMs": 190
+      },
+      "players": {
+        "feedbackMs": 3.2000000029802322,
+        "usableMs": 419
+      },
+      "map": {
+        "feedbackMs": 28,
+        "usableMs": 629.5
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 20,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.4000000022351742,
+        "usableMs": 170.5
+      },
+      "back": {
+        "feedbackMs": 1.3999999985098839,
+        "usableMs": 211.09999999776483
+      },
+      "players": {
+        "feedbackMs": 8.299999997019768,
+        "usableMs": 230.79999999701977
+      },
+      "map": {
+        "feedbackMs": 20.400000002235174,
+        "usableMs": 543.7000000029802
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 21,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.9000000022351742,
+        "usableMs": 187.5
+      },
+      "back": {
+        "feedbackMs": 1,
+        "usableMs": 201.89999999850988
+      },
+      "players": {
+        "feedbackMs": 4.599999997764826,
+        "usableMs": 1043.3999999985099
+      },
+      "map": {
+        "feedbackMs": 35.19999999925494,
+        "usableMs": 605.8000000007451
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 22,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.300000000745058,
+        "usableMs": 163.60000000149012
+      },
+      "back": {
+        "feedbackMs": 0.8000000007450581,
+        "usableMs": 197.69999999925494
+      },
+      "players": {
+        "feedbackMs": 3.2000000029802322,
+        "usableMs": 228.90000000223517
+      },
+      "map": {
+        "feedbackMs": 18.399999998509884,
+        "usableMs": 553.5
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 23,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 11.199999999254942,
+        "usableMs": 380.80000000074506
+      },
+      "back": {
+        "feedbackMs": 8.800000000745058,
+        "usableMs": 363.6000000014901
+      },
+      "players": {
+        "feedbackMs": 5.300000000745058,
+        "usableMs": 371.9000000022352
+      },
+      "map": {
+        "feedbackMs": 29.5,
+        "usableMs": 426.19999999925494
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 24,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.800000000745058,
+        "usableMs": 161.69999999925494
+      },
+      "back": {
+        "feedbackMs": 11.700000002980232,
+        "usableMs": 219.10000000149012
+      },
+      "players": {
+        "feedbackMs": 8.199999999254942,
+        "usableMs": 317.19999999925494
+      },
+      "map": {
+        "feedbackMs": 27.100000001490116,
+        "usableMs": 668
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 25,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5999999977648258,
+        "usableMs": 165.79999999701977
+      },
+      "back": {
+        "feedbackMs": 1.5,
+        "usableMs": 206.09999999776483
+      },
+      "players": {
+        "feedbackMs": 3.899999998509884,
+        "usableMs": 214.69999999925494
+      },
+      "map": {
+        "feedbackMs": 26.100000001490116,
+        "usableMs": 654.1999999992549
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 26,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 9.199999999254942,
+        "usableMs": 176.69999999925494
+      },
+      "back": {
+        "feedbackMs": 0.8999999985098839,
+        "usableMs": 206.09999999776483
+      },
+      "players": {
+        "feedbackMs": 4.400000002235174,
+        "usableMs": 226.30000000074506
+      },
+      "map": {
+        "feedbackMs": 22.199999999254942,
+        "usableMs": 686.5
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 27,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5999999977648258,
+        "usableMs": 200.39999999850988
+      },
+      "back": {
+        "feedbackMs": 1.1000000014901161,
+        "usableMs": 193.80000000074506
+      },
+      "players": {
+        "feedbackMs": 3.5,
+        "usableMs": 325.70000000298023
+      },
+      "map": {
+        "feedbackMs": 20.199999999254942,
+        "usableMs": 607.3000000007451
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 28,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.800000000745058,
+        "usableMs": 172.89999999850988
+      },
+      "back": {
+        "feedbackMs": 1,
+        "usableMs": 237.20000000298023
+      },
+      "players": {
+        "feedbackMs": 2.900000002235174,
+        "usableMs": 1054.300000000745
+      },
+      "map": {
+        "feedbackMs": 115.30000000074506,
+        "usableMs": 853.6000000014901
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 29,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.5999999977648258,
+        "usableMs": 267.5
+      },
+      "back": {
+        "feedbackMs": 5.5,
+        "usableMs": 329.80000000074506
+      },
+      "players": {
+        "feedbackMs": 22.5,
+        "usableMs": 246.89999999850988
+      },
+      "map": {
+        "feedbackMs": 18.400000002235174,
+        "usableMs": 642
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 30,
+      "warmth": "warm",
+      "detail": {
+        "feedbackMs": 1.6000000014901161,
+        "usableMs": 178.10000000149012
+      },
+      "back": {
+        "feedbackMs": 1.199999999254942,
+        "usableMs": 206.10000000149012
+      },
+      "players": {
+        "feedbackMs": 3.300000000745058,
+        "usableMs": 578.7000000029802
+      },
+      "map": {
+        "feedbackMs": 29.5,
+        "usableMs": 433
+      }
+    }
+  ]
+}

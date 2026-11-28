@@ -1,0 +1,41 @@
+{
+  "applicationCommit": "6a98d42a63adf72c6d07872c731486f24a90749b",
+  "artifact": {
+    "buildId": "PDM1wY7Q9Tm2hO38IlPfA",
+    "workerEntrySha256": "981c1d59aa2e442390c43a5ac15c7d3c729735dc2ae0720c58f8b06d8661ab36",
+    "openNextWorkerSha256": "d05223bf4d44c84108a102ab62aa3bc9c5568f0c3ac2064c37be5cc65c64bc45",
+    "openNextTreeSha256": "9c784b136014f21a42e52b80a1cde773e8893f88e753634e20c3b8faa314544a",
+    "dryRunGzipKiB": 3319.84
+  },
+  "comparisonCommit": "ff39aa0b80199b302dfd69b8d67a9bd1586961bb",
+  "comparisonBuild": "wTsMp8iELOUeac745unNj",
+  "environment": {
+    "target": "isolated loopback",
+    "supabaseProject": "sportmap-v6-179532241720183",
+    "postgresImage": "public.ecr.aws/supabase/postgres:17.11.0.011",
+    "schemaThrough": "20261122000100",
+    "hostedQa": "paused",
+    "cleanup": {"status": "PASS", "matchingContainers": 0, "matchingNetworks": 0, "matchingVolumes": 0}
+  },
+  "commands": [
+    {"name": "pnpm typecheck", "platform": "Windows", "status": "PASS", "localLog": "recheck-final-win-typecheck.log"},
+    {"name": "pnpm build", "platform": "Windows", "status": "PASS", "localLog": "recheck-final-win-build.log"},
+    {"name": "pnpm test", "platform": "Windows", "status": "PASS", "passed": 205, "failed": 0, "skipped": 0, "localLog": "recheck-final-win-test.log"},
+    {"name": "pnpm cf:build", "platform": "Ubuntu WSL", "status": "PASS", "localLog": "recheck-final-worker-build.log"},
+    {"name": "pnpm cf:dry-run", "platform": "Ubuntu WSL", "status": "PASS", "localLog": "recheck-final-dry-run.log"},
+    {"name": "pnpm test:auth", "platform": "Ubuntu WSL", "status": "PASS", "passed": 1, "failed": 0, "skipped": 0, "localLog": "recheck-final-auth.log"},
+    {"name": "pnpm --filter @sportmap/web exec node --test tests/v5-seats.native.test.mjs tests/v5-restore.native.test.mjs tests/v6-restore.native.test.mjs tests/v6-concurrency.native.test.mjs", "platform": "Ubuntu WSL", "status": "PASS", "passed": 4, "failed": 0, "skipped": 0, "localLog": "recheck-final-native.log"}
+  ],
+  "browserReceipts": [
+    "next-chromium-mobile.json",
+    "workerd-webkit-mobile.json",
+    "workerd-chromium-desktop.json",
+    "workerd-chromium-follow-up.json",
+    "workerd-webkit-follow-up.json",
+    "session-lifecycle.json",
+    "workerd-chromium-mobile-layout.json",
+    "workerd-webkit-mobile-layout.json"
+  ],
+  "regressionReceipt": "v5-regression.json",
+  "measurementReceipts": ["performance-throttled.json", "performance-overlay.json", "performance-overlay-default-flow.json", "live-sustained.json"]
+}

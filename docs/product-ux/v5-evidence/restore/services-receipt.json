@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "environment": "isolated Supabase CLI projects, loopback-only",
+  "fromBuild": "5542862",
+  "images": [
+    "public.ecr.aws/supabase/gotrue:v2.197.0",
+    "public.ecr.aws/supabase/kong:2.8.1",
+    "public.ecr.aws/supabase/mailpit:v1.31.3",
+    "public.ecr.aws/supabase/postgres:17.11.0.011",
+    "public.ecr.aws/supabase/postgrest:v16.5",
+    "public.ecr.aws/supabase/storage-api:v1.88.0"
+  ],
+  "recipientImages": [
+    "public.ecr.aws/supabase/gotrue:v2.197.0",
+    "public.ecr.aws/supabase/kong:2.8.1",
+    "public.ecr.aws/supabase/mailpit:v1.31.3",
+    "public.ecr.aws/supabase/postgres:17.11.0.011",
+    "public.ecr.aws/supabase/postgrest:v16.5",
+    "public.ecr.aws/supabase/storage-api:v1.88.0"
+  ],
+  "objects": [
+    {
+      "name": "avatar",
+      "sha256": "7403e09506beece38f4f6c8bc76d627845d5f225167362948e9c24d465e0853c",
+      "bytes": 51
+    },
+    {
+      "name": "cover",
+      "sha256": "538cfc68c6a78ba2298441d83da18e0ac89fd5507ab1bd9539f6a4aa848163f9",
+      "bytes": 50
+    }
+  ],
+  "migration": "20261119004500",
+  "databaseBytes": 2214750,
+  "configSha256": "56d5107385b775019fe540ac2f83cd25d36c2ffbf48036d0cb1a4244dfffc8c2",
+  "databaseSha256": "b05dc89f565285ecd690c4f3fcdc6ae6086d936a6c98dab6070781d1eb0f15b6",
+  "elapsedMs": 5957,
+  "restoreElapsedMs": 5043,
+  "checks": [
+    "real Auth verified password and same account id",
+    "old sessions omitted",
+    "effective JWT expiry after restore",
+    "full app and Auth PostgreSQL dump with retained approvals and generated occurrences",
+    "catalog geometry and version",
+    "storage metadata, actual restored private bytes and object owners",
+    "anonymous and other-account access denied",
+    "loopback ports verified"
+  ]
+}

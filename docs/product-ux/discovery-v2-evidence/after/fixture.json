@@ -1,0 +1,93 @@
+[
+  {
+    "id": "sample-badminton",
+    "sport_id": "badminton",
+    "title_vi": "Kèo mẫu cầu lông đôi",
+    "starts_at": "2026-11-18T05:00:00.000Z",
+    "level": "intermediate",
+    "game_choices": {},
+    "sport_domain": null,
+    "venue_id": "sample-thao-dien",
+    "fee_minor": 0,
+    "open_slots": 2,
+    "status": "open"
+  },
+  {
+    "id": "sample-can-tho",
+    "sport_id": "pickleball",
+    "title_vi": "Pickleball đổi cặp",
+    "starts_at": "2026-11-18T06:00:00.000Z",
+    "level": "all",
+    "game_choices": {},
+    "sport_domain": null,
+    "venue_id": "sample-venue-can-tho",
+    "fee_minor": 0,
+    "open_slots": 3,
+    "status": "open"
+  },
+  {
+    "id": "sample-da-nang",
+    "sport_id": "badminton",
+    "title_vi": "Cầu lông đôi giao lưu",
+    "starts_at": "2026-11-18T07:00:00.000Z",
+    "level": "all",
+    "game_choices": {},
+    "sport_domain": null,
+    "venue_id": "sample-venue-da-nang",
+    "fee_minor": 0,
+    "open_slots": 2,
+    "status": "open"
+  },
+  {
+    "id": "sample-football",
+    "sport_id": "football",
+    "title_vi": "Kèo mẫu bóng đá sân 5",
+    "starts_at": "2026-11-18T08:00:00.000Z",
+    "level": "all",
+    "game_choices": {},
+    "sport_domain": null,
+    "venue_id": "sample-binh-thanh",
+    "fee_minor": 0,
+    "open_slots": 1,
+    "status": "open"
+  },
+  {
+    "id": "sample-ha-noi",
+    "sport_id": "football",
+    "title_vi": "Bóng đá sân 5 giao lưu",
+    "starts_at": "2026-11-18T09:00:00.000Z",
+    "level": "all",
+    "game_choices": {},
+    "sport_domain": null,
+    "venue_id": "sample-venue-ha-noi",
+    "fee_minor": 0,
+    "open_slots": 2,
+    "status": "open"
+  },
+  {
+    "id": "sample-pickleball",
+    "sport_id": "pickleball",
+    "title_vi": "Kèo mẫu pickleball social",
+    "starts_at": "2026-11-18T10:00:00.000Z",
+    "level": "beginner",
+    "game_choices": {},
+    "sport_domain": null,
+    "venue_id": "sample-an-phu",
+    "fee_minor": 0,
+    "open_slots": 4,
+    "status": "open"
+  },
+  {
+    "id": "sample-pickleball-doubles",
+    "sport_id": "pickleball",
+    "title_vi": "Kèo mẫu pickleball đổi cặp",
+    "starts_at": "2026-11-18T11:00:00.000Z",
+    "level": "all",
+    "game_choices": {},
+    "sport_domain": null,
+    "venue_id": "sample-thao-dien",
+    "fee_minor": 0,
+    "open_slots": 3,
+    "status": "open"
+  }
+]

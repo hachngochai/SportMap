@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "worker": "sportmap-staging",
+  "source": "525ca94397279c3f2ae7f7d9bc0c109dc6d137e3",
+  "version": "6653efd6-b9cf-4a26-bb16-7e52ab0688f5",
+  "deployment": "a680eef6-1ee4-4829-9be5-541e4369aa95",
+  "at": "2026-11-17T15:40:20.127042Z",
+  "rollbackVersion": "db026f1a-ea88-4926-946d-78a27e134f10",
+  "url": "https://sportmap-staging.dangthanhdat2372006.workers.dev",
+  "stagingBranch": "staging",
+  "migration": "20261117000500_ux_v3_search_regions.sql",
+  "catalog": {
+    "provinces": 34,
+    "communes": 3321,
+    "version": "vn-2026-11-17-8b78ba5",
+    "atomic": true
+  },
+  "limits": [
+    "Guest-only hosted smoke; authenticated profile/menu/logout verified locally/native, not repeated on hosted",
+    "Physical phone/OS keyboard and full V3 acceptance matrix not completed",
+    "Old district mapping coverage remains 0",
+    "One initial Windows WebKit TLS handshake failure; final fresh run passed without lowering TLS verification"
+  ],
+  "temporaryOperatorsRemoved": true
+}

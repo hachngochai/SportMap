@@ -1,0 +1,9 @@
+{
+  "status": "DEPLOYED",
+  "worker": "sportmap-staging",
+  "source": "46957d5f3890d64bcf6c117419b29b173015248d",
+  "version": "b797e2db-2209-404e-b3c2-5a669ddb420f",
+  "deployment": "802ded63-5e97-4e5a-b988-54ad6f1510ad",
+  "created_on": "2026-11-17T03:28:21.083153Z",
+  "rollbackVersion": "efd8656d-2558-4165-8ec7-baf8e9dce814"
+}

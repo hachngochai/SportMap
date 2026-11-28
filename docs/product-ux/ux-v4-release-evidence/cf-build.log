@@ -1,0 +1,109 @@
+$ pnpm --filter @sportmap/web cf:build
+$ opennextjs-cloudflare build
+
+┌─────────────────────────────┐
+│ OpenNext — Cloudflare build │
+└─────────────────────────────┘
+
+Monorepo detected at /home/datlinux/.local/sportmap-v4-release.3DGbVVyy/repo
+App directory: /home/datlinux/.local/sportmap-v4-release.3DGbVVyy/repo/apps/web
+Next.js version : 16.4.5
+@opennextjs/cloudflare version: 1.20.16
+@opennextjs/aws version: 4.1.15
+workerd compatibility_date: 2026-10-23
+
+┌─────────────────────────────────┐
+│ OpenNext — Building Next.js app │
+└─────────────────────────────────┘
+
+$ next build
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 37ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 661ms
+  Running TypeScript ...
+  Finished TypeScript in 1667ms ...
+  Collecting page data using 31 workers ...
+  Generating static pages using 31 workers (0/32) ...
+  Generating static pages using 31 workers (8/32)
+  Generating static pages using 31 workers (16/32)
+  Generating static pages using 31 workers (24/32)
+✓ Generating static pages using 31 workers (32/32) in 208ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /account
+├ ƒ /account/delete
+├ ƒ /account/edit
+├ ƒ /account/restricted
+├ ƒ /admin
+├ ƒ /admin/venues
+├ ƒ /api/discovery/games
+├ ƒ /api/discovery/geocode
+├ ƒ /api/discovery/places
+├ ƒ /api/discovery/play-area
+├ ƒ /api/discovery/regions
+├ ƒ /api/discovery/suggestions
+├ ƒ /api/discovery/venues
+├ ƒ /api/games/[gameId]/cover
+├ ƒ /api/games/[gameId]/public-cover/[version]
+├ ƒ /api/groups/[groupId]/photo
+├ ƒ /api/moderation/cover-review/[version]
+├ ƒ /api/moderation/covers/[reportId]
+├ ƒ /api/moderation/group-photos/[version]
+├ ƒ /api/pilot/game-view
+├ ƒ /api/players/avatar/[profileId]/[sport]
+├ ƒ /api/profile/avatar
+├ ƒ /api/profile/gallery/[slot]
+├ ƒ /forgot-password
+├ ƒ /games/[gameId]
+├ ƒ /games/[gameId]/attendance
+├ ƒ /games/[gameId]/calendar.ics
+├ ƒ /games/[gameId]/chat
+├ ƒ /games/[gameId]/contact
+├ ƒ /games/[gameId]/cover
+├ ƒ /games/[gameId]/edit
+├ ƒ /games/[gameId]/join
+├ ƒ /games/new
+├ ƒ /groups
+├ ƒ /groups/[groupId]
+├ ƒ /intents
+├ ƒ /login
+├ ƒ /moderation
+├ ƒ /my-games
+├ ƒ /notifications
+├ ƒ /players
+├ ƒ /players/[profileId]
+├ ƒ /players/chat/[id]
+├ ƒ /players/profile
+├ ƒ /privacy
+├ ƒ /register
+├ ƒ /settings
+└ ƒ /venues/propose
+
+
+ƒ Proxy (Middleware)
+
+ƒ  (Dynamic)  server-rendered on demand
+
+WARN Node.js middleware support is experimental in cloudflare, and not officially maintained by OpenNext maintainers. Use at your own risk.
+
+┌──────────────────────────────┐
+│ OpenNext — Generating bundle │
+└──────────────────────────────┘
+
+Bundling middleware function...
+Bundling Node.js middleware...
+Bundling static assets...
+Bundling cache assets...
+Building server function: default...
+Applying code patches: 2.626s
+# copyPackageTemplateFiles
+[35m⚙️ Bundling the OpenNext server...
+[0m
+[35mWorker saved in `.open-next/worker.js` 🚀
+[0m
+OpenNext build complete.

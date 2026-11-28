@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-11-21T12:05:54.346Z",
+  "worker": "sportmap-v5-qa",
+  "version": "6c5300d6-6f07-4b35-ae6b-af796f48fa54",
+  "artifact": "3YFckP_vyI4o2w08PCz-h",
+  "migration": "20261119006000",
+  "cloudflareAccountChallenge": false,
+  "login": 200,
+  "authenticatedRedirect": "/my-games",
+  "explore": 200,
+  "browser": "Mobile Chromium emulation",
+  "physicalDevice": "not run"
+}

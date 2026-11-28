@@ -1,0 +1,918 @@
+{
+  "build": "aNBR6QsT5xpFEsbU4vxgE",
+  "source": "7c653ec1615db300580933fdc30c9dc713a9782c",
+  "runtime": "workerd",
+  "browser": "chromium",
+  "browserVersion": "158.0.8127.18",
+  "profile": "desktop",
+  "artifacts": [
+    "legacy-kept",
+    "recommendations-and-manual-filter",
+    "responsive-shell",
+    "five-palettes-contrast",
+    "appearance-preview-undo-store"
+  ],
+  "liveLatency": [],
+  "contrast": [
+    {
+      "palette": "emerald",
+      "scheme": "light",
+      "ratios": [
+        {
+          "fg": "text",
+          "bg": "background",
+          "minimum": 4.5,
+          "ratio": 14.06141763584053
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 15.034952023191217
+        },
+        {
+          "fg": "muted",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 6.813794539871274
+        },
+        {
+          "fg": "on-primary",
+          "bg": "primary",
+          "minimum": 4.5,
+          "ratio": 6.523936520878495
+        },
+        {
+          "fg": "focus",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 6.523936520878495
+        },
+        {
+          "fg": "border",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 3.0370849022479405
+        },
+        {
+          "fg": "text",
+          "bg": "tint",
+          "minimum": 4.5,
+          "ratio": 13.06868008591275
+        },
+        {
+          "fg": "on-disabled",
+          "bg": "disabled",
+          "minimum": 4.5,
+          "ratio": 5.597384738035361
+        },
+        {
+          "fg": "danger",
+          "bg": "danger-bg",
+          "minimum": 4.5,
+          "ratio": 6.521128655004912
+        },
+        {
+          "fg": "warning",
+          "bg": "warning-bg",
+          "minimum": 4.5,
+          "ratio": 7.14375534645423
+        },
+        {
+          "fg": "success",
+          "bg": "success-bg",
+          "minimum": 4.5,
+          "ratio": 6.383973612398685
+        },
+        {
+          "fg": "save button",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 6.523936520878495
+        },
+        {
+          "fg": "selected theme",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 13.06868008591275
+        },
+        {
+          "fg": "palette select border",
+          "bg": "backgroundColor",
+          "minimum": 3,
+          "ratio": 3.0370849022479405
+        }
+      ]
+    },
+    {
+      "palette": "emerald",
+      "scheme": "dark",
+      "ratios": [
+        {
+          "fg": "text",
+          "bg": "background",
+          "minimum": 4.5,
+          "ratio": 16.097842327796624
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 13.867274183731015
+        },
+        {
+          "fg": "muted",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 8.723696242039873
+        },
+        {
+          "fg": "on-primary",
+          "bg": "primary",
+          "minimum": 4.5,
+          "ratio": 10.415529050901664
+        },
+        {
+          "fg": "focus",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 10.487885882437478
+        },
+        {
+          "fg": "border",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 4.0495694736365495
+        },
+        {
+          "fg": "text",
+          "bg": "tint",
+          "minimum": 4.5,
+          "ratio": 10.561947962594989
+        },
+        {
+          "fg": "on-disabled",
+          "bg": "disabled",
+          "minimum": 4.5,
+          "ratio": 7.112327990801043
+        },
+        {
+          "fg": "danger",
+          "bg": "danger-bg",
+          "minimum": 4.5,
+          "ratio": 8.573194079141922
+        },
+        {
+          "fg": "warning",
+          "bg": "warning-bg",
+          "minimum": 4.5,
+          "ratio": 9.678166478459953
+        },
+        {
+          "fg": "success",
+          "bg": "success-bg",
+          "minimum": 4.5,
+          "ratio": 8.061042424469466
+        },
+        {
+          "fg": "save button",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 10.415529050901664
+        },
+        {
+          "fg": "selected theme",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 10.561947962594989
+        },
+        {
+          "fg": "palette select border",
+          "bg": "backgroundColor",
+          "minimum": 3,
+          "ratio": 4.0495694736365495
+        }
+      ]
+    },
+    {
+      "palette": "forest",
+      "scheme": "light",
+      "ratios": [
+        {
+          "fg": "text",
+          "bg": "background",
+          "minimum": 4.5,
+          "ratio": 10.824477248889373
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 11.798407987680815
+        },
+        {
+          "fg": "muted",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 7.1459255187936375
+        },
+        {
+          "fg": "on-primary",
+          "bg": "primary",
+          "minimum": 4.5,
+          "ratio": 7.035757935278424
+        },
+        {
+          "fg": "focus",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 6.762998070129004
+        },
+        {
+          "fg": "border",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 3.131034054677188
+        },
+        {
+          "fg": "text",
+          "bg": "tint",
+          "minimum": 4.5,
+          "ratio": 9.97120187275318
+        },
+        {
+          "fg": "on-disabled",
+          "bg": "disabled",
+          "minimum": 4.5,
+          "ratio": 5.597384738035361
+        },
+        {
+          "fg": "danger",
+          "bg": "danger-bg",
+          "minimum": 4.5,
+          "ratio": 6.521128655004912
+        },
+        {
+          "fg": "warning",
+          "bg": "warning-bg",
+          "minimum": 4.5,
+          "ratio": 7.14375534645423
+        },
+        {
+          "fg": "success",
+          "bg": "success-bg",
+          "minimum": 4.5,
+          "ratio": 6.383973612398685
+        },
+        {
+          "fg": "save button",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 7.035757935278424
+        },
+        {
+          "fg": "selected theme",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 9.97120187275318
+        },
+        {
+          "fg": "palette select border",
+          "bg": "backgroundColor",
+          "minimum": 3,
+          "ratio": 3.131034054677188
+        }
+      ]
+    },
+    {
+      "palette": "forest",
+      "scheme": "dark",
+      "ratios": [
+        {
+          "fg": "text",
+          "bg": "background",
+          "minimum": 4.5,
+          "ratio": 14.613642720344593
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 12.545349785377804
+        },
+        {
+          "fg": "muted",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 8.54328731580221
+        },
+        {
+          "fg": "on-primary",
+          "bg": "primary",
+          "minimum": 4.5,
+          "ratio": 8.188515228449216
+        },
+        {
+          "fg": "focus",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 8.776649014250976
+        },
+        {
+          "fg": "border",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 4.080324156293133
+        },
+        {
+          "fg": "text",
+          "bg": "tint",
+          "minimum": 4.5,
+          "ratio": 8.960568484572544
+        },
+        {
+          "fg": "on-disabled",
+          "bg": "disabled",
+          "minimum": 4.5,
+          "ratio": 7.112327990801043
+        },
+        {
+          "fg": "danger",
+          "bg": "danger-bg",
+          "minimum": 4.5,
+          "ratio": 8.573194079141922
+        },
+        {
+          "fg": "warning",
+          "bg": "warning-bg",
+          "minimum": 4.5,
+          "ratio": 9.678166478459953
+        },
+        {
+          "fg": "success",
+          "bg": "success-bg",
+          "minimum": 4.5,
+          "ratio": 8.061042424469466
+        },
+        {
+          "fg": "save button",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 8.188515228449216
+        },
+        {
+          "fg": "selected theme",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 8.960568484572544
+        },
+        {
+          "fg": "palette select border",
+          "bg": "backgroundColor",
+          "minimum": 3,
+          "ratio": 4.080324156293133
+        }
+      ]
+    },
+    {
+      "palette": "ocean",
+      "scheme": "light",
+      "ratios": [
+        {
+          "fg": "text",
+          "bg": "background",
+          "minimum": 4.5,
+          "ratio": 12.384986094643912
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 13.10732524376016
+        },
+        {
+          "fg": "muted",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 6.958922716957314
+        },
+        {
+          "fg": "on-primary",
+          "bg": "primary",
+          "minimum": 4.5,
+          "ratio": 6.080193284455361
+        },
+        {
+          "fg": "focus",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 6.192860922409798
+        },
+        {
+          "fg": "border",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 3.0793017535089304
+        },
+        {
+          "fg": "text",
+          "bg": "tint",
+          "minimum": 4.5,
+          "ratio": 11.412659556790949
+        },
+        {
+          "fg": "on-disabled",
+          "bg": "disabled",
+          "minimum": 4.5,
+          "ratio": 5.597384738035361
+        },
+        {
+          "fg": "danger",
+          "bg": "danger-bg",
+          "minimum": 4.5,
+          "ratio": 6.521128655004912
+        },
+        {
+          "fg": "warning",
+          "bg": "warning-bg",
+          "minimum": 4.5,
+          "ratio": 7.14375534645423
+        },
+        {
+          "fg": "success",
+          "bg": "success-bg",
+          "minimum": 4.5,
+          "ratio": 6.383973612398685
+        },
+        {
+          "fg": "save button",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 6.080193284455361
+        },
+        {
+          "fg": "selected theme",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 11.412659556790949
+        },
+        {
+          "fg": "palette select border",
+          "bg": "backgroundColor",
+          "minimum": 3,
+          "ratio": 3.0793017535089304
+        }
+      ]
+    },
+    {
+      "palette": "ocean",
+      "scheme": "dark",
+      "ratios": [
+        {
+          "fg": "text",
+          "bg": "background",
+          "minimum": 4.5,
+          "ratio": 15.392674507870916
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 13.161625158571685
+        },
+        {
+          "fg": "muted",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 8.895328153835692
+        },
+        {
+          "fg": "on-primary",
+          "bg": "primary",
+          "minimum": 4.5,
+          "ratio": 9.76694460274343
+        },
+        {
+          "fg": "focus",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 8.351163989913344
+        },
+        {
+          "fg": "border",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 4.614548938123506
+        },
+        {
+          "fg": "text",
+          "bg": "tint",
+          "minimum": 4.5,
+          "ratio": 10.202006066165472
+        },
+        {
+          "fg": "on-disabled",
+          "bg": "disabled",
+          "minimum": 4.5,
+          "ratio": 7.112327990801043
+        },
+        {
+          "fg": "danger",
+          "bg": "danger-bg",
+          "minimum": 4.5,
+          "ratio": 8.573194079141922
+        },
+        {
+          "fg": "warning",
+          "bg": "warning-bg",
+          "minimum": 4.5,
+          "ratio": 9.678166478459953
+        },
+        {
+          "fg": "success",
+          "bg": "success-bg",
+          "minimum": 4.5,
+          "ratio": 8.061042424469466
+        },
+        {
+          "fg": "save button",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 9.76694460274343
+        },
+        {
+          "fg": "selected theme",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 10.202006066165472
+        },
+        {
+          "fg": "palette select border",
+          "bg": "backgroundColor",
+          "minimum": 3,
+          "ratio": 4.614548938123506
+        }
+      ]
+    },
+    {
+      "palette": "ivory",
+      "scheme": "light",
+      "ratios": [
+        {
+          "fg": "text",
+          "bg": "background",
+          "minimum": 4.5,
+          "ratio": 10.89223590015564
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 11.529156096677506
+        },
+        {
+          "fg": "muted",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 6.607863662287901
+        },
+        {
+          "fg": "on-primary",
+          "bg": "primary",
+          "minimum": 4.5,
+          "ratio": 7.060762845341488
+        },
+        {
+          "fg": "focus",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 6.337014789305798
+        },
+        {
+          "fg": "border",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 3.367263662201658
+        },
+        {
+          "fg": "text",
+          "bg": "tint",
+          "minimum": 4.5,
+          "ratio": 9.984347595145188
+        },
+        {
+          "fg": "on-disabled",
+          "bg": "disabled",
+          "minimum": 4.5,
+          "ratio": 5.597384738035361
+        },
+        {
+          "fg": "danger",
+          "bg": "danger-bg",
+          "minimum": 4.5,
+          "ratio": 6.521128655004912
+        },
+        {
+          "fg": "warning",
+          "bg": "warning-bg",
+          "minimum": 4.5,
+          "ratio": 7.14375534645423
+        },
+        {
+          "fg": "success",
+          "bg": "success-bg",
+          "minimum": 4.5,
+          "ratio": 6.383973612398685
+        },
+        {
+          "fg": "save button",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 7.060762845341488
+        },
+        {
+          "fg": "selected theme",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 9.984347595145188
+        },
+        {
+          "fg": "palette select border",
+          "bg": "backgroundColor",
+          "minimum": 3,
+          "ratio": 3.367263662201658
+        }
+      ]
+    },
+    {
+      "palette": "ivory",
+      "scheme": "dark",
+      "ratios": [
+        {
+          "fg": "text",
+          "bg": "background",
+          "minimum": 4.5,
+          "ratio": 14.47440741533774
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 12.534388601851601
+        },
+        {
+          "fg": "muted",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 8.581886702898602
+        },
+        {
+          "fg": "on-primary",
+          "bg": "primary",
+          "minimum": 4.5,
+          "ratio": 8.424602942854204
+        },
+        {
+          "fg": "focus",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 8.421983159563347
+        },
+        {
+          "fg": "border",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 4.035477716414408
+        },
+        {
+          "fg": "text",
+          "bg": "tint",
+          "minimum": 4.5,
+          "ratio": 8.772938647720268
+        },
+        {
+          "fg": "on-disabled",
+          "bg": "disabled",
+          "minimum": 4.5,
+          "ratio": 7.112327990801043
+        },
+        {
+          "fg": "danger",
+          "bg": "danger-bg",
+          "minimum": 4.5,
+          "ratio": 8.573194079141922
+        },
+        {
+          "fg": "warning",
+          "bg": "warning-bg",
+          "minimum": 4.5,
+          "ratio": 9.678166478459953
+        },
+        {
+          "fg": "success",
+          "bg": "success-bg",
+          "minimum": 4.5,
+          "ratio": 8.061042424469466
+        },
+        {
+          "fg": "save button",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 8.424602942854204
+        },
+        {
+          "fg": "selected theme",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 8.772938647720268
+        },
+        {
+          "fg": "palette select border",
+          "bg": "backgroundColor",
+          "minimum": 3,
+          "ratio": 4.035477716414408
+        }
+      ]
+    },
+    {
+      "palette": "mint",
+      "scheme": "light",
+      "ratios": [
+        {
+          "fg": "text",
+          "bg": "background",
+          "minimum": 4.5,
+          "ratio": 11.619966683076985
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 12.703406794726611
+        },
+        {
+          "fg": "muted",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 6.486328258678701
+        },
+        {
+          "fg": "on-primary",
+          "bg": "primary",
+          "minimum": 4.5,
+          "ratio": 6.7200200657525935
+        },
+        {
+          "fg": "focus",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 6.618971867225705
+        },
+        {
+          "fg": "border",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 3.0842970314162805
+        },
+        {
+          "fg": "text",
+          "bg": "tint",
+          "minimum": 4.5,
+          "ratio": 10.55570114033733
+        },
+        {
+          "fg": "on-disabled",
+          "bg": "disabled",
+          "minimum": 4.5,
+          "ratio": 5.597384738035361
+        },
+        {
+          "fg": "danger",
+          "bg": "danger-bg",
+          "minimum": 4.5,
+          "ratio": 6.521128655004912
+        },
+        {
+          "fg": "warning",
+          "bg": "warning-bg",
+          "minimum": 4.5,
+          "ratio": 7.14375534645423
+        },
+        {
+          "fg": "success",
+          "bg": "success-bg",
+          "minimum": 4.5,
+          "ratio": 6.383973612398685
+        },
+        {
+          "fg": "save button",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 6.7200200657525935
+        },
+        {
+          "fg": "selected theme",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 10.55570114033733
+        },
+        {
+          "fg": "palette select border",
+          "bg": "backgroundColor",
+          "minimum": 3,
+          "ratio": 3.0842970314162805
+        }
+      ]
+    },
+    {
+      "palette": "mint",
+      "scheme": "dark",
+      "ratios": [
+        {
+          "fg": "text",
+          "bg": "background",
+          "minimum": 4.5,
+          "ratio": 15.448889025870292
+        },
+        {
+          "fg": "text",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 13.105792611660954
+        },
+        {
+          "fg": "muted",
+          "bg": "surface",
+          "minimum": 4.5,
+          "ratio": 9.370778377922584
+        },
+        {
+          "fg": "on-primary",
+          "bg": "primary",
+          "minimum": 4.5,
+          "ratio": 9.49587236998314
+        },
+        {
+          "fg": "focus",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 9.636644596455161
+        },
+        {
+          "fg": "border",
+          "bg": "surface",
+          "minimum": 3,
+          "ratio": 4.440362221407761
+        },
+        {
+          "fg": "text",
+          "bg": "tint",
+          "minimum": 4.5,
+          "ratio": 9.545872402962559
+        },
+        {
+          "fg": "on-disabled",
+          "bg": "disabled",
+          "minimum": 4.5,
+          "ratio": 7.112327990801043
+        },
+        {
+          "fg": "danger",
+          "bg": "danger-bg",
+          "minimum": 4.5,
+          "ratio": 8.573194079141922
+        },
+        {
+          "fg": "warning",
+          "bg": "warning-bg",
+          "minimum": 4.5,
+          "ratio": 9.678166478459953
+        },
+        {
+          "fg": "success",
+          "bg": "success-bg",
+          "minimum": 4.5,
+          "ratio": 8.061042424469466
+        },
+        {
+          "fg": "save button",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 9.49587236998314
+        },
+        {
+          "fg": "selected theme",
+          "bg": "backgroundColor",
+          "minimum": 4.5,
+          "ratio": 9.545872402962559
+        },
+        {
+          "fg": "palette select border",
+          "bg": "backgroundColor",
+          "minimum": 3,
+          "ratio": 4.440362221407761
+        }
+      ]
+    }
+  ]
+}

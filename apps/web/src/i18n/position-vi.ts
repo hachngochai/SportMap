@@ -1,0 +1,16 @@
+export const positionVi = {
+  enable: "Tuyển theo vị trí",
+  help: "Bạn đặt số suất riêng cho thủ môn và cầu thủ sân. Nhập 0 cho vị trí không tuyển.",
+  labels: { goalkeeper: "Thủ môn", outfield: "Cầu thủ sân" },
+  openings: (roles: string[]) => "Cần " + roles.join(" + "),
+  openRole: { goalkeeper: (count: number) => `${count} thủ môn`, outfield: (count: number) => `${count} cầu thủ sân` },
+  counts: { goalkeeper: "Số suất thủ môn", outfield: "Số suất cầu thủ sân" },
+  capacity: (open: number, total: number) => `Còn ${open}/${total} suất`,
+  heading: "Suất theo vị trí",
+  select: "Vị trí bạn muốn chơi",
+  choose: "Chọn vị trí",
+  chooseHint: "Khi vị trí đã đủ người, yêu cầu sẽ vào danh sách chờ của vị trí đó nếu kèo hỗ trợ.",
+  invalid: "Kiểm tra tổng số người tuyển theo vị trí và số suất tối đa của môn.",
+  alreadySelected: "Bạn đã xin một vị trí khác. Hãy rút yêu cầu trong Kèo của tôi trước khi đổi.",
+  required: "Chọn vị trí đang tuyển rồi gửi lại.",
+};

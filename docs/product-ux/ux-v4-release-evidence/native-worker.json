@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "runtime": "native workerd/OpenNext; Hyperdrive local -> isolated native PostgreSQL 17/PostGIS",
+  "reader": "dedicated local LOGIN with sportmap_discovery_reader membership; no grants changed",
+  "auth": "local synthetic Auth/PostgREST fixture",
+  "hosted": false,
+  "checks": [
+    "3355 real administrative catalog entries",
+    "region/name/sport venue SQL through Worker",
+    "V2 sparse game criteria through Worker",
+    "invalid catalog version 422/no-store",
+    "V4 internal grouped suggestions and bounded validation",
+    "V4 public facts omit host auth ID for guests; authenticated owner context renders through Worker",
+    "profile Server Action -> v5 -> v4 -> transaction -> DB -> owner reload"
+  ]
+}

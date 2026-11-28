@@ -1,0 +1,4397 @@
+{
+  "label": "baseline",
+  "head": "664e1da9a0a58fbd3bde2f26db256dd58d3ca568",
+  "buildId": "NG2wSaOAOJlxHZKzEuuGg",
+  "runtime": "Next production, synthetic Auth and PGlite/PostGIS, loopback",
+  "method": "Pointer start to DOM readiness and the following rendered-frame opportunity. Includes the Playwright readiness sample for comparison.",
+  "workflow": "Create a catalog football session, request a seat and approve from Activity",
+  "chromium": "158.0.8127.18",
+  "samples": 30,
+  "profiles": [
+    {
+      "name": "desktop",
+      "context": {
+        "viewport": {
+          "width": 1440,
+          "height": 844
+        }
+      },
+      "latency": 0,
+      "bytesPerSecond": -1,
+      "cpu": 1
+    },
+    {
+      "name": "mobile",
+      "context": {
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "screen": {
+          "width": 412,
+          "height": 915
+        },
+        "deviceScaleFactor": 2.625,
+        "isMobile": true,
+        "hasTouch": true,
+        "defaultBrowserType": "chromium"
+      },
+      "latency": 90,
+      "bytesPerSecond": 200000,
+      "cpu": 4
+    }
+  ],
+  "rows": [
+    {
+      "profile": "desktop",
+      "index": 0,
+      "warmth": "first-route-open",
+      "create": {
+        "feedbackMs": 3.1000000000931323,
+        "clickListenerMs": 0.5,
+        "domUsableMs": 127.3000000002794,
+        "nextFrameMs": 131.8000000002794,
+        "routeSkeletonMs": null,
+        "usableMs": 163.8000000002794,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 20.325,
+            "completeMs": 35.565,
+            "afterPointerMs": 17.617919921875
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 19.118,
+            "completeMs": 31.778,
+            "afterPointerMs": 55.466796875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 68.533,
+            "completeMs": 113.918,
+            "afterPointerMs": 3.119873046875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 2.1000000000931323,
+        "clickListenerMs": 0.3000000002793968,
+        "domUsableMs": 100.10000000009313,
+        "nextFrameMs": 114.5,
+        "routeSkeletonMs": null,
+        "usableMs": 215.3000000002794,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 27.144,
+            "completeMs": 91.764,
+            "afterPointerMs": 2.114013671875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 1,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 10.099999999627471,
+        "clickListenerMs": 1.1999999997206032,
+        "domUsableMs": 207.59999999962747,
+        "nextFrameMs": 217.09999999962747,
+        "routeSkeletonMs": null,
+        "usableMs": 241.79999999981374,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 34.537,
+            "completeMs": 39.564,
+            "afterPointerMs": 21.069091796875
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 26.327,
+            "completeMs": 53.117,
+            "afterPointerMs": 66.591064453125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 106.206,
+            "completeMs": 182.385,
+            "afterPointerMs": 10.316162109375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 12.699999999720603,
+        "clickListenerMs": 1.1000000000931323,
+        "domUsableMs": 226.6999999997206,
+        "nextFrameMs": 236.79999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 269.1999999997206,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 67.688,
+            "completeMs": 200.158,
+            "afterPointerMs": 11.04833984375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 2,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 11.199999999720603,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 180.29999999981374,
+        "nextFrameMs": 190.1999999997206,
+        "routeSkeletonMs": null,
+        "usableMs": 220.1999999997206,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 22.102,
+            "completeMs": 24.527,
+            "afterPointerMs": 21.582763671875
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 13.859,
+            "completeMs": 40.089,
+            "afterPointerMs": 52.622802734375
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 86.574,
+            "completeMs": 155.59,
+            "afterPointerMs": 11.4970703125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 9.299999999813735,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 193.29999999981374,
+        "nextFrameMs": 196.60000000009313,
+        "routeSkeletonMs": null,
+        "usableMs": 223.1999999997206,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 43.372,
+            "completeMs": 160.908,
+            "afterPointerMs": 9.306884765625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 3,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 8.299999999813735,
+        "clickListenerMs": 0.7000000001862645,
+        "domUsableMs": 205.29999999981374,
+        "nextFrameMs": 214.79999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 243,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 16.022,
+            "completeMs": 18.622,
+            "afterPointerMs": 17.376220703125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 10.444,
+            "completeMs": 14.024,
+            "afterPointerMs": 41.48095703125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 88.132,
+            "completeMs": 177.361,
+            "afterPointerMs": 8.51806640625
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 8.900000000372529,
+        "clickListenerMs": 1.400000000372529,
+        "domUsableMs": 173.70000000018626,
+        "nextFrameMs": 177,
+        "routeSkeletonMs": null,
+        "usableMs": 224.40000000037253,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 41.936,
+            "completeMs": 152.051,
+            "afterPointerMs": 9.194091796875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 4,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 12.199999999720603,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 200.89999999990687,
+        "nextFrameMs": 209.6999999997206,
+        "routeSkeletonMs": null,
+        "usableMs": 240.1999999997206,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 20.268,
+            "completeMs": 21.453,
+            "afterPointerMs": 20.406982421875
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 12.696,
+            "completeMs": 16.537,
+            "afterPointerMs": 48.553955078125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 83.441,
+            "completeMs": 173.783,
+            "afterPointerMs": 12.501953125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 9.899999999906868,
+        "clickListenerMs": 1.2999999998137355,
+        "domUsableMs": 182.60000000009313,
+        "nextFrameMs": 188.29999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 254.1999999997206,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 43.129,
+            "completeMs": 160.073,
+            "afterPointerMs": 9.964111328125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 5,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 12.599999999627471,
+        "clickListenerMs": 2.2999999998137355,
+        "domUsableMs": 203.09999999962747,
+        "nextFrameMs": 214.09999999962747,
+        "routeSkeletonMs": null,
+        "usableMs": 238.6999999997206,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 28.326,
+            "completeMs": 30.759,
+            "afterPointerMs": 24.40869140625
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 12.231,
+            "completeMs": 17.689,
+            "afterPointerMs": 61.5478515625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 98.051,
+            "completeMs": 176.699,
+            "afterPointerMs": 12.742919921875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 9.699999999720603,
+        "clickListenerMs": 1.099999999627471,
+        "domUsableMs": 150.89999999990687,
+        "nextFrameMs": 155.89999999990687,
+        "routeSkeletonMs": null,
+        "usableMs": 241,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 37.258,
+            "completeMs": 130.893,
+            "afterPointerMs": 9.96484375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 6,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 11.5,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 172.89999999990687,
+        "nextFrameMs": 181.70000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 207,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 13.897,
+            "completeMs": 15.284,
+            "afterPointerMs": 21.05126953125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 20.924,
+            "completeMs": 57.992,
+            "afterPointerMs": 41.64404296875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 86.27,
+            "completeMs": 148.631,
+            "afterPointerMs": 11.89501953125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 13.100000000093132,
+        "clickListenerMs": 1.2000000001862645,
+        "domUsableMs": 148,
+        "nextFrameMs": 154.20000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 237.39999999990687,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 37.4,
+            "completeMs": 127.234,
+            "afterPointerMs": 10.32177734375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 7,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 11,
+        "clickListenerMs": 1.2999999998137355,
+        "domUsableMs": 162.5,
+        "nextFrameMs": 169,
+        "routeSkeletonMs": null,
+        "usableMs": 189.70000000018626,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 16.709,
+            "completeMs": 18.203,
+            "afterPointerMs": 21.057861328125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 8.438,
+            "completeMs": 18.274,
+            "afterPointerMs": 45.572021484375
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 66.2,
+            "completeMs": 132.899,
+            "afterPointerMs": 11.35400390625
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 9.200000000186265,
+        "clickListenerMs": 1.6000000000931323,
+        "domUsableMs": 139.60000000009313,
+        "nextFrameMs": 142.20000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 224,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 34.139,
+            "completeMs": 118.279,
+            "afterPointerMs": 9.416015625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 8,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 9.199999999720603,
+        "clickListenerMs": 1,
+        "domUsableMs": 141.59999999962747,
+        "nextFrameMs": 148.59999999962747,
+        "routeSkeletonMs": null,
+        "usableMs": 174.5,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 14.874,
+            "completeMs": 17.234,
+            "afterPointerMs": 19.56396484375
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 11.709,
+            "completeMs": 31.607,
+            "afterPointerMs": 42.81787109375
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 67.015,
+            "completeMs": 119.596,
+            "afterPointerMs": 9.518798828125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 8.5,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 135.6999999997206,
+        "nextFrameMs": 139.89999999990687,
+        "routeSkeletonMs": null,
+        "usableMs": 222.89999999990687,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 29.903,
+            "completeMs": 114.497,
+            "afterPointerMs": 8.600830078125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 9,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 11.200000000186265,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 153.3000000002794,
+        "nextFrameMs": 165.5,
+        "routeSkeletonMs": null,
+        "usableMs": 189.40000000037253,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 14.703,
+            "completeMs": 17.335,
+            "afterPointerMs": 21.929931640625
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 10.679,
+            "completeMs": 15.125,
+            "afterPointerMs": 43.917724609375
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 67.999,
+            "completeMs": 128.279,
+            "afterPointerMs": 11.630859375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 7.2000000001862645,
+        "clickListenerMs": 1,
+        "domUsableMs": 172,
+        "nextFrameMs": 176.5,
+        "routeSkeletonMs": null,
+        "usableMs": 240.39999999990687,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 33.324,
+            "completeMs": 149.733,
+            "afterPointerMs": 7.445556640625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 10,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 11.300000000279397,
+        "clickListenerMs": 1.6000000000931323,
+        "domUsableMs": 182.60000000009313,
+        "nextFrameMs": 195.20000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 206.5,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 34.015,
+            "completeMs": 39.506,
+            "afterPointerMs": 22.4541015625
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 17.661,
+            "completeMs": 45.843,
+            "afterPointerMs": 67.284912109375
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 99.942,
+            "completeMs": 157.556,
+            "afterPointerMs": 11.775146484375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 10,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 163.3000000002794,
+        "nextFrameMs": 169.8000000002794,
+        "routeSkeletonMs": null,
+        "usableMs": 232.90000000037253,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 35.102,
+            "completeMs": 137.612,
+            "afterPointerMs": 10.045166015625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 11,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 12.5,
+        "clickListenerMs": 1.1000000000931323,
+        "domUsableMs": 167.90000000037253,
+        "nextFrameMs": 180.10000000009313,
+        "routeSkeletonMs": null,
+        "usableMs": 208.60000000009313,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 12.21,
+            "completeMs": 14.576,
+            "afterPointerMs": 24.318115234375
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 11.83,
+            "completeMs": 18.15,
+            "afterPointerMs": 45.199951171875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 84.943,
+            "completeMs": 140.088,
+            "afterPointerMs": 12.612060546875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 13.399999999906868,
+        "clickListenerMs": 1.599999999627471,
+        "domUsableMs": 177.1999999997206,
+        "nextFrameMs": 184.09999999962747,
+        "routeSkeletonMs": null,
+        "usableMs": 251.29999999981374,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 35.44,
+            "completeMs": 145.189,
+            "afterPointerMs": 13.447021484375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 12,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 13.600000000093132,
+        "clickListenerMs": 1.7999999998137355,
+        "domUsableMs": 173.79999999981374,
+        "nextFrameMs": 185.60000000009313,
+        "routeSkeletonMs": null,
+        "usableMs": 203.79999999981374,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 21.291,
+            "completeMs": 23.495,
+            "afterPointerMs": 24.653076171875
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 10.749,
+            "completeMs": 14.263,
+            "afterPointerMs": 58.2568359375
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 84.695,
+            "completeMs": 143.581,
+            "afterPointerMs": 13.60888671875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 15.399999999906868,
+        "clickListenerMs": 2.1000000000931323,
+        "domUsableMs": 192.10000000009313,
+        "nextFrameMs": 203.39999999990687,
+        "routeSkeletonMs": null,
+        "usableMs": 237.60000000009313,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 50.543,
+            "completeMs": 164.037,
+            "afterPointerMs": 13.794921875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 13,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 10.900000000372529,
+        "clickListenerMs": 1.3000000002793968,
+        "domUsableMs": 160.5,
+        "nextFrameMs": 171.10000000009313,
+        "routeSkeletonMs": null,
+        "usableMs": 205.8000000002794,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 13.715,
+            "completeMs": 16.039,
+            "afterPointerMs": 23.26904296875
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 10.373,
+            "completeMs": 15.852,
+            "afterPointerMs": 46.24609375
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 75.445,
+            "completeMs": 146.533,
+            "afterPointerMs": 11.2001953125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 12.399999999906868,
+        "clickListenerMs": 1.6999999997206032,
+        "domUsableMs": 176.5,
+        "nextFrameMs": 186.6999999997206,
+        "routeSkeletonMs": null,
+        "usableMs": 221,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 33.665,
+            "completeMs": 148.509,
+            "afterPointerMs": 12.5048828125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 14,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 12.799999999813735,
+        "clickListenerMs": 2,
+        "domUsableMs": 174.6999999997206,
+        "nextFrameMs": 184.79999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 215.60000000009313,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 21.893,
+            "completeMs": 24.433,
+            "afterPointerMs": 25.707275390625
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 10.194,
+            "completeMs": 14.929,
+            "afterPointerMs": 56.02099609375
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 84.959,
+            "completeMs": 144.12,
+            "afterPointerMs": 13.138427734375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 10.899999999906868,
+        "clickListenerMs": 1.7000000001862645,
+        "domUsableMs": 272.29999999981374,
+        "nextFrameMs": 279.5,
+        "routeSkeletonMs": null,
+        "usableMs": 347.10000000009313,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 35.006,
+            "completeMs": 243.488,
+            "afterPointerMs": 11.34619140625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 15,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 15.200000000186265,
+        "clickListenerMs": 1,
+        "domUsableMs": 170.8000000002794,
+        "nextFrameMs": 179.5,
+        "routeSkeletonMs": null,
+        "usableMs": 207.3000000002794,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 13.587,
+            "completeMs": 15.647,
+            "afterPointerMs": 27.847900390625
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 10.54,
+            "completeMs": 15.914,
+            "afterPointerMs": 48.955810546875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 75.076,
+            "completeMs": 144.686,
+            "afterPointerMs": 12.8798828125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 9,
+        "clickListenerMs": 1.2000000001862645,
+        "domUsableMs": 154.5,
+        "nextFrameMs": 159.60000000009313,
+        "routeSkeletonMs": null,
+        "usableMs": 238.40000000037253,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 33.001,
+            "completeMs": 129.908,
+            "afterPointerMs": 9.445068359375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 16,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 13.300000000279397,
+        "clickListenerMs": 2.1000000000931323,
+        "domUsableMs": 147,
+        "nextFrameMs": 157.39999999990687,
+        "routeSkeletonMs": null,
+        "usableMs": 172.10000000009313,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 13.619,
+            "completeMs": 15.131,
+            "afterPointerMs": 24.244873046875
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 9.879,
+            "completeMs": 21.609,
+            "afterPointerMs": 46.242919921875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 65.314,
+            "completeMs": 118.277,
+            "afterPointerMs": 13.7109375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 7.5,
+        "clickListenerMs": 1,
+        "domUsableMs": 142,
+        "nextFrameMs": 147.20000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 240.20000000018626,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 33.04,
+            "completeMs": 121.285,
+            "afterPointerMs": 8.15185546875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 17,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 12.199999999720603,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 146.29999999981374,
+        "nextFrameMs": 154.5,
+        "routeSkeletonMs": null,
+        "usableMs": 202,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 11.879,
+            "completeMs": 13.33,
+            "afterPointerMs": 22.48974609375
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 8.249,
+            "completeMs": 10.621,
+            "afterPointerMs": 40.9951171875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 56.302,
+            "completeMs": 115.655,
+            "afterPointerMs": 12.590087890625
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 8.600000000093132,
+        "clickListenerMs": 1.3999999999068677,
+        "domUsableMs": 143.39999999990687,
+        "nextFrameMs": 156.5,
+        "routeSkeletonMs": null,
+        "usableMs": 222.60000000009313,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 28.745,
+            "completeMs": 121.497,
+            "afterPointerMs": 8.755126953125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 18,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 10.199999999720603,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 127.6999999997206,
+        "nextFrameMs": 135.39999999990687,
+        "routeSkeletonMs": null,
+        "usableMs": 175,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 10.511,
+            "completeMs": 11.83,
+            "afterPointerMs": 19.56884765625
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 9.096,
+            "completeMs": 19.647,
+            "afterPointerMs": 37.68994140625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 58.63,
+            "completeMs": 104.096,
+            "afterPointerMs": 10.61328125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 9.200000000186265,
+        "clickListenerMs": 1.2999999998137355,
+        "domUsableMs": 161.70000000018626,
+        "nextFrameMs": 172.60000000009313,
+        "routeSkeletonMs": null,
+        "usableMs": 239.10000000009313,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 29.354,
+            "completeMs": 135.137,
+            "afterPointerMs": 9.539794921875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 19,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 10.799999999813735,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 133,
+        "nextFrameMs": 141.70000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 172.10000000009313,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 11.034,
+            "completeMs": 12.589,
+            "afterPointerMs": 18.876953125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 18.567,
+            "completeMs": 36.854,
+            "afterPointerMs": 37.471923828125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 62.068,
+            "completeMs": 110.435,
+            "afterPointerMs": 10.884033203125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 10.600000000093132,
+        "clickListenerMs": 1.6000000000931323,
+        "domUsableMs": 177.39999999990687,
+        "nextFrameMs": 187.5,
+        "routeSkeletonMs": null,
+        "usableMs": 221.5,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 36.736,
+            "completeMs": 152.993,
+            "afterPointerMs": 11.686767578125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 20,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 17.899999999906868,
+        "clickListenerMs": 2.099999999627471,
+        "domUsableMs": 188.89999999990687,
+        "nextFrameMs": 200.5,
+        "routeSkeletonMs": null,
+        "usableMs": 222.5,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 20.005,
+            "completeMs": 22.607,
+            "afterPointerMs": 29.48095703125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 10.516,
+            "completeMs": 21.746,
+            "afterPointerMs": 58.344970703125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 81.533,
+            "completeMs": 156.006,
+            "afterPointerMs": 17.89697265625
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 16.600000000093132,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 218.89999999990687,
+        "nextFrameMs": 225.10000000009313,
+        "routeSkeletonMs": null,
+        "usableMs": 255.10000000009313,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 38.64,
+            "completeMs": 188.005,
+            "afterPointerMs": 13.12109375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 21,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 15.600000000093132,
+        "clickListenerMs": 1.1000000000931323,
+        "domUsableMs": 164.5,
+        "nextFrameMs": 174.70000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 206.3000000002794,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 34.034,
+            "completeMs": 38.123,
+            "afterPointerMs": 26.783935546875
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 13.144,
+            "completeMs": 33.691,
+            "afterPointerMs": 70.5322265625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 86.623,
+            "completeMs": 135.018,
+            "afterPointerMs": 14.66796875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 18.199999999720603,
+        "clickListenerMs": 2.6999999997206032,
+        "domUsableMs": 222.89999999990687,
+        "nextFrameMs": 238.29999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 332.89999999990687,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 43.853,
+            "completeMs": 165.956,
+            "afterPointerMs": 18.291015625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 22,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 16.800000000279397,
+        "clickListenerMs": 1.8000000002793968,
+        "domUsableMs": 164.70000000018626,
+        "nextFrameMs": 174.10000000009313,
+        "routeSkeletonMs": null,
+        "usableMs": 199.89999999990687,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 14.079,
+            "completeMs": 15.585,
+            "afterPointerMs": 28.910888671875
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 10.19,
+            "completeMs": 14.92,
+            "afterPointerMs": 51.843994140625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 77.662,
+            "completeMs": 133.64,
+            "afterPointerMs": 16.515869140625
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 9.100000000093132,
+        "clickListenerMs": 1.2000000001862645,
+        "domUsableMs": 255.5,
+        "nextFrameMs": 258.89999999990687,
+        "routeSkeletonMs": null,
+        "usableMs": 340,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 119.195,
+            "completeMs": 229.574,
+            "afterPointerMs": 9.26708984375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 23,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 13.5,
+        "clickListenerMs": 2.3999999999068677,
+        "domUsableMs": 170.29999999981374,
+        "nextFrameMs": 177.60000000009313,
+        "routeSkeletonMs": null,
+        "usableMs": 203.60000000009313,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 19.862,
+            "completeMs": 21.983,
+            "afterPointerMs": 24.27490234375
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 12.757,
+            "completeMs": 18.021,
+            "afterPointerMs": 52.212890625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 85.883,
+            "completeMs": 142.945,
+            "afterPointerMs": 13.743896484375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 9.700000000186265,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 168.39999999990687,
+        "nextFrameMs": 176,
+        "routeSkeletonMs": null,
+        "usableMs": 242.70000000018626,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 32.633,
+            "completeMs": 143.521,
+            "afterPointerMs": 9.74267578125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 24,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 12.200000000186265,
+        "clickListenerMs": 1.3999999999068677,
+        "domUsableMs": 155.10000000009313,
+        "nextFrameMs": 164.60000000009313,
+        "routeSkeletonMs": null,
+        "usableMs": 191,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 14.677,
+            "completeMs": 16.234,
+            "afterPointerMs": 23.504638671875
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 11.58,
+            "completeMs": 21.579,
+            "afterPointerMs": 46.95703125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 72.295,
+            "completeMs": 128.301,
+            "afterPointerMs": 12.412109375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 8.700000000186265,
+        "clickListenerMs": 1.2000000001862645,
+        "domUsableMs": 177.40000000037253,
+        "nextFrameMs": 189.20000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 222.60000000009313,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 38.807,
+            "completeMs": 155.516,
+            "afterPointerMs": 9.052734375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 25,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 10.700000000186265,
+        "clickListenerMs": 1.3999999999068677,
+        "domUsableMs": 147.39999999990687,
+        "nextFrameMs": 156.70000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 172.70000000018626,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 16.549,
+            "completeMs": 18.141,
+            "afterPointerMs": 20.078125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 15.187,
+            "completeMs": 37.509,
+            "afterPointerMs": 46.06591796875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 70.594,
+            "completeMs": 122.816,
+            "afterPointerMs": 10.995849609375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 8.899999999906868,
+        "clickListenerMs": 1.2000000001862645,
+        "domUsableMs": 252.20000000018626,
+        "nextFrameMs": 264.39999999990687,
+        "routeSkeletonMs": null,
+        "usableMs": 346.89999999990687,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 34.385,
+            "completeMs": 230.446,
+            "afterPointerMs": 9.6201171875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 26,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 11.399999999906868,
+        "clickListenerMs": 1.5,
+        "domUsableMs": 146.60000000009313,
+        "nextFrameMs": 154.79999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 174.79999999981374,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 10.525,
+            "completeMs": 11.991,
+            "afterPointerMs": 21.7880859375
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 11.162,
+            "completeMs": 15.579,
+            "afterPointerMs": 40.424072265625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 65.083,
+            "completeMs": 119.126,
+            "afterPointerMs": 11.81494140625
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 8.699999999720603,
+        "clickListenerMs": 1.1999999997206032,
+        "domUsableMs": 156.6999999997206,
+        "nextFrameMs": 161.6999999997206,
+        "routeSkeletonMs": null,
+        "usableMs": 255.6999999997206,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 30.706,
+            "completeMs": 127.719,
+            "afterPointerMs": 8.8740234375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 27,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 11.199999999720603,
+        "clickListenerMs": 1.2999999998137355,
+        "domUsableMs": 147.89999999990687,
+        "nextFrameMs": 163.79999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 173.1999999997206,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 21.764,
+            "completeMs": 23.309,
+            "afterPointerMs": 21.760986328125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 12.274,
+            "completeMs": 28.863,
+            "afterPointerMs": 50.352783203125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 66.505,
+            "completeMs": 118.823,
+            "afterPointerMs": 11.52685546875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 16.299999999813735,
+        "clickListenerMs": 1.1999999997206032,
+        "domUsableMs": 167.89999999990687,
+        "nextFrameMs": 171.79999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 234.39999999990687,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 37.77,
+            "completeMs": 143.735,
+            "afterPointerMs": 9.6318359375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 28,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 12.800000000279397,
+        "clickListenerMs": 2,
+        "domUsableMs": 157.60000000009313,
+        "nextFrameMs": 166.5,
+        "routeSkeletonMs": null,
+        "usableMs": 188,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 15.91,
+            "completeMs": 17.651,
+            "afterPointerMs": 24.98095703125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 10.543,
+            "completeMs": 15.188,
+            "afterPointerMs": 49.10400390625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 72.418,
+            "completeMs": 128.607,
+            "afterPointerMs": 13.26513671875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 9.899999999906868,
+        "clickListenerMs": 1.6000000000931323,
+        "domUsableMs": 151.10000000009313,
+        "nextFrameMs": 157.60000000009313,
+        "routeSkeletonMs": null,
+        "usableMs": 239.39999999990687,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 34.598,
+            "completeMs": 126.619,
+            "afterPointerMs": 10.080078125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 29,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 12.299999999813735,
+        "clickListenerMs": 1.6000000000931323,
+        "domUsableMs": 148.60000000009313,
+        "nextFrameMs": 158.70000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 173.89999999990687,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 13.138,
+            "completeMs": 16.691,
+            "afterPointerMs": 23.2080078125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 9.559,
+            "completeMs": 14.028,
+            "afterPointerMs": 45.22509765625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 68.545,
+            "completeMs": 122.562,
+            "afterPointerMs": 12.542236328125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 12,
+        "clickListenerMs": 1.2999999998137355,
+        "domUsableMs": 173.89999999990687,
+        "nextFrameMs": 183,
+        "routeSkeletonMs": null,
+        "usableMs": 249.5,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 37.614,
+            "completeMs": 148.781,
+            "afterPointerMs": 9.7060546875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "index": 30,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 14.699999999720603,
+        "clickListenerMs": 1.7999999998137355,
+        "domUsableMs": 143.1999999997206,
+        "nextFrameMs": 151.5,
+        "routeSkeletonMs": null,
+        "usableMs": 181.1999999997206,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 11.604,
+            "completeMs": 14.527,
+            "afterPointerMs": 26.1376953125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 10.247,
+            "completeMs": 14.365,
+            "afterPointerMs": 45.573974609375
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 67.72,
+            "completeMs": 114.685,
+            "afterPointerMs": 15.218994140625
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 6.600000000093132,
+        "clickListenerMs": 0.7999999998137355,
+        "domUsableMs": 149.39999999990687,
+        "nextFrameMs": 158.1999999997206,
+        "routeSkeletonMs": null,
+        "usableMs": 241,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 24.186,
+            "completeMs": 129.547,
+            "afterPointerMs": 6.971923828125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 0,
+      "warmth": "first-route-open",
+      "create": {
+        "feedbackMs": 57.39999999990687,
+        "clickListenerMs": 33,
+        "domUsableMs": 730.5,
+        "nextFrameMs": 793.2000000001863,
+        "routeSkeletonMs": null,
+        "usableMs": 821,
+        "longTasks": [
+          {
+            "afterPointerMs": 11.399999999906868,
+            "durationMs": 51
+          },
+          {
+            "afterPointerMs": 129.79999999981374,
+            "durationMs": 76
+          },
+          {
+            "afterPointerMs": 481.79999999981374,
+            "durationMs": 249
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 101.178,
+            "completeMs": 104.783,
+            "afterPointerMs": -32.395751953125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 119.584,
+            "completeMs": 136.679,
+            "afterPointerMs": 57.831298828125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 114.643,
+            "completeMs": 119.453,
+            "afterPointerMs": 207.0654296875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 113,
+        "clickListenerMs": 96.09999999962747,
+        "domUsableMs": 483.09999999962747,
+        "nextFrameMs": 489.89999999990687,
+        "routeSkeletonMs": null,
+        "usableMs": 569.6999999997206,
+        "longTasks": [
+          {
+            "afterPointerMs": -8.300000000279397,
+            "durationMs": 87
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 124.574,
+            "completeMs": 263.358,
+            "afterPointerMs": 108.865966796875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 1,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 51.89999999990687,
+        "clickListenerMs": 41.1999999997206,
+        "domUsableMs": 366.6999999997206,
+        "nextFrameMs": 413.5,
+        "routeSkeletonMs": null,
+        "usableMs": 450.09999999962747,
+        "longTasks": [
+          {
+            "afterPointerMs": 108.79999999981374,
+            "durationMs": 60
+          },
+          {
+            "afterPointerMs": 305.79999999981374,
+            "durationMs": 61
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 113.477,
+            "completeMs": 116.818,
+            "afterPointerMs": -24.02294921875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 128.854,
+            "completeMs": 149.793,
+            "afterPointerMs": 51.126953125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 146.047,
+            "completeMs": 150.799,
+            "afterPointerMs": 169.5439453125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 147,
+        "clickListenerMs": 129,
+        "domUsableMs": 603.1999999997206,
+        "nextFrameMs": 624,
+        "routeSkeletonMs": null,
+        "usableMs": 701.5,
+        "longTasks": [
+          {
+            "afterPointerMs": -9.400000000372529,
+            "durationMs": 125
+          },
+          {
+            "afterPointerMs": 355.39999999990687,
+            "durationMs": 84
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 127.58,
+            "completeMs": 172.238,
+            "afterPointerMs": 147.191650390625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 2,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 43.700000000186265,
+        "clickListenerMs": 17,
+        "domUsableMs": 397.20000000018626,
+        "nextFrameMs": 436.89999999990687,
+        "routeSkeletonMs": null,
+        "usableMs": 468.20000000018626,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 118.016,
+            "completeMs": 121.398,
+            "afterPointerMs": -15.9599609375
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 115.521,
+            "completeMs": 117.258,
+            "afterPointerMs": 127.5439453125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 126.69,
+            "completeMs": 231.474,
+            "afterPointerMs": 44.60302734375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 309.3000000002794,
+        "clickListenerMs": 268.60000000009313,
+        "domUsableMs": 971.8999999999069,
+        "nextFrameMs": 1017.6000000000931,
+        "routeSkeletonMs": null,
+        "usableMs": 1362.7000000001863,
+        "longTasks": [
+          {
+            "afterPointerMs": -12.799999999813735,
+            "durationMs": 261
+          },
+          {
+            "afterPointerMs": 249.10000000009313,
+            "durationMs": 78
+          },
+          {
+            "afterPointerMs": 890.8000000002794,
+            "durationMs": 81
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 112.092,
+            "completeMs": 161.814,
+            "afterPointerMs": 309.06689453125
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 119.225,
+            "completeMs": 128.854,
+            "afterPointerMs": 1041.212890625
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 99.361,
+            "completeMs": 116.976,
+            "afterPointerMs": 1212.768798828125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 3,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 93.6999999997206,
+        "clickListenerMs": 50.1999999997206,
+        "domUsableMs": 489.6999999997206,
+        "nextFrameMs": 535.1000000000931,
+        "routeSkeletonMs": null,
+        "usableMs": 551.1999999997206,
+        "longTasks": [
+          {
+            "afterPointerMs": 17.699999999720603,
+            "durationMs": 88
+          },
+          {
+            "afterPointerMs": 403.6999999997206,
+            "durationMs": 87
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 111.64,
+            "completeMs": 117.019,
+            "afterPointerMs": -34.379638671875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 130.366,
+            "completeMs": 153.188,
+            "afterPointerMs": 91.30126953125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 107.998,
+            "completeMs": 128.418,
+            "afterPointerMs": 221.7490234375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 168.39999999990687,
+        "clickListenerMs": 147.10000000009313,
+        "domUsableMs": 686.1000000000931,
+        "nextFrameMs": 694.7999999998137,
+        "routeSkeletonMs": null,
+        "usableMs": 1154,
+        "longTasks": [
+          {
+            "afterPointerMs": -12.700000000186265,
+            "durationMs": 153
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 104.302,
+            "completeMs": 170.603,
+            "afterPointerMs": 166.673095703125
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 102.754,
+            "completeMs": 106.34,
+            "afterPointerMs": 709.255126953125
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 109.728,
+            "completeMs": 111.501,
+            "afterPointerMs": 860.227783203125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 4,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 83.89999999990687,
+        "clickListenerMs": 52.3000000002794,
+        "domUsableMs": 388.70000000018626,
+        "nextFrameMs": 421.10000000009313,
+        "routeSkeletonMs": null,
+        "usableMs": 438.89999999990687,
+        "longTasks": [
+          {
+            "afterPointerMs": 13.399999999906868,
+            "durationMs": 83
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 109.856,
+            "completeMs": 111.967,
+            "afterPointerMs": -39.85400390625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 125.291,
+            "completeMs": 143.114,
+            "afterPointerMs": 84.299072265625
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 119.978,
+            "completeMs": 140.287,
+            "afterPointerMs": 183.783203125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 119,
+        "clickListenerMs": 112.1999999997206,
+        "domUsableMs": 491.79999999981374,
+        "nextFrameMs": 506.79999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 528,
+        "longTasks": [
+          {
+            "afterPointerMs": -10.899999999906868,
+            "durationMs": 100
+          },
+          {
+            "afterPointerMs": 89.5,
+            "durationMs": 56
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 115.008,
+            "completeMs": 182.461,
+            "afterPointerMs": 119.31787109375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 5,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 35.799999999813735,
+        "clickListenerMs": 10.699999999720603,
+        "domUsableMs": 389.1999999997206,
+        "nextFrameMs": 422.89999999990687,
+        "routeSkeletonMs": null,
+        "usableMs": 467.79999999981374,
+        "longTasks": [
+          {
+            "afterPointerMs": 113.59999999962747,
+            "durationMs": 56
+          },
+          {
+            "afterPointerMs": 190.79999999981374,
+            "durationMs": 54
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 117.884,
+            "completeMs": 121.013,
+            "afterPointerMs": -31.644287109375
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 119.655,
+            "completeMs": 145.937,
+            "afterPointerMs": 36.23095703125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 104.317,
+            "completeMs": 110.305,
+            "afterPointerMs": 171.432861328125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 363.09999999962747,
+        "clickListenerMs": 317.79999999981374,
+        "domUsableMs": 1130.0999999996275,
+        "nextFrameMs": 1160.3999999999069,
+        "routeSkeletonMs": null,
+        "usableMs": 1461.2999999998137,
+        "longTasks": [
+          {
+            "afterPointerMs": -13,
+            "durationMs": 300
+          },
+          {
+            "afterPointerMs": 306.6999999997206,
+            "durationMs": 79
+          },
+          {
+            "afterPointerMs": 1055.8999999999069,
+            "durationMs": 75
+          },
+          {
+            "afterPointerMs": 1306.2999999998137,
+            "durationMs": 59
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 132.505,
+            "completeMs": 177.515,
+            "afterPointerMs": 362.493896484375
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 99.778,
+            "completeMs": 102.922,
+            "afterPointerMs": 1178.85986328125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 6,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 66.5,
+        "clickListenerMs": 11.599999999627471,
+        "domUsableMs": 413.5,
+        "nextFrameMs": 454.6999999997206,
+        "routeSkeletonMs": null,
+        "usableMs": 481,
+        "longTasks": [
+          {
+            "afterPointerMs": 8.799999999813735,
+            "durationMs": 73
+          },
+          {
+            "afterPointerMs": 153.5,
+            "durationMs": 51
+          },
+          {
+            "afterPointerMs": 323.1999999997206,
+            "durationMs": 90
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 110.168,
+            "completeMs": 112.127,
+            "afterPointerMs": -12.105224609375
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 125.4,
+            "completeMs": 153.209,
+            "afterPointerMs": 63.48486328125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 120.061,
+            "completeMs": 126.623,
+            "afterPointerMs": 205.639892578125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 94.39999999990687,
+        "clickListenerMs": 68.1999999997206,
+        "domUsableMs": 537.1000000000931,
+        "nextFrameMs": 552.2999999998137,
+        "routeSkeletonMs": null,
+        "usableMs": 626.6999999997206,
+        "longTasks": [
+          {
+            "afterPointerMs": -2,
+            "durationMs": 62
+          },
+          {
+            "afterPointerMs": 60.10000000009313,
+            "durationMs": 52
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 118.884,
+            "completeMs": 191.835,
+            "afterPointerMs": 88.1142578125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 7,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 28.90000000037253,
+        "clickListenerMs": 8.200000000186265,
+        "domUsableMs": 400.60000000009313,
+        "nextFrameMs": 430.3000000002794,
+        "routeSkeletonMs": null,
+        "usableMs": 471,
+        "longTasks": [
+          {
+            "afterPointerMs": 111.20000000018626,
+            "durationMs": 52
+          },
+          {
+            "afterPointerMs": 345.40000000037253,
+            "durationMs": 55
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 109.107,
+            "completeMs": 110.664,
+            "afterPointerMs": -12.9248046875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 129.998,
+            "completeMs": 149.857,
+            "afterPointerMs": 26.81591796875
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 99.774,
+            "completeMs": 113.757,
+            "afterPointerMs": 164.84912109375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 12,
+        "clickListenerMs": 6.300000000279397,
+        "domUsableMs": 201.8000000002794,
+        "nextFrameMs": 211.70000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 244.8000000002794,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 116.797,
+            "completeMs": 163.2,
+            "afterPointerMs": 11.567138671875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 8,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 15,
+        "clickListenerMs": 6.399999999906868,
+        "domUsableMs": 203.10000000009313,
+        "nextFrameMs": 213.79999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 232.10000000009313,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 100.642,
+            "completeMs": 101.532,
+            "afterPointerMs": -2.4140625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 137.324,
+            "completeMs": 151.189,
+            "afterPointerMs": 14.937744140625
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 66,
+        "clickListenerMs": 55.299999999813735,
+        "domUsableMs": 331.39999999990687,
+        "nextFrameMs": 355.89999999990687,
+        "routeSkeletonMs": null,
+        "usableMs": 386.10000000009313,
+        "longTasks": [
+          {
+            "afterPointerMs": -5.899999999906868,
+            "durationMs": 51
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 107.352,
+            "completeMs": 196.939,
+            "afterPointerMs": 66.307861328125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 9,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 54.10000000009313,
+        "clickListenerMs": 22.300000000279397,
+        "domUsableMs": 306.20000000018626,
+        "nextFrameMs": 338.90000000037253,
+        "routeSkeletonMs": null,
+        "usableMs": 358.70000000018626,
+        "longTasks": [
+          {
+            "afterPointerMs": 6.2000000001862645,
+            "durationMs": 53
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 118.175,
+            "completeMs": 120.262,
+            "afterPointerMs": -13.248046875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 135.384,
+            "completeMs": 147.101,
+            "afterPointerMs": 53.947021484375
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 108.227,
+            "completeMs": 125.243,
+            "afterPointerMs": 139.822021484375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 186.29999999981374,
+        "clickListenerMs": 154.89999999990687,
+        "domUsableMs": 523.7999999998137,
+        "nextFrameMs": 541.6000000000931,
+        "routeSkeletonMs": null,
+        "usableMs": 596.6999999997206,
+        "longTasks": [
+          {
+            "afterPointerMs": -12.300000000279397,
+            "durationMs": 150
+          },
+          {
+            "afterPointerMs": 138.60000000009313,
+            "durationMs": 61
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 111.012,
+            "completeMs": 159.282,
+            "afterPointerMs": 185.81591796875
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 10,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 44.5,
+        "clickListenerMs": 28.200000000186265,
+        "domUsableMs": 308.90000000037253,
+        "nextFrameMs": 346.5,
+        "routeSkeletonMs": null,
+        "usableMs": 412.29999999981374,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 127.319,
+            "completeMs": 129.085,
+            "afterPointerMs": -12.008056640625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 123.373,
+            "completeMs": 144.992,
+            "afterPointerMs": 44.9619140625
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 112.381,
+            "completeMs": 120.864,
+            "afterPointerMs": 170.114013671875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 83.29999999981374,
+        "clickListenerMs": 34,
+        "domUsableMs": 440.29999999981374,
+        "nextFrameMs": 455.5,
+        "routeSkeletonMs": null,
+        "usableMs": 476.40000000037253,
+        "longTasks": [
+          {
+            "afterPointerMs": 17.90000000037253,
+            "durationMs": 77
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 138.453,
+            "completeMs": 185.857,
+            "afterPointerMs": 83.10205078125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 11,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 81.59999999962747,
+        "clickListenerMs": 36.09999999962747,
+        "domUsableMs": 410.09999999962747,
+        "nextFrameMs": 464.3999999994412,
+        "routeSkeletonMs": null,
+        "usableMs": 488.59999999962747,
+        "longTasks": [
+          {
+            "afterPointerMs": 11.599999999627471,
+            "durationMs": 83
+          },
+          {
+            "afterPointerMs": 129.79999999981374,
+            "durationMs": 51
+          },
+          {
+            "afterPointerMs": 332.69999999925494,
+            "durationMs": 77
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 121.525,
+            "completeMs": 123.574,
+            "afterPointerMs": -24.30517578125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 145.173,
+            "completeMs": 166.954,
+            "afterPointerMs": 79.642822265625
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 133.769,
+            "completeMs": 141.762,
+            "afterPointerMs": 181.8828125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 25.09999999962747,
+        "clickListenerMs": 4.599999999627471,
+        "domUsableMs": 440,
+        "nextFrameMs": 468.79999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 495.8999999994412,
+        "longTasks": [
+          {
+            "afterPointerMs": 386.8999999994412,
+            "durationMs": 53
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 107.007,
+            "completeMs": 215.048,
+            "afterPointerMs": 22.5048828125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 12,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 161.70000000018626,
+        "clickListenerMs": 71.90000000037253,
+        "domUsableMs": 649.1000000005588,
+        "nextFrameMs": 699.1000000005588,
+        "routeSkeletonMs": null,
+        "usableMs": 737,
+        "longTasks": [
+          {
+            "afterPointerMs": -31.09999999962747,
+            "durationMs": 63
+          },
+          {
+            "afterPointerMs": 33.700000000186265,
+            "durationMs": 142
+          },
+          {
+            "afterPointerMs": 227.40000000037253,
+            "durationMs": 56
+          },
+          {
+            "afterPointerMs": 301.6000000005588,
+            "durationMs": 51
+          },
+          {
+            "afterPointerMs": 541.7000000001863,
+            "durationMs": 108
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 111.584,
+            "completeMs": 115.603,
+            "afterPointerMs": -44.031982421875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 125.353,
+            "completeMs": 147.727,
+            "afterPointerMs": 161.25830078125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 129.226,
+            "completeMs": 134.163,
+            "afterPointerMs": 285.1171875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 417.90000000037253,
+        "clickListenerMs": 379.90000000037253,
+        "domUsableMs": 1105.5,
+        "nextFrameMs": 1125.4000000003725,
+        "routeSkeletonMs": null,
+        "usableMs": 1482,
+        "longTasks": [
+          {
+            "afterPointerMs": -11.899999999441206,
+            "durationMs": 368
+          },
+          {
+            "afterPointerMs": 362.5,
+            "durationMs": 70
+          },
+          {
+            "afterPointerMs": 1029.7000000001863,
+            "durationMs": 76
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 140.182,
+            "completeMs": 188.871,
+            "afterPointerMs": 419.06494140625
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 122.672,
+            "completeMs": 125.841,
+            "afterPointerMs": 1140.235107421875
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 108.893,
+            "completeMs": 112.892,
+            "afterPointerMs": 1310.56689453125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 13,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 112.19999999925494,
+        "clickListenerMs": 46.89999999944121,
+        "domUsableMs": 501.59999999962747,
+        "nextFrameMs": 523.5,
+        "routeSkeletonMs": null,
+        "usableMs": 537,
+        "longTasks": [
+          {
+            "afterPointerMs": 9.299999999813735,
+            "durationMs": 113
+          },
+          {
+            "afterPointerMs": 182.29999999981374,
+            "durationMs": 61
+          },
+          {
+            "afterPointerMs": 445.8999999994412,
+            "durationMs": 55
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 110.946,
+            "completeMs": 114.665,
+            "afterPointerMs": -24.967041015625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 132.694,
+            "completeMs": 189.14,
+            "afterPointerMs": 112.269287109375
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 107.2,
+            "completeMs": 124.815,
+            "afterPointerMs": 246.06005859375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 50.5,
+        "clickListenerMs": 23.5,
+        "domUsableMs": 362.79999999981374,
+        "nextFrameMs": 369.40000000037253,
+        "routeSkeletonMs": null,
+        "usableMs": 397.79999999981374,
+        "longTasks": [
+          {
+            "afterPointerMs": 10.700000000186265,
+            "durationMs": 61
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 130.703,
+            "completeMs": 226.318,
+            "afterPointerMs": 51.900146484375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 14,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 23.899999999441206,
+        "clickListenerMs": 12.299999999813735,
+        "domUsableMs": 226.70000000018626,
+        "nextFrameMs": 253,
+        "routeSkeletonMs": null,
+        "usableMs": 271.8999999994412,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 114.092,
+            "completeMs": 115.291,
+            "afterPointerMs": -11.2041015625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 139.91,
+            "completeMs": 162.629,
+            "afterPointerMs": 23.956298828125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 98.233,
+            "completeMs": 112.806,
+            "afterPointerMs": 114.873046875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 72.79999999981374,
+        "clickListenerMs": 61.09999999962747,
+        "domUsableMs": 299.5,
+        "nextFrameMs": 308.59999999962747,
+        "routeSkeletonMs": null,
+        "usableMs": 331.09999999962747,
+        "longTasks": [
+          {
+            "afterPointerMs": -5.300000000745058,
+            "durationMs": 59
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 102,
+            "completeMs": 178.627,
+            "afterPointerMs": 72.765869140625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 15,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 168.20000000018626,
+        "clickListenerMs": 65.8999999994412,
+        "domUsableMs": 723.3999999994412,
+        "nextFrameMs": 800.3999999994412,
+        "routeSkeletonMs": null,
+        "usableMs": 843.3999999994412,
+        "longTasks": [
+          {
+            "afterPointerMs": 21.399999999441206,
+            "durationMs": 156
+          },
+          {
+            "afterPointerMs": 272.79999999981374,
+            "durationMs": 71
+          },
+          {
+            "afterPointerMs": 369.29999999981374,
+            "durationMs": 55
+          },
+          {
+            "afterPointerMs": 607.7999999998137,
+            "durationMs": 115
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 114.833,
+            "completeMs": 118.161,
+            "afterPointerMs": -20.48095703125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 127.007,
+            "completeMs": 170.661,
+            "afterPointerMs": 170.057861328125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 98.267,
+            "completeMs": 111.195,
+            "afterPointerMs": 345.931640625
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 165.79999999981374,
+        "clickListenerMs": 142,
+        "domUsableMs": 526.4000000003725,
+        "nextFrameMs": 558.9000000003725,
+        "routeSkeletonMs": null,
+        "usableMs": 588.2999999998137,
+        "longTasks": [
+          {
+            "afterPointerMs": -14.299999999813735,
+            "durationMs": 150
+          },
+          {
+            "afterPointerMs": 136.5,
+            "durationMs": 52
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 122.786,
+            "completeMs": 200.05,
+            "afterPointerMs": 164.613037109375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 16,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 64.70000000018626,
+        "clickListenerMs": 7,
+        "domUsableMs": 374.59999999962747,
+        "nextFrameMs": 445.79999999981374,
+        "routeSkeletonMs": null,
+        "usableMs": 481.70000000018626,
+        "longTasks": [
+          {
+            "afterPointerMs": 2,
+            "durationMs": 67
+          },
+          {
+            "afterPointerMs": 109.20000000018626,
+            "durationMs": 52
+          },
+          {
+            "afterPointerMs": 300.70000000018626,
+            "durationMs": 74
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 107.373,
+            "completeMs": 109.421,
+            "afterPointerMs": -24.454833984375
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 129.775,
+            "completeMs": 154.471,
+            "afterPointerMs": 64.8701171875
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 115.025,
+            "completeMs": 118.504,
+            "afterPointerMs": 163.358154296875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 137,
+        "clickListenerMs": 121.90000000037253,
+        "domUsableMs": 678,
+        "nextFrameMs": 719.5,
+        "routeSkeletonMs": null,
+        "usableMs": 745.4000000003725,
+        "longTasks": [
+          {
+            "afterPointerMs": -8.599999999627471,
+            "durationMs": 120
+          },
+          {
+            "afterPointerMs": 113.40000000037253,
+            "durationMs": 53
+          },
+          {
+            "afterPointerMs": 567.2999999998137,
+            "durationMs": 112
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 133.736,
+            "completeMs": 211.289,
+            "afterPointerMs": 137.06005859375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 17,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 87.80000000074506,
+        "clickListenerMs": 35.60000000055879,
+        "domUsableMs": 474.20000000018626,
+        "nextFrameMs": 496.90000000037253,
+        "routeSkeletonMs": null,
+        "usableMs": 529.5,
+        "longTasks": [
+          {
+            "afterPointerMs": 13.200000000186265,
+            "durationMs": 83
+          },
+          {
+            "afterPointerMs": 395.40000000037253,
+            "durationMs": 79
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 111.82,
+            "completeMs": 117.669,
+            "afterPointerMs": -37.593017578125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 129.349,
+            "completeMs": 141.788,
+            "afterPointerMs": 88.501953125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 111.967,
+            "completeMs": 118.239,
+            "afterPointerMs": 177.401123046875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 130,
+        "clickListenerMs": 113.90000000037253,
+        "domUsableMs": 649.6000000005588,
+        "nextFrameMs": 674.3000000007451,
+        "routeSkeletonMs": null,
+        "usableMs": 702.7000000001863,
+        "longTasks": [
+          {
+            "afterPointerMs": -6.8999999994412065,
+            "durationMs": 113
+          },
+          {
+            "afterPointerMs": 597.3000000007451,
+            "durationMs": 52
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 141.019,
+            "completeMs": 192.616,
+            "afterPointerMs": 127.997802734375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 18,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 119.5,
+        "clickListenerMs": 49.69999999925494,
+        "domUsableMs": 603.0999999996275,
+        "nextFrameMs": 657.2999999998137,
+        "routeSkeletonMs": null,
+        "usableMs": 706,
+        "longTasks": [
+          {
+            "afterPointerMs": 18.699999999254942,
+            "durationMs": 113
+          },
+          {
+            "afterPointerMs": 182.09999999962747,
+            "durationMs": 68
+          },
+          {
+            "afterPointerMs": 518.6999999992549,
+            "durationMs": 84
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 112.854,
+            "completeMs": 116.175,
+            "afterPointerMs": -44.635986328125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 126.294,
+            "completeMs": 170.578,
+            "afterPointerMs": 119.62890625
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 120.534,
+            "completeMs": 123.596,
+            "afterPointerMs": 251.530029296875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 222.5,
+        "clickListenerMs": 205.6000000005588,
+        "domUsableMs": 811.7000000001863,
+        "nextFrameMs": 821.2000000001863,
+        "routeSkeletonMs": null,
+        "usableMs": 1309.800000000745,
+        "longTasks": [
+          {
+            "afterPointerMs": -14,
+            "durationMs": 213
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 111.333,
+            "completeMs": 231.606,
+            "afterPointerMs": 222.8466796875
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 111.564,
+            "completeMs": 123.857,
+            "afterPointerMs": 844.78369140625
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 117.89,
+            "completeMs": 121.783,
+            "afterPointerMs": 982.7236328125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 19,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 91.70000000018626,
+        "clickListenerMs": 35.799999999813735,
+        "domUsableMs": 404.5,
+        "nextFrameMs": 497.70000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 610.3999999994412,
+        "longTasks": [
+          {
+            "afterPointerMs": 17.5,
+            "durationMs": 75
+          },
+          {
+            "afterPointerMs": 127.20000000018626,
+            "durationMs": 58
+          },
+          {
+            "afterPointerMs": 281.5,
+            "durationMs": 124
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 113.679,
+            "completeMs": 117.076,
+            "afterPointerMs": -48.492919921875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 126.948,
+            "completeMs": 173.982,
+            "afterPointerMs": 90.84423828125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 95.989,
+            "completeMs": 116.619,
+            "afterPointerMs": 187.085205078125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 88.59999999962747,
+        "clickListenerMs": 72.5,
+        "domUsableMs": 449.59999999962747,
+        "nextFrameMs": 455.20000000018626,
+        "routeSkeletonMs": null,
+        "usableMs": 584,
+        "longTasks": [
+          {
+            "afterPointerMs": -7.5,
+            "durationMs": 73
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 122.976,
+            "completeMs": 195.177,
+            "afterPointerMs": 89.415283203125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 20,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 57.40000000037253,
+        "clickListenerMs": 18.100000000558794,
+        "domUsableMs": 540.4000000003725,
+        "nextFrameMs": 595.5,
+        "routeSkeletonMs": null,
+        "usableMs": 622.8000000007451,
+        "longTasks": [
+          {
+            "afterPointerMs": 5,
+            "durationMs": 57
+          },
+          {
+            "afterPointerMs": 201.1000000005588,
+            "durationMs": 59
+          },
+          {
+            "afterPointerMs": 450.40000000037253,
+            "durationMs": 90
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 106.129,
+            "completeMs": 108.081,
+            "afterPointerMs": -12.34814453125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 139.111,
+            "completeMs": 172.66,
+            "afterPointerMs": 53.82177734375
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 103.042,
+            "completeMs": 114.65,
+            "afterPointerMs": 117.962890625
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 58.39999999944121,
+        "clickListenerMs": 31,
+        "domUsableMs": 499.59999999962747,
+        "nextFrameMs": 518.8999999994412,
+        "routeSkeletonMs": null,
+        "usableMs": 569.8999999994412,
+        "longTasks": [
+          {
+            "afterPointerMs": 11.599999999627471,
+            "durationMs": 57
+          },
+          {
+            "afterPointerMs": 440.79999999981374,
+            "durationMs": 59
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 111.033,
+            "completeMs": 195.192,
+            "afterPointerMs": 56.9189453125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 21,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 79.70000000018626,
+        "clickListenerMs": 30,
+        "domUsableMs": 491.70000000018626,
+        "nextFrameMs": 526.3000000007451,
+        "routeSkeletonMs": null,
+        "usableMs": 539.9000000003725,
+        "longTasks": [
+          {
+            "afterPointerMs": 4.1000000005587935,
+            "durationMs": 83
+          },
+          {
+            "afterPointerMs": 407.1000000005588,
+            "durationMs": 84
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 97.156,
+            "completeMs": 98.473,
+            "afterPointerMs": -18.132080078125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 136.572,
+            "completeMs": 173.213,
+            "afterPointerMs": 80.724853515625
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 104.693,
+            "completeMs": 132.115,
+            "afterPointerMs": 119.740966796875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 376.1000000005588,
+        "clickListenerMs": 327.40000000037253,
+        "domUsableMs": 1209.800000000745,
+        "nextFrameMs": 1230.7000000001863,
+        "routeSkeletonMs": null,
+        "usableMs": 1462.800000000745,
+        "longTasks": [
+          {
+            "afterPointerMs": -11.599999999627471,
+            "durationMs": 304
+          },
+          {
+            "afterPointerMs": 294.1000000005588,
+            "durationMs": 102
+          },
+          {
+            "afterPointerMs": 1133.300000000745,
+            "durationMs": 77
+          },
+          {
+            "afterPointerMs": 1370.5,
+            "durationMs": 54
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 121.686,
+            "completeMs": 199.761,
+            "afterPointerMs": 376.154052734375
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 107.363,
+            "completeMs": 111.438,
+            "afterPointerMs": 1245.303955078125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 22,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 133.20000000018626,
+        "clickListenerMs": 64.40000000037253,
+        "domUsableMs": 650.9000000003725,
+        "nextFrameMs": 694.6000000005588,
+        "routeSkeletonMs": null,
+        "usableMs": 745.7000000001863,
+        "longTasks": [
+          {
+            "afterPointerMs": 20.600000000558794,
+            "durationMs": 132
+          },
+          {
+            "afterPointerMs": 224.80000000074506,
+            "durationMs": 68
+          },
+          {
+            "afterPointerMs": 573.5,
+            "durationMs": 77
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 111.766,
+            "completeMs": 116.587,
+            "afterPointerMs": -30.885986328125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 120.623,
+            "completeMs": 147.89,
+            "afterPointerMs": 133.14892578125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 109.196,
+            "completeMs": 114.529,
+            "afterPointerMs": 294.951171875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 623.4000000003725,
+        "clickListenerMs": 561,
+        "domUsableMs": 1458.2000000001863,
+        "nextFrameMs": 1497.2000000001863,
+        "routeSkeletonMs": null,
+        "usableMs": 1747.2999999998137,
+        "longTasks": [
+          {
+            "afterPointerMs": -13.099999999627471,
+            "durationMs": 547
+          },
+          {
+            "afterPointerMs": 534.7999999998137,
+            "durationMs": 106
+          },
+          {
+            "afterPointerMs": 1370.9000000003725,
+            "durationMs": 88
+          },
+          {
+            "afterPointerMs": 1642,
+            "durationMs": 60
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 115.001,
+            "completeMs": 196.445,
+            "afterPointerMs": 623.72802734375
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 108.463,
+            "completeMs": 112.543,
+            "afterPointerMs": 1517.7958984375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 23,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 98.09999999962747,
+        "clickListenerMs": 41.09999999962747,
+        "domUsableMs": 588.7999999998137,
+        "nextFrameMs": 638.4000000003725,
+        "routeSkeletonMs": null,
+        "usableMs": 663.4000000003725,
+        "longTasks": [
+          {
+            "afterPointerMs": 16.200000000186265,
+            "durationMs": 92
+          },
+          {
+            "afterPointerMs": 164.5,
+            "durationMs": 65
+          },
+          {
+            "afterPointerMs": 463.79999999981374,
+            "durationMs": 125
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 117.841,
+            "completeMs": 121.349,
+            "afterPointerMs": -25.078125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 135.216,
+            "completeMs": 159.597,
+            "afterPointerMs": 96.719970703125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 112.172,
+            "completeMs": 119.967,
+            "afterPointerMs": 230.692626953125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 226.19999999925494,
+        "clickListenerMs": 195.09999999962747,
+        "domUsableMs": 813.6999999992549,
+        "nextFrameMs": 839.5,
+        "routeSkeletonMs": null,
+        "usableMs": 1266.2999999998137,
+        "longTasks": [
+          {
+            "afterPointerMs": -13.5,
+            "durationMs": 188
+          },
+          {
+            "afterPointerMs": 175.29999999981374,
+            "durationMs": 66
+          },
+          {
+            "afterPointerMs": 732.5999999996275,
+            "durationMs": 83
+          },
+          {
+            "afterPointerMs": 983.6999999992549,
+            "durationMs": 60
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 122.974,
+            "completeMs": 183.704,
+            "afterPointerMs": 226.7060546875
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 116.756,
+            "completeMs": 119.872,
+            "afterPointerMs": 857.231201171875
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 114.132,
+            "completeMs": 124.388,
+            "afterPointerMs": 1047.704345703125
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 24,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 96.1000000005588,
+        "clickListenerMs": 38.40000000037253,
+        "domUsableMs": 501.70000000018626,
+        "nextFrameMs": 546.1000000005588,
+        "routeSkeletonMs": null,
+        "usableMs": 575.3000000007451,
+        "longTasks": [
+          {
+            "afterPointerMs": 16.5,
+            "durationMs": 83
+          },
+          {
+            "afterPointerMs": 155.6000000005588,
+            "durationMs": 65
+          },
+          {
+            "afterPointerMs": 415.80000000074506,
+            "durationMs": 86
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 112.684,
+            "completeMs": 116.17,
+            "afterPointerMs": -17.35205078125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 127.068,
+            "completeMs": 168.123,
+            "afterPointerMs": 96.4189453125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 119.44,
+            "completeMs": 128.286,
+            "afterPointerMs": 222.021728515625
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 210.29999999981374,
+        "clickListenerMs": 171.29999999981374,
+        "domUsableMs": 603.2000000001863,
+        "nextFrameMs": 608.2000000001863,
+        "routeSkeletonMs": null,
+        "usableMs": 749.0999999996275,
+        "longTasks": [
+          {
+            "afterPointerMs": -7.400000000372529,
+            "durationMs": 155
+          },
+          {
+            "afterPointerMs": 148.70000000018626,
+            "durationMs": 72
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 138.258,
+            "completeMs": 196.731,
+            "afterPointerMs": 206.41162109375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 25,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 70.40000000037253,
+        "clickListenerMs": 23.200000000186265,
+        "domUsableMs": 332.40000000037253,
+        "nextFrameMs": 373,
+        "routeSkeletonMs": null,
+        "usableMs": 426.70000000018626,
+        "longTasks": [
+          {
+            "afterPointerMs": 12,
+            "durationMs": 69
+          },
+          {
+            "afterPointerMs": 278.90000000037253,
+            "durationMs": 53
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 109.861,
+            "completeMs": 112.039,
+            "afterPointerMs": -14.436767578125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 134.181,
+            "completeMs": 153.714,
+            "afterPointerMs": 71.02783203125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 120.767,
+            "completeMs": 124.517,
+            "afterPointerMs": 160.56689453125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 152.90000000037253,
+        "clickListenerMs": 135.70000000018626,
+        "domUsableMs": 592.6000000005588,
+        "nextFrameMs": 598.5,
+        "routeSkeletonMs": null,
+        "usableMs": 687.7999999998137,
+        "longTasks": [
+          {
+            "afterPointerMs": -2.7999999998137355,
+            "durationMs": 128
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 131.94,
+            "completeMs": 187.171,
+            "afterPointerMs": 152.756103515625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 26,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 59.10000000055879,
+        "clickListenerMs": 36.200000000186265,
+        "domUsableMs": 331.6000000005588,
+        "nextFrameMs": 401.6000000005588,
+        "routeSkeletonMs": null,
+        "usableMs": 427.30000000074506,
+        "longTasks": [
+          {
+            "afterPointerMs": 8.300000000745058,
+            "durationMs": 62
+          },
+          {
+            "afterPointerMs": 269.20000000018626,
+            "durationMs": 64
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 108.058,
+            "completeMs": 110.093,
+            "afterPointerMs": -26.01611328125
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 128.791,
+            "completeMs": 156.831,
+            "afterPointerMs": 57.279052734375
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 124.042,
+            "completeMs": 129.017,
+            "afterPointerMs": 170.40283203125
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 403.5,
+        "clickListenerMs": 363.5,
+        "domUsableMs": 1293.7999999998137,
+        "nextFrameMs": 1320,
+        "routeSkeletonMs": null,
+        "usableMs": 1525.0999999996275,
+        "longTasks": [
+          {
+            "afterPointerMs": -15.200000000186265,
+            "durationMs": 357
+          },
+          {
+            "afterPointerMs": 342.79999999981374,
+            "durationMs": 84
+          },
+          {
+            "afterPointerMs": 1220,
+            "durationMs": 74
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 116.566,
+            "completeMs": 218.239,
+            "afterPointerMs": 403.679931640625
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 117.223,
+            "completeMs": 121.166,
+            "afterPointerMs": 1337.333984375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 27,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 34.200000000186265,
+        "clickListenerMs": 13.100000000558794,
+        "domUsableMs": 339.79999999981374,
+        "nextFrameMs": 366.5,
+        "routeSkeletonMs": null,
+        "usableMs": 383.79999999981374,
+        "longTasks": [
+          {
+            "afterPointerMs": 284.1000000005588,
+            "durationMs": 56
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 117.406,
+            "completeMs": 118.918,
+            "afterPointerMs": -28.349853515625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 118.295,
+            "completeMs": 148.054,
+            "afterPointerMs": 33.575927734375
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 117.197,
+            "completeMs": 120.249,
+            "afterPointerMs": 138.18310546875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 208.09999999962747,
+        "clickListenerMs": 179.5,
+        "domUsableMs": 690.0999999996275,
+        "nextFrameMs": 722.7999999998137,
+        "routeSkeletonMs": null,
+        "usableMs": 757.5,
+        "longTasks": [
+          {
+            "afterPointerMs": -8.100000000558794,
+            "durationMs": 168
+          },
+          {
+            "afterPointerMs": 160.5,
+            "durationMs": 63
+          },
+          {
+            "afterPointerMs": 640,
+            "durationMs": 50
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 135.094,
+            "completeMs": 188.874,
+            "afterPointerMs": 207.320068359375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 28,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 45.200000000186265,
+        "clickListenerMs": 25.700000000186265,
+        "domUsableMs": 341.5,
+        "nextFrameMs": 378,
+        "routeSkeletonMs": null,
+        "usableMs": 393,
+        "longTasks": [],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 107.677,
+            "completeMs": 111.345,
+            "afterPointerMs": -17.06982421875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 112.876,
+            "completeMs": 138.668,
+            "afterPointerMs": 45.513916015625
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 108.912,
+            "completeMs": 112.814,
+            "afterPointerMs": 145.3388671875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 96.79999999981374,
+        "clickListenerMs": 87.09999999962747,
+        "domUsableMs": 568.2999999998137,
+        "nextFrameMs": 596.2999999998137,
+        "routeSkeletonMs": null,
+        "usableMs": 606.7999999998137,
+        "longTasks": [
+          {
+            "afterPointerMs": -2.6000000005587935,
+            "durationMs": 80
+          },
+          {
+            "afterPointerMs": 487.09999999962747,
+            "durationMs": 81
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 124.771,
+            "completeMs": 225.309,
+            "afterPointerMs": 97.136962890625
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 29,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 95.90000000037253,
+        "clickListenerMs": 38.80000000074506,
+        "domUsableMs": 468,
+        "nextFrameMs": 535,
+        "routeSkeletonMs": null,
+        "usableMs": 572.1000000005588,
+        "longTasks": [
+          {
+            "afterPointerMs": 14.5,
+            "durationMs": 92
+          },
+          {
+            "afterPointerMs": 159.5,
+            "durationMs": 55
+          },
+          {
+            "afterPointerMs": 407.5,
+            "durationMs": 60
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 118.255,
+            "completeMs": 121.588,
+            "afterPointerMs": -23.778076171875
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 122.214,
+            "completeMs": 150.784,
+            "afterPointerMs": 95.614990234375
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 124.025,
+            "completeMs": 128.018,
+            "afterPointerMs": 217.044921875
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 189.79999999981374,
+        "clickListenerMs": 161.3999999994412,
+        "domUsableMs": 638.7999999998137,
+        "nextFrameMs": 649.3999999994412,
+        "routeSkeletonMs": null,
+        "usableMs": 708.6999999992549,
+        "longTasks": [
+          {
+            "afterPointerMs": -5.400000000372529,
+            "durationMs": 153
+          },
+          {
+            "afterPointerMs": 148.3999999994412,
+            "durationMs": 53
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 126.623,
+            "completeMs": 192.354,
+            "afterPointerMs": 190.241943359375
+          }
+        ]
+      }
+    },
+    {
+      "profile": "mobile",
+      "index": 30,
+      "warmth": "warm",
+      "create": {
+        "feedbackMs": 84.5,
+        "clickListenerMs": 20.90000000037253,
+        "domUsableMs": 424.80000000074506,
+        "nextFrameMs": 484.30000000074506,
+        "routeSkeletonMs": null,
+        "usableMs": 507.5,
+        "longTasks": [
+          {
+            "afterPointerMs": 2.800000000745058,
+            "durationMs": 91
+          },
+          {
+            "afterPointerMs": 156.1000000005588,
+            "durationMs": 53
+          },
+          {
+            "afterPointerMs": 357.30000000074506,
+            "durationMs": 68
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 116.687,
+            "completeMs": 120.772,
+            "afterPointerMs": -12.672119140625
+          },
+          {
+            "path": "/games/new",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 126.612,
+            "completeMs": 167.781,
+            "afterPointerMs": 84.755126953125
+          },
+          {
+            "path": "/intents",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 117.685,
+            "completeMs": 121.436,
+            "afterPointerMs": 210.09912109375
+          }
+        ]
+      },
+      "approve": {
+        "feedbackMs": 151.79999999981374,
+        "clickListenerMs": 139.59999999962747,
+        "domUsableMs": 813,
+        "nextFrameMs": 824.9000000003725,
+        "routeSkeletonMs": null,
+        "usableMs": 1193.2000000001863,
+        "longTasks": [
+          {
+            "afterPointerMs": -11.900000000372529,
+            "durationMs": 139
+          }
+        ],
+        "routeRequests": [
+          {
+            "path": "/my-games",
+            "kind": "server-action",
+            "prefetch": false,
+            "firstByteMs": 117.031,
+            "completeMs": 211.484,
+            "afterPointerMs": 151.576904296875
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 119.596,
+            "completeMs": 121.468,
+            "afterPointerMs": 835.243896484375
+          },
+          {
+            "path": "/",
+            "kind": "rsc",
+            "prefetch": true,
+            "firstByteMs": 108.383,
+            "completeMs": 126.415,
+            "afterPointerMs": 984.2548828125
+          }
+        ]
+      }
+    }
+  ]
+}

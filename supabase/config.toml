@@ -1,0 +1,43 @@
+project_id = "sportmap"
+
+[functions.sportmap-avatar]
+# The handler validates the user JWT against Auth. Cleanup uses its own secret.
+verify_jwt = false
+
+[functions.sportmap-profile-gallery]
+# Same verified owner JWT as avatar. This function does not accept cleanup calls.
+verify_jwt = false
+
+[functions.sportmap-game-cover]
+# The handler validates the user JWT before checking game-specific access.
+verify_jwt = false
+
+[functions.sportmap-finder-avatar]
+# The handler validates the user JWT before checking the discovery grant.
+verify_jwt = false
+
+[functions.sportmap-group-photo]
+verify_jwt = false
+
+[auth]
+site_url = "http://localhost:3000"
+jwt_expiry = 900
+enable_signup = true
+
+[auth.email]
+enable_confirmations = true
+max_frequency = "60s"
+otp_length = 6
+otp_expiry = 600
+
+[auth.email.template.confirmation]
+subject = "Mã xác nhận SportMap"
+content_path = "./supabase/templates/signup.html"
+
+[auth.email.template.magic_link]
+subject = "Mã đăng nhập SportMap"
+content_path = "./supabase/templates/otp.html"
+
+[auth.email.template.recovery]
+subject = "Mã đặt lại mật khẩu SportMap"
+content_path = "./supabase/templates/recovery.html"

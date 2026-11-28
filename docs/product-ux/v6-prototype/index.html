@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi" data-palette="emerald" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SportMap V6 · Prototype</title>
+  <link rel="stylesheet" href="../../../apps/web/src/modules/preferences/appearance.css">
+  <link rel="stylesheet" href="prototype.css">
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+  <header><a href="#explore" class="brand"><span aria-hidden="true">◈</span> SportMap</a><button id="settings" data-go="settings" aria-label="Cài đặt">⚙</button></header>
+  <aside class="fixture">
+    <strong>Prototype · Dữ liệu mẫu</strong>
+    <label>Tình huống <select id="fixture-state"><option value="ready">Có kèo</option><option value="empty">Vùng ít dữ liệu</option><option value="error">Lỗi tải</option></select></label>
+  </aside>
+  <main id="screen" tabindex="-1"></main>
+  <nav aria-label="Điều hướng"><a href="#explore">Khám phá</a><a href="#players">Bạn chơi</a><a href="#activity">Hoạt động</a><a href="#inbox">Hộp thư</a></nav>
+  <dialog id="feedback"><form id="feedback-form"><h2>Góp ý</h2><label>Bạn muốn cải thiện điều gì?<textarea required maxlength="1500" rows="4"></textarea></label><details><summary>Thông tin gửi kèm</summary><p>Prototype · <span id="feedback-context"></span></p></details><div class="actions"><button type="button" data-close>Đóng</button><button class="primary">Thử gửi mẫu</button></div></form><p id="thanks" role="status" hidden></p></dialog>
+</body>
+</html>

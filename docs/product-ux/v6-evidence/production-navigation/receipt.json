@@ -1,0 +1,750 @@
+{
+  "sourceBranch": "main",
+  "commit": "9b020e532d5a2e6fb43d60ea7d553395c347e383",
+  "buildId": "ul1Dm45pZBm8zhYWSzWJk",
+  "openNextTreeSha256": "b87e02dd0535d94d9ac44a3e57d838d205f00def5b9031da96b5a2ac54eaa1cc",
+  "workerEntrySha256": "f0066ada12f281aeaf44c00e5a916420f8c392389fd575fe87bc393385af621b",
+  "production": {
+    "stage": "promote",
+    "source": "9b020e532d5a2e6fb43d60ea7d553395c347e383",
+    "buildId": "ul1Dm45pZBm8zhYWSzWJk",
+    "deployment": "3963dda0-99de-44d6-935f-30c501ec66fc",
+    "createdAt": "2026-11-22T06:19:46.58179Z",
+    "versions": [
+      {
+        "version_id": "91303d24-158d-46a4-b580-6db531136976",
+        "percentage": 100
+      }
+    ]
+  },
+  "stage": {
+    "stage": "stage",
+    "source": "9b020e532d5a2e6fb43d60ea7d553395c347e383",
+    "buildId": "ul1Dm45pZBm8zhYWSzWJk",
+    "deployment": "c67f908c-4d4a-436b-90b9-35ec552ab78c",
+    "createdAt": "2026-11-22T06:18:31.673731Z",
+    "versions": [
+      {
+        "version_id": "1ca77e05-a4a2-4517-a820-e198a19b48b0",
+        "percentage": 100
+      },
+      {
+        "version_id": "91303d24-158d-46a4-b580-6db531136976",
+        "percentage": 0
+      }
+    ]
+  },
+  "productionFlags": {
+    "v6": true,
+    "feedback": true,
+    "live": true,
+    "liveTransport": "periodic"
+  },
+  "workerBindingsChecked": true,
+  "mediaCleanupCron": "*/5 * * * *",
+  "previewUrls": false,
+  "migrationCount": 138,
+  "schemaThrough": "20261122000200",
+  "playerSnapshotAuthenticatedOnly": true,
+  "backupBeforeMigration": {
+    "sha256": "803da41b619923fdf2cc86d1c9a919bd4d4d21248987ac3c1af727bb5a2f8fb8",
+    "bytes": 95923022
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "build": "PASS",
+    "workerBuildAndDryRun": "PASS",
+    "unitAndDb": 205,
+    "authHttp": 1,
+    "authBrowserSmoke": "PASS",
+    "nativePostgres": 4,
+    "legacyBrowserProfiles": [
+      "Chromium desktop",
+      "Chromium Pixel 7",
+      "WebKit iPhone 13"
+    ]
+  },
+  "isolatedNavigation": [
+    {
+      "source": "9b020e532d5a2e6fb43d60ea7d553395c347e383",
+      "build": "ul1Dm45pZBm8zhYWSzWJk",
+      "runtime": "workerd",
+      "browser": "chromium",
+      "browserVersion": "158.0.8127.18",
+      "queuedNavigations": [
+        "/players",
+        "/notifications"
+      ],
+      "sharedSnapshot": true,
+      "track": [
+        "guest-direct-redirect",
+        "signed-in-players-invite-and-explore",
+        "rapid-taps-last-intent-and-back-preserve-invites",
+        "twelve-signed-in-tab-transitions",
+        "legacy-stream-falls-back-to-one-authenticated-snapshot",
+        "two-tabs-and-session-expiry"
+      ]
+    },
+    {
+      "source": "9b020e532d5a2e6fb43d60ea7d553395c347e383",
+      "build": "ul1Dm45pZBm8zhYWSzWJk",
+      "runtime": "workerd",
+      "browser": "webkit",
+      "browserVersion": "27.2",
+      "queuedNavigations": [
+        "/players",
+        "/notifications"
+      ],
+      "sharedSnapshot": true,
+      "track": [
+        "guest-direct-redirect",
+        "signed-in-players-invite-and-explore",
+        "rapid-taps-last-intent-and-back-preserve-invites",
+        "twelve-signed-in-tab-transitions",
+        "legacy-stream-falls-back-to-one-authenticated-snapshot",
+        "two-tabs-and-session-expiry"
+      ]
+    }
+  ],
+  "isolatedWorkerdMobile": {
+    "build": "ul1Dm45pZBm8zhYWSzWJk",
+    "source": "9b020e532d5a2e6fb43d60ea7d553395c347e383",
+    "runtime": "workerd",
+    "browser": "chromium",
+    "browserVersion": "158.0.8127.18",
+    "profile": "mobile",
+    "artifacts": [
+      "guest-feedback",
+      "companion-static-fallback",
+      "onboarding-disconnect-before-and-after-commit",
+      "onboarding-step-retry-resume-join",
+      "companion-reacts-to-save-keeps-resume-and-back-static",
+      "recommendations-and-manual-filter",
+      "block-removes-cached-recommendation",
+      "sparse-province-explicit-time-and-area-controls",
+      "sparse-province-and-public-fallback",
+      "responsive-shell",
+      "mobile-map-overlay-focus",
+      "appearance-failed-save-restores-preview",
+      "appearance-preview-undo-store",
+      "private-feedback-operator-reply",
+      "live-fallback-first-snapshot-1852ms",
+      "live-fallback-and-chat-draft",
+      "live-reconnect-revoke",
+      "feedback-draft-erased-on-session-change-outside-launcher",
+      "logout-and-account-isolation"
+    ],
+    "liveLatency": [
+      1844,
+      1323,
+      1326,
+      1324,
+      1319
+    ],
+    "contrast": []
+  },
+  "guestChecks": [
+    {
+      "source": "9b020e532d5a2e6fb43d60ea7d553395c347e383",
+      "phase": "canary",
+      "buildId": "ul1Dm45pZBm8zhYWSzWJk",
+      "version": "91303d24-158d-46a4-b580-6db531136976",
+      "from": "2026-11-22T06:18:35.369Z",
+      "through": "2026-11-22T06:18:45.255Z",
+      "capability": {
+        "live": false,
+        "enabled": true,
+        "version": 1,
+        "feedback": true
+      },
+      "results": [
+        {
+          "round": 1,
+          "path": "/players",
+          "status": 307,
+          "ms": 88,
+          "ray": "a5e5d1533e98fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/my-games",
+          "status": 307,
+          "ms": 87,
+          "ray": "a5e5d1555c19fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/notifications",
+          "status": 307,
+          "ms": 63,
+          "ray": "a5e5d1577a66fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/",
+          "status": 200,
+          "ms": 711,
+          "ray": "a5e5d1598f9afd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/settings",
+          "status": 200,
+          "ms": 140,
+          "ray": "a5e5d1601f3cfd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/feedback",
+          "status": 200,
+          "ms": 125,
+          "ray": "a5e5d162cdedfd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/login",
+          "status": 200,
+          "ms": 168,
+          "ray": "a5e5d1655cb0fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/admin/feedback",
+          "status": 307,
+          "ms": 112,
+          "ray": "a5e5d1683c5afd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/players",
+          "status": 307,
+          "ms": 78,
+          "ray": "a5e5d16aaaebfd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/my-games",
+          "status": 307,
+          "ms": 94,
+          "ray": "a5e5d16d2925fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/notifications",
+          "status": 307,
+          "ms": 74,
+          "ray": "a5e5d16f4ebdfd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/",
+          "status": 200,
+          "ms": 280,
+          "ray": "a5e5d1717ccffd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/settings",
+          "status": 200,
+          "ms": 103,
+          "ray": "a5e5d1751e1dfd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/feedback",
+          "status": 200,
+          "ms": 135,
+          "ray": "a5e5d1778bf3fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/login",
+          "status": 200,
+          "ms": 103,
+          "ray": "a5e5d17a1a37fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/admin/feedback",
+          "status": 307,
+          "ms": 91,
+          "ray": "a5e5d17c8fb1fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/players",
+          "status": 307,
+          "ms": 57,
+          "ray": "a5e5d17eddd9fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/my-games",
+          "status": 307,
+          "ms": 58,
+          "ray": "a5e5d180fb8afd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/notifications",
+          "status": 307,
+          "ms": 64,
+          "ray": "a5e5d182e8b9fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/",
+          "status": 200,
+          "ms": 186,
+          "ray": "a5e5d184ede6fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/settings",
+          "status": 200,
+          "ms": 123,
+          "ray": "a5e5d1879c32fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/feedback",
+          "status": 200,
+          "ms": 107,
+          "ray": "a5e5d189f9d9fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/login",
+          "status": 200,
+          "ms": 114,
+          "ray": "a5e5d18c2eb7fd9c-SIN",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/admin/feedback",
+          "status": 307,
+          "ms": 107,
+          "ray": "a5e5d18e8c60fd9c-SIN",
+          "error1102": false
+        }
+      ],
+      "failures": []
+    },
+    {
+      "source": "9b020e532d5a2e6fb43d60ea7d553395c347e383",
+      "phase": "production",
+      "buildId": "ul1Dm45pZBm8zhYWSzWJk",
+      "version": "91303d24-158d-46a4-b580-6db531136976",
+      "from": "2026-11-22T06:19:54.175Z",
+      "through": "2026-11-22T06:20:04.499Z",
+      "capability": {
+        "live": true,
+        "enabled": true,
+        "version": 1,
+        "feedback": true
+      },
+      "readinessChecks": [
+        {
+          "status": 200,
+          "error1102": false,
+          "expectedBuild": true
+        }
+      ],
+      "results": [
+        {
+          "round": 1,
+          "path": "/players",
+          "status": 307,
+          "ms": 45,
+          "ray": "a5e5d33bbef9069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/my-games",
+          "status": 307,
+          "ms": 38,
+          "ray": "a5e5d33daa48069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/notifications",
+          "status": 307,
+          "ms": 30,
+          "ray": "a5e5d33f7d5f069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/",
+          "status": 200,
+          "ms": 717,
+          "ray": "a5e5d3415862069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/settings",
+          "status": 200,
+          "ms": 165,
+          "ray": "a5e5d3479bd6069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/feedback",
+          "status": 200,
+          "ms": 109,
+          "ray": "a5e5d34a4bc3069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/login",
+          "status": 200,
+          "ms": 107,
+          "ray": "a5e5d34c984d069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 1,
+          "path": "/admin/feedback",
+          "status": 307,
+          "ms": 124,
+          "ray": "a5e5d34eecd8069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/players",
+          "status": 307,
+          "ms": 32,
+          "ray": "a5e5d3514956069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/my-games",
+          "status": 307,
+          "ms": 99,
+          "ray": "a5e5d3536ca8069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/notifications",
+          "status": 307,
+          "ms": 64,
+          "ray": "a5e5d3556843069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/",
+          "status": 200,
+          "ms": 468,
+          "ray": "a5e5d3576bc6069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/settings",
+          "status": 200,
+          "ms": 98,
+          "ray": "a5e5d35c1c0a069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/feedback",
+          "status": 200,
+          "ms": 108,
+          "ray": "a5e5d35e7fe0069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/login",
+          "status": 200,
+          "ms": 93,
+          "ray": "a5e5d360ec45069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 2,
+          "path": "/admin/feedback",
+          "status": 307,
+          "ms": 109,
+          "ray": "a5e5d3634862069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/players",
+          "status": 307,
+          "ms": 30,
+          "ray": "a5e5d365bc56069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/my-games",
+          "status": 307,
+          "ms": 33,
+          "ray": "a5e5d3679fc4069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/notifications",
+          "status": 307,
+          "ms": 29,
+          "ray": "a5e5d3698afc069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/",
+          "status": 200,
+          "ms": 288,
+          "ray": "a5e5d36b7e3d069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/settings",
+          "status": 200,
+          "ms": 106,
+          "ray": "a5e5d36f2c2f069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/feedback",
+          "status": 200,
+          "ms": 97,
+          "ray": "a5e5d371892d069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/login",
+          "status": 200,
+          "ms": 107,
+          "ray": "a5e5d373eddb069f-HKG",
+          "error1102": false
+        },
+        {
+          "round": 3,
+          "path": "/admin/feedback",
+          "status": 307,
+          "ms": 91,
+          "ray": "a5e5d3765a1e069f-HKG",
+          "error1102": false
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "workerAnalytics": [
+    {
+      "period": "before-v6",
+      "from": "2026-11-22T05:00:00Z",
+      "through": "2026-11-22T05:29:55Z",
+      "statusCounts": [
+        {
+          "dimensions": {
+            "status": "success"
+          },
+          "quantiles": {
+            "cpuTimeP50": 47750,
+            "cpuTimeP99": 548230
+          },
+          "sum": {
+            "errors": 0,
+            "requests": 32,
+            "subrequests": 38
+          }
+        }
+      ]
+    },
+    {
+      "period": "v6-live",
+      "from": "2026-11-22T05:30:15Z",
+      "through": "2026-11-22T05:54:43Z",
+      "statusCounts": [
+        {
+          "dimensions": {
+            "status": "exceededResources"
+          },
+          "quantiles": {
+            "cpuTimeP50": 10000,
+            "cpuTimeP99": 23559
+          },
+          "sum": {
+            "errors": 25,
+            "requests": 25,
+            "subrequests": 21
+          }
+        },
+        {
+          "dimensions": {
+            "status": "clientDisconnected"
+          },
+          "quantiles": {
+            "cpuTimeP50": 9158,
+            "cpuTimeP99": 54253
+          },
+          "sum": {
+            "errors": 0,
+            "requests": 26,
+            "subrequests": 113
+          }
+        },
+        {
+          "dimensions": {
+            "status": "success"
+          },
+          "quantiles": {
+            "cpuTimeP50": 34115,
+            "cpuTimeP99": 619293
+          },
+          "sum": {
+            "errors": 0,
+            "requests": 123,
+            "subrequests": 866
+          }
+        }
+      ]
+    },
+    {
+      "period": "reported-incident",
+      "from": "2026-11-22T05:51:30Z",
+      "through": "2026-11-22T05:52:30Z",
+      "statusCounts": [
+        {
+          "dimensions": {
+            "status": "exceededResources"
+          },
+          "quantiles": {
+            "cpuTimeP50": 10000,
+            "cpuTimeP99": 23559
+          },
+          "sum": {
+            "errors": 3,
+            "requests": 3,
+            "subrequests": 3
+          }
+        },
+        {
+          "dimensions": {
+            "status": "clientDisconnected"
+          },
+          "quantiles": {
+            "cpuTimeP50": 7992,
+            "cpuTimeP99": 10036
+          },
+          "sum": {
+            "errors": 0,
+            "requests": 4,
+            "subrequests": 15
+          }
+        },
+        {
+          "dimensions": {
+            "status": "success"
+          },
+          "quantiles": {
+            "cpuTimeP50": 46878,
+            "cpuTimeP99": 424715
+          },
+          "sum": {
+            "errors": 0,
+            "requests": 4,
+            "subrequests": 45
+          }
+        }
+      ]
+    },
+    {
+      "period": "live-paused",
+      "from": "2026-11-22T05:56:55Z",
+      "through": "2026-11-22T06:13:18Z",
+      "statusCounts": [
+        {
+          "dimensions": {
+            "status": "exceededResources"
+          },
+          "quantiles": {
+            "cpuTimeP50": 10000,
+            "cpuTimeP99": 10000
+          },
+          "sum": {
+            "errors": 1,
+            "requests": 1,
+            "subrequests": 0
+          }
+        },
+        {
+          "dimensions": {
+            "status": "success"
+          },
+          "quantiles": {
+            "cpuTimeP50": 57712,
+            "cpuTimeP99": 637958
+          },
+          "sum": {
+            "errors": 0,
+            "requests": 14,
+            "subrequests": 23
+          }
+        }
+      ]
+    },
+    {
+      "period": "after-hotfix",
+      "from": "2026-11-22T06:19:47Z",
+      "through": "2026-11-22T06:28:29Z",
+      "statusCounts": [
+        {
+          "dimensions": {
+            "status": "success"
+          },
+          "quantiles": {
+            "cpuTimeP50": 16114,
+            "cpuTimeP99": 309154
+          },
+          "sum": {
+            "errors": 0,
+            "requests": 29,
+            "subrequests": 28
+          }
+        }
+      ]
+    }
+  ]
+}

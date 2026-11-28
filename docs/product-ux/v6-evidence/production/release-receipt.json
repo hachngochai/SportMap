@@ -1,0 +1,331 @@
+{
+  "sourceBranch": "main",
+  "commit": "70cdf30dfdb981a2b3af058579fce9254b854219",
+  "buildId": "xgufic4izrXoMb5TICgsv",
+  "openNextTreeSha256": "767b92e9e47b5f1e6b27f9031cf4048d0da4f9b79fc8db7ff2246bcef73519df",
+  "openNextWorkerSha256": "d05223bf4d44c84108a102ab62aa3bc9c5568f0c3ac2064c37be5cc65c64bc45",
+  "workerEntrySha256": "981c1d59aa2e442390c43a5ac15c7d3c729735dc2ae0720c58f8b06d8661ab36",
+  "dryRunGzipKiB": 3319.72,
+  "runtime": "Cloudflare Workerd",
+  "origin": "https://sportmap.dangthanhdat2372006.workers.dev",
+  "stage": {
+    "stage": "stage",
+    "worker": "sportmap",
+    "deployment": "26f0ad7d-22ee-4cb7-8687-d1edde54995b",
+    "versions": [
+      {
+        "version_id": "769a0f7a-02dd-4140-8d98-b11368506e1b",
+        "percentage": 100
+      },
+      {
+        "version_id": "1ca77e05-a4a2-4517-a820-e198a19b48b0",
+        "percentage": 0
+      }
+    ],
+    "createdAt": "2026-11-22T05:27:48.098406Z"
+  },
+  "production": {
+    "stage": "promote",
+    "worker": "sportmap",
+    "deployment": "403513bb-2fd1-47a1-9814-9560f6eeee80",
+    "versions": [
+      {
+        "version_id": "769a0f7a-02dd-4140-8d98-b11368506e1b",
+        "percentage": 0
+      },
+      {
+        "version_id": "1ca77e05-a4a2-4517-a820-e198a19b48b0",
+        "percentage": 100
+      }
+    ],
+    "createdAt": "2026-11-22T05:30:10.025681Z"
+  },
+  "supabase": {
+    "reference": "enxdriqjbrqqmcvlkqzn",
+    "migrationCount": 137,
+    "schemaThrough": "20261122000100",
+    "capability": {
+      "live": true,
+      "enabled": true,
+      "version": 1,
+      "feedback": true
+    },
+    "preMigrationBackup": {
+      "sha256": "55b4e1eb7508b9ab395365d7aa446c54d36e42816c64672cd18998a4bc23619a",
+      "bytes": 95824594,
+      "archiveContentsChecked": true
+    }
+  },
+  "cloudflareConfiguration": {
+    "workersDev": true,
+    "previewUrls": false,
+    "mediaCleanupCron": "*/5 * * * *",
+    "existingBindingsChecked": true,
+    "feedbackSecretType": "secret_text"
+  },
+  "localChecks": {
+    "typecheck": "PASS",
+    "nextOpenNextBuild": "PASS",
+    "workerDryRun": "PASS",
+    "tests": 205,
+    "authTests": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "publicChecks": [
+    {
+      "origin": "https://sportmap.dangthanhdat2372006.workers.dev",
+      "phase": "baseline",
+      "build": "3YFckP_vyI4o2w08PCz-h",
+      "method": "Unauthenticated reads and read-only eligibility checks",
+      "checks": {
+        "login": {
+          "status": 200,
+          "ms": 1208
+        },
+        "home": {
+          "status": 200,
+          "ms": 1153
+        },
+        "register": {
+          "status": 200,
+          "ms": 112
+        },
+        "settings": {
+          "status": 200,
+          "ms": 107
+        },
+        "activity": {
+          "status": 307,
+          "ms": 85,
+          "redirect": "/login"
+        },
+        "supabaseAuth": {
+          "status": 200,
+          "signupOpen": true,
+          "emailEnabled": true
+        }
+      }
+    },
+    {
+      "origin": "https://sportmap.dangthanhdat2372006.workers.dev",
+      "phase": "candidate-disabled",
+      "build": "xgufic4izrXoMb5TICgsv",
+      "method": "Unauthenticated reads and read-only eligibility checks",
+      "checks": {
+        "login": {
+          "status": 200,
+          "ms": 1632
+        },
+        "home": {
+          "status": 200,
+          "ms": 697
+        },
+        "register": {
+          "status": 200,
+          "ms": 164
+        },
+        "settings": {
+          "status": 200,
+          "ms": 167
+        },
+        "activity": {
+          "status": 307,
+          "ms": 71,
+          "redirect": "/login"
+        },
+        "feedback": {
+          "status": 404,
+          "ms": 1226
+        },
+        "asset": {
+          "status": 200,
+          "ms": 343,
+          "bytes": 8436
+        },
+        "supabaseAuth": {
+          "status": 200,
+          "signupOpen": true,
+          "emailEnabled": true
+        },
+        "capability": {
+          "live": false,
+          "enabled": false,
+          "version": 1,
+          "feedback": false
+        }
+      }
+    },
+    {
+      "origin": "https://sportmap.dangthanhdat2372006.workers.dev",
+      "phase": "candidate-core",
+      "build": "xgufic4izrXoMb5TICgsv",
+      "method": "Unauthenticated reads and read-only eligibility checks",
+      "checks": {
+        "login": {
+          "status": 200,
+          "ms": 1200
+        },
+        "home": {
+          "status": 200,
+          "ms": 271
+        },
+        "register": {
+          "status": 200,
+          "ms": 163
+        },
+        "settings": {
+          "status": 200,
+          "ms": 147
+        },
+        "activity": {
+          "status": 307,
+          "ms": 88,
+          "redirect": "/login"
+        },
+        "feedback": {
+          "status": 404,
+          "ms": 954
+        },
+        "asset": {
+          "status": 200,
+          "ms": 540,
+          "bytes": 8436
+        },
+        "supabaseAuth": {
+          "status": 200,
+          "signupOpen": true,
+          "emailEnabled": true
+        },
+        "capability": {
+          "live": false,
+          "enabled": true,
+          "version": 1,
+          "feedback": false
+        }
+      }
+    },
+    {
+      "origin": "https://sportmap.dangthanhdat2372006.workers.dev",
+      "phase": "candidate-enabled",
+      "build": "xgufic4izrXoMb5TICgsv",
+      "method": "Unauthenticated reads and read-only eligibility checks",
+      "checks": {
+        "login": {
+          "status": 200,
+          "ms": 1565
+        },
+        "home": {
+          "status": 200,
+          "ms": 441
+        },
+        "register": {
+          "status": 200,
+          "ms": 126
+        },
+        "settings": {
+          "status": 200,
+          "ms": 147
+        },
+        "activity": {
+          "status": 307,
+          "ms": 35,
+          "redirect": "/login"
+        },
+        "adminFeedback": {
+          "status": 307,
+          "ms": 904,
+          "redirect": "/login"
+        },
+        "feedback": {
+          "status": 200,
+          "ms": 109
+        },
+        "asset": {
+          "status": 200,
+          "ms": 37,
+          "bytes": 8436
+        },
+        "feedbackImageGuest": {
+          "status": 404,
+          "ms": 358
+        },
+        "liveGuest": {
+          "status": 401
+        },
+        "supabaseAuth": {
+          "status": 200,
+          "signupOpen": true,
+          "emailEnabled": true
+        },
+        "capability": {
+          "live": true,
+          "enabled": true,
+          "version": 1,
+          "feedback": true
+        }
+      }
+    },
+    {
+      "origin": "https://sportmap.dangthanhdat2372006.workers.dev",
+      "phase": "production",
+      "build": "xgufic4izrXoMb5TICgsv",
+      "method": "Unauthenticated reads and read-only eligibility checks",
+      "checks": {
+        "login": {
+          "status": 200,
+          "ms": 428
+        },
+        "home": {
+          "status": 200,
+          "ms": 686
+        },
+        "register": {
+          "status": 200,
+          "ms": 161
+        },
+        "settings": {
+          "status": 200,
+          "ms": 136
+        },
+        "activity": {
+          "status": 307,
+          "ms": 58,
+          "redirect": "/login"
+        },
+        "adminFeedback": {
+          "status": 307,
+          "ms": 286,
+          "redirect": "/login"
+        },
+        "feedback": {
+          "status": 200,
+          "ms": 125
+        },
+        "asset": {
+          "status": 200,
+          "ms": 62,
+          "bytes": 8436
+        },
+        "feedbackImageGuest": {
+          "status": 404,
+          "ms": 135
+        },
+        "liveGuest": {
+          "status": 401
+        },
+        "supabaseAuth": {
+          "status": 200,
+          "signupOpen": true,
+          "emailEnabled": true
+        },
+        "capability": {
+          "live": true,
+          "enabled": true,
+          "version": 1,
+          "feedback": true
+        }
+      }
+    }
+  ]
+}

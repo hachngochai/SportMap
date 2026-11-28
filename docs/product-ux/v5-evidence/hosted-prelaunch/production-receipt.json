@@ -1,0 +1,15 @@
+{
+    "worker":  "sportmap",
+    "deployment":  "4840f0a4-249e-4ba1-9b7d-ed82ae2fb7af",
+    "version":  "769a0f7a-02dd-4140-8d98-b11368506e1b",
+    "artifact":  "3YFckP_vyI4o2w08PCz-h",
+    "publicHttp":  404,
+    "stagingLoginHttp":  200,
+    "productionProject":  "enxdriqjbrqqmcvlkqzn",
+    "migrations":  132,
+    "productionSignup":  "disabled",
+    "qaProject":  "rluncgxttcxipsiufdqp",
+    "qaState":  "paused-after-hosted-smoke",
+    "authEmailPerHour":  30,
+    "sessionEmail":  "disabled-pending-relay"
+}

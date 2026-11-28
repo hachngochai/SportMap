@@ -1,0 +1,11 @@
+python : ....
+At line:2 char:1
++ python scripts/test-region-update.py *> .local/qa/ux-v4-region-update ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (....:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+OK

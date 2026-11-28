@@ -1,0 +1,8 @@
+{
+  "location": ".local/qa/ux-v3/staging (ignored, kept local)",
+  "sha256": {
+    "chromium-1440-trace.zip": "3369db0597913dcbc7663599b47908a6c8cda39ad7a928898fdb750f676591a3",
+    "chromium-390-trace.zip": "bc67e8e82ffaebc388db6b79650e02da91b5295ed58b7c511a547e81c84790d9",
+    "webkit-390-trace.zip": "2c3664947c30186b1249582df079491a6a6a355102c60a347b7bcf2886952e65"
+  }
+}

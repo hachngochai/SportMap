@@ -1,0 +1,12 @@
+{
+    "status":  "PASS",
+    "operation":  "restore-public-catalog-to-dedicated-managed-QA",
+    "project":  "rluncgxttcxipsiufdqp",
+    "restoredTables":  7,
+    "venues":  11,
+    "provinces":  34,
+    "communes":  3321,
+    "reviewedFamiliar":  4,
+    "authUsers":  0,
+    "seconds":  13
+}

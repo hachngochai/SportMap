@@ -1,0 +1,29 @@
+{
+  "origin": "https://sportmap.dangthanhdat2372006.workers.dev",
+  "artifact": "3YFckP_vyI4o2w08PCz-h",
+  "timestamp": "2026-11-21T12:08:17.057Z",
+  "browser": "Chromium",
+  "physicalDevice": "not run",
+  "checks": [
+    {
+      "mode": "mobile",
+      "viewport": {
+        "inner": 393,
+        "content": 393
+      },
+      "register": 200,
+      "loginAfterPrivateRequest": 200,
+      "registerActionReachable": true,
+      "scrolledToAction": true
+    },
+    {
+      "mode": "desktop",
+      "viewport": {
+        "inner": 1440,
+        "content": 1425
+      },
+      "register": 200,
+      "loginAfterPrivateRequest": 200
+    }
+  ]
+}

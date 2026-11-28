@@ -1,0 +1,94 @@
+{
+  "source": "105349c28df9bf24f23a01fb6fbc24ce67963e35",
+  "build": "2ib0U9HzrjglQcJAwkISe",
+  "runtime": "workerd",
+  "browser": "chromium",
+  "browserVersion": "158.0.8127.18",
+  "device": "Pixel 7",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "cases": [
+    {
+      "id": "V6-ON06",
+      "status": "PASS",
+      "checks": [
+        "fresh-permission-no-automatic-gps",
+        "denied-and-timeout-late-position-discarded",
+        "granted-coarse-request-and-revocation",
+        "manual-province-saved-without-play-cell"
+      ]
+    },
+    {
+      "id": "V6-PE06",
+      "status": "PASS",
+      "checks": [
+        "GPS-apply-changes-only-travel-search",
+        "saved-area-and-radar-stay-owned",
+        "expired-radar-clears-on-resume",
+        "second-account-online-without-readiness"
+      ]
+    },
+    {
+      "id": "V6-UI04",
+      "status": "PASS",
+      "checks": [
+        "long-title-320px-125-percent",
+        "Vietnamese-IME-late-suggestion-and-back",
+        "many-applied-filters",
+        "loading-error-retry-empty-with-stable-controls"
+      ]
+    },
+    {
+      "id": "V6-TH01",
+      "status": "PASS",
+      "checks": [
+        "emerald-light: 6 routes, loaded map, venue pin, controls and four marker labels",
+        "emerald-dark: 6 routes, loaded map, venue pin, controls and four marker labels",
+        "forest-light: 6 routes, loaded map, venue pin, controls and four marker labels",
+        "forest-dark: 6 routes, loaded map, venue pin, controls and four marker labels",
+        "ocean-light: 6 routes, loaded map, venue pin, controls and four marker labels",
+        "ocean-dark: 6 routes, loaded map, venue pin, controls and four marker labels",
+        "ivory-light: 6 routes, loaded map, venue pin, controls and four marker labels",
+        "ivory-dark: 6 routes, loaded map, venue pin, controls and four marker labels",
+        "mint-light: 6 routes, loaded map, venue pin, controls and four marker labels",
+        "mint-dark: 6 routes, loaded map, venue pin, controls and four marker labels"
+      ]
+    },
+    {
+      "id": "V6-TH06",
+      "status": "PASS",
+      "checks": [
+        "supported-backdrop-and-reduced-motion-surface",
+        "decorations-off-keeps-map-focus-and-feedback"
+      ]
+    },
+    {
+      "id": "V6-RT05",
+      "status": "PASS",
+      "checks": [
+        "negative-client-skew-natural-expiry",
+        "positive-client-skew-stale-claim-refused"
+      ]
+    },
+    {
+      "id": "V6-RT06",
+      "status": "PASS",
+      "checks": [
+        "chat-anchor-and-single-accessible-notice",
+        "new-result-keeps-card-order-until-refresh"
+      ]
+    },
+    {
+      "id": "V6-MC03",
+      "status": "PASS",
+      "checks": [
+        "background-tab-zero-image-requests",
+        "held-image-does-not-block-onboarding",
+        "offscreen-and-pagehide-pause",
+        "resume-reuses-one-image-finite-animation"
+      ]
+    }
+  ]
+}

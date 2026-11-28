@@ -1,0 +1,27 @@
+{
+  "receipt": {
+    "count": 3355,
+    "provinces": 34,
+    "communes": 3321,
+    "sha256": "8923411e0ce26b8f01a2f4587fd2da680c2be5db1a0c7b8810566de1f68a3d15",
+    "source": "8b78ba5118715e1fa81769286724db79346abf52",
+    "geometry": "reference polygons, repaired with PostGIS ST_MakeValid; no simplification",
+    "reviewedFamiliar": [
+      {
+        "id": "vn:familiar:quan-1-cu",
+        "version": "vn-familiar-1685-8b78ba5-v1",
+        "source": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/1685-nq.signed.pdf"
+      }
+    ]
+  },
+  "actual": {
+    "id": "vn:familiar:quan-1-cu",
+    "kind": "familiar",
+    "parent_id": "vn:province:79",
+    "label": "Quận 1 (cũ)",
+    "catalog_version": "vn-familiar-1685-8b78ba5-v1",
+    "valid": true,
+    "downtown": true,
+    "outside": false
+  }
+}

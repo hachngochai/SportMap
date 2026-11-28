@@ -1,0 +1,13 @@
+Role,Permission/API thực tế,UI,Trạng thái/nguồn
+administrators,sportmap_admin_panel và sportmap_is_admin,/admin và năm mục,Thực thi DB 20261115000200
+administrators,sportmap_admin_overview_v2,/admin dashboard số liệu thật,Thực thi DB 20261115000300; không kế thừa quyền kiểm duyệt quốc gia
+administrators,sportmap_admin_list_v2 và sportmap_admin_records_v2,Bảng lọc/sắp xếp/phân trang server,Thực thi DB 20261115000300/20261115000400; anon và moderator không có quyền đọc
+administrators,sportmap_admin_change suspend_user/restore_user,Tài khoản có reason và confirm,Chặn chính mình/admin khác và audit
+administrators,sportmap_admin_change grant_moderator/revoke_moderator,Tài khoản theo quốc gia,Không cấp admin qua web
+administrators,sportmap_admin_change cancel_game,Kèo,Kiểm revision và trạng thái tương lai; trigger cũ giữ nguyên
+administrators,sportmap_admin_change hide_venue/restore_venue,Sân,Chặn sân có kèo sắp tới và chỉ phục hồi sân đã ẩn
+administrators,sportmap_admin_panel audit,Nhật ký,Chỉ admin; 25 dòng mỗi trang
+moderators theo quốc gia,sportmap_is_moderator/sportmap_moderation_queue/sportmap_resolve_report,/moderation,Báo cáo chỉ trong quốc gia được cấp
+moderators theo quốc gia,sportmap_public_cover_review_queue/sportmap_review_group_photo,/moderation,Kiểm theo feature flag/quốc gia/phiên bản
+operator,admin_invitations/administrators và venue review pipeline,Không có UI công khai,Quy trình vận hành riêng; không giả lập menu
+người thường/anon,Không có quyền admin,Thông báo thiếu quyền hoặc Login,DB từ chối panel/change; không kế thừa quyền từ host

@@ -1,0 +1,11 @@
+{
+  "count": 3355,
+  "provinces": 34,
+  "communes": 3321,
+  "sha256": "8923411e0ce26b8f01a2f4587fd2da680c2be5db1a0c7b8810566de1f68a3d15",
+  "source": "8b78ba5118715e1fa81769286724db79346abf52",
+  "geometry": "reference polygons, repaired with PostGIS ST_MakeValid; no simplification",
+  "validGeometries": 3355,
+  "currentProvinceProfileAreas": 34,
+  "runtime": "isolated PGlite/PostGIS; full pinned real catalog import; not hosted"
+}

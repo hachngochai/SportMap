@@ -1,0 +1,99 @@
+{
+  "scope": "Local isolated unit/DB and Next HTTP/browser QA. Worker runtime uses a new PostgreSQL 17/PostGIS container via local Hyperdrive. Hosted and physical devices not tested. Subset tests are included in the 129-unit total and not additional distinct tests.",
+  "results": [
+    {
+      "name": "unit",
+      "command": "pnpm test",
+      "tests": 129,
+      "pass": 129,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "aa-db",
+      "command": "AA profile/domain/time DB subset",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "regression",
+      "command": "SPORTMAP_BROWSER_SMOKE=1 SPORTMAP_PAGING_SMOKE=1 SPORTMAP_LOCATION_SMOKE=1 pnpm test:auth",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "aa-ui",
+      "command": "SPORTMAP_AA_UI=1 SPORTMAP_AA_JOURNEYS=1 SPORTMAP_AA_RESPONSIVE=1 SPORTMAP_AA_NATIVE_ZOOM=1 pnpm test:auth",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "leaflet",
+      "command": "Leaflet build + SPORTMAP_LOCATION_SMOKE=1 SPORTMAP_LOCATION_ONLY=1 pnpm test:auth",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "worker-native",
+      "command": "SPORTMAP_AA_UI=1 SPORTMAP_AA_WORKER=1 pnpm test:auth",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "name": "node-http",
+      "command": "pnpm test:auth",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    }
+  ],
+  "builds": {
+    "pnpm typecheck": "PASS",
+    "pnpm build": "PASS",
+    "pnpm cf:build": "PASS local",
+    "pnpm cf:dry-run": "PASS sample wrangler.jsonc; no deployment"
+  },
+  "responsiveRouteStates": 140,
+  "responsiveFailures": [],
+  "nativeZoom": {
+    "factor": 2,
+    "routeStates": 14,
+    "errors": []
+  },
+  "leafletLiveTiles": {
+    "status": "UNVERIFIED",
+    "reason": "OSM raster network connection failed; decoded PNG fixture and provider tile-error fallback passed."
+  },
+  "sourceCommit": "644747c8f799c7d1abd546d2c5ea379e362c2cac",
+  "canonicalSpecification": {
+    "path": "D:\\SPORT-LIFE-UX-PROMPT-CODEX-6.1-SOL.txt",
+    "sha256": "B4FBED07609DE268D3C2AF435791F010730AE8660879379F9610BF9993E2374B",
+    "matchesRepositoryCopyByteForByte": true
+  },
+  "recheck": {
+    "date": "2026-11-17",
+    "fixed": ["Profile server errors now target fields and sport-specific groups", "WebKit error link scrolls the focused input into view", "Empty state has one remove-level action"],
+    "rerunPassed": ["pnpm typecheck", "pnpm build", "129 unit/DB tests, no skips", "Next HTTP/business/browser regression including GPS URL/console/stdout/stderr assertions", "AA profile UI, 140 responsive route states and native Chromium zoom", "Local OpenNext build and sample Worker dry-run", "Final Chrome/WebKit profile field/focus/viewport and empty-state checks through Workerd/Hyperdrive/PostgreSQL"],
+    "finalFocusVerification": "After the last focus-only change, production/typecheck/Worker build/sample dry-run and targeted Chrome/WebKit Worker AA flows were rerun. Responsive geometry and business regression had passed before that focus-only adjustment.",
+    "retainedEarlierEvidence": "Leaflet fixture/fallback and default Node HTTP evidence were recorded at 4af2cc5; providers were unchanged in this recheck. Live raster OSM remains unverified.",
+    "hostedOrPhysicalDeviceTests": false
+  },
+  "workerRuntime": {
+    "status": "PASS",
+    "backend": "native PostgreSQL 17/PostGIS via local Hyperdrive/workerd",
+    "hosted": false,
+    "existingDevQaDatabasesModified": false,
+    "ownedContainersCleanedUp": true
+  }
+}

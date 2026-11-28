@@ -1,0 +1,35 @@
+$ pnpm --filter @sportmap/web test:auth
+$ node --test tests/auth-http.test.mjs
+PASS Discovery V2 chromium 1440px
+PASS Discovery V2 webkit 390px
+AA responsive passed: chromium 360px light; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: chromium 360px dark; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: chromium 390px light; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: chromium 390px dark; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: chromium 768px light; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: chromium 768px dark; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: chromium 1024px light; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: chromium 1024px dark; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: chromium 1440px light; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: chromium 1440px dark; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: webkit 360px light; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: webkit 360px dark; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: webkit 390px light; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: webkit 390px dark; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: webkit 768px light; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: webkit 768px dark; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: webkit 1024px light; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: webkit 1024px dark; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: webkit 1440px light; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA responsive passed: webkit 1440px dark; four nav links, aligned shell, no overflow, dialog keyboard and focus
+AA native Chromium zoom 200% passed: 14 route states, light/dark, no overflow, keyboard dialog.
+PASS V2 recording and real public map tiles
+✔ invited users sign in, create, discover, request and approve a real PostGIS game (158853.878806ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159042.096931

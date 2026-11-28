@@ -1,0 +1,130 @@
+{
+  "source": "7c653ec1615db300580933fdc30c9dc713a9782c",
+  "build": "aNBR6QsT5xpFEsbU4vxgE",
+  "runtime": "workerd",
+  "syntheticAccounts": 5,
+  "concurrentStreams": 15,
+  "firstPacketP95Ms": 132,
+  "results": [
+    {
+      "scope": "home",
+      "packetTimes": [
+        130,
+        1534,
+        2951
+      ]
+    },
+    {
+      "scope": "activity",
+      "packetTimes": [
+        127,
+        1531,
+        2948
+      ]
+    },
+    {
+      "scope": "inbox",
+      "packetTimes": [
+        117,
+        1522,
+        2939
+      ]
+    },
+    {
+      "scope": "home",
+      "packetTimes": [
+        126,
+        1530,
+        2947
+      ]
+    },
+    {
+      "scope": "activity",
+      "packetTimes": [
+        128,
+        1532,
+        2950
+      ]
+    },
+    {
+      "scope": "inbox",
+      "packetTimes": [
+        124,
+        1528,
+        2944
+      ]
+    },
+    {
+      "scope": "home",
+      "packetTimes": [
+        120,
+        1528,
+        2946
+      ]
+    },
+    {
+      "scope": "activity",
+      "packetTimes": [
+        124,
+        1528,
+        2945
+      ]
+    },
+    {
+      "scope": "inbox",
+      "packetTimes": [
+        120,
+        1522,
+        2943
+      ]
+    },
+    {
+      "scope": "home",
+      "packetTimes": [
+        123,
+        1528,
+        2948
+      ]
+    },
+    {
+      "scope": "activity",
+      "packetTimes": [
+        124,
+        1528,
+        2945
+      ]
+    },
+    {
+      "scope": "inbox",
+      "packetTimes": [
+        132,
+        1534,
+        2948
+      ]
+    },
+    {
+      "scope": "home",
+      "packetTimes": [
+        128,
+        1531,
+        2948
+      ]
+    },
+    {
+      "scope": "activity",
+      "packetTimes": [
+        127,
+        1530,
+        2945
+      ]
+    },
+    {
+      "scope": "inbox",
+      "packetTimes": [
+        127,
+        1529,
+        2944
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "native": true,
+    "status": "PASS",
+    "checks": [
+      "signed-in create without a catalog venue",
+      "dialog cancel/focus and no GPS",
+      "invalid pin and preserved draft",
+      "guest discovery and login return",
+      "request seat",
+      "initial capacity and held guest",
+      "transfer held seat to account",
+      "reschedule and persisted revision",
+      "title correction without revision and fee confirmation with revision",
+      "football preset, futsal, title, quota and private roster with reserve",
+      "two representatives agree to a revised football match across provinces, then cancel",
+      "opponent posting and playing-area, format and intensity filters",
+      "badminton with two courts, joining, reconfirmation and check-in, start and finish a court round",
+      "pickleball fixed pair, scope and NR filters, rating self-declaration, approval, scoped court roster, joint reconfirmation and pair release",
+      "tennis rally without scoring, NTRP filter, fourth player, verified court surface, revised court time, cancellation and club fee snapshot"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "native": true,
+    "status": "PASS",
+    "checks": [
+      "signed-in create without a catalog venue",
+      "dialog cancel/focus and no GPS",
+      "invalid pin and preserved draft",
+      "guest discovery and login return",
+      "request seat",
+      "initial capacity and held guest",
+      "transfer held seat to account",
+      "reschedule and persisted revision",
+      "title correction without revision and fee confirmation with revision",
+      "football preset, futsal, title, quota and private roster with reserve",
+      "two representatives agree to a revised football match across provinces, then cancel",
+      "opponent posting and playing-area, format and intensity filters",
+      "badminton with two courts, joining, reconfirmation and check-in, start and finish a court round",
+      "pickleball fixed pair, scope and NR filters, rating self-declaration, approval, scoped court roster, joint reconfirmation and pair release",
+      "tennis rally without scoring, NTRP filter, fourth player, verified court surface, revised court time, cancellation and club fee snapshot",
+      "guest invite continues through sign-in",
+      "mobile map launcher, choosing an area and radius, safe navigation, modal focus and 125% text"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "native": true,
+    "status": "PASS",
+    "checks": [
+      "signed-in create without a catalog venue",
+      "dialog cancel/focus and no GPS",
+      "invalid pin and preserved draft",
+      "guest discovery and login return",
+      "request seat",
+      "initial capacity and held guest",
+      "transfer held seat to account",
+      "reschedule and persisted revision",
+      "title correction without revision and fee confirmation with revision",
+      "football preset, futsal, title, quota and private roster with reserve",
+      "two representatives agree to a revised football match across provinces, then cancel",
+      "opponent posting and playing-area, format and intensity filters",
+      "badminton with two courts, joining, reconfirmation and check-in, start and finish a court round",
+      "pickleball fixed pair, scope and NR filters, rating self-declaration, approval, scoped court roster, joint reconfirmation and pair release",
+      "tennis rally without scoring, NTRP filter, fourth player, verified court surface, revised court time, cancellation and club fee snapshot",
+      "guest invite continues through sign-in",
+      "mobile map launcher, choosing an area and radius, safe navigation, modal focus and 125% text"
+    ]
+  }
+]

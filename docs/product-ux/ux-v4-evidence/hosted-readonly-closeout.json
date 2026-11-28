@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-19T06:18:52.124679+00:00",
+  "remoteStaging": "a6156fea298cb5c79f662c8cf75298fca06500fc",
+  "action": "read-only guest HTTP probe, no login/mutation",
+  "url": "https://sportmap-staging.dangthanhdat2372006.workers.dev/",
+  "status": 403,
+  "interpretation": "Probe blocked in this environment. No V4 hosted verification/deployment; V3 Worker version is the last release record, not a fresh runtime confirmation."
+}

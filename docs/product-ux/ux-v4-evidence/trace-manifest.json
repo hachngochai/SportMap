@@ -1,0 +1,68 @@
+[
+  {
+    "localPath": ".local/qa/ux-v4/browser/chromium-1440-trace.zip",
+    "bytes": 6039664,
+    "sha256": "44ae613abf14515ff52ff5f89c205fa8073ffccabdb15d5d12d478f1fe8631d4",
+    "sessions": "synthetic loopback only; ZIP not committed"
+  },
+  {
+    "localPath": ".local/qa/ux-v4/browser/chromium-390-trace.zip",
+    "bytes": 10650362,
+    "sha256": "dd3fe6a530e86e3cf98110e468d07b3dc031a62ae4ff11c977db22e51ab4a54b",
+    "sessions": "synthetic loopback only; ZIP not committed"
+  },
+  {
+    "localPath": ".local/qa/ux-v4/browser/webkit-390-trace.zip",
+    "bytes": 7804258,
+    "sha256": "0a3ca4b102d47d4acbd77eafb50df8e8e89cc7a8b3ad5f94a52503881916d0d2",
+    "sessions": "synthetic loopback only; ZIP not committed"
+  },
+  {
+    "localPath": ".local/qa/ux-v4/leaflet-repo/.local/qa/ux-v4/leaflet/chromium-1440-trace.zip",
+    "bytes": 6285955,
+    "sha256": "c6676c5db9fb31bf6a4e89bdf7bc13171f953633e8e4cde92c59158043b5179b",
+    "sessions": "synthetic loopback only; ZIP not committed"
+  },
+  {
+    "localPath": ".local/qa/ux-v4/leaflet-repo/.local/qa/ux-v4/leaflet/chromium-390-trace.zip",
+    "bytes": 9458821,
+    "sha256": "45a2b686067e4204f898476f3144935afdc0447702f903d4f7bc0e374ba8bc11",
+    "sessions": "synthetic loopback only; ZIP not committed"
+  },
+  {
+    "localPath": ".local/qa/ux-v4/leaflet-repo/.local/qa/ux-v4/leaflet/webkit-390-trace.zip",
+    "bytes": 7606064,
+    "sha256": "5b8165436d3c2479e78213bdc51874ef2af35d783d7fc1ca32033d4cd031c1dc",
+    "sessions": "synthetic loopback only; ZIP not committed"
+  },
+  {
+    "localPath": ".local/qa/ux-v3/after/chromium-1440-trace.zip",
+    "bytes": 11755018,
+    "sha256": "6414cdc91f17d352557dfc49b308be932aa074e3fe7bb7bc82b0ecd1eadbf724",
+    "sessions": "synthetic loopback only; ZIP not committed"
+  },
+  {
+    "localPath": ".local/qa/ux-v3/after/chromium-390-trace.zip",
+    "bytes": 17157554,
+    "sha256": "f88edca186b4e13760362cea11dcc2657ebbd8588cad96d4dec3d89432cde87a",
+    "sessions": "synthetic loopback only; ZIP not committed"
+  },
+  {
+    "localPath": ".local/qa/ux-v3/after/webkit-390-trace.zip",
+    "bytes": 12987808,
+    "sha256": "47107181c8560f67b560f069ef8e6c594ff673d1698e6b08b4e71ff41aa33f46",
+    "sessions": "synthetic loopback only; ZIP not committed"
+  },
+  {
+    "localPath": ".local/qa/ux-v3/failures/chromium-trace.zip",
+    "bytes": 3902244,
+    "sha256": "bf2d048b532d15641b5320830b1745e11d95bbe78806c95787b281e89b6fa124",
+    "sessions": "synthetic loopback only; ZIP not committed"
+  },
+  {
+    "localPath": ".local/qa/ux-v3/failures/webkit-trace.zip",
+    "bytes": 3199492,
+    "sha256": "aea032c864f94fe5690aac9bd5b01e2da65e1fdf711a1dc7b467c47d9cc0de78",
+    "sessions": "synthetic loopback only; ZIP not committed"
+  }
+]

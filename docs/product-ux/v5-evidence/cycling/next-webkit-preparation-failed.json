@@ -1,0 +1,67 @@
+[
+  {
+    "engine": "webkit",
+    "width": 390,
+    "native": false,
+    "status": "FAIL",
+    "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"/127.0.0.1:55455/groups/72c57cea-a724-4338-a05f-642c669f3544?_rsc=_Xw8SkaqHxo7BZrB due to access control checks.\",\n+ ]\n    at captureRawStack (D:\\sport_map_vibe\\node_modules\\.pnpm\\playwright-core@1.65.0\\node_modules\\playwright-core\\lib\\coreBundle.js:9551:17)\n    at callMatcherAsStep (D:\\sport_map_vibe\\node_modules\\.pnpm\\playwright@1.65.0\\node_modules\\playwright\\lib\\matchers\\expect.js:13342:57)\n    at Object.toEqual (D:\\sport_map_vibe\\node_modules\\.pnpm\\playwright@1.65.0\\node_modules\\playwright\\lib\\matchers\\expect.js:13334:23)\n    at checkSessionLocations (D:\\sport_map_vibe\\apps\\web\\tests\\fixtures\\v5-session-locations-browser.mjs:379:22)\n    at async TestContext.<anonymous> (D:\\sport_map_vibe\\apps\\web\\tests\\auth-http.test.mjs:685:7)",
+    "errors": [
+      "/127.0.0.1:55455/groups/72c57cea-a724-4338-a05f-642c669f3544?_rsc=_Xw8SkaqHxo7BZrB due to access control checks."
+    ],
+    "failedRequests": [
+      {
+        "path": "/api/discovery/venues",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/_next/static/media/be-vietnam-pro-vietnamese-700-normal.02am7a5a9xufd.woff2",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      },
+      {
+        "path": "/api/discovery/suggestions",
+        "rsc": false,
+        "reason": "Load request cancelled"
+      }
+    ],
+    "navigationAtErrors": [
+      {
+        "at": "http://127.0.0.1:55455/groups?result=saved",
+        "recent": [
+          "/groups/f335a185-2175-4a28-b938-9606367d5e1d",
+          "/groups/f335a185-2175-4a28-b938-9606367d5e1d",
+          "/groups/f335a185-2175-4a28-b938-9606367d5e1d",
+          "/groups/f335a185-2175-4a28-b938-9606367d5e1d",
+          "/groups",
+          "/groups",
+          "/groups",
+          "/groups"
+        ],
+        "pending": []
+      }
+    ],
+    "signInResponses": [
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      },
+      {
+        "status": 200,
+        "redirected": true
+      }
+    ]
+  }
+]

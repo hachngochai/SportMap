@@ -1,0 +1,16 @@
+export const sessionTemplateVi = {
+  library: "Mẫu của tôi",
+  copy: "Nhân bản buổi",
+  save: "Lưu làm mẫu",
+  remove: "Bỏ mẫu đã lưu",
+  saved: "Đã lưu mẫu.",
+  removed: "Đã bỏ mẫu.",
+  error: "Chưa cập nhật được mẫu. Bạn có thể thử lại.",
+  empty: "Bạn chưa lưu mẫu nào. Mở một buổi do bạn tổ chức để lưu làm mẫu.",
+  use: "Tạo buổi từ mẫu",
+  another: "Tạo buổi mới",
+  next: "Xem mẫu cũ hơn",
+  draft: "Chọn ngày giờ mới và kiểm tra lại chỗ chơi trước khi đăng.",
+  noLocation: "Chọn lại sân hoặc điểm hẹn cho buổi mới.",
+  fourth: "Nhập lại những người đã có cho buổi đôi mới.",
+} as const;

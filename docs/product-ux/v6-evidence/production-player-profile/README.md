@@ -1,0 +1,25 @@
+# Bản vá khi mở hồ sơ bạn chơi
+
+Cloudflare chuyển 100% traffic sang Worker `315f79c5-1db0-4ca2-99fa-8a0746f13272` lúc 14:15:32 ICT ngày 22/11/2026. Build `4M8udhOsICkdzz4LYAW50` lấy từ `main` tại `955090d143994abf45b7a8de2e2f7534a9821047`. Deployment `b17c1821-3036-4a7e-afd0-4cb1d178735f`. [SportMap](https://sportmap.dangthanhdat2372006.workers.dev/) · [Biên nhận](receipt.json)
+
+## Sự cố
+
+Người dùng báo lỗi 1102 sau khi bấm vào một bạn chơi gần đây. Ray `a5e5ef00bc850958` xuất hiện lúc 13:38:51 ICT. Workers Analytics ghi 5 lượt vượt giới hạn trong khoảng 13:37:30–13:39:34 ICT. Quan sát trước đó kết thúc lúc 13:28:29 ICT. Worker chưa lưu log theo từng request, nên đối chiếu thời điểm bằng số liệu tổng hợp và tái kiểm thao tác trên cụm riêng. [Sự cố trước đó](../production-navigation/README.md) · [Lỗi 1102 của Cloudflare](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1102/)
+
+## Thay đổi
+
+- Trang hồ sơ đọc một snapshot riêng của lượt mở, gồm thông tin chủ hồ sơ cho phép hiển thị, tên môn và các môn người xem có thể dùng để liên hệ. PostgREST xác minh JWT, DB kiểm phiên Auth, giới hạn tài khoản, quyền xem và trạng thái chặn. Snapshot được tải cùng chính sách `private, no-store`. [RPC](../../../../supabase/migrations/20261122000300_profile_render_reads.sql) · [Lớp đọc hồ sơ](../../../../apps/web/src/modules/players/public-profile.ts)
+- Thanh tài khoản và giao diện dùng chung lượt đọc tên, ảnh, quyền và tùy chọn. Khách mở link hồ sơ được chuyển qua đăng nhập ngay tại Worker. Khi còn token cũ nhưng phiên đã hết hạn, form đăng nhập mở và giữ đúng đích hồ sơ. [Dữ liệu thanh tài khoản](../../../../apps/web/src/modules/auth/web-shell.ts) · [Điều phối Worker](../../../../apps/web/cloudflare-worker.mjs) · [Đăng nhập](../../../../apps/web/src/app/login/page.tsx)
+
+## Số đo và kiểm thử
+
+- Đo trên các artifact trước và sau bằng Workerd local, Supabase và tài khoản thử. Mỗi artifact có 32 lượt điều hướng trong app và 32 lượt tải trực tiếp sau làm nóng. Điều hướng giảm từ 5 xuống 1 lượt PostgREST. CPU Workerd trung bình giảm từ 17,81 xuống 9,38 ms. P50 phản hồi HTTP giảm từ 44,04 xuống 14,63 ms. Tải trực tiếp giảm từ 10 xuống 4 lượt PostgREST, CPU trung bình từ 23,13 xuống 16,88 ms và P50 HTTP từ 52,51 xuống 29,98 ms. [Kịch bản đo](../../../../apps/web/tests/qa/v6-profile-performance.mjs) · [Số đo và môi trường](receipt.json)
+- Chromium desktop và WebKit giả lập iPhone mở từ gợi ý, đi Back, tải trực tiếp, thử phiên làm mới, chặn, ẩn hồ sơ, giới hạn tài khoản và đăng nhập lại. Bài chuyển tab định kỳ qua 12 lượt điều hướng mỗi trình duyệt. Chromium mobile trên Workerd kiểm thêm onboarding, tìm kiếm, theme, live và Góp ý từ gửi tới quản trị trả lời. [Kịch bản hồ sơ](../../../../apps/web/tests/qa/v6-player-profile.mjs) · [Kịch bản chuyển tab](../../../../apps/web/tests/qa/v6-navigation.mjs)
+- Typecheck, Next build, OpenNext build và Wrangler dry-run đều đạt. Bộ test chính đạt 206/206, bốn bài PostgreSQL native đạt và Auth HTTP với bộ UI V5 đạt trên Chrome desktop, Pixel 7 và WebKit iPhone 13 giả lập. Các ca thiết bị thật, WAN và hosted QA giữ trạng thái trong checklist V6. [Checklist](../../v6-implementation.md) · [Biên nhận](receipt.json)
+- Kịch bản lưu ảnh trang hồ sơ sau khi mở thành công trên dữ liệu thử với `SPORTMAP_V6_CAPTURE_PROFILE=1`. [Ảnh desktop](player_profile_desktop.png) · [Ảnh WebKit giả lập iPhone](player_profile_iphone_simulated.png)
+- Hồi quy AA qua `SPORTMAP_AA_UI=1 SPORTMAP_AA_WORKER=1 SPORTMAP_AA_JOURNEYS=1 pnpm test:auth` đạt trên artifact đã phát hành với fixture `d13065fe0285b25456be59531c1aab6b3666dc00`. Chrome desktop và WebKit iPhone giả lập kiểm lưu hồ sơ, cả chín môn, tạo kèo chạy bộ, hồ sơ đã ẩn, thao tác Back/Forward khi có nháp, bộ lọc và kiểm tra API khách. Fixture dùng thuộc tính cookie hiện hành và thao tác trên các điều khiển đang có trên giao diện. [Kịch bản AA](../../../../apps/web/tests/fixtures/aa-profile-browser.mjs) · [Biên nhận](receipt.json)
+- Mỗi lượt smoke kiểm 27 URL với phiên khách trên bản Cloudflare 0% và sau khi chuyển sang 100%. Cả hai lượt đạt. Workers Analytics ghi 38 lượt thành công, 0 lỗi trong khoảng 14:15:33–14:55:55 ICT. Chỉ số Cloudflare là tổng hợp theo Worker. Lượt có đăng nhập và số đo CPU ở trên dùng Workerd local. CPU trung bình khi tải trực tiếp còn cao hơn mốc 10 ms của Workers Free, với phương pháp đo local ghi trong biên nhận. [Cửa sổ quan sát và phạm vi](receipt.json) · [Giới hạn CPU](https://developers.cloudflare.com/workers/platform/limits/#cpu-time)
+
+## Dữ liệu và quay lui
+
+Migration cộng thêm `20261122000300`, đưa production lên 139 migration. Hai RPC đọc chỉ cấp cho `authenticated`. Bản sao trước migration có checksum trong biên nhận. Góp ý và cập nhật định kỳ tiếp tục hoạt động. Nếu cần quay lui code, chuyển traffic về Worker `91303d24-158d-46a4-b580-6db531136976`. Worker cũ dùng được với hai RPC cộng thêm. Nếu cần gỡ hàm, áp SQL quay lui sau khi traffic đã rời bản có gọi hàm. [SQL quay lui](../../../../supabase/rollback/20261122000300_profile_render_reads.sql) · [Runbook](../../v6-runbook.md)

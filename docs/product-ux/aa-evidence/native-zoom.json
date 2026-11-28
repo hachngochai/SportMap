@@ -1,0 +1,138 @@
+{
+  "method": "Isolated Chromium extension chrome.tabs.setZoom(2), getZoom=2, devicePixelRatio=2, CSS viewport 1440 -> 720, root font unchanged, visualViewport.scale=1. No CSS/pinch simulation.",
+  "baseline": {
+    "innerWidth": 1440,
+    "dpr": 1,
+    "font": "16px"
+  },
+  "zoom": 2,
+  "measurements": [
+    {
+      "route": "/",
+      "theme": "light",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/players",
+      "theme": "light",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/account",
+      "theme": "light",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/account/edit",
+      "theme": "light",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/my-games",
+      "theme": "light",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/notifications",
+      "theme": "light",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/games/new",
+      "theme": "light",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/",
+      "theme": "dark",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/players",
+      "theme": "dark",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/account",
+      "theme": "dark",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/account/edit",
+      "theme": "dark",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/my-games",
+      "theme": "dark",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/notifications",
+      "theme": "dark",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    },
+    {
+      "route": "/games/new",
+      "theme": "dark",
+      "width": 720,
+      "scrollWidth": 712,
+      "dpr": 2,
+      "font": "16px",
+      "scale": 1
+    }
+  ],
+  "errors": []
+}

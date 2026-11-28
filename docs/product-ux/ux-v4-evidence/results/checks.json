@@ -1,0 +1,74 @@
+{
+  "at": "2026-11-19T06:18:52.124679+00:00",
+  "applicationCommit": "50ce72333f04b42ea4e0e74fddcf761d84a511c9",
+  "applicationSha256": "4843561e35153494ba05bd536468a0ad0e959aba991f7128a8a92a44279d1b83",
+  "hostedV4": false,
+  "pushedV4": false,
+  "hostedMigrationsApplied": false,
+  "fixtures": "synthetic local DB/Auth only",
+  "checks": [
+    {
+      "command": "pnpm typecheck",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test",
+      "status": "PASS",
+      "tests": 151,
+      "skipped": 0
+    },
+    {
+      "command": "node --test tests/ux-v4.test.mjs",
+      "status": "PASS",
+      "tests": 7,
+      "note": "Includes final read-only catalog audit script"
+    },
+    {
+      "command": "python scripts/test-region-update.py",
+      "status": "PASS",
+      "tests": 4
+    },
+    {
+      "command": "pnpm build",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm test:auth",
+      "status": "PASS"
+    },
+    {
+      "command": "AA/V2/V3 regression + failures browser",
+      "status": "PASS",
+      "contexts": 5
+    },
+    {
+      "command": "AA/V2/V3/V4 browser; MapLibre + Leaflet",
+      "status": "PASS",
+      "contexts": 6,
+      "touchWidths": [
+        320,
+        360,
+        390,
+        430
+      ]
+    },
+    {
+      "command": "pnpm cf:build; pnpm cf:dry-run; native Worker HTTP",
+      "status": "PASS",
+      "runtime": "workerd/PostgreSQL17/PostGIS with synthetic Auth/PostgREST"
+    },
+    {
+      "command": "measure-ux-v4 before/after",
+      "status": "MEASURED",
+      "samplesPerBuild": 24,
+      "note": "Contains regressions; no universal speedup claim"
+    }
+  ],
+  "remoteStaging": "a6156fea298cb5c79f662c8cf75298fca06500fc",
+  "notRun": [
+    "Physical mobile/OS keyboard and permission UI",
+    "V4 hosted smoke/deploy",
+    "Admin proposal review through browser UI",
+    "New organizer avatar upload in V4 browser suite"
+  ]
+}

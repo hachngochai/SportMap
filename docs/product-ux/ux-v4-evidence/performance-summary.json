@@ -1,0 +1,270 @@
+[
+  {
+    "profile": "desktop",
+    "member": false,
+    "medians": {
+      "open": {
+        "before": {
+          "contentMs": 84.9,
+          "feedbackMs": null,
+          "feedbackDetected": 0
+        },
+        "after": {
+          "contentMs": 58.4,
+          "feedbackMs": 4.5,
+          "feedbackDetected": 6
+        },
+        "changePercent": -31.2
+      },
+      "back": {
+        "before": {
+          "contentMs": 136.1,
+          "feedbackMs": 1.6,
+          "feedbackDetected": 6
+        },
+        "after": {
+          "contentMs": 62.6,
+          "feedbackMs": 1.2,
+          "feedbackDetected": 6
+        },
+        "changePercent": -54.0
+      },
+      "nav": {
+        "before": {
+          "contentMs": 92.8,
+          "feedbackMs": 1.9,
+          "feedbackDetected": 6
+        },
+        "after": {
+          "contentMs": 61.7,
+          "feedbackMs": 1.8,
+          "feedbackDetected": 6
+        },
+        "changePercent": -33.5
+      },
+      "search": {
+        "before": {
+          "contentMs": 69.6,
+          "feedbackMs": 5.0,
+          "feedbackDetected": 6
+        },
+        "after": {
+          "contentMs": 49.3,
+          "feedbackMs": 4.8,
+          "feedbackDetected": 6
+        },
+        "changePercent": -29.2
+      }
+    },
+    "samples": 6,
+    "initialJsBytes": {
+      "before": 756494.0,
+      "after": 758429.0
+    },
+    "requests": {
+      "before": 14.0,
+      "after": 16.0
+    }
+  },
+  {
+    "profile": "desktop",
+    "member": true,
+    "medians": {
+      "open": {
+        "before": {
+          "contentMs": 144.2,
+          "feedbackMs": null,
+          "feedbackDetected": 0
+        },
+        "after": {
+          "contentMs": 60.9,
+          "feedbackMs": 4.6,
+          "feedbackDetected": 6
+        },
+        "changePercent": -57.8
+      },
+      "back": {
+        "before": {
+          "contentMs": 160.1,
+          "feedbackMs": 2.1,
+          "feedbackDetected": 6
+        },
+        "after": {
+          "contentMs": 77.9,
+          "feedbackMs": 1.6,
+          "feedbackDetected": 6
+        },
+        "changePercent": -51.3
+      },
+      "nav": {
+        "before": {
+          "contentMs": 378.5,
+          "feedbackMs": 1.8,
+          "feedbackDetected": 6
+        },
+        "after": {
+          "contentMs": 600.8,
+          "feedbackMs": 1.7,
+          "feedbackDetected": 6
+        },
+        "changePercent": 58.7
+      },
+      "search": {
+        "before": {
+          "contentMs": 89.6,
+          "feedbackMs": 10.8,
+          "feedbackDetected": 6
+        },
+        "after": {
+          "contentMs": 46.8,
+          "feedbackMs": 4.3,
+          "feedbackDetected": 6
+        },
+        "changePercent": -47.8
+      }
+    },
+    "samples": 6,
+    "initialJsBytes": {
+      "before": 756494.0,
+      "after": 758429.0
+    },
+    "requests": {
+      "before": 8.0,
+      "after": 10.0
+    }
+  },
+  {
+    "profile": "mobile-slow",
+    "member": false,
+    "medians": {
+      "open": {
+        "before": {
+          "contentMs": 310.6,
+          "feedbackMs": null,
+          "feedbackDetected": 0
+        },
+        "after": {
+          "contentMs": 308.4,
+          "feedbackMs": 26.4,
+          "feedbackDetected": 6
+        },
+        "changePercent": -0.7
+      },
+      "back": {
+        "before": {
+          "contentMs": 236.6,
+          "feedbackMs": 3.6,
+          "feedbackDetected": 6
+        },
+        "after": {
+          "contentMs": 259.1,
+          "feedbackMs": 3.3,
+          "feedbackDetected": 6
+        },
+        "changePercent": 9.5
+      },
+      "nav": {
+        "before": {
+          "contentMs": 449.8,
+          "feedbackMs": 5.5,
+          "feedbackDetected": 6
+        },
+        "after": {
+          "contentMs": 425.5,
+          "feedbackMs": 4.6,
+          "feedbackDetected": 6
+        },
+        "changePercent": -5.4
+      },
+      "search": {
+        "before": {
+          "contentMs": 228.0,
+          "feedbackMs": 20.6,
+          "feedbackDetected": 6
+        },
+        "after": {
+          "contentMs": 202.3,
+          "feedbackMs": 23.4,
+          "feedbackDetected": 6
+        },
+        "changePercent": -11.3
+      }
+    },
+    "samples": 6,
+    "initialJsBytes": {
+      "before": 756494.0,
+      "after": 758429.0
+    },
+    "requests": {
+      "before": 13.0,
+      "after": 14.0
+    }
+  },
+  {
+    "profile": "mobile-slow",
+    "member": true,
+    "medians": {
+      "open": {
+        "before": {
+          "contentMs": 302.5,
+          "feedbackMs": null,
+          "feedbackDetected": 0
+        },
+        "after": {
+          "contentMs": 329.6,
+          "feedbackMs": 29.3,
+          "feedbackDetected": 6
+        },
+        "changePercent": 9.0
+      },
+      "back": {
+        "before": {
+          "contentMs": 246.4,
+          "feedbackMs": 3.8,
+          "feedbackDetected": 6
+        },
+        "after": {
+          "contentMs": 259.9,
+          "feedbackMs": 3.7,
+          "feedbackDetected": 6
+        },
+        "changePercent": 5.5
+      },
+      "nav": {
+        "before": {
+          "contentMs": 604.1,
+          "feedbackMs": 4.8,
+          "feedbackDetected": 6
+        },
+        "after": {
+          "contentMs": 365.1,
+          "feedbackMs": 4.4,
+          "feedbackDetected": 6
+        },
+        "changePercent": -39.6
+      },
+      "search": {
+        "before": {
+          "contentMs": 227.4,
+          "feedbackMs": 29.9,
+          "feedbackDetected": 6
+        },
+        "after": {
+          "contentMs": 211.3,
+          "feedbackMs": 25.9,
+          "feedbackDetected": 6
+        },
+        "changePercent": -7.1
+      }
+    },
+    "samples": 6,
+    "initialJsBytes": {
+      "before": 756494.0,
+      "after": 758429.0
+    },
+    "requests": {
+      "before": 8.0,
+      "after": 10.0
+    }
+  }
+]

@@ -1,0 +1,23 @@
+export const accountVi = {
+  navigation: "Điều hướng chính",
+  home: "SportMap · Tìm kèo thể thao",
+  account: "Tài khoản",
+  signIn: "Đăng nhập",
+  accountIntro: "Quản lý thông tin đăng nhập và hồ sơ dùng để kết nối với bạn chơi.",
+  email: "Email đăng nhập",
+  emailHelp: "Email này chỉ hiển thị cho bạn trong tài khoản.",
+  sportProfile: "Hồ sơ thể thao",
+  sportProfileHelp: "Cập nhật khu vực chơi, môn yêu thích, lịch rảnh và quyền hiển thị khi tìm bạn.",
+  editProfile: "Chỉnh sửa hồ sơ",
+  settings: "Cài đặt",
+  settingsIntro: "Điều chỉnh cách bạn sử dụng SportMap.",
+  appearance: "Giao diện",
+  appearanceHelp: "Lựa chọn được lưu trên trình duyệt này.",
+  save: "Lưu giao diện",
+  saved: "Đã lưu giao diện.",
+  themes: {
+    light: { label: "Sáng", help: "Dùng nền sáng." },
+    dark: { label: "Tối", help: "Dùng nền tối." },
+    system: { label: "Theo thiết bị", help: "Tự đổi theo cài đặt của thiết bị." },
+  },
+} as const;

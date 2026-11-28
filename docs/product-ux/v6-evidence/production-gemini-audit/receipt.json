@@ -1,0 +1,244 @@
+{
+  "branch": "fix/gemini-audit",
+  "source": "5d1b120ee682e8a40273ee9632f30d832f66f5bf",
+  "productionUrl": "https://sportmap.dangthanhdat2372006.workers.dev/",
+  "stagingAtZeroPercent": {
+    "phase": "stage",
+    "source": "5d1b120ee682e8a40273ee9632f30d832f66f5bf",
+    "buildId": "6YPOW7Z79xybXj8aFyo0x",
+    "deployment": "5a51ea86-0604-4d8c-b05c-f48a7d2a6f96",
+    "createdAt": "2026-11-23T00:32:19.758782Z",
+    "versions": [
+      {
+        "version_id": "eb8c5897-4383-49cc-9894-20c8aed41beb",
+        "percentage": 100
+      },
+      {
+        "version_id": "3e86387b-8c5f-4e78-81d5-90c73bbe6d68",
+        "percentage": 0
+      }
+    ],
+    "rollbackVersion": "eb8c5897-4383-49cc-9894-20c8aed41beb"
+  },
+  "productionDeployment": {
+    "phase": "promote",
+    "source": "5d1b120ee682e8a40273ee9632f30d832f66f5bf",
+    "buildId": "6YPOW7Z79xybXj8aFyo0x",
+    "deployment": "e73cbdf7-b3be-4045-91ad-f16669e577b0",
+    "createdAt": "2026-11-23T00:33:18.671867Z",
+    "versions": [
+      {
+        "version_id": "3e86387b-8c5f-4e78-81d5-90c73bbe6d68",
+        "percentage": 100
+      }
+    ],
+    "rollbackVersion": "eb8c5897-4383-49cc-9894-20c8aed41beb"
+  },
+  "workerConfiguration": {
+    "deployment": "e73cbdf7-b3be-4045-91ad-f16669e577b0",
+    "version": "3e86387b-8c5f-4e78-81d5-90c73bbe6d68",
+    "percent": 100,
+    "crons": [
+      "*/5 * * * *"
+    ],
+    "workersDev": true,
+    "previewUrls": false
+  },
+  "canaryHttp": {
+    "source": "5d1b120ee682e8a40273ee9632f30d832f66f5bf",
+    "version": "3e86387b-8c5f-4e78-81d5-90c73bbe6d68",
+    "buildId": "6YPOW7Z79xybXj8aFyo0x",
+    "phase": "canary",
+    "checkedAt": "2026-11-23T00:33:00.817Z",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200,
+        "cfRay": "a5ec146a4d210930-HKG",
+        "passed": true
+      },
+      {
+        "path": "/login",
+        "status": 200,
+        "cfRay": "a5ec1472699c0930-HKG",
+        "passed": true
+      },
+      {
+        "path": "/register",
+        "status": 200,
+        "cfRay": "a5ec14735c030930-HKG",
+        "passed": true
+      },
+      {
+        "path": "/settings",
+        "status": 200,
+        "cfRay": "a5ec14742e510930-HKG",
+        "passed": true
+      },
+      {
+        "path": "/feedback",
+        "status": 200,
+        "cfRay": "a5ec1474f8560930-HKG",
+        "passed": true
+      },
+      {
+        "path": "/v6/companion.webp",
+        "status": 200,
+        "cfRay": "a5ec1475da160930-HKG",
+        "passed": true
+      },
+      {
+        "path": "/players?sport=badminton",
+        "status": 307,
+        "cfRay": "a5ec1476af675dde-HKG",
+        "passed": true
+      },
+      {
+        "path": "/account/edit?from=players",
+        "status": 307,
+        "cfRay": "a5ec147a5ca70930-HKG",
+        "passed": true
+      },
+      {
+        "path": "/admin/feedback",
+        "status": 307,
+        "cfRay": "a5ec147aaa095dde-HKG",
+        "passed": true
+      },
+      {
+        "path": "/api/live",
+        "status": 401,
+        "cfRay": "a5ec147afe100930-HKG",
+        "passed": true
+      }
+    ],
+    "failures": []
+  },
+  "productionHttp": {
+    "source": "5d1b120ee682e8a40273ee9632f30d832f66f5bf",
+    "version": "3e86387b-8c5f-4e78-81d5-90c73bbe6d68",
+    "buildId": "6YPOW7Z79xybXj8aFyo0x",
+    "phase": "production",
+    "checkedAt": "2026-11-23T00:33:32.344Z",
+    "checks": [
+      {
+        "path": "/",
+        "status": 200,
+        "cfRay": "a5ec152f58b008f5-HKG",
+        "passed": true
+      },
+      {
+        "path": "/login",
+        "status": 200,
+        "cfRay": "a5ec1534fd3b08f5-HKG",
+        "passed": true
+      },
+      {
+        "path": "/register",
+        "status": 200,
+        "cfRay": "a5ec1536481e08f5-HKG",
+        "passed": true
+      },
+      {
+        "path": "/settings",
+        "status": 200,
+        "cfRay": "a5ec15373a7308f5-HKG",
+        "passed": true
+      },
+      {
+        "path": "/feedback",
+        "status": 200,
+        "cfRay": "a5ec15380c3308f5-HKG",
+        "passed": true
+      },
+      {
+        "path": "/v6/companion.webp",
+        "status": 200,
+        "cfRay": "a5ec1538dde708f5-HKG",
+        "passed": true
+      },
+      {
+        "path": "/players?sport=badminton",
+        "status": 307,
+        "cfRay": "a5ec153b3f5402ae-HKG",
+        "passed": true
+      },
+      {
+        "path": "/account/edit?from=players",
+        "status": 307,
+        "cfRay": "a5ec153fbcbd08f5-HKG",
+        "passed": true
+      },
+      {
+        "path": "/admin/feedback",
+        "status": 307,
+        "cfRay": "a5ec15401eb602ae-HKG",
+        "passed": true
+      },
+      {
+        "path": "/api/live",
+        "status": 401,
+        "cfRay": "a5ec15407e6e08f5-HKG",
+        "passed": true
+      }
+    ],
+    "failures": []
+  },
+  "database": {
+    "migrationCount": 141,
+    "applied": [
+      "20261122000400",
+      "20261122000500"
+    ],
+    "verifiedFeedbackRpcGrantsAndAvailabilityOverlap": true,
+    "preDeploymentBackupVerified": true,
+    "feedbackLimitsCron": "15 3 * * *"
+  },
+  "supabaseFunctions": {
+    "liveRevision": 5,
+    "previousRevisionBackedUp": 4,
+    "publicHttp": {
+      "source": "5d1b120ee682e8a40273ee9632f30d832f66f5bf",
+      "project": "enxdriqjbrqqmcvlkqzn",
+      "checkedAt": "2026-11-23T00:35:46.657Z",
+      "results": [
+        {
+          "endpoint": "avatar",
+          "status": 401,
+          "cache": "private, no-store",
+          "passed": true
+        },
+        {
+          "endpoint": "finder-avatar",
+          "status": 401,
+          "cache": "private, no-store",
+          "passed": true
+        },
+        {
+          "endpoint": "game-cover",
+          "status": 401,
+          "cache": "private, no-store",
+          "passed": true
+        },
+        {
+          "endpoint": "game-cover",
+          "status": 401,
+          "cache": "private, no-store",
+          "passed": true
+        },
+        {
+          "endpoint": "group-photo",
+          "status": 401,
+          "cache": "private, no-store",
+          "passed": true
+        },
+        {
+          "endpoint": "profile-gallery",
+          "status": 401,
+          "cache": "private, no-store",
+          "passed": true
+        }
+      ]
+    }
+  }
+}

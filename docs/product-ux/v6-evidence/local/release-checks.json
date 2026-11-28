@@ -1,0 +1,35 @@
+{
+  "applicationCommit": "7c653ec1615db300580933fdc30c9dc713a9782c",
+  "comparisonCommit": "ff39aa0b80199b302dfd69b8d67a9bd1586961bb",
+  "artifact": {
+    "buildId": "aNBR6QsT5xpFEsbU4vxgE",
+    "comparisonBuildId": "wTsMp8iELOUeac745unNj",
+    "workerEntrySha256": "981c1d59aa2e442390c43a5ac15c7d3c729735dc2ae0720c58f8b06d8661ab36",
+    "openNextWorkerSha256": "d05223bf4d44c84108a102ab62aa3bc9c5568f0c3ac2064c37be5cc65c64bc45",
+    "openNextTreeSha256": "a06a19f2bf4922fddd7cfbbbd260f31f4967f1d60f8c7cc3ad632dcdc43a3475",
+    "dryRunGzipKiB": 3318.54
+  },
+  "environment": {
+    "target": "loopback",
+    "node": "24.22.2",
+    "pnpm": "11.25.0",
+    "wrangler": "4.156.0",
+    "postgresImage": "public.ecr.aws/supabase/postgres:17.11.0.011",
+    "supabaseProject": "sportmap-v6-1795280761",
+    "schemaThrough": "20261121000400"
+  },
+  "checks": [
+    {"command": "pnpm typecheck", "status": "PASS", "log": "typecheck-release-app.log"},
+    {"command": "pnpm build", "status": "PASS", "log": "build-release-app.log"},
+    {"command": "pnpm test", "status": "PASS", "passed": 205, "failed": 0, "skipped": 0, "log": "test-handoff.log"},
+    {"command": "pnpm test:auth", "status": "PASS", "passed": 1, "failed": 0, "skipped": 0, "log": "auth-release-app.log"},
+    {"command": "pnpm cf:build", "status": "PASS", "log": "cf-build-release-app.log"},
+    {"command": "pnpm cf:dry-run", "status": "PASS", "log": "cf-dry-release-app.log"},
+    {"command": "pnpm --filter @sportmap/web exec node --test tests/v5-seats.native.test.mjs tests/v5-restore.native.test.mjs tests/v6-concurrency.native.test.mjs", "status": "PASS", "passed": 3, "failed": 0, "skipped": 0, "log": "native-db-app.log"},
+    {"command": "pnpm --filter @sportmap/web exec node --experimental-strip-types --test tests/v6-profile-recommendations.test.mjs", "status": "PASS", "passed": 3, "failed": 0, "skipped": 0, "log": "expanded-profile.log"},
+    {"command": "bash apps/web/tests/qa/v6-stack.sh start / stop", "status": "PASS", "schemaThrough": "20261121000400", "flagsInitiallyOff": true, "loopbackOnly": true, "cleanupVerified": true, "log": "portable-stack.log"}
+  ],
+  "browserReceipts": ["prototype.json", "next-chromium-mobile.json", "workerd-chromium-desktop.json", "workerd-webkit-mobile.json", "session-lifecycle.json"],
+  "measurementReceipts": ["performance-loopback.json", "live-concurrency.json"],
+  "v5RegressionReceipt": "v5-regression.json"
+}

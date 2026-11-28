@@ -1,0 +1,384 @@
+wsl : $ pnpm --filter @sportmap/web cf:build
+At line:10 char:1
++ wsl -u root -- bash /mnt/d/sport_map_vibe/.local/qa/ux-v4/native/veri ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ pnpm --filter @sportmap/web cf:build:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+$ opennextjs-cloudflare build
+
+┌─────────────────────────────┐
+│ OpenNext — Cloudflare build │
+└─────────────────────────────┘
+
+Monorepo detected at /home/datlinux/.local/sportmap-ux-v4-check/repo
+App directory: /home/datlinux/.local/sportmap-ux-v4-check/repo/apps/web
+Next.js version : 16.4.5
+@opennextjs/cloudflare version: 1.20.16
+@opennextjs/aws version: 4.1.15
+workerd compatibility_date: 2026-10-23
+
+┌─────────────────────────────────┐
+│ OpenNext — Building Next.js app │
+└─────────────────────────────────┘
+
+$ next build
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 117ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1468ms
+  Running TypeScript ...
+  Finished TypeScript in 3.8s ...
+  Collecting page data using 31 workers ...
+  Generating static pages using 31 workers (0/32) ...
+  Generating static pages using 31 workers (8/32) 
+  Generating static pages using 31 workers (16/32) 
+  Generating static pages using 31 workers (24/32) 
+✓ Generating static pages using 31 workers (32/32) in 285ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /account
+├ ƒ /account/delete
+├ ƒ /account/edit
+├ ƒ /account/restricted
+├ ƒ /admin
+├ ƒ /admin/venues
+├ ƒ /api/discovery/games
+├ ƒ /api/discovery/geocode
+├ ƒ /api/discovery/places
+├ ƒ /api/discovery/play-area
+├ ƒ /api/discovery/regions
+├ ƒ /api/discovery/suggestions
+├ ƒ /api/discovery/venues
+├ ƒ /api/games/[gameId]/cover
+├ ƒ /api/games/[gameId]/public-cover/[version]
+├ ƒ /api/groups/[groupId]/photo
+├ ƒ /api/moderation/cover-review/[version]
+├ ƒ /api/moderation/covers/[reportId]
+├ ƒ /api/moderation/group-photos/[version]
+├ ƒ /api/pilot/game-view
+├ ƒ /api/players/avatar/[profileId]/[sport]
+├ ƒ /api/profile/avatar
+├ ƒ /api/profile/gallery/[slot]
+├ ƒ /forgot-password
+├ ƒ /games/[gameId]
+├ ƒ /games/[gameId]/attendance
+├ ƒ /games/[gameId]/calendar.ics
+├ ƒ /games/[gameId]/chat
+├ ƒ /games/[gameId]/contact
+├ ƒ /games/[gameId]/cover
+├ ƒ /games/[gameId]/edit
+├ ƒ /games/[gameId]/join
+├ ƒ /games/new
+├ ƒ /groups
+├ ƒ /groups/[groupId]
+├ ƒ /intents
+├ ƒ /login
+├ ƒ /moderation
+├ ƒ /my-games
+├ ƒ /notifications
+├ ƒ /players
+├ ƒ /players/[profileId]
+├ ƒ /players/chat/[id]
+├ ƒ /players/profile
+├ ƒ /privacy
+├ ƒ /register
+├ ƒ /settings
+└ ƒ /venues/propose
+
+
+ƒ Proxy (Middleware)
+
+ƒ  (Dynamic)  server-rendered on demand
+
+WARN Node.js middleware support is experimental in cloudflare, and not officially maintained by OpenNext maintainers. 
+Use at your own risk.
+
+┌──────────────────────────────┐
+│ OpenNext — Generating bundle │
+└──────────────────────────────┘
+
+Bundling middleware function...
+Bundling Node.js middleware...
+Bundling static assets...
+Bundling cache assets...
+Building server function: default...
+Applying code patches: 2.725s
+# copyPackageTemplateFiles
+[35m⚙️ Bundling the OpenNext server...
+[0m
+[35mWorker saved in `.open-next/worker.js` 🚀
+[0m
+OpenNext build complete.
+$ pnpm --filter @sportmap/web cf:dry-run
+$ wrangler deploy --dry-run
+
+ ⛅️ wrangler 4.156.0
+────────────────────
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "area" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34789:
+[37m      2251 │ ...urance:void 0,query:l2.query,[32marea[37m:l2.area,areaLabel:s2,venue:...
+           ╵                                 [32m~~~~[0m
+
+  The original key "area" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34645:
+[37m      2251 │ ...!==l2.venueId?null:{filters:{[32marea[37m:{mode:"bounds",bounds:n2},a...
+           ╵                                 [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "areaLabel" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34802:
+[37m      2251 │ ...ery:l2.query,area:l2.area,[32mareaLabel[37m:s2,venue:l2.venueId&&o2?{...
+           ╵                              [32m~~~~~~~~~[0m
+
+  The original key "areaLabel" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34676:
+[37m      2251 │ ...{mode:"bounds",bounds:n2},[32mareaLabel[37m:"",venue:null,sportId:"",...
+           ╵                              [32m~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "venue" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34815:
+[37m      2251 │ ...y,area:l2.area,areaLabel:s2,[32mvenue[37m:l2.venueId&&o2?{...o2,gameC...
+           ╵                                [32m~~~~~[0m
+
+  The original key "venue" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34689:
+[37m      2251 │ ...ds",bounds:n2},areaLabel:"",[32mvenue[37m:null,sportId:"",level:"",ho...
+           ╵                                [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "sportId" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34864:
+[37m      2251 │ ......o2,gameCount:null}:null,[32msportId[37m:l2.sportId??"",level:l2.le...
+           ╵                               [32m~~~~~~~[0m
+
+  The original key "sportId" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34700:
+[37m      2251 │ ...2},areaLabel:"",venue:null,[32msportId[37m:"",level:"",hours:"",soloO...
+           ╵                               [32m~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "level" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34887:
+[37m      2251 │ ...null,sportId:l2.sportId??"",[32mlevel[37m:l2.level??"",hours:l2.tonig...
+           ╵                                [32m~~~~~[0m
+
+  The original key "level" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34711:
+[37m      2251 │ ...el:"",venue:null,sportId:"",[32mlevel[37m:"",hours:"",soloOnly:!1,wai...
+           ╵                                [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "hours" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34906:
+[37m      2251 │ ...rtId??"",level:l2.level??"",[32mhours[37m:l2.tonight?"tonight":l2.hou...
+           ╵                                [32m~~~~~[0m
+
+  The original key "hours" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34720:
+[37m      2251 │ ...ue:null,sportId:"",level:"",[32mhours[37m:"",soloOnly:!1,waitlistOnly...
+           ╵                                [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "soloOnly" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34962:
+[37m      2251 │ ....hours?String(l2.hours):"",[32msoloOnly[37m:!!l2.soloOnly,waitlistOnl...
+           ╵                               [32m~~~~~~~~[0m
+
+  The original key "soloOnly" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34729:
+[37m      2251 │ ...ortId:"",level:"",hours:"",[32msoloOnly[37m:!1,waitlistOnly:!1,endura...
+           ╵                               [32m~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "waitlistOnly" in object literal[0m 
+[duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34985:
+[37m      2251 │ ...",soloOnly:!!l2.soloOnly,[32mwaitlistOnly[37m:!!l2.waitlistOnly,endur...
+           ╵                             [32m~~~~~~~~~~~~[0m
+
+  The original key "waitlistOnly" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34741:
+[37m      2251 │ ...:"",hours:"",soloOnly:!1,[32mwaitlistOnly[37m:!1,endurance:void 0,que...
+           ╵                             [32m~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "endurance" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:35016:
+[37m      2251 │ ...istOnly:!!l2.waitlistOnly,[32mendurance[37m:l2.endurance,domain:i2?l2...
+           ╵                              [32m~~~~~~~~~[0m
+
+  The original key "endurance" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2251:34757:
+[37m      2251 │ ...loOnly:!1,waitlistOnly:!1,[32mendurance[37m:void 0,query:l2.query,are...
+           ╵                              [32m~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "area" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78330:
+[37m      2510 │ ...urance:void 0,query:f2.query,[32marea[37m:f2.area,areaLabel:h2,venue:...
+           ╵                                 [32m~~~~[0m
+
+  The original key "area" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78186:
+[37m      2510 │ ...!==f2.venueId?null:{filters:{[32marea[37m:{mode:"bounds",bounds:b2},a...
+           ╵                                 [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "areaLabel" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78343:
+[37m      2510 │ ...ery:f2.query,area:f2.area,[32mareaLabel[37m:h2,venue:f2.venueId&&i2?{...
+           ╵                              [32m~~~~~~~~~[0m
+
+  The original key "areaLabel" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78217:
+[37m      2510 │ ...{mode:"bounds",bounds:b2},[32mareaLabel[37m:"",venue:null,sportId:"",...
+           ╵                              [32m~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "venue" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78356:
+[37m      2510 │ ...y,area:f2.area,areaLabel:h2,[32mvenue[37m:f2.venueId&&i2?{...i2,gameC...
+           ╵                                [32m~~~~~[0m
+
+  The original key "venue" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78230:
+[37m      2510 │ ...ds",bounds:b2},areaLabel:"",[32mvenue[37m:null,sportId:"",level:"",ho...
+           ╵                                [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "sportId" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78405:
+[37m      2510 │ ......i2,gameCount:null}:null,[32msportId[37m:f2.sportId??"",level:f2.le...
+           ╵                               [32m~~~~~~~[0m
+
+  The original key "sportId" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78241:
+[37m      2510 │ ...2},areaLabel:"",venue:null,[32msportId[37m:"",level:"",hours:"",soloO...
+           ╵                               [32m~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "level" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78428:
+[37m      2510 │ ...null,sportId:f2.sportId??"",[32mlevel[37m:f2.level??"",hours:f2.tonig...
+           ╵                                [32m~~~~~[0m
+
+  The original key "level" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78252:
+[37m      2510 │ ...el:"",venue:null,sportId:"",[32mlevel[37m:"",hours:"",soloOnly:!1,wai...
+           ╵                                [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "hours" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78447:
+[37m      2510 │ ...rtId??"",level:f2.level??"",[32mhours[37m:f2.tonight?"tonight":f2.hou...
+           ╵                                [32m~~~~~[0m
+
+  The original key "hours" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78261:
+[37m      2510 │ ...ue:null,sportId:"",level:"",[32mhours[37m:"",soloOnly:!1,waitlistOnly...
+           ╵                                [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "soloOnly" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78503:
+[37m      2510 │ ....hours?String(f2.hours):"",[32msoloOnly[37m:!!f2.soloOnly,waitlistOnl...
+           ╵                               [32m~~~~~~~~[0m
+
+  The original key "soloOnly" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78270:
+[37m      2510 │ ...ortId:"",level:"",hours:"",[32msoloOnly[37m:!1,waitlistOnly:!1,endura...
+           ╵                               [32m~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "waitlistOnly" in object literal[0m 
+[duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78526:
+[37m      2510 │ ...",soloOnly:!!f2.soloOnly,[32mwaitlistOnly[37m:!!f2.waitlistOnly,endur...
+           ╵                             [32m~~~~~~~~~~~~[0m
+
+  The original key "waitlistOnly" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78282:
+[37m      2510 │ ...:"",hours:"",soloOnly:!1,[32mwaitlistOnly[37m:!1,endurance:void 0,que...
+           ╵                             [32m~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDuplicate key "endurance" in object literal[0m [duplicate-object-key]
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78557:
+[37m      2510 │ ...istOnly:!!f2.waitlistOnly,[32mendurance[37m:f2.endurance,domain:c2?f2...
+           ╵                              [32m~~~~~~~~~[0m
+
+  The original key "endurance" is here:
+
+    .open-next/server-functions/default/apps/web/handler.mjs:2510:78298:
+[37m      2510 │ ...loOnly:!1,waitlistOnly:!1,[32mendurance[37m:void 0,query:f2.query,are...
+           ╵                              [32m~~~~~~~~~[0m
+
+
+✨ Read 107 files from the assets directory /home/datlinux/.local/sportmap-ux-v4-check/repo/apps/web/.open-next/assets
+Total Upload: 13026.48 KiB / gzip: 2661.18 KiB
+Your Worker has access to the following bindings:
+Binding                                           Resource                  
+env.SPORTMAP_SEARCH_LIMIT (40 requests/10s)       Rate Limit                
+env.SPORTMAP_OTP_LIMIT (10 requests/60s)          Rate Limit                
+env.ASSETS                                        Assets                    
+env.SPORTMAP_RUNTIME ("cloudflare")               Environment Variable      
+env.SPORTMAP_PILOT ("true")                       Environment Variable      
+env.DISCOVERY_SOURCE ("sample")                   Environment Variable      
+env.DISCOVERY_COUNTRY_CODE ("VN")                 Environment Variable      
+env.SPORTMAP_AUTH_ENABLED ("false")               Environment Variable      
+env.GEOCODER_PROVIDER ("catalog")                 Environment Variable      
+
+--dry-run: exiting now.
+$ pnpm --filter @sportmap/web test:auth
+$ node --test tests/auth-http.test.mjs
+{"status":"PASS","runtime":"native workerd/OpenNext; Hyperdrive local -> isolated native PostgreSQL 17/PostGIS","reader":"dedicated local LOGIN with sportmap_discovery_reader membership; no grants changed","auth":"local synthetic Auth/PostgREST fixture","hosted":false,"checks":["3355 real administrative catalog entries","region/name/sport venue SQL through Worker","V2 sparse game criteria through Worker","invalid catalog version 422/no-store","V4 internal grouped suggestions and bounded validation","V4 public facts omit host auth ID for guests; authenticated owner context renders through Worker","profile Server Action -> v5 -> v4 -> transaction -> DB -> owner reload"]}
+✔ invited users sign in, create, discover, request and approve a real PostGIS game (25495.992597ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25625.823285

@@ -1,0 +1,12 @@
+{
+  "status": "DEPLOYED_VERIFIED",
+  "worker": "sportmap-staging",
+  "source": "10186f91efd2cc6f415f3e2eccba4ac7cc91e086",
+  "version": "d2895830-40e5-423f-842c-061958ebd8c0",
+  "deployment": "b7feb484-153a-4d1d-a502-d5f9ffcc3acf",
+  "at": "2026-11-19T07:29:48.18711Z",
+  "rollbackVersion": "6653efd6-b9cf-4a26-bb16-7e52ab0688f5",
+  "verifiedAt": "2026-11-19T07:33:27.002693+00:00",
+  "hostedSmoke": "Chromium 1440, Chromium 390 touch, WebKit 390 touch, guest/read-only; real tiles",
+  "physicalPhoneTested": false
+}

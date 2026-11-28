@@ -1,0 +1,9 @@
+# SportMap V6 · Bố cục Khám phá đang chạy
+
+Ngày 22/11/2026 lúc 15:19 ICT, Cloudflare chuyển 100% traffic sang Worker `eb8c5897-4383-49cc-9894-20c8aed41beb`, deployment `666d3505-3709-4aad-bac6-665b8396a310`. Ứng dụng được build từ `main` tại `630e79b2e9cc103092025c0de55bfa2293dfd070` với Next/OpenNext build `X_7szjcCcE1XFl79SJdpP`. Worker status được đối chiếu lại lúc 16:10 ICT. [SportMap production](https://sportmap.dangthanhdat2372006.workers.dev/) · [Biên nhận](receipt.json)
+
+- Theo phản hồi của chủ dự án, gỡ ảnh minh họa thể thao và cột dành cho ảnh. Danh sách kèo và sân dùng trọn vùng nội dung khi đóng bản đồ. Desktop chia cột khi mở bản đồ. Mobile mở bản đồ trong hộp thoại. [Giao diện](../../../../apps/web/src/modules/map/explore.tsx) · [Ảnh desktop có dữ liệu thử](discovery_desktop.png) · [Ảnh WebKit mobile có dữ liệu thử](discovery_mobile_simulated.png)
+- `pnpm typecheck`, `pnpm build`, OpenNext build, Wrangler dry-run và **206/206** test đạt. Chromium desktop kiểm chiều ngang trước, trong và sau khi mở bản đồ. WebKit mobile kiểm hộp bản đồ, focus và các luồng liên quan trên Workerd cô lập. [Kịch bản trình duyệt](../../../../apps/web/tests/qa/v6-browser.mjs) · [Biên nhận](receipt.json)
+- Lượt kiểm khách trên bản 0% và 100% đều mở được trang Khám phá, URL ảnh trang trí cũ trả 404, ảnh linh vật tải được, `/players` và `/admin/feedback` chuyển khách qua đăng nhập. Bài có đăng nhập chạy trên cụm thử local. [Kết quả theo URL](receipt.json)
+
+Bản phát hành chỉ thay đổi ứng dụng và asset. Supabase production đã áp 139 migration đến `20261122000300`. Quay lui bố cục bằng Worker `315f79c5-1db0-4ca2-99fa-8a0746f13272` trên cùng schema nếu cần. [Bản vá hồ sơ trước đó](../production-player-profile/README.md) · [Vận hành V6](../../v6-runbook.md) · [Bàn giao](../../../../SPORTMAP-HANDOFF.md)

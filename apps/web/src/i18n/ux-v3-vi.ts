@@ -1,0 +1,18 @@
+export const uxV3Vi={
+ nameGames:"Tìm tên kèo hoặc sân",nameVenues:"Tìm tên sân",search:"Tìm kiếm",clearName:"Xóa tên tìm kiếm",
+ region:"Tìm khu vực chơi",allAreas:"Không giới hạn khu vực",clearRegion:"Xóa khu vực",regionSubmit:"Tìm địa danh",regionHelp:"Chọn tỉnh/thành hoặc xã/phường theo danh mục hiện hành. Tên trùng có kèm vùng cha.",
+ regionEmpty:"Không có địa danh phù hợp trong dữ liệu hiện có. Thử tên khác hoặc chọn tâm trên bản đồ.",regionUnavailable:"Chưa tải được danh mục khu vực. Thử lại hoặc tìm quanh một điểm.",regionCoverage:"Ranh giới tham khảo theo danh mục 2025; kết quả hồ sơ dùng tâm ô vùng chơi gần đúng, không phải GPS.",
+ floatingMap:"Bản đồ",chooseVenueMap:"Chọn sân trên bản đồ",radiusReplaces:"Áp dụng tâm và bán kính sẽ thay thế khu vực hành chính đang dùng.",needCenter:"Chọn địa điểm hoặc chạm bản đồ để bật Áp dụng.",
+ chooseVenue:"Tìm và chọn sân",changeVenue:"Đổi sân",confirmVenue:"Xác nhận sân",venueSearch:"Tìm tên sân trong danh mục",venueRequired:"Hãy chọn và xác nhận một sân hỗ trợ môn này.",venueChanged:"Sân vừa chọn không hỗ trợ môn mới. Hãy chọn lại sân.",venueEmpty:"Chưa có sân phù hợp.",venueMissingAction:"Rủ lập kèo khi chưa chốt sân",venuePending:"Đang tìm sân…",venueFailed:"Chưa tải được sân. Thử lại; thông tin tạo kèo vẫn được giữ.",venueSelected:"Sân đã chọn",moreVenues:"Xem thêm sân",venueNoPick:"Chọn một sân trong danh sách hoặc trên bản đồ để xác nhận.",
+ intentVenueArea:"Lời rủ này cần sân trong khu vực",regionShortHelp:"Tỉnh/thành hoặc xã/phường; tên trùng có kèm vùng cha.",
+ viewVenueMap:"Xem sân trên bản đồ",createAtVenue:"Tạo kèo tại sân này",coarseResults:"Kết quả theo vùng chơi tự khai gần đúng; không dùng vị trí thiết bị của người chơi.",
+ searchAroundVenue:"Tìm quanh sân này",
+ prefilledVenue:"Sân được điền từ trang sân. Kiểm tra lại trước khi đăng kèo.",
+ closeVenueChoices:"Đóng danh sách sân",familiarRegion:"khu vực quen dùng",
+ required:"Bắt buộc",optional:"Không bắt buộc",areaTitle:"Khu vực chơi",schedule:"Lịch chơi",profileRequired:"Bắt buộc: 1–5 môn và khu vực trong danh mục. Vùng chơi cần có khi cho phép tìm thấy hồ sơ. Tên, ảnh, giới thiệu, lịch chi tiết và tự đánh giá trình độ không bắt buộc.",
+ areaConditional:"Chọn vùng chơi nếu cho phép tìm thấy hồ sơ; có thể bỏ trống khi ẩn.",areaResolving:"Đang xác định khu vực của ô đã chọn…",areaUnknown:"Chưa xác định được vùng cha trong danh mục đang hỗ trợ. Chọn địa điểm khác hoặc thử lại; ô không bị tự di chuyển.",areaParent:"Khu vực đã đồng bộ theo địa điểm vừa chọn",avatarIndependent:"Ảnh được lưu riêng. Các thay đổi hồ sơ bên dưới chỉ được lưu khi bấm Lưu hồ sơ.",
+ idle:"Chưa có thay đổi",dirty:"Có thay đổi chưa lưu",saving:"Đang lưu hồ sơ…",saved:"Đã lưu hồ sơ.",
+ profileErrors:{validation:"Chưa lưu. Sửa các mục được đánh dấu bên dưới.",invalid_area:"Ô vùng chơi chưa khớp khu vực trong danh mục. Chọn lại địa điểm và kiểm tra vùng cha.",session:"Phiên đăng nhập đã hết hạn. Đăng nhập lại trong tab khác rồi thử lưu; bản nháp vẫn còn ở đây.",network:"Chưa kết nối được dịch vụ. Thông tin đang nhập được giữ; hãy thử lưu lại.",system:"Dịch vụ chưa lưu được hồ sơ. Thử lại sau; thông tin đang nhập vẫn được giữ.",forbidden:"Hiện không thể lưu với phiên này. Kiểm tra đăng nhập và thử lại.",invalid:"Một số thông tin không được hệ thống chấp nhận. Kiểm tra tên, môn, khu vực và lịch rồi thử lại."},
+ updating:"Đang cập nhật; kết quả trước vẫn hiển thị.",cluster:(count:number)=>`${count} sân gần nhau · mở danh sách`,chooseDense:"Các sân gần nhau — chọn đúng tên trong danh sách",gamesCount:(n:number)=>`${n} kèo tại sân`,
+ changedSearch:"Điều kiện đã thay đổi. Bấm Tìm bạn để cập nhật kết quả.",
+};

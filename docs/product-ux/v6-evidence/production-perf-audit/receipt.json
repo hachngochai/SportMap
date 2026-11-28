@@ -1,0 +1,275 @@
+{
+  "branch": "fix/gemini-audit",
+  "artifact": {
+    "source": "f71ba1313da1b9a18be6557799f681a3acd28bf5",
+    "build": "CqPj2hvyOttU0WNOFUvee",
+    "bundleSha256": "40b7553acba56fa126c085352d9ccda4624c8607254fbdb7be4dce765c0aa424"
+  },
+  "stage": {
+    "phase": "stage",
+    "source": "f71ba1313da1b9a18be6557799f681a3acd28bf5",
+    "buildId": "CqPj2hvyOttU0WNOFUvee",
+    "deployment": "3ea27fd7-6139-4b29-b073-e8ca584563e8",
+    "createdAt": "2026-11-23T14:37:51.172924Z",
+    "versions": [
+      {
+        "version_id": "4dfcd9ee-ddb5-48c1-a2c4-0d16412f2623",
+        "percentage": 100
+      },
+      {
+        "version_id": "95b76c14-7c20-47fc-8c3c-a17ad01d14a7",
+        "percentage": 0
+      }
+    ],
+    "rollbackVersion": "4dfcd9ee-ddb5-48c1-a2c4-0d16412f2623"
+  },
+  "deployment": {
+    "phase": "promote",
+    "source": "f71ba1313da1b9a18be6557799f681a3acd28bf5",
+    "buildId": "CqPj2hvyOttU0WNOFUvee",
+    "deployment": "35ec633b-3aed-4924-8157-01e8bda02281",
+    "createdAt": "2026-11-23T14:40:49.817047Z",
+    "versions": [
+      {
+        "version_id": "95b76c14-7c20-47fc-8c3c-a17ad01d14a7",
+        "percentage": 100
+      }
+    ],
+    "rollbackVersion": "4dfcd9ee-ddb5-48c1-a2c4-0d16412f2623"
+  },
+  "worker": {
+    "deployment": "35ec633b-3aed-4924-8157-01e8bda02281",
+    "version": "95b76c14-7c20-47fc-8c3c-a17ad01d14a7",
+    "percent": 100,
+    "rollbackVersion": "4dfcd9ee-ddb5-48c1-a2c4-0d16412f2623",
+    "crons": [
+      "*/5 * * * *"
+    ],
+    "workersDev": true,
+    "previewUrls": false
+  },
+  "http": {
+    "canary": {
+      "source": "f71ba1313da1b9a18be6557799f681a3acd28bf5",
+      "version": "95b76c14-7c20-47fc-8c3c-a17ad01d14a7",
+      "buildId": "CqPj2hvyOttU0WNOFUvee",
+      "phase": "canary",
+      "checkedAt": "2026-11-23T14:38:01.010Z",
+      "checks": [
+        {
+          "path": "/",
+          "status": 200,
+          "ray": "a5f0ea296ed568b7-SIN",
+          "passed": true
+        },
+        {
+          "path": "/?tab=venues",
+          "status": 200,
+          "ray": "a5f0ea31ee4b68b7-SIN",
+          "passed": true
+        },
+        {
+          "path": "/login",
+          "status": 200,
+          "ray": "a5f0ea33cfa768b7-SIN",
+          "passed": true
+        },
+        {
+          "path": "/register",
+          "status": 200,
+          "ray": "a5f0ea394a9768b7-SIN",
+          "passed": true
+        },
+        {
+          "path": "/settings",
+          "status": 200,
+          "ray": "a5f0ea3aa98168b7-SIN",
+          "passed": true
+        },
+        {
+          "path": "/feedback",
+          "status": 200,
+          "ray": "a5f0ea3c290668b7-SIN",
+          "passed": true
+        },
+        {
+          "path": "/players?sport=badminton",
+          "status": 307,
+          "ray": "a5f0ea3d984168b7-SIN",
+          "passed": true
+        },
+        {
+          "path": "/account/edit?from=players",
+          "status": 307,
+          "ray": "a5f0ea40cad2ed89-HKG",
+          "passed": true
+        },
+        {
+          "path": "/admin/feedback",
+          "status": 307,
+          "ray": "a5f0ea455cac68b7-SIN",
+          "passed": true
+        },
+        {
+          "path": "/intents?sport=badminton",
+          "status": 307,
+          "ray": "a5f0ea45dda0ed89-HKG",
+          "passed": true
+        },
+        {
+          "path": "/groups?kind=team",
+          "status": 307,
+          "ray": "a5f0ea467a4d68b7-SIN",
+          "passed": true
+        },
+        {
+          "path": "/api/live",
+          "status": 401,
+          "ray": "a5f0ea470a00ed89-HKG",
+          "passed": true
+        },
+        {
+          "path": "/v6/companion.webp",
+          "status": 200,
+          "ray": "a5f0ea47b8d668b7-SIN",
+          "passed": true
+        }
+      ],
+      "failures": []
+    },
+    "production": {
+      "source": "f71ba1313da1b9a18be6557799f681a3acd28bf5",
+      "version": "95b76c14-7c20-47fc-8c3c-a17ad01d14a7",
+      "buildId": "CqPj2hvyOttU0WNOFUvee",
+      "phase": "production",
+      "checkedAt": "2026-11-23T14:40:56.765Z",
+      "checks": [
+        {
+          "path": "/",
+          "status": 200,
+          "ray": "a5f0ee73ee6b4bac-HKG",
+          "passed": true
+        },
+        {
+          "path": "/?tab=venues",
+          "status": 200,
+          "ray": "a5f0ee7e5b5b4bac-HKG",
+          "passed": true
+        },
+        {
+          "path": "/login",
+          "status": 200,
+          "ray": "a5f0ee810b8b4bac-HKG",
+          "passed": true
+        },
+        {
+          "path": "/register",
+          "status": 200,
+          "ray": "a5f0ee823f024bac-HKG",
+          "passed": true
+        },
+        {
+          "path": "/settings",
+          "status": 200,
+          "ray": "a5f0ee839bb34bac-HKG",
+          "passed": true
+        },
+        {
+          "path": "/feedback",
+          "status": 200,
+          "ray": "a5f0ee8518da4bac-HKG",
+          "passed": true
+        },
+        {
+          "path": "/players?sport=badminton",
+          "status": 307,
+          "ray": "a5f0ee85eb704bac-HKG",
+          "passed": true
+        },
+        {
+          "path": "/account/edit?from=players",
+          "status": 307,
+          "ray": "a5f0ee86cbbd882e-HKG",
+          "passed": true
+        },
+        {
+          "path": "/admin/feedback",
+          "status": 307,
+          "ray": "a5f0ee8b3e994bac-HKG",
+          "passed": true
+        },
+        {
+          "path": "/intents?sport=badminton",
+          "status": 307,
+          "ray": "a5f0ee8bacd7882e-HKG",
+          "passed": true
+        },
+        {
+          "path": "/groups?kind=team",
+          "status": 307,
+          "ray": "a5f0ee8f5c924bac-HKG",
+          "passed": true
+        },
+        {
+          "path": "/api/live",
+          "status": 401,
+          "ray": "a5f0ee8fea39882e-HKG",
+          "passed": true
+        },
+        {
+          "path": "/v6/companion.webp",
+          "status": 200,
+          "ray": "a5f0ee90a9104bac-HKG",
+          "passed": true
+        }
+      ],
+      "failures": []
+    }
+  },
+  "browser": {
+    "canary": {
+      "phase": "canary",
+      "source": "f71ba1313da1b9a18be6557799f681a3acd28bf5",
+      "version": "95b76c14-7c20-47fc-8c3c-a17ad01d14a7",
+      "buildId": "CqPj2hvyOttU0WNOFUvee",
+      "checkedAt": "2026-11-23T14:40:03.786Z",
+      "browsers": [
+        "WebKit iPhone 13 (390x664)",
+        "Chromium Desktop (1440x900)"
+      ],
+      "checks": [
+        "build",
+        "mobile viewport & tap targets",
+        "mobile FAB clearance",
+        "desktop inline toolbar map",
+        "short URLs (?tab=venues, ?sport=)",
+        "advanced filters",
+        "feedback dialog",
+        "focus return"
+      ],
+      "failures": []
+    },
+    "production": {
+      "phase": "production",
+      "source": "f71ba1313da1b9a18be6557799f681a3acd28bf5",
+      "version": "95b76c14-7c20-47fc-8c3c-a17ad01d14a7",
+      "buildId": "CqPj2hvyOttU0WNOFUvee",
+      "checkedAt": "2026-11-23T14:42:22.615Z",
+      "browsers": [
+        "WebKit iPhone 13 (390x664)",
+        "Chromium Desktop (1440x900)"
+      ],
+      "checks": [
+        "build",
+        "mobile viewport & tap targets",
+        "mobile FAB clearance",
+        "desktop inline toolbar map",
+        "short URLs (?tab=venues, ?sport=)",
+        "advanced filters",
+        "feedback dialog",
+        "focus return"
+      ],
+      "failures": []
+    }
+  }
+}

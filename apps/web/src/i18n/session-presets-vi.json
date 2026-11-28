@@ -1,0 +1,196 @@
+{
+  "swimming": [
+    { "id": "buddy", "label": "Bơi cùng bạn", "destination": "game", "title": "Bơi · Cùng bạn", "formatId": "freestyle", "purpose": "social" },
+    { "id": "technique", "label": "Tập kỹ thuật", "destination": "game", "title": "Bơi · Tập kỹ thuật", "formatId": "freestyle", "purpose": "practice" },
+    { "id": "lane", "label": "Tập theo làn", "destination": "game", "title": "Bơi · Tập theo làn", "formatId": "freestyle", "purpose": "practice" },
+    { "id": "regular", "label": "Lịch nhóm bơi", "destination": "groups" },
+    { "id": "swim-guide", "label": "Học bơi và tìm hiểu nước mở", "destination": "swimming-guide" }
+  ],
+  "cycling": [
+    { "id": "social", "label": "Đạp giao lưu", "destination": "game", "title": "Đạp xe · Giao lưu", "formatId": "road", "purpose": "social" },
+    { "id": "road", "label": "Road", "destination": "game", "title": "Đạp xe · Road", "formatId": "road", "purpose": "social" },
+    { "id": "gravel", "label": "Gravel", "destination": "game", "title": "Đạp xe · Gravel", "formatId": "gravel", "purpose": "social" },
+    { "id": "mtb", "label": "MTB", "destination": "game", "title": "Đạp xe · MTB", "formatId": "mtb", "purpose": "social" }
+  ],
+  "football": [
+    {
+      "id": "recruit",
+      "label": "Tuyển người",
+      "destination": "game",
+      "title": "Bóng đá · Tuyển người",
+      "formatId": "7v7",
+      "purpose": "social"
+    },
+    {
+      "id": "opponent",
+      "label": "Tìm đối",
+      "destination": "opponents"
+    },
+    {
+      "id": "internal",
+      "label": "Đá nội bộ và chia đội",
+      "destination": "game",
+      "title": "Bóng đá · Đá nội bộ",
+      "formatId": "5v5",
+      "purpose": "practice"
+    },
+    {
+      "id": "regular",
+      "label": "Đội cố định",
+      "destination": "groups"
+    }
+  ],
+  "badminton": [
+    {
+      "id": "doubles-social",
+      "label": "Vãng lai đánh đôi",
+      "destination": "game",
+      "title": "Cầu lông · Vãng lai đánh đôi",
+      "formatId": "doubles",
+      "purpose": "social"
+    },
+    {
+      "id": "singles-partner",
+      "label": "Tìm bạn đánh đơn",
+      "destination": "game",
+      "title": "Cầu lông · Tìm bạn đánh đơn",
+      "formatId": "singles",
+      "purpose": "social"
+    },
+    {
+      "id": "drills",
+      "label": "Tập kỹ thuật",
+      "destination": "game",
+      "title": "Cầu lông · Tập kỹ thuật",
+      "formatId": "doubles",
+      "purpose": "practice"
+    },
+    {
+      "id": "regular",
+      "label": "Nhóm cố định",
+      "destination": "groups"
+    }
+  ],
+  "running": [
+    { "id": "easy", "label": "Chạy nhẹ", "destination": "game", "title": "Chạy bộ · Chạy nhẹ", "formatId": "road", "purpose": "social" },
+    { "id": "long", "label": "Long run", "destination": "game", "title": "Chạy bộ · Chạy dài", "formatId": "road", "purpose": "social" },
+    { "id": "workout", "label": "Bài tập biến tốc hoặc tempo", "destination": "game", "title": "Chạy bộ · Tập bài", "formatId": "track", "purpose": "practice" },
+    { "id": "trail", "label": "Trail", "destination": "game", "title": "Chạy bộ · Trail", "formatId": "trail", "purpose": "social" }
+  ],
+  "billiards": [
+    { "id": "pool-duel", "label": "Tìm đối Pool", "destination": "game", "title": "Bi-a · Tìm đối Pool", "formatId": "pool-9", "purpose": "competition" },
+    { "id": "carom-duel", "label": "Tìm đối Carom", "destination": "game", "title": "Bi-a · Tìm đối Carom", "formatId": "carom-3", "purpose": "competition" },
+    { "id": "practice", "label": "Tập kỹ thuật", "destination": "game", "title": "Bi-a · Tập kỹ thuật", "formatId": "pool-8", "purpose": "practice" },
+    { "id": "social", "label": "Chơi giao lưu", "destination": "game", "title": "Bi-a · Chơi giao lưu", "formatId": "pool-8", "purpose": "social" },
+    { "id": "rotation", "label": "Nhóm xoay bàn", "destination": "game", "title": "Bi-a · Nhóm xoay bàn", "formatId": "pool-9", "purpose": "social" }
+  ],
+  "basketball": [
+    {
+      "id": "pickup",
+      "label": "Pickup đi lẻ",
+      "destination": "game",
+      "title": "Bóng rổ · Pickup",
+      "formatId": "3v3",
+      "purpose": "social"
+    },
+    {
+      "id": "recruit",
+      "label": "Bổ sung người",
+      "destination": "game",
+      "title": "Bóng rổ · Bổ sung người",
+      "formatId": "5v5",
+      "purpose": "social"
+    },
+    {
+      "id": "team-match",
+      "label": "Giao hữu đội",
+      "destination": "groups"
+    },
+    {
+      "id": "skills",
+      "label": "Tập ném và dẫn bóng",
+      "destination": "game",
+      "title": "Bóng rổ · Tập kỹ năng",
+      "formatId": "3v3",
+      "purpose": "practice"
+    }
+  ],
+  "tennis": [
+    {
+      "id": "singles",
+      "label": "Tìm đối đánh đơn",
+      "destination": "game",
+      "title": "Tennis · Đánh đơn",
+      "formatId": "singles",
+      "purpose": "social"
+    },
+    {
+      "id": "fill-fourth",
+      "label": "Tìm người thứ tư đánh đôi",
+      "destination": "game",
+      "title": "Tennis · Tìm người đánh đôi",
+      "formatId": "doubles",
+      "purpose": "social"
+    },
+    {
+      "id": "rally",
+      "label": "Tập rally hoặc giao bóng",
+      "destination": "game",
+      "title": "Tennis · Tập rally",
+      "formatId": "singles",
+      "purpose": "practice"
+    },
+    {
+      "id": "regular",
+      "label": "Hội tennis cố định",
+      "destination": "groups"
+    },
+    {
+      "id": "fixed-pair",
+      "label": "Đôi tập trước giải",
+      "destination": "game",
+      "title": "Tennis · Đôi tập trước giải",
+      "formatId": "doubles",
+      "purpose": "competition"
+    }
+  ],
+  "pickleball": [
+    {
+      "id": "social-rotation",
+      "label": "Social đi lẻ",
+      "destination": "game",
+      "title": "Pickleball · Social đi lẻ",
+      "formatId": "doubles",
+      "purpose": "social"
+    },
+    {
+      "id": "fixed-pair",
+      "label": "Đôi cố định",
+      "destination": "game",
+      "title": "Pickleball · Đôi cố định",
+      "formatId": "doubles",
+      "purpose": "competition"
+    },
+    {
+      "id": "find-partner",
+      "label": "Tìm bạn đánh cặp",
+      "destination": "players"
+    },
+    {
+      "id": "drills",
+      "label": "Tập kỹ thuật",
+      "destination": "game",
+      "title": "Pickleball · Tập kỹ thuật",
+      "formatId": "doubles",
+      "purpose": "practice"
+    },
+    {
+      "id": "singles",
+      "label": "Đánh đơn",
+      "destination": "game",
+      "title": "Pickleball · Đánh đơn",
+      "formatId": "singles",
+      "purpose": "social"
+    }
+  ]
+}

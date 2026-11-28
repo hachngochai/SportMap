@@ -1,0 +1,46 @@
+[
+  {
+    "engine": "chromium",
+    "viewport": "390x844",
+    "isMobile": true,
+    "hasTouch": true,
+    "status": "PASS",
+    "checks": [
+      "invalid region version reload preserves name and shows service/data error",
+      "region stale response cannot overwrite newer result",
+      "region 503 is distinct from empty and preserves input",
+      "real provider external style/tile failure leaves place/radius/Apply usable",
+      "UI save RPC network/system/session errors preserve draft and leave DB unchanged"
+    ],
+    "pageErrors": [],
+    "expectedFailureConsole": [
+      "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "viewport": "390x844",
+    "isMobile": true,
+    "hasTouch": true,
+    "status": "PASS",
+    "checks": [
+      "invalid region version reload preserves name and shows service/data error",
+      "region stale response cannot overwrite newer result",
+      "region 503 is distinct from empty and preserves input",
+      "real provider external style/tile failure leaves place/radius/Apply usable",
+      "UI save RPC network/system/session errors preserve draft and leave DB unchanged"
+    ],
+    "pageErrors": [],
+    "expectedFailureConsole": [
+      "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+      "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+      "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+      "Viewport argument key \"interactive-widget\" not recognized and ignored."
+    ]
+  }
+]

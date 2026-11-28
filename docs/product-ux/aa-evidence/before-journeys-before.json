@@ -1,0 +1,52 @@
+{
+  "base": "781e04545a321496d1fb80bb6d7e5ce0f3997885",
+  "method": "Chromium 1440 local; click/select/fill/Back mỗi lần tính một. Setup/assertions/scroll không tính. Luồng thiếu chức năng ghi không hoàn tất, không suy phần trăm cải thiện.",
+  "journeys": [
+    {
+      "name": "Tìm cầu lông tối mai gần sân",
+      "actions": 1,
+      "steps": [
+        "Chọn cầu lông"
+      ],
+      "outcome": "Không hoàn tất: bản cũ không có ngày mai + khung giờ 18–21. Các lựa chọn đã quan sát: Sắp tới, Tối nay (từ 18:00), Trong 24 giờ, Trong 48 giờ"
+    },
+    {
+      "name": "Đổi vùng rồi quay lại",
+      "actions": 5,
+      "steps": [
+        "Mở bản đồ",
+        "Nhập khu vực",
+        "Tìm trong catalog",
+        "Chọn khu vực",
+        "Về danh sách"
+      ],
+      "outcome": "Không giữ vùng mới: về Danh sách khôi phục phạm vi trước khi mở Map. Đây là hành vi cũ đã tái hiện, không tính là hành trình thành công."
+    },
+    {
+      "name": "Sửa trình độ bi-a",
+      "actions": 3,
+      "steps": [
+        "Chỉnh sửa hồ sơ",
+        "Đổi trình độ legacy của bi-a",
+        "Lưu hồ sơ"
+      ],
+      "outcome": "Lưu legacy advanced; không có hạng Pool/Carom riêng."
+    },
+    {
+      "name": "Ẩn hồ sơ",
+      "actions": 3,
+      "steps": [
+        "Chỉnh sửa hồ sơ",
+        "Chọn Tàng hình",
+        "Lưu hồ sơ"
+      ],
+      "outcome": "Backend xác nhận hidden."
+    },
+    {
+      "name": "Xem vị trí của tôi",
+      "actions": null,
+      "steps": [],
+      "outcome": "Không hoàn tất cùng tiêu chí AA: bản cũ chỉ định vị camera gần đúng, chưa có self-marker và vòng sai số riêng; đối chiếu source device-location/map contract tại base."
+    }
+  ]
+}

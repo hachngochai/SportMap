@@ -1,0 +1,84 @@
+{
+  "at": "2026-11-18T15:50:32.827513+00:00",
+  "environment": "hosted V3 read-only audit; no V4 migration or data writes",
+  "regions": [
+    {
+      "catalog_version": "vn-2026-11-17-8b78ba5",
+      "kind": "commune",
+      "records": 3321,
+      "with_aliases": 3321,
+      "invalid": 0
+    },
+    {
+      "catalog_version": "vn-2026-11-17-8b78ba5",
+      "kind": "province",
+      "records": 34,
+      "with_aliases": 34,
+      "invalid": 0
+    }
+  ],
+  "venuesByAreaSport": [
+    {
+      "city_id": "ho-chi-minh-city",
+      "area": "TP. Hồ Chí Minh",
+      "sport_id": "badminton",
+      "public_venues": 2,
+      "hidden_venues": 0,
+      "legacy_source_untracked": 0,
+      "review_older_than_90_days": 0
+    },
+    {
+      "city_id": "ho-chi-minh-city",
+      "area": "TP. Hồ Chí Minh",
+      "sport_id": "football",
+      "public_venues": 2,
+      "hidden_venues": 0,
+      "legacy_source_untracked": 0,
+      "review_older_than_90_days": 0
+    },
+    {
+      "city_id": "ho-chi-minh-city",
+      "area": "TP. Hồ Chí Minh",
+      "sport_id": "pickleball",
+      "public_venues": 5,
+      "hidden_venues": 0,
+      "legacy_source_untracked": 0,
+      "review_older_than_90_days": 0
+    },
+    {
+      "city_id": "ho-chi-minh-city",
+      "area": "TP. Hồ Chí Minh",
+      "sport_id": "swimming",
+      "public_venues": 2,
+      "hidden_venues": 0,
+      "legacy_source_untracked": 0,
+      "review_older_than_90_days": 0
+    }
+  ],
+  "totals": [
+    {
+      "public_venues": 11,
+      "hidden_venues": 0,
+      "tracked_osm_sources": 11,
+      "familiar_regions": 0,
+      "profile_area_catalog": 35
+    }
+  ],
+  "duplicateCandidates": [
+    {
+      "same_name_nearby_pairs": 0
+    }
+  ],
+  "importQueue": [
+    {
+      "review_status": "approved",
+      "count": 11
+    }
+  ],
+  "upstreamGeometryCommit": {
+    "sha": "15723a576946472d44ed3e81f2b89f652fd76885",
+    "at": "2026-09-20T13:29:34Z",
+    "pinned": "8b78ba5118715e1fa81769286724db79346abf52",
+    "note": "Metadata only. No geometry/alias update applied or assumed verified."
+  }
+}

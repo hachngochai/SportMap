@@ -1,0 +1,106 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "name": "discovery",
+    "header": {
+      "x": 64.5,
+      "y": 153,
+      "width": 1296,
+      "height": 32
+    },
+    "controls": 18,
+    "overflow": false
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "name": "account",
+    "header": {
+      "x": 408.5,
+      "y": 109,
+      "width": 608,
+      "height": 36
+    },
+    "controls": 1,
+    "overflow": false
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "name": "editor",
+    "header": {
+      "x": 408.5,
+      "y": 153,
+      "width": 608,
+      "height": 36
+    },
+    "controls": 22,
+    "overflow": false
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "name": "players",
+    "header": {
+      "x": 296.5,
+      "y": 99,
+      "width": 158,
+      "height": 32
+    },
+    "controls": 13,
+    "overflow": false
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "name": "discovery",
+    "header": {
+      "x": 16,
+      "y": 209,
+      "width": 358,
+      "height": 64
+    },
+    "controls": 18,
+    "overflow": false
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "name": "account",
+    "header": {
+      "x": 16,
+      "y": 93,
+      "width": 358,
+      "height": 36
+    },
+    "controls": 1,
+    "overflow": false
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "name": "editor",
+    "header": {
+      "x": 16,
+      "y": 153,
+      "width": 358,
+      "height": 36
+    },
+    "controls": 22,
+    "overflow": false
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "name": "players",
+    "header": {
+      "x": 16,
+      "y": 99,
+      "width": 157.1875,
+      "height": 32
+    },
+    "controls": 13,
+    "overflow": false
+  }
+]

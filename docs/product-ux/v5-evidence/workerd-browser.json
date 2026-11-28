@@ -1,0 +1,60 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "native": true,
+    "status": "PASS",
+    "checks": [
+      "signed-in create without a catalog venue",
+      "dialog cancel/focus and no GPS",
+      "invalid pin and preserved draft",
+      "guest discovery and login return",
+      "request seat",
+      "initial capacity and held guest",
+      "transfer held seat to account",
+      "reschedule and persisted revision",
+      "title correction without revision and fee confirmation with revision",
+      "football preset, futsal, title, quota and private roster with reserve"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "native": true,
+    "status": "PASS",
+    "checks": [
+      "signed-in create without a catalog venue",
+      "dialog cancel/focus and no GPS",
+      "invalid pin and preserved draft",
+      "guest discovery and login return",
+      "request seat",
+      "initial capacity and held guest",
+      "transfer held seat to account",
+      "reschedule and persisted revision",
+      "title correction without revision and fee confirmation with revision",
+      "football preset, futsal, title, quota and private roster with reserve",
+      "guest invite continues through sign-in",
+      "mobile map launcher, safe navigation, modal focus and 125% text"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "native": true,
+    "status": "PASS",
+    "checks": [
+      "signed-in create without a catalog venue",
+      "dialog cancel/focus and no GPS",
+      "invalid pin and preserved draft",
+      "guest discovery and login return",
+      "request seat",
+      "initial capacity and held guest",
+      "transfer held seat to account",
+      "reschedule and persisted revision",
+      "title correction without revision and fee confirmation with revision",
+      "football preset, futsal, title, quota and private roster with reserve",
+      "guest invite continues through sign-in",
+      "mobile map launcher, safe navigation, modal focus and 125% text"
+    ]
+  }
+]
