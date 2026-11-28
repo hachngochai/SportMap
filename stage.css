@@ -1530,8 +1530,10 @@ button { cursor: pointer; touch-action: manipulation; }
   .vernier-wrap { width: 100%; }
   .vernier-dial { width: 100%; max-width: 100%; }
   .showcase-layer { padding: 14px 14px 16px; }
-  .showcase-topbar { flex-wrap: wrap; gap: 8px; }
-  .back-pill { height: 36px; padding: 0 12px; font-size: 12px; }
+  .showcase-topbar { flex-wrap: nowrap; gap: 6px; }
+  .back-pill { height: 34px; padding: 0 10px; font-size: 12px; gap: 5px; }
+  .showcase-topbar .hud-ghost-pill { min-height: 34px; padding: 0 10px; font-size: 11.5px; gap: 5px; }
+  .showcase-topbar .circle-nav-btn { width: 34px; height: 34px; font-size: 14px; flex: none; }
   .showcase-grid { grid-template-columns: 1fr; gap: 16px; margin: 12px 0; }
   .match-facts { grid-template-columns: 1fr; }
   .diorama-artifact { width: 186px; height: 152px; }
@@ -1603,7 +1605,10 @@ button { cursor: pointer; touch-action: manipulation; }
 :root[data-preview="mobile"] .vernier-dial { width: 100%; max-width: 100%; height: 44px; }
 :root[data-preview="mobile"] .arena-stage[data-view="showcase"] .showcase-layer { min-height: auto; padding: 14px; }
 :root[data-preview="mobile"] .showcase-topbar { flex-wrap: nowrap; gap: 6px; }
-:root[data-preview="mobile"] .back-pill { height: 34px; padding: 0 10px; font-size: 11.5px; }
+:root[data-preview="mobile"] .back-pill { height: 34px; padding: 0 9px; font-size: 11.5px; gap: 4px; }
+:root[data-preview="mobile"] .showcase-top-actions { gap: 5px; }
+:root[data-preview="mobile"] .showcase-topbar .hud-ghost-pill { min-height: 34px; padding: 0 9px; font-size: 11px; gap: 4px; }
+:root[data-preview="mobile"] .showcase-topbar .circle-nav-btn { width: 34px; height: 34px; font-size: 14px; flex: none; }
 :root[data-preview="mobile"] .showcase-grid { grid-template-columns: 1fr; gap: 16px; margin: 12px 0; }
 :root[data-preview="mobile"] .match-facts { grid-template-columns: 1fr; }
 :root[data-preview="mobile"] .diorama-artifact { width: 170px; height: 140px; }
