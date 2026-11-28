@@ -1082,11 +1082,15 @@
       orbitButtons.push(btn);
     });
 
-    // Build 49 crisp vernier ticks (every 6th tick is a major sport detent)
+    // Build symmetrical vernier ticks with 18 lead-in and 18 lead-out ticks so the dial stays evenly filled wall-to-wall at every sport index
     vernierTicks.innerHTML = "";
-    for (let i = 0; i < 49; i++) {
+    const LEAD_TICKS = 18;
+    const TOTAL_TICKS = LEAD_TICKS + (SPORTS.length - 1) * 6 + 1 + LEAD_TICKS;
+    for (let i = 0; i < TOTAL_TICKS; i++) {
+      const rel = i - LEAD_TICKS;
+      const isMajor = rel >= 0 && rel <= (SPORTS.length - 1) * 6 && rel % 6 === 0;
       const tick = document.createElement("span");
-      tick.className = i % 6 === 0 ? "v-tick is-major" : "v-tick";
+      tick.className = isMajor ? "v-tick is-major" : "v-tick";
       vernierTicks.appendChild(tick);
     }
   }
@@ -1129,10 +1133,11 @@
       btn.setAttribute("aria-current", isCenter ? "true" : "false");
     });
 
-    // Slide the Vernier tick ruler proportionally
-    const tickSpacing = 8.5; // 1.5px + 7px gap approx
+    // Slide the Vernier tick ruler proportionally (centered directly on active major tick with lead-in padding)
+    const tickSpacing = 8.6; // ~1.6px avg tick + 7px gap
+    const leadOffset = 18 * tickSpacing;
     const majorStride = 6 * tickSpacing;
-    const rulerOffset = -pos * majorStride;
+    const rulerOffset = -(leadOffset + pos * majorStride);
     vernierTicks.style.transform = `translate3d(${rulerOffset.toFixed(1)}px, 0, 0)`;
   }
 
@@ -1263,6 +1268,7 @@
     $("#live-url-preview").textContent = querySuffix;
 
     grid.innerHTML = "";
+    grid.dataset.cols = games.length === 1 ? "1" : games.length === 2 || games.length === 4 ? "2" : "3";
     if (games.length === 0) {
       const emptyCard = document.createElement("div");
       emptyCard.className = "game-card";
