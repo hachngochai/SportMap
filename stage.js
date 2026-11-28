@@ -911,7 +911,7 @@
         <span class="orbit-item-label">${sport.label}</span>
       `;
       btn.addEventListener("click", () => {
-        if (Math.abs(state.targetPos - idx) < 0.25) {
+        if (idx === state.activeSportIdx || Math.abs(state.targetPos - idx) < 0.35) {
           openShowcase(0);
         } else {
           selectSport(idx, true);
@@ -957,12 +957,12 @@
       const opacity = absD > 2.6 ? 0 : Math.max(0, 1 - absD * 0.36);
 
       const tiltTransform = isCenter
-        ? ` rotateX(${state.tiltY * -10}deg) rotateY(${state.tiltX * 12}deg)`
+        ? ` perspective(1000px) rotateX(${(state.tiltY * -8).toFixed(1)}deg) rotateY(${(state.tiltX * 10).toFixed(1)}deg)`
         : "";
 
-      btn.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${(-absD * 90).toFixed(0)}px) scale(${scale.toFixed(3)}) rotate(${rotZ.toFixed(1)}deg)${tiltTransform}`;
+      btn.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0px) scale(${scale.toFixed(3)}) rotate(${rotZ.toFixed(1)}deg)${tiltTransform}`;
       btn.style.opacity = opacity.toFixed(3);
-      btn.style.zIndex = String(Math.round(30 - absD * 6));
+      btn.style.zIndex = String(isCenter ? 40 : Math.round(24 - absD * 5));
       btn.style.pointerEvents = absD > 2.2 ? "none" : "auto";
       btn.classList.toggle("is-center", isCenter);
       btn.setAttribute("aria-current", isCenter ? "true" : "false");
@@ -1305,7 +1305,11 @@
     const strip = $("#thumb-strip");
     strip.innerHTML = "";
     games.slice(0, 5).forEach((g, idx) => {
-      const openCount = Math.max(0, g.totalSeats - g.filledSeats);
+      const gJoined = state.joinedGames.get(g.id);
+      const openCount = Math.max(
+        0,
+        g.totalSeats - g.filledSeats - (gJoined && !gJoined.waitlist ? gJoined.seats : 0)
+      );
       const t = document.createElement("button");
       t.type = "button";
       t.className = "match-thumb" + (idx === state.activeMatchIdx ? " is-active" : "");
@@ -1315,7 +1319,7 @@
         <span class="thumb-mini-art">${renderArtifact(sport.id)}</span>
         <span class="thumb-info">
           <strong>${g.shortTime}</strong>
-          <span>${openCount > 0 ? `Còn ${openCount} chỗ` : "Hàng chờ"}</span>
+          <span>${gJoined ? (gJoined.waitlist ? "Hàng chờ ★" : "Đã gửi ✓") : openCount > 0 ? `Còn ${openCount} chỗ` : "Hàng chờ"}</span>
         </span>
       `;
       t.addEventListener("click", () => {

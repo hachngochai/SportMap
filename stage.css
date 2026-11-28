@@ -228,7 +228,7 @@ button { cursor: pointer; touch-action: manipulation; }
 :root[data-preview="mobile"] .app-frame {
   width: 390px;
   max-width: 100%;
-  min-height: 820px;
+  height: min(820px, calc(100dvh - 84px));
   padding: 0;
   border-radius: 38px;
   border: 8px solid color-mix(in srgb, var(--sm-text) 85%, transparent);
@@ -241,6 +241,9 @@ button { cursor: pointer; touch-action: manipulation; }
 :root[data-preview="mobile"] .app-main {
   padding: 10px 12px 24px;
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 /* ---------------- App Header ---------------- */
@@ -394,12 +397,17 @@ button { cursor: pointer; touch-action: manipulation; }
   margin: 0 0 6px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--sm-muted);
+}
+.hud-eyebrow > span:first-child {
+  white-space: nowrap;
+  flex: none;
 }
 .hud-sport-title {
   margin: 0;
@@ -477,6 +485,8 @@ button { cursor: pointer; touch-action: manipulation; }
   background: color-mix(in srgb, var(--sm-surface) 92%, transparent);
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+  flex: none;
   color: var(--sm-text);
   transition: border-color 150ms ease, background 150ms ease;
 }
@@ -488,18 +498,17 @@ button { cursor: pointer; touch-action: manipulation; }
 /* ---------------- 3D DIAGONAL ORBIT VIEWPORT ---------------- */
 .orbit-viewport {
   position: relative;
+  z-index: 4;
   height: 330px;
   margin: -18px -16px 4px;
   cursor: grab;
   user-select: none;
   touch-action: pan-y;
-  perspective: 1100px;
 }
 .orbit-viewport:active { cursor: grabbing; }
 .orbit-track {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
 }
 
 .orbit-item {
@@ -519,6 +528,9 @@ button { cursor: pointer; touch-action: manipulation; }
   justify-content: center;
   will-change: transform, opacity;
   outline: none;
+}
+.orbit-item.is-center {
+  cursor: pointer;
 }
 .orbit-item:focus-visible .artifact-stage-box {
   outline: 3px solid var(--sm-primary);
@@ -1436,12 +1448,14 @@ button { cursor: pointer; touch-action: manipulation; }
   .orbit-item { width: 176px; height: 176px; margin-left: -88px; margin-top: -92px; }
   .artifact-stage-box { width: 162px; height: 146px; }
   .orbit-hint { display: none; }
-  .hud-bottom { grid-template-columns: 1fr; gap: 12px; }
+  .hud-bottom { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .hud-bottom > * { min-width: 0; max-width: 100%; }
   .hud-bottom-left { justify-content: center; }
-  .hud-bottom-right { align-items: flex-start; }
-  .quickpick-row { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; justify-content: flex-start; }
-  .qp-pill { flex: none; }
-  .vernier-dial { width: 100%; max-width: 300px; }
+  .hud-bottom-right { align-items: flex-start; width: 100%; }
+  .quickpick-row { flex-wrap: wrap; max-width: 100%; justify-content: flex-start; gap: 6px; }
+  .qp-pill { flex: none; min-height: 34px; padding: 0 11px; font-size: 12px; }
+  .vernier-wrap { width: 100%; }
+  .vernier-dial { width: 100%; max-width: 100%; }
   .showcase-layer { padding: 14px 16px 16px; }
   .showcase-grid { grid-template-columns: 1fr; gap: 18px; margin: 12px 0; }
   .diorama-artifact { width: 190px; height: 156px; }
@@ -1484,18 +1498,21 @@ button { cursor: pointer; touch-action: manipulation; }
 :root[data-preview="mobile"] .orbit-layer { min-height: auto; padding: 14px 14px 14px; }
 :root[data-preview="mobile"] .hud-sport-title { font-size: 26px; }
 :root[data-preview="mobile"] .hud-sport-meta { font-size: 13px; margin: 4px 0 8px; }
-:root[data-preview="mobile"] .hud-top-right { position: static; margin-top: 6px; justify-content: space-between; }
-:root[data-preview="mobile"] .pino-curator { font-size: 11px; padding: 5px 10px; max-width: 230px; }
+:root[data-preview="mobile"] .hud-top-right { position: static; margin-top: 6px; justify-content: space-between; gap: 8px; }
+:root[data-preview="mobile"] .pino-curator { font-size: 11px; padding: 5px 10px; min-width: 0; flex: 1; max-width: none; }
+:root[data-preview="mobile"] .hud-ghost-pill { padding: 0 12px; min-height: 36px; font-size: 12px; }
 :root[data-preview="mobile"] .orbit-viewport { height: 196px; margin: 2px -8px; }
 :root[data-preview="mobile"] .orbit-item { width: 162px; height: 162px; margin-left: -81px; margin-top: -85px; }
 :root[data-preview="mobile"] .artifact-stage-box { width: 148px; height: 132px; }
 :root[data-preview="mobile"] .orbit-hint { display: none; }
-:root[data-preview="mobile"] .hud-bottom { grid-template-columns: 1fr; gap: 10px; }
+:root[data-preview="mobile"] .hud-bottom { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+:root[data-preview="mobile"] .hud-bottom > * { min-width: 0; max-width: 100%; }
 :root[data-preview="mobile"] .hud-bottom-left { justify-content: center; }
-:root[data-preview="mobile"] .hud-bottom-right { align-items: flex-start; }
-:root[data-preview="mobile"] .quickpick-row { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; justify-content: flex-start; }
-:root[data-preview="mobile"] .qp-pill { flex: none; }
-:root[data-preview="mobile"] .vernier-dial { width: 100%; height: 46px; }
+:root[data-preview="mobile"] .hud-bottom-right { align-items: flex-start; width: 100%; }
+:root[data-preview="mobile"] .quickpick-row { flex-wrap: wrap; max-width: 100%; justify-content: flex-start; gap: 6px; }
+:root[data-preview="mobile"] .qp-pill { flex: none; min-height: 34px; padding: 0 10px; font-size: 12px; }
+:root[data-preview="mobile"] .vernier-wrap { width: 100%; }
+:root[data-preview="mobile"] .vernier-dial { width: 100%; max-width: 100%; height: 46px; }
 :root[data-preview="mobile"] .arena-stage[data-view="showcase"] .showcase-layer { min-height: auto; padding: 14px; }
 :root[data-preview="mobile"] .showcase-grid { grid-template-columns: 1fr; gap: 16px; margin: 12px 0; }
 :root[data-preview="mobile"] .diorama-artifact { width: 174px; height: 144px; }
