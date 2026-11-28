@@ -279,7 +279,7 @@ button { cursor: pointer; touch-action: manipulation; }
 /* ---------------- SINGLE-VIEWPORT 3D ARENA STAGE ---------------- */
 .arena-stage {
   position: relative;
-  min-height: clamp(560px, calc(100dvh - 104px), 700px);
+  min-height: clamp(540px, calc(100dvh - 110px), 680px);
   border-radius: var(--sm-radius-stage);
   border: 1px solid var(--sm-border);
   background: var(--sm-stage-bg);
@@ -537,7 +537,7 @@ button { cursor: pointer; touch-action: manipulation; }
   position: relative;
   z-index: 6;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 16px;
 }
@@ -596,17 +596,19 @@ button { cursor: pointer; touch-action: manipulation; }
 .v-tick { width: 1.5px; height: 12px; border-radius: 2px; background: var(--sm-border-strong); opacity: 0.45; flex: none; }
 .v-tick.is-major { width: 2px; height: 22px; background: var(--sm-text); opacity: 0.72; }
 
-.hud-bottom-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-right: 76px; }
+.hud-bottom-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-right: 52px; min-width: 0; }
 .quickpick-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sm-muted); }
-.quickpick-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.quickpick-row { display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: 5px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.quickpick-row::-webkit-scrollbar { display: none; }
 .qp-pill {
-  min-height: 34px;
-  padding: 0 11px;
-  border-radius: 10px;
+  min-height: 32px;
+  padding: 0 9px;
+  border-radius: 9px;
   border: 1px solid var(--sm-border);
   background: var(--sm-surface);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--sm-text);
   transition: all 150ms ease;
 }
