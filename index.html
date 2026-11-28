@@ -11,10 +11,10 @@
   <aside class="proto-bar" aria-label="Thanh điều khiển bản thử nghiệm V7">
     <div class="proto-bar-inner">
       <div class="proto-badge">
-        <span class="proto-dot" aria-hidden="true"></span>
-        <strong>SportMap V7 Prototype</strong>
+        <span class="proto-dot" id="live-status-dot" aria-hidden="true"></span>
+        <strong>SportMap V7</strong>
         <span class="proto-sep">·</span>
-        <span>Dữ liệu minh họa</span>
+        <span id="live-status-text">Đang kết nối Edge...</span>
       </div>
 
       <div class="proto-controls">
@@ -79,10 +79,14 @@
         </nav>
 
         <div class="header-actions">
-          <span class="area-pill" title="Vùng tìm chủ động (không dùng GPS thô)">
+          <label class="area-pill" title="Chọn thành phố (mỗi thành phố chạy 1 Cloudflare Durable Object SQLite riêng)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <span>TP.HCM · 5 km</span>
-          </span>
+            <select id="ctrl-city" class="city-select" aria-label="Chọn thành phố">
+              <option value="hcm" selected>TP.HCM · 5 km</option>
+              <option value="hn">Hà Nội · 5 km</option>
+              <option value="dn">Đà Nẵng · 5 km</option>
+            </select>
+          </label>
           <button type="button" class="cta-pill-dark" id="btn-create-toast">+ Tạo kèo</button>
         </div>
       </header>
@@ -224,22 +228,37 @@
 
                   <div class="match-facts" id="showcase-facts"></div>
 
-                  <div class="slot-selector-block">
-                    <div class="slot-selector-head">
-                      <span class="slot-selector-label" id="slot-selector-label">CHỌN SUẤT / VAI TRÒ</span>
-                      <span class="slot-selector-hint" id="slot-selector-hint">Chọn 1 phương án để chốt suất</span>
-                    </div>
-                    <div class="slot-grid" id="slot-grid" role="radiogroup" aria-label="Chọn suất hoặc vai trò tham gia"></div>
+                  <div class="panel-tabs" role="tablist" aria-label="Chuyển giữa chọn suất và chat kèo">
+                    <button type="button" class="panel-tab is-active" id="tab-slots" data-panel-tab="slots" role="tab" aria-selected="true">Chọn suất</button>
+                    <button type="button" class="panel-tab" id="tab-chat" data-panel-tab="chat" role="tab" aria-selected="false">Chat kèo (<span id="chat-count-badge">0</span>)</button>
                   </div>
 
-                  <div class="showcase-cta-stack">
-                    <button type="button" class="primary-studio-cta" id="btn-join-match" disabled>
-                      Chọn loại suất để tiếp tục
-                    </button>
-                    <button type="button" class="hud-text-link" id="btn-full-detail">
-                      <span>Xem chi tiết kèo, sổ chia phí &amp; chat</span>
-                      <span aria-hidden="true">→</span>
-                    </button>
+                  <div id="panel-slots-body">
+                    <div class="slot-selector-block">
+                      <div class="slot-selector-head">
+                        <span class="slot-selector-label" id="slot-selector-label">CHỌN SUẤT / VAI TRÒ</span>
+                        <span class="slot-selector-hint" id="slot-selector-hint">Chọn 1 phương án để chốt suất</span>
+                      </div>
+                      <div class="slot-grid" id="slot-grid" role="radiogroup" aria-label="Chọn suất hoặc vai trò tham gia"></div>
+                    </div>
+
+                    <div class="showcase-cta-stack">
+                      <button type="button" class="primary-studio-cta" id="btn-join-match" disabled>
+                        Chọn loại suất để tiếp tục
+                      </button>
+                      <button type="button" class="hud-text-link" id="btn-full-detail">
+                        <span>Sao chép link kèo &amp; chia sẻ Zalo/FB</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="panel-chat-body" class="chat-panel-body" hidden>
+                    <div class="chat-list" id="chat-list" aria-live="polite"></div>
+                    <form class="chat-form" id="chat-form">
+                      <input type="text" id="chat-input" maxlength="400" placeholder="Nhắn hỏi chủ kèo về sân, giờ, cầu..." required aria-label="Nhập tin nhắn kèo">
+                      <button type="submit" class="cta-pill-dark">Gửi</button>
+                    </form>
                   </div>
                 </div>
               </div>
@@ -278,6 +297,18 @@
               <button type="button" class="hud-ghost-pill" id="btn-clear-quickpick" hidden>Xóa lọc nhanh</button>
             </div>
             <div class="game-grid" id="game-grid"></div>
+
+            <!-- Live Community Intents Strip ("Lời rủ gom người" — persisted in SQLite) -->
+            <div class="intents-strip" id="intents-strip">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Lời rủ đang gom người</h2>
+                  <p class="section-subtitle">Chưa chốt sân hoặc giờ? Đăng lời rủ để gom đủ người rồi chốt kèo công khai.</p>
+                </div>
+                <button type="button" class="hud-ghost-pill" id="btn-open-intent">+ Tạo lời rủ</button>
+              </div>
+              <div class="intent-grid" id="intent-grid"></div>
+            </div>
           </div>
         </section>
 
@@ -290,9 +321,14 @@
               <div>
                 <p class="hud-eyebrow">BƯỚC 1 / 3 · KHỞI TẠO HỒ SƠ NHANH</p>
                 <h1 class="onboarding-title">Bạn muốn ra sân môn nào?</h1>
-                <p class="onboarding-sub">Chạm để xếp từ 1 đến 5 môn vào túi đồ ra sân. Bạn vẫn có thể bỏ qua trình độ hoặc đổi lại bất kỳ lúc nào.</p>
+                <p class="onboarding-sub">Nhập tên hiển thị và chạm xếp 1 đến 5 môn vào túi đồ ra sân — lưu trực tiếp trên Cloudflare Edge.</p>
               </div>
               <button type="button" class="hud-ghost-pill" id="btn-skip-onboarding">Khám phá trước →</button>
+            </div>
+
+            <div class="onboarding-name-row">
+              <label for="onboarding-name">Tên hiển thị của bạn trên sân</label>
+              <input type="text" id="onboarding-name" maxlength="36" placeholder="Ví dụ: Hải, Đạt, Minh Quân...">
             </div>
 
             <div class="locker-grid" id="locker-grid" role="group" aria-label="Chọn 1 đến 5 môn thể thao"></div>
@@ -364,6 +400,116 @@
         <button type="button" class="cta-pill-dark" id="btn-apply-map">Đóng bản đồ &amp; quay lại Sân khấu</button>
       </div>
     </div>
+  </dialog>
+
+  <!-- Real Create Game Modal (+ Tạo kèo lưu thẳng Cloudflare SQLite) -->
+  <dialog class="studio-dialog" id="create-game-dialog" aria-labelledby="create-game-title">
+    <form class="dialog-shell" id="create-game-form">
+      <div class="dialog-head">
+        <div>
+          <h3 id="create-game-title">Tạo kèo thể thao mới (Lưu thật trên Edge)</h3>
+          <p>Không nhập SĐT, email hoặc link cá nhân vào mô tả công khai (quy tắc bảo mật SportMap).</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-create" aria-label="Đóng">✕</button>
+      </div>
+      <div class="form-grid">
+        <label class="form-field">
+          <span>Môn thể thao</span>
+          <select id="cg-sport" required>
+            <option value="football">Bóng đá</option>
+            <option value="badminton" selected>Cầu lông</option>
+            <option value="pickleball">Pickleball</option>
+            <option value="tennis">Tennis</option>
+            <option value="basketball">Bóng rổ</option>
+            <option value="billiards">Bi-a</option>
+            <option value="running">Chạy bộ</option>
+            <option value="cycling">Đạp xe</option>
+            <option value="swimming">Bơi</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>Tổng số suất (2–30)</span>
+          <input type="number" id="cg-seats" min="2" max="30" value="8" required>
+        </label>
+        <label class="form-field is-full">
+          <span>Tiêu đề buổi chơi</span>
+          <input type="text" id="cg-title" maxlength="120" placeholder="VD: Kèo Cầu lông Đôi TB+ tối Thứ 6" required>
+        </label>
+        <label class="form-field is-full">
+          <span>Tên sân hoặc điểm hẹn công cộng</span>
+          <input type="text" id="cg-venue" maxlength="100" placeholder="VD: CLB Cầu lông Kỳ Hòa (Quận 10)" required>
+        </label>
+        <label class="form-field">
+          <span>Khung giờ</span>
+          <input type="text" id="cg-time" maxlength="64" placeholder="VD: Tối nay · 19:30–21:30" required>
+        </label>
+        <label class="form-field">
+          <span>Thể thức</span>
+          <input type="text" id="cg-format" maxlength="40" placeholder="VD: Đánh đôi · Sân 7 · 3v3" required>
+        </label>
+        <label class="form-field">
+          <span>Trình độ / Thông số</span>
+          <input type="text" id="cg-level" maxlength="60" placeholder="VD: TB → TB+ · Pace 6:00">
+        </label>
+        <label class="form-field">
+          <span>Ghi chú chia phí ngoài app</span>
+          <input type="text" id="cg-fee" maxlength="80" placeholder="VD: Chia ngoài app ~70k/người">
+        </label>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="hud-ghost-pill" id="btn-cancel-create">Hủy</button>
+        <button type="submit" class="cta-pill-dark" id="btn-submit-create">Đăng kèo ngay →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Real Create Intent Modal (+ Tạo lời rủ gom người) -->
+  <dialog class="studio-dialog" id="create-intent-dialog" aria-labelledby="create-intent-title">
+    <form class="dialog-shell" id="create-intent-form">
+      <div class="dialog-head">
+        <div>
+          <h3 id="create-intent-title">Đăng lời rủ gom người</h3>
+          <p>Gom đủ người quan tâm rồi mới chốt sân và giờ cụ thể.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-intent" aria-label="Đóng">✕</button>
+      </div>
+      <div class="form-grid">
+        <label class="form-field">
+          <span>Môn thể thao</span>
+          <select id="ci-sport" required>
+            <option value="football">Bóng đá</option>
+            <option value="badminton" selected>Cầu lông</option>
+            <option value="pickleball">Pickleball</option>
+            <option value="tennis">Tennis</option>
+            <option value="basketball">Bóng rổ</option>
+            <option value="billiards">Bi-a</option>
+            <option value="running">Chạy bộ</option>
+            <option value="cycling">Đạp xe</option>
+            <option value="swimming">Bơi</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>Khu vực muốn chơi</span>
+          <input type="text" id="ci-area" maxlength="50" placeholder="VD: Quận 10, Cầu Giấy, Hải Châu" required>
+        </label>
+        <label class="form-field is-full">
+          <span>Nội dung rủ lập kèo</span>
+          <input type="text" id="ci-title" maxlength="110" placeholder="VD: Gom 4 bạn đánh cầu lông tối Thứ 5 sau giờ làm" required>
+        </label>
+        <label class="form-field">
+          <span>Khung giờ dự kiến</span>
+          <input type="text" id="ci-time" maxlength="50" placeholder="VD: 19:00–21:00 · Thứ 5">
+        </label>
+        <label class="form-field">
+          <span>Mức chơi mong muốn</span>
+          <input type="text" id="ci-level" maxlength="50" placeholder="VD: Giao lưu TB – TB+">
+        </label>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="hud-ghost-pill" id="btn-cancel-intent">Hủy</button>
+        <button type="submit" class="cta-pill-dark">Đăng lời rủ →</button>
+      </div>
+    </form>
   </dialog>
 
   <!-- Live Toast Feedback -->
