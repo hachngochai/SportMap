@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 
-const GITHUB_PAGES_ORIGIN = "https://raw.githubusercontent.com/hachngochai/SportMap/ea560b6ddc508e104928956ab15c3ae2d232b207";
+const GITHUB_PAGES_ORIGIN = "https://raw.githubusercontent.com/hachngochai/SportMap/86620d5b6032c73480ff03b7e2ae64432e080afe";
 
 const STATIC_ASSETS = {
   "/": { file: "index.html", type: "text/html; charset=utf-8" },
