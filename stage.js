@@ -1196,6 +1196,8 @@
     playCells: [],
     apiLive: false,
     authUser: null,
+    myPartnerRequest: null,
+    venueEvents: [],
     authTab: "login",
     inboxTab: "notifs",
     unreadNotifications: 0,
@@ -1339,13 +1341,19 @@
     const authLabel = $("#hdr-auth-label");
     if (authBtn && authLabel) {
       if (state.authUser) {
+        const r = roleOf(state.authUser);
         authBtn.classList.add("is-signed-in");
-        authLabel.textContent = state.authUser.displayName;
+        authBtn.dataset.role = r;
+        const prefix = r === "admin" ? "👑 " : r === "partner" ? "🤝 " : "";
+        authLabel.textContent = `${prefix}${state.authUser.displayName}`;
       } else {
         authBtn.classList.remove("is-signed-in");
+        authBtn.dataset.role = "guest";
         authLabel.textContent = "Đăng nhập";
       }
     }
+    const evCountEl = $("#venue-events-count");
+    if (evCountEl) evCountEl.textContent = String((state.venueEvents || []).length);
     const badge = $("#inbox-unread-badge");
     if (badge) {
       badge.hidden = !state.unreadNotifications;
@@ -1404,9 +1412,12 @@
       state.playCells = data.playCells || [];
       state.venues = data.venues || [];
       state.groups = data.groups || [];
+      state.venueEvents = data.venueEvents || [];
       state.authUser = data.authUser || null;
       state.unreadNotifications = Number(data.unreadNotifications || 0);
       state.pendingDmCount = Number(data.pendingDmCount || 0);
+      if (state.authUser) refreshMyPartnerRequest().then(() => { if ($("#auth-dialog")?.open) syncAuthDialogView(); });
+      else state.myPartnerRequest = null;
 
       if (state.authUser?.displayName) {
         state.displayName = state.authUser.displayName;
@@ -4557,23 +4568,539 @@
     bgmTimer = setInterval(pulse, 1300);
   }
 
+  // ---------------- ARENA PORTAL LOGIN (3 live 3D companions) ----------------
+  const PORTAL_LANE_HINTS = {
+    guys: "Tìm kèo, giữ suất và nhắn tin với người chơi thật.",
+    partner: "Chủ sân · CLB: sau khi Admin gắn mác Đối tác, bạn được cập nhật sự kiện sân.",
+    admin: "Quản trị viên: gắn mác Đối tác sân, duyệt yêu cầu và xem nhật ký thao tác.",
+  };
+  const PORTAL_STATUS_TEXT = {
+    idle: "Ba người bạn đồng hành. Một sân chơi chung.",
+    typing: "Bibi, Pino và Kiko đang chăm chú lắng nghe…",
+    hidden: "Cả ba đã che mắt — bí mật của bạn được bảo vệ.",
+    peeking: "Chỉ hé nhìn một chút thôi…",
+    register: "Chào thành viên mới! Cả ba vẫy tay đón bạn 👋",
+    error: "Ối, thông tin chưa khớp. Thử lại nhé!",
+    success: "Vào sân thôi! 🎉",
+  };
+  const portal = {
+    state: "idle",
+    lane: "guys",
+    trio: null,
+    raf: 0,
+    lastTs: 0,
+    pointerX: 0,
+    pointerY: 0,
+    keyPulse: 0,
+    revertTimer: 0,
+  };
+
+  function readAccentHex() {
+    const v = getComputedStyle(document.documentElement).getPropertyValue("--sm-neon").trim();
+    return /^#[0-9a-f]{3,8}$/i.test(v) ? v : "#2ee5a8";
+  }
+
+  function setPortalState(next, holdMs = 0) {
+    portal.state = next;
+    const dlg = $("#auth-dialog");
+    if (dlg) dlg.dataset.portalState = next;
+    const pill = $("#portal-status-pill");
+    if (pill) pill.textContent = PORTAL_STATUS_TEXT[next] || PORTAL_STATUS_TEXT.idle;
+    clearTimeout(portal.revertTimer);
+    if (holdMs > 0) {
+      portal.revertTimer = setTimeout(() => setPortalState(derivePortalFocusState()), holdMs);
+    }
+  }
+
+  function derivePortalFocusState() {
+    const active = document.activeElement;
+    const pw = $("#auth-password");
+    if (active === pw) return pw.type === "text" ? "peeking" : "hidden";
+    if (active && active.closest && active.closest("#auth-form") && active.tagName === "INPUT") return "typing";
+    return state.authTab === "register" ? "register" : "idle";
+  }
+
+  function seedPortalSparks() {
+    const host = $("#portal-sparks");
+    if (!host || host.childElementCount) return;
+    const colors = ["var(--sm-neon)", "#38bdf8", "#fb923c", "#a78bfa"];
+    for (let i = 0; i < 22; i++) {
+      const s = document.createElement("i");
+      s.style.setProperty("--x", `${Math.round(Math.random() * 100)}%`);
+      s.style.setProperty("--s", `${2 + Math.round(Math.random() * 4)}px`);
+      s.style.setProperty("--d", `${7 + Math.random() * 8}s`);
+      s.style.setProperty("--delay", `${-Math.random() * 12}s`);
+      s.style.setProperty("--drift", `${Math.round(Math.random() * 80 - 40)}px`);
+      s.style.setProperty("--c", colors[i % colors.length]);
+      host.appendChild(s);
+    }
+  }
+
+  function startPortalTrio() {
+    const canvas = $("#login-trio-canvas");
+    const fallback = $("#portal-trio-fallback");
+    if (!portal.trio && canvas && window.SportMapLoginTrio3D) {
+      try {
+        const t = new window.SportMapLoginTrio3D(canvas);
+        portal.trio = t.ready ? t : null;
+      } catch {
+        portal.trio = null;
+      }
+    }
+    if (canvas) canvas.hidden = !portal.trio;
+    if (fallback) fallback.hidden = Boolean(portal.trio);
+    if (!portal.trio || portal.raf) return;
+    portal.lastTs = performance.now();
+    const loop = (now) => {
+      if (!$("#auth-dialog")?.open) {
+        portal.raf = 0;
+        return;
+      }
+      const dt = Math.min(0.05, (now - portal.lastTs) / 1000);
+      portal.lastTs = now;
+      portal.trio.render({
+        state: portal.state,
+        dt,
+        pointerX: portal.pointerX,
+        pointerY: portal.pointerY,
+        keyPulse: portal.keyPulse,
+        accentHex: readAccentHex(),
+        darkMode: document.documentElement.dataset.theme !== "light",
+        reduced: document.documentElement.dataset.motion === "reduced",
+      });
+      portal.keyPulse = 0;
+      portal.raf = requestAnimationFrame(loop);
+    };
+    portal.raf = requestAnimationFrame(loop);
+  }
+
+  function openAuthPortal(lane) {
+    if (lane && PORTAL_LANE_HINTS[lane]) setPortalLane(lane);
+    syncAuthDialogView();
+    seedPortalSparks();
+    const dlg = $("#auth-dialog");
+    if (dlg && !dlg.open) dlg.showModal();
+    setPortalState(state.authUser ? "success" : derivePortalFocusState(), state.authUser ? 1400 : 0);
+    startPortalTrio();
+    if (portal.trio) portal.trio.triggerReaction("wave");
+  }
+
+  function setPortalLane(lane) {
+    portal.lane = PORTAL_LANE_HINTS[lane] ? lane : "guys";
+    const dlg = $("#auth-dialog");
+    if (dlg) dlg.dataset.portalRole = portal.lane;
+    document.querySelectorAll("[data-portal-lane]").forEach((b) => {
+      const on = b.dataset.portalLane === portal.lane;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-checked", String(on));
+    });
+    const hint = $("#portal-lane-hint");
+    if (hint) hint.textContent = PORTAL_LANE_HINTS[portal.lane];
+  }
+
+  function roleOf(user) {
+    return user?.role === "admin" || user?.role === "partner" ? user.role : user ? "member" : "guest";
+  }
+  function canManageEvents() {
+    const r = roleOf(state.authUser);
+    return r === "admin" || r === "partner";
+  }
+
   function syncAuthDialogView() {
     const guestEl = $("#auth-guest-view");
     const memEl = $("#auth-member-view");
     if (state.authUser) {
+      const u = state.authUser;
+      const role = roleOf(u);
       if (guestEl) guestEl.hidden = true;
       if (memEl) memEl.hidden = false;
-      if ($("#auth-member-name")) $("#auth-member-name").textContent = state.authUser.displayName;
-      if ($("#auth-member-email")) $("#auth-member-email").textContent = state.authUser.email;
+      if ($("#auth-member-name")) $("#auth-member-name").textContent = u.displayName;
+      if ($("#auth-member-email")) $("#auth-member-email").textContent = u.email;
+      if ($("#auth-member-avatar")) $("#auth-member-avatar").textContent = initialsForName(u.displayName);
+      const rb = $("#auth-role-badge");
+      if (rb) {
+        rb.dataset.role = role;
+        rb.textContent = role === "admin" ? "👑 Quản trị viên" : role === "partner" ? "🤝 Đối tác sân" : "🏸 Thành viên (Guys)";
+      }
+      const pb = $("#auth-partner-badge");
+      if (pb) {
+        pb.hidden = role !== "partner";
+        pb.textContent = `🏷️ ${u.partnerBadge || "Đối tác sân chính thức"}${u.partnerVenueName ? ` · ${u.partnerVenueName}` : ""}`;
+      }
+      if ($("#btn-open-admin-console")) $("#btn-open-admin-console").hidden = role !== "admin";
+      if ($("#btn-open-event-studio")) $("#btn-open-event-studio").hidden = !(role === "admin" || role === "partner");
+      if ($("#btn-open-partner-request")) $("#btn-open-partner-request").hidden = role !== "member";
+      if ($("#portal-admin-claim")) $("#portal-admin-claim").hidden = role === "admin";
+      const reqStatus = $("#portal-request-status");
+      if (reqStatus) {
+        const r = state.myPartnerRequest;
+        if (role === "member" && r) {
+          reqStatus.hidden = false;
+          reqStatus.textContent =
+            r.status === "pending"
+              ? `⏳ Đang chờ Admin duyệt gắn mác cho "${r.venueName}".`
+              : r.status === "rejected"
+              ? `Yêu cầu cho "${r.venueName}" chưa được duyệt. Bạn có thể bổ sung và gửi lại.`
+              : `✓ Yêu cầu "${r.venueName}" đã được duyệt.`;
+        } else {
+          reqStatus.hidden = true;
+        }
+      }
     } else {
       if (guestEl) guestEl.hidden = false;
       if (memEl) memEl.hidden = true;
       const isReg = state.authTab === "register";
       if ($("#auth-name-wrap")) $("#auth-name-wrap").hidden = !isReg;
       if ($("#auth-display-name")) $("#auth-display-name").required = isReg;
+      if ($("#auth-password")) $("#auth-password").autocomplete = isReg ? "new-password" : "current-password";
       if ($("#btn-auth-submit")) $("#btn-auth-submit").textContent = isReg ? "Tạo tài khoản →" : "Đăng nhập →";
       if ($("#auth-tab-login")) $("#auth-tab-login").classList.toggle("is-active", !isReg);
       if ($("#auth-tab-register")) $("#auth-tab-register").classList.toggle("is-active", isReg);
+      if ($("#portal-intro")) $("#portal-intro").hidden = !isReg;
+      if ($("#portal-switch-login")) $("#portal-switch-login").hidden = isReg;
+      if ($("#btn-portal-to-login")) $("#btn-portal-to-login").hidden = !isReg;
+    }
+  }
+
+  // ---------------- PARTNER REQUEST · ADMIN CONSOLE · VENUE EVENTS ----------------
+  async function refreshMyPartnerRequest() {
+    if (!state.apiLive || !state.authUser) {
+      state.myPartnerRequest = null;
+      return;
+    }
+    try {
+      const res = await apiRequest("/api/v7/partner/request");
+      state.myPartnerRequest = res.request || null;
+      if (res.user) state.authUser = res.user;
+    } catch {}
+  }
+
+  function openPartnerRequest() {
+    if (!state.authUser) {
+      showToast("Đăng nhập trước, sau đó gửi yêu cầu gắn mác Đối tác sân nhé!");
+      openAuthPortal("partner");
+      return;
+    }
+    if (canManageEvents()) {
+      openEventStudio();
+      return;
+    }
+    $("#auth-dialog")?.open && $("#auth-dialog").close();
+    if ($("#pr-venue-name") && state.myPartnerRequest?.venueName) $("#pr-venue-name").value = state.myPartnerRequest.venueName;
+    $("#partner-request-dialog")?.showModal();
+  }
+
+  const ADMIN_UI = { tab: "requests", data: null, q: "" };
+
+  async function openAdminConsole() {
+    if (roleOf(state.authUser) !== "admin") {
+      showToast("Chỉ Quản trị viên mới mở được Bảng Quản trị.");
+      return;
+    }
+    $("#auth-dialog")?.open && $("#auth-dialog").close();
+    $("#admin-dialog")?.showModal();
+    await loadAdminOverview();
+  }
+
+  async function loadAdminOverview() {
+    try {
+      ADMIN_UI.data = await apiRequest("/api/v7/admin/overview");
+      renderAdminConsole();
+    } catch (err) {
+      showToast(err.message);
+    }
+  }
+
+  function setAdminTab(tab) {
+    ADMIN_UI.tab = tab;
+    document.querySelectorAll("[data-admin-tab]").forEach((b) => b.classList.toggle("is-active", b.dataset.adminTab === tab));
+    if ($("#admin-requests-list")) $("#admin-requests-list").hidden = tab !== "requests";
+    if ($("#admin-users-pane")) $("#admin-users-pane").hidden = tab !== "users";
+    if ($("#admin-audit-list")) $("#admin-audit-list").hidden = tab !== "audit";
+  }
+
+  function fmtShortDate(iso) {
+    if (!iso) return "";
+    try {
+      return new Date(iso).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
+    } catch {
+      return "";
+    }
+  }
+
+  function makeEl(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  async function adminSetRole(userId, payload) {
+    try {
+      const res = await apiRequest(`/api/v7/admin/users/${encodeURIComponent(userId)}/role`, {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+      ADMIN_UI.data = res.overview;
+      if (state.authUser && res.user?.id === state.authUser.id) state.authUser = res.user;
+      renderAdminConsole();
+      showToast(payload.role === "partner" ? `✓ Đã gắn mác "${res.user.partnerBadge}" cho ${res.user.displayName}` : `✓ Đã cập nhật vai trò ${res.user.displayName}`);
+    } catch (err) {
+      showToast(err.message);
+    }
+  }
+
+  async function adminReview(requestId, action, extra = {}) {
+    try {
+      const res = await apiRequest(`/api/v7/admin/partner-requests/${encodeURIComponent(requestId)}/review`, {
+        method: "POST",
+        body: JSON.stringify({ action, ...extra }),
+      });
+      ADMIN_UI.data = res.overview;
+      renderAdminConsole();
+      showToast(action === "approve" ? "✓ Đã duyệt & gắn mác Đối tác sân" : "Đã từ chối yêu cầu");
+    } catch (err) {
+      showToast(err.message);
+    }
+  }
+
+  function renderAdminConsole() {
+    const d = ADMIN_UI.data;
+    if (!d) return;
+    const stats = $("#admin-stats");
+    if (stats) {
+      stats.innerHTML = "";
+      [
+        ["Tổng tài khoản", d.stats.totalUsers],
+        ["Đối tác sân", d.stats.partners],
+        ["Admin", d.stats.admins],
+        ["Chờ duyệt", d.stats.pendingPartnerRequests],
+      ].forEach(([label, val]) => {
+        const box = makeEl("div", "admin-stat");
+        box.append(makeEl("span", "", label), makeEl("strong", "", String(val)));
+        stats.appendChild(box);
+      });
+    }
+
+    // Partner requests
+    const reqList = $("#admin-requests-list");
+    if (reqList) {
+      reqList.innerHTML = "";
+      if (!d.partnerRequests.length) reqList.appendChild(makeEl("p", "admin-empty", "Chưa có yêu cầu gắn mác Đối tác nào."));
+      d.partnerRequests.forEach((r) => {
+        const row = makeEl("div", "admin-row");
+        const top = makeEl("div", "admin-row-top");
+        const who = makeEl("div");
+        who.append(makeEl("strong", "", r.userName), document.createElement("br"), makeEl("small", "", `${r.userEmail} · ${fmtShortDate(r.createdAt)}`));
+        const chip = makeEl("span", "role-badge", r.status === "pending" ? "⏳ Chờ duyệt" : r.status === "approved" ? "✓ Đã duyệt" : "✕ Từ chối");
+        chip.dataset.role = r.status === "approved" ? "partner" : "member";
+        top.append(who, chip);
+        row.appendChild(top);
+        row.appendChild(makeEl("small", "", `🏟️ ${r.venueName} · Nhãn đề xuất: ${r.badgeRequested}`));
+        if (r.note) row.appendChild(makeEl("small", "", `“${r.note}”`));
+        if (r.status === "pending") {
+          const ctr = makeEl("div", "admin-row-controls");
+          const badgeInp = document.createElement("input");
+          badgeInp.maxLength = 48;
+          badgeInp.value = r.badgeRequested;
+          badgeInp.setAttribute("aria-label", "Nhãn Đối tác sẽ gắn");
+          const ok = makeEl("button", "cta-pill-dark", "Duyệt & gắn mác");
+          ok.type = "button";
+          ok.addEventListener("click", () => adminReview(r.id, "approve", { partnerBadge: badgeInp.value.trim(), partnerVenueName: r.venueName, partnerVenueId: r.venueId }));
+          const no = makeEl("button", "hud-ghost-pill", "Từ chối");
+          no.type = "button";
+          no.addEventListener("click", () => adminReview(r.id, "reject", { reason: "Chưa đủ thông tin xác minh sân hợp tác." }));
+          ctr.append(badgeInp, ok, no);
+          row.appendChild(ctr);
+        }
+        reqList.appendChild(row);
+      });
+    }
+
+    // Users
+    const usersList = $("#admin-users-list");
+    if (usersList) {
+      usersList.innerHTML = "";
+      const q = foldVi(ADMIN_UI.q || "");
+      const users = d.users.filter((u) => !q || foldVi(`${u.displayName} ${u.email}`).includes(q));
+      if (!users.length) usersList.appendChild(makeEl("p", "admin-empty", "Không tìm thấy tài khoản phù hợp."));
+      users.forEach((u) => {
+        const row = makeEl("div", "admin-row");
+        const top = makeEl("div", "admin-row-top");
+        const who = makeEl("div");
+        who.append(makeEl("strong", "", u.displayName), document.createElement("br"), makeEl("small", "", u.email));
+        const chip = makeEl("span", "role-badge", u.role === "admin" ? "👑 Admin" : u.role === "partner" ? `🤝 ${u.partnerBadge || "Đối tác"}` : "🏸 Guys");
+        chip.dataset.role = u.role;
+        top.append(who, chip);
+        row.appendChild(top);
+
+        const ctr = makeEl("div", "admin-row-controls");
+        const sel = document.createElement("select");
+        sel.setAttribute("aria-label", `Vai trò của ${u.displayName}`);
+        [["member", "Thành viên (Guys)"], ["partner", "Đối tác sân"], ["admin", "Quản trị viên"]].forEach(([v, l]) => {
+          const o = document.createElement("option");
+          o.value = v;
+          o.textContent = l;
+          if (u.role === v) o.selected = true;
+          sel.appendChild(o);
+        });
+        const badgeInp = document.createElement("input");
+        badgeInp.maxLength = 48;
+        badgeInp.placeholder = "Nhãn Đối tác (VD: Đối tác Sân Kỳ Hòa)";
+        badgeInp.value = u.partnerBadge || "";
+        const venueInp = document.createElement("input");
+        venueInp.maxLength = 90;
+        venueInp.placeholder = "Sân hợp tác";
+        venueInp.setAttribute("list", "venue-datalist");
+        venueInp.value = u.partnerVenueName || "";
+        const syncVis = () => {
+          const isP = sel.value === "partner";
+          badgeInp.hidden = !isP;
+          venueInp.hidden = !isP;
+        };
+        sel.addEventListener("change", syncVis);
+        syncVis();
+        const save = makeEl("button", "cta-pill-dark", "Lưu");
+        save.type = "button";
+        save.addEventListener("click", () =>
+          adminSetRole(u.id, {
+            role: sel.value,
+            partnerBadge: badgeInp.value.trim(),
+            partnerVenueName: venueInp.value.trim(),
+            partnerVenueId: (state.venues || []).find((v) => v.name === venueInp.value.trim())?.id || "",
+          })
+        );
+        ctr.append(sel, badgeInp, venueInp, save);
+        row.appendChild(ctr);
+        usersList.appendChild(row);
+      });
+    }
+
+    // Audit
+    const audit = $("#admin-audit-list");
+    if (audit) {
+      audit.innerHTML = "";
+      if (!d.auditLogs.length) audit.appendChild(makeEl("p", "admin-empty", "Chưa có thao tác quản trị nào."));
+      d.auditLogs.forEach((a) => {
+        const row = makeEl("div", "admin-row");
+        row.append(makeEl("strong", "", `${a.adminName} → ${a.targetName}`), makeEl("small", "", `${a.detail} · ${fmtShortDate(a.createdAt)}`));
+        audit.appendChild(row);
+      });
+    }
+    setAdminTab(ADMIN_UI.tab);
+  }
+
+  const EVENT_TYPE_UI = { tournament: "🏆 Giải đấu", open_play: "🤝 Giao lưu mở", promo: "🎁 Ưu đãi sân", notice: "📢 Thông báo" };
+
+  async function loadVenueEvents() {
+    if (!state.apiLive) return;
+    try {
+      const res = await apiRequest(`/api/v7/venue-events?city=${encodeURIComponent(state.city)}`);
+      state.venueEvents = res.events || [];
+    } catch {}
+  }
+
+  function resetVenueEventForm() {
+    const f = $("#venue-event-form");
+    if (!f) return;
+    f.reset();
+    $("#ve-id").value = "";
+    $("#ve-sport").value = getActiveSport()?.id || "badminton";
+    if (state.authUser?.partnerVenueName) $("#ve-venue").value = state.authUser.partnerVenueName;
+    $("#btn-ve-submit").textContent = "Đăng sự kiện →";
+  }
+
+  function renderVenueEvents() {
+    const manage = canManageEvents();
+    if ($("#venue-event-form")) $("#venue-event-form").hidden = !manage;
+    if ($("#event-locked-note")) $("#event-locked-note").hidden = manage;
+    const sub = $("#event-studio-sub");
+    if (sub) {
+      const u = state.authUser;
+      sub.textContent = manage
+        ? roleOf(u) === "admin"
+          ? "Bạn là Quản trị viên: có thể đăng, sửa và gỡ mọi sự kiện sân."
+          : `Đang đăng với mác “${u.partnerBadge || "Đối tác sân"}”. Bạn chỉ sửa được sự kiện do mình đăng.`
+        : `Giải đấu, giờ giao lưu và ưu đãi tại ${CITY_LABELS[state.city] || "khu vực"} do Bên hợp tác đã được Admin gắn mác đăng tải.`;
+    }
+    const list = $("#venue-event-list");
+    if (!list) return;
+    list.innerHTML = "";
+    const events = state.venueEvents || [];
+    if (!events.length) {
+      list.appendChild(makeEl("p", "admin-empty", "Chưa có sự kiện sân nào tại khu vực này."));
+      return;
+    }
+    const isAdmin = roleOf(state.authUser) === "admin";
+    events.forEach((ev) => {
+      const card = makeEl("article", "event-card");
+      const top = makeEl("div", "event-card-top");
+      top.append(makeEl("span", "event-type-chip", EVENT_TYPE_UI[ev.eventType] || ev.eventTypeLabel), makeEl("small", "event-meta", ev.sportLabel));
+      card.append(top, makeEl("h4", "", ev.title));
+      card.appendChild(makeEl("span", "event-meta", `🏟️ ${ev.venueName}`));
+      card.appendChild(makeEl("span", "event-meta", `🕒 ${ev.timeWindow}`));
+      if (ev.feeNote) card.appendChild(makeEl("p", "", `💸 ${ev.feeNote}`));
+      card.appendChild(makeEl("p", "", ev.description));
+      card.appendChild(makeEl("span", "event-organizer", `✔ ${ev.organizerBadge} · ${ev.organizerName}`));
+      const editable = isAdmin || (state.authUser && ev.organizerId === state.authUser.id);
+      if (editable && canManageEvents()) {
+        const act = makeEl("div", "event-card-actions");
+        const edit = makeEl("button", "qp-pill", "✏️ Sửa");
+        edit.type = "button";
+        edit.addEventListener("click", () => {
+          $("#ve-id").value = ev.id;
+          $("#ve-sport").value = ev.sportId;
+          $("#ve-type").value = ev.eventType;
+          $("#ve-title").value = ev.title;
+          $("#ve-venue").value = ev.venueName;
+          $("#ve-time").value = ev.timeWindow;
+          $("#ve-fee").value = ev.feeNote || "";
+          $("#ve-desc").value = ev.description;
+          $("#btn-ve-submit").textContent = "Lưu cập nhật →";
+          $("#ve-title").focus();
+        });
+        const del = makeEl("button", "qp-pill is-danger", "Gỡ");
+        del.type = "button";
+        del.addEventListener("click", async () => {
+          try {
+            const res = await apiRequest(`/api/v7/venue-events/${encodeURIComponent(ev.id)}?city=${encodeURIComponent(state.city)}`, { method: "DELETE" });
+            state.venueEvents = res.events || [];
+            renderVenueEvents();
+            showToast("Đã gỡ sự kiện sân.");
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+        act.append(edit, del);
+        card.appendChild(act);
+      }
+      list.appendChild(card);
+    });
+  }
+
+  async function openEventStudio() {
+    $("#auth-dialog")?.open && $("#auth-dialog").close();
+    if (state.companionOpen) setCompanionPopover(false);
+    renderVenueEvents();
+    resetVenueEventForm();
+    $("#event-studio-dialog")?.showModal();
+    await loadVenueEvents();
+    renderVenueEvents();
+  }
+
+  function routeAfterLogin(user) {
+    const role = roleOf(user);
+    if (portal.lane === "admin") {
+      if (role === "admin") return openAdminConsole();
+      showToast("Tài khoản chưa có quyền Admin. Nhập khóa kích hoạt máy chủ nếu bạn là quản trị viên.");
+      openAuthPortal("admin");
+      const claim = $("#portal-admin-claim");
+      if (claim) claim.open = true;
+      return;
+    }
+    if (portal.lane === "partner") {
+      if (role === "partner" || role === "admin") return openEventStudio();
+      return openPartnerRequest();
     }
   }
 
@@ -5070,21 +5597,117 @@
       }, 150);
     });
 
-    // Header Auth Modal (Login / Register / Logout)
-    $("#btn-open-auth")?.addEventListener("click", () => {
-      syncAuthDialogView();
-      $("#auth-dialog").showModal();
+    // Arena Portal Login (KioStore concept · 3 live 3D companions · RBAC)
+    const syncPortalThemeIcon = () => {
+      const btn = $("#btn-portal-theme");
+      if (!btn) return;
+      const isDark = document.documentElement.dataset.theme !== "light";
+      btn.textContent = isDark ? "☀️" : "🌙";
+      btn.title = isDark ? "Chuyển sang chế độ Sáng" : "Chuyển sang chế độ Tối Neon";
+    };
+    $("#btn-portal-theme")?.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      const targetBtn = document.querySelector(`[data-theme-btn="${next}"]`);
+      if (targetBtn) {
+        targetBtn.click();
+      } else {
+        state.theme = next;
+        document.documentElement.dataset.theme = next;
+        savePref("sportmap:v7:theme", next);
+      }
+      syncPortalThemeIcon();
     });
-    $("#btn-close-auth")?.addEventListener("click", () => $("#auth-dialog").close());
-    $("#auth-tab-login")?.addEventListener("click", () => { state.authTab = "login"; syncAuthDialogView(); });
-    $("#auth-tab-register")?.addEventListener("click", () => { state.authTab = "register"; syncAuthDialogView(); });
+    $("#btn-open-auth")?.addEventListener("click", () => {
+      syncPortalThemeIcon();
+      openAuthPortal();
+    });
+    $("#btn-close-auth")?.addEventListener("click", () => $("#auth-dialog")?.close());
+    $("#auth-dialog")?.addEventListener("close", () => {
+      if (portal.raf) {
+        cancelAnimationFrame(portal.raf);
+        portal.raf = 0;
+      }
+      const pw = $("#auth-password");
+      const eye = $("#btn-toggle-auth-pw");
+      if (pw && pw.type === "text") pw.type = "password";
+      if (eye) {
+        eye.setAttribute("aria-pressed", "false");
+        eye.setAttribute("aria-label", "Hiện mật khẩu");
+      }
+    });
+    $("#auth-dialog")?.addEventListener("pointermove", (e) => {
+      const w = Math.max(1, window.innerWidth);
+      const h = Math.max(1, window.innerHeight);
+      portal.pointerX = Math.max(-1, Math.min(1, (e.clientX / w) * 2 - 1));
+      portal.pointerY = Math.max(-1, Math.min(1, 1 - (e.clientY / h) * 2));
+    });
+    document.querySelectorAll("[data-portal-lane]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setPortalLane(btn.dataset.portalLane);
+        portal.trio?.triggerReaction("wave");
+        playMechanicalTick(false);
+      });
+    });
+    const switchPortalAuthTab = (tab) => {
+      state.authTab = tab === "register" ? "register" : "login";
+      syncAuthDialogView();
+      setPortalState(state.authTab === "register" ? "register" : "idle");
+      portal.trio?.triggerReaction("register");
+    };
+    $("#auth-tab-login")?.addEventListener("click", () => switchPortalAuthTab("login"));
+    $("#auth-tab-register")?.addEventListener("click", () => switchPortalAuthTab("register"));
+    $("#btn-portal-to-register")?.addEventListener("click", () => switchPortalAuthTab("register"));
+    $("#btn-portal-to-login")?.addEventListener("click", () => switchPortalAuthTab("login"));
+
+    ["#auth-display-name", "#auth-email"].forEach((sel) => {
+      const inp = $(sel);
+      if (!inp) return;
+      inp.addEventListener("focus", () => setPortalState("typing"));
+      inp.addEventListener("input", () => {
+        const len = inp.value.length;
+        portal.pointerX = Math.max(-0.85, Math.min(0.85, (len / 26) * 1.7 - 0.85));
+        portal.keyPulse = 1;
+        portal.trio?.pulseKeystroke();
+        setPortalState("typing");
+      });
+      inp.addEventListener("blur", () => {
+        setTimeout(() => {
+          if ($("#auth-dialog")?.open) setPortalState(derivePortalFocusState());
+        }, 80);
+      });
+    });
+
+    const pwInput = $("#auth-password");
+    const pwToggle = $("#btn-toggle-auth-pw");
+    if (pwInput) {
+      pwInput.addEventListener("focus", () => setPortalState(pwInput.type === "text" ? "peeking" : "hidden"));
+      pwInput.addEventListener("input", () => setPortalState(pwInput.type === "text" ? "peeking" : "hidden"));
+      pwInput.addEventListener("blur", () => {
+        setTimeout(() => {
+          if ($("#auth-dialog")?.open) setPortalState(derivePortalFocusState());
+        }, 120);
+      });
+    }
+    pwToggle?.addEventListener("click", () => {
+      if (!pwInput) return;
+      const show = pwInput.type === "password";
+      pwInput.type = show ? "text" : "password";
+      pwToggle.setAttribute("aria-pressed", String(show));
+      pwToggle.setAttribute("aria-label", show ? "Ẩn mật khẩu" : "Hiện mật khẩu");
+      pwToggle.title = show ? "Ẩn mật khẩu" : "Hiện mật khẩu";
+      setPortalState(show ? "peeking" : "hidden");
+      playMechanicalTick(false);
+    });
+
     $("#btn-auth-edit-bag")?.addEventListener("click", () => {
-      $("#auth-dialog").close();
+      $("#auth-dialog")?.close();
       setAppMode("onboarding");
     });
     $("#auth-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!state.apiLive) {
+        setPortalState("error", 1600);
+        portal.trio?.triggerReaction("error");
         showToast("Đăng nhập tài khoản hoạt động trên bản Live Cloudflare Edge.");
         return;
       }
@@ -5092,6 +5715,8 @@
       const email = $("#auth-email").value.trim();
       const password = $("#auth-password").value;
       const displayName = $("#auth-display-name").value.trim();
+      const submitBtn = $("#btn-auth-submit");
+      if (submitBtn) submitBtn.disabled = true;
       try {
         const res = await apiRequest(isReg ? "/api/v7/auth/register" : "/api/v7/auth/login", {
           method: "POST",
@@ -5101,13 +5726,22 @@
         state.displayName = res.user.displayName;
         saveLocalName(state.displayName);
         $("#auth-form").reset();
-        $("#auth-dialog").close();
-        syncHeaderAuthAndBadges();
-        await hydrateFromEdge(state.city);
+        setPortalState("success");
+        portal.trio?.triggerReaction("success");
         playCompanionChime(state.companion);
-        showToast(isReg ? `✓ Chào mừng ${res.user.displayName} đến với SportMap!` : `✓ Đã đăng nhập: ${res.user.displayName}`);
+        syncHeaderAuthAndBadges();
+        await Promise.all([hydrateFromEdge(state.city), refreshMyPartnerRequest()]);
+        showToast(isReg ? `✓ Chào mừng ${res.user.displayName} đến với SportMap!` : `✓ Đã đăng nhập: ${res.user.displayName} (${res.user.roleLabel || "Thành viên"})`);
+        setTimeout(() => {
+          $("#auth-dialog")?.close();
+          routeAfterLogin(res.user);
+        }, 620);
       } catch (err) {
+        setPortalState("error", 1800);
+        portal.trio?.triggerReaction("error");
         showToast(err.message);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
     $("#btn-auth-logout")?.addEventListener("click", async () => {
@@ -5115,10 +5749,115 @@
         await apiRequest("/api/v7/auth/logout", { method: "POST", body: "{}" });
       } catch {}
       state.authUser = null;
-      $("#auth-dialog").close();
+      state.myPartnerRequest = null;
+      $("#auth-dialog")?.close();
       syncHeaderAuthAndBadges();
       await hydrateFromEdge(state.city);
       showToast("Đã đăng xuất an toàn.");
+    });
+
+    // RBAC · Admin Claim · Partner Badge Request · Admin Console · Venue Events
+    $("#btn-open-admin-console")?.addEventListener("click", () => openAdminConsole());
+    $("#btn-open-event-studio")?.addEventListener("click", () => openEventStudio());
+    $("#ctrl-quick-events")?.addEventListener("click", () => openEventStudio());
+    $("#btn-venues-open-events")?.addEventListener("click", () => openEventStudio());
+    $("#btn-open-partner-request")?.addEventListener("click", () => openPartnerRequest());
+    $("#btn-events-become-partner")?.addEventListener("click", () => {
+      $("#event-studio-dialog")?.close();
+      openPartnerRequest();
+    });
+
+    $("#admin-claim-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const keyInp = $("#admin-setup-key");
+      const setupKey = keyInp?.value.trim() || "";
+      if (!setupKey) return;
+      try {
+        const res = await apiRequest("/api/v7/auth/claim-admin", {
+          method: "POST",
+          body: JSON.stringify({ setupKey }),
+        });
+        state.authUser = res.user;
+        if (keyInp) keyInp.value = "";
+        syncHeaderAuthAndBadges();
+        syncAuthDialogView();
+        playCompanionChime(state.companion);
+        showToast("👑 Đã kích hoạt quyền Quản trị viên!");
+        openAdminConsole();
+      } catch (err) {
+        setPortalState("error", 1500);
+        portal.trio?.triggerReaction("error");
+        showToast(err.message);
+      }
+    });
+
+    $("#btn-close-partner-req")?.addEventListener("click", () => $("#partner-request-dialog")?.close());
+    $("#btn-cancel-partner-req")?.addEventListener("click", () => $("#partner-request-dialog")?.close());
+    $("#partner-request-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const venueName = $("#pr-venue-name").value.trim();
+      const venueObj = (state.venues || []).find((v) => v.name === venueName);
+      try {
+        const res = await apiRequest("/api/v7/partner/request", {
+          method: "POST",
+          body: JSON.stringify({
+            city: state.city,
+            venueId: venueObj?.id || "",
+            venueName,
+            badgeRequested: $("#pr-badge").value.trim(),
+            note: $("#pr-note").value.trim(),
+          }),
+        });
+        state.myPartnerRequest = res.request;
+        $("#partner-request-form").reset();
+        $("#partner-request-dialog")?.close();
+        showToast("✓ Đã gửi yêu cầu gắn mác Đối tác sân — Admin sẽ duyệt và kích hoạt quyền sự kiện!");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $("#btn-close-admin")?.addEventListener("click", () => $("#admin-dialog")?.close());
+    document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => setAdminTab(btn.dataset.adminTab));
+    });
+    $("#admin-user-search")?.addEventListener("input", (e) => {
+      ADMIN_UI.q = e.target.value;
+      renderAdminConsole();
+    });
+
+    $("#btn-close-events")?.addEventListener("click", () => $("#event-studio-dialog")?.close());
+    $("#btn-ve-reset")?.addEventListener("click", () => resetVenueEventForm());
+    $("#venue-event-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = $("#ve-id").value.trim();
+      const venueName = $("#ve-venue").value.trim();
+      const venueObj = (state.venues || []).find((v) => v.name === venueName);
+      const payload = {
+        city: state.city,
+        sportId: $("#ve-sport").value,
+        eventType: $("#ve-type").value,
+        title: $("#ve-title").value.trim(),
+        venueId: venueObj?.id || "",
+        venueName,
+        timeWindow: $("#ve-time").value.trim(),
+        feeNote: $("#ve-fee").value.trim(),
+        description: $("#ve-desc").value.trim(),
+      };
+      try {
+        const res = await apiRequest(
+          id ? `/api/v7/venue-events/${encodeURIComponent(id)}` : "/api/v7/venue-events",
+          { method: id ? "PUT" : "POST", body: JSON.stringify(payload) }
+        );
+        state.venueEvents = res.events || [];
+        syncHeaderAuthAndBadges();
+        renderVenueEvents();
+        resetVenueEventForm();
+        playMechanicalTick(true);
+        showToast(id ? "✓ Đã cập nhật sự kiện sân!" : "✓ Đã đăng sự kiện sân mới lên SportMap!");
+      } catch (err) {
+        showToast(err.message);
+      }
     });
 
     // Dedicated Live Messenger Chat Modal & Quick Entry Points
@@ -6820,6 +7559,14 @@
   selectSport(1, false);
   layoutOrbit(state.visualPos);
   renderIntents();
-  hydrateFromEdge(state.city);
+  hydrateFromEdge(state.city).then(() => {
+    const q = new URLSearchParams(window.location.search);
+    const authParam = q.get("auth");
+    if (authParam === "login" || authParam === "guys" || authParam === "partner" || authParam === "admin") {
+      openAuthPortal(authParam === "login" ? "guys" : authParam);
+    } else if (q.get("events") === "1") {
+      openEventStudio();
+    }
+  });
   setTimeout(() => cueCompanion("wave", COMPANIONS[state.companion].greeting), 650);
 })();
