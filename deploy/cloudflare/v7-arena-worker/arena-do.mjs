@@ -188,6 +188,7 @@ export class SportMapArenaDB extends DurableObject {
       this.ctx.storage.sql.exec("UPDATE game_expenses SET paid_by = REPLACE(paid_by, 'Thanh Đạt', 'Thành Đạt') WHERE paid_by LIKE '%Thanh Đạt%'");
       this.ctx.storage.sql.exec("UPDATE intents SET creator_name = REPLACE(creator_name, 'Thanh Đạt', 'Thành Đạt') WHERE creator_name LIKE '%Thanh Đạt%'");
       this.ctx.storage.sql.exec("UPDATE player_profiles SET display_name = REPLACE(display_name, 'Thanh Đạt', 'Thành Đạt') WHERE display_name LIKE '%Thanh Đạt%'");
+      this.ctx.storage.sql.exec("UPDATE notifications SET title = REPLACE(title, 'Thanh Đạt', 'Thành Đạt'), body = REPLACE(body, 'Thanh Đạt', 'Thành Đạt') WHERE title LIKE '%Thanh Đạt%' OR body LIKE '%Thanh Đạt%'");
     } catch {}
     this.ensureColumn("intents", "creator_client_id", "TEXT NOT NULL DEFAULT ''");
     this.ensureColumn("intents", "linked_game_id", "TEXT NOT NULL DEFAULT ''");
