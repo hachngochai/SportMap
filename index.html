@@ -68,7 +68,24 @@
             </svg>
           </button>
 
-          <button type="button" class="hdr-icon-btn" id="btn-open-inbox" title="Hộp thư thông báo &amp; Tin nhắn riêng" aria-label="Hộp thư">
+          <button type="button" class="hdr-icon-btn" id="btn-open-chat" title="Tin nhắn trực tiếp giữa người chơi" aria-label="Tin nhắn">
+            <svg class="icon-3d" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="icChat3d" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#a5f3fc"/>
+                  <stop offset="55%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#0284c7"/>
+                </linearGradient>
+              </defs>
+              <path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v6A3.5 3.5 0 0 1 16.5 16H11l-4.2 3.5a.8.8 0 0 1-1.3-.6V16A3.5 3.5 0 0 1 4 12.5v-6Z" fill="url(#icChat3d)"/>
+              <circle cx="9.2" cy="9.6" r="1.2" fill="#ffffff"/>
+              <circle cx="12" cy="9.6" r="1.2" fill="#ffffff"/>
+              <circle cx="14.8" cy="9.6" r="1.2" fill="#ffffff"/>
+            </svg>
+            <span class="hdr-badge" id="chat-unread-badge" hidden>0</span>
+          </button>
+
+          <button type="button" class="hdr-icon-btn" id="btn-open-inbox" title="Thông báo kèo &amp; Hoạt động" aria-label="Thông báo">
             <svg class="icon-3d" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="icBell3d" x1="5" y1="3" x2="19" y2="21" gradientUnits="userSpaceOnUse">
@@ -345,8 +362,12 @@
                     </div>
                   </div>
 
-                  <!-- Tab 2: Live Match Chat -->
+                  <!-- Tab 2: Live Match Chat + Quick Direct DM Host -->
                   <div id="panel-chat-body" class="chat-panel-body" hidden>
+                    <div class="chat-host-dm-bar">
+                      <span>Thảo luận kèo công khai</span>
+                      <button type="button" class="qp-pill" id="btn-dm-match-host">💬 Nhắn riêng chủ kèo</button>
+                    </div>
                     <div class="chat-list" id="chat-list" aria-live="polite"></div>
                     <form class="chat-form" id="chat-form">
                       <input type="text" id="chat-input" maxlength="400" placeholder="Nhắn hỏi chủ kèo về sân, giờ, cầu..." required aria-label="Nhập tin nhắn kèo">
@@ -778,6 +799,9 @@
           <svg class="icon-3d" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5.5L7 20.5V16H7a3 3 0 0 1-3-3V6Z" fill="#34d399" fill-opacity=".3" stroke="#34d399" stroke-width="1.8"/><circle cx="9.5" cy="9.5" r="1.2" fill="#34d399"/><circle cx="14.5" cy="9.5" r="1.2" fill="#34d399"/></svg>
           <span>Góp ý &amp; Báo lỗi</span>
         </button>
+        <button type="button" class="cp-toggle-btn" id="ctrl-quick-chat">
+          <span>💬 Nhắn tin riêng</span>
+        </button>
         <button type="button" class="cp-toggle-btn" id="ctrl-quick-intent">
           <span>📣 Đăng lời rủ</span>
         </button>
@@ -983,6 +1007,71 @@
 
       <div id="inbox-notifs-panel" class="inbox-scroll-list"></div>
       <div id="inbox-dm-panel" class="inbox-scroll-list" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- 5B. Dedicated Live Peer-to-Peer Messenger Chat Modal -->
+  <dialog class="studio-dialog studio-dialog--messenger" id="chat-dialog" aria-labelledby="chat-dialog-title">
+    <div class="dialog-shell messenger-shell">
+      <div class="dialog-head">
+        <div>
+          <h3 id="chat-dialog-title">💬 Nhắn tin trực tiếp SportMap</h3>
+          <p>Trò chuyện 2 chiều với bạn chơi &amp; chủ kèo · Chống làm phiền (1 lời mở đầu) · Tự cập nhật trực tiếp.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-chat" aria-label="Đóng cửa sổ nhắn tin">✕</button>
+      </div>
+
+      <div class="messenger-layout">
+        <!-- Left Sidebar: Threads & Discoverable People -->
+        <aside class="messenger-sidebar">
+          <input type="search" id="messenger-search-input" class="discovery-search-input" placeholder="Tìm tên bạn chơi, môn, khu vực..." autocomplete="off">
+          <div class="messenger-side-tabs" role="tablist">
+            <button type="button" class="panel-tab is-active" id="msg-side-threads-tab" data-msg-side="threads">Hội thoại (<span id="msg-threads-count">0</span>)</button>
+            <button type="button" class="panel-tab" id="msg-side-peers-tab" data-msg-side="peers">Tìm bạn (<span id="msg-peers-count">0</span>)</button>
+          </div>
+          <div id="messenger-thread-list" class="messenger-list"></div>
+          <div id="messenger-peer-list" class="messenger-list" hidden></div>
+        </aside>
+
+        <!-- Right Active Conversation Area -->
+        <section class="messenger-main" aria-label="Khung trò chuyện trực tiếp">
+          <div id="messenger-empty-state" class="messenger-empty-state">
+            <strong>Chọn 1 bạn chơi hoặc chủ kèo để nhắn tin ngay</strong>
+            <p>Bấm sang mục <b>Tìm bạn</b> bên trái để chọn người chơi cùng thành phố, hoặc mở bất kỳ kèo nào và chọn <b>Nhắn riêng chủ kèo</b>.</p>
+            <button type="button" class="cta-pill-dark" id="btn-messenger-browse-peers">+ Chọn người nhắn ngay →</button>
+          </div>
+
+          <div id="messenger-active-pane" class="messenger-active-pane" hidden>
+            <div class="messenger-peer-head">
+              <div class="messenger-peer-id">
+                <span class="messenger-avatar" id="messenger-peer-avatar" aria-hidden="true">SM</span>
+                <div>
+                  <strong id="messenger-peer-name">Bạn chơi SportMap</strong>
+                  <span id="messenger-peer-meta">Môn Cầu lông · Đang mở</span>
+                </div>
+              </div>
+              <span class="meta-badge" id="messenger-peer-status">Đang kết nối</span>
+            </div>
+
+            <div id="messenger-consent-bar" class="messenger-consent-bar" hidden>
+              <span>Người này muốn kết nối chơi thể thao với bạn:</span>
+              <div class="dm-actions-row">
+                <button type="button" class="qp-pill is-active" id="btn-msg-accept">✓ Đồng ý mở chat</button>
+                <button type="button" class="qp-pill" id="btn-msg-reject">Từ chối</button>
+                <button type="button" class="qp-pill is-danger" id="btn-msg-block">Chặn</button>
+              </div>
+            </div>
+
+            <div id="messenger-messages-list" class="messenger-messages-list" aria-live="polite"></div>
+
+            <p id="messenger-composer-hint" class="messenger-composer-hint" hidden></p>
+            <form id="messenger-composer-form" class="messenger-composer-form">
+              <input type="text" id="messenger-composer-input" maxlength="400" placeholder="Nhập tin nhắn hẹn sân, giờ chơi..." autocomplete="off" required>
+              <button type="submit" class="cta-pill-dark" id="btn-messenger-send">Gửi →</button>
+            </form>
+          </div>
+        </section>
+      </div>
     </div>
   </dialog>
 
