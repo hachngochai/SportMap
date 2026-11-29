@@ -5674,15 +5674,26 @@
   function pickGentleWaypoint() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const isSmall = w <= 960;
-    const m = isSmall ? 54 : 76;
-    const bottomSafe = isSmall ? 120 : 88;
+    const isSmall = w <= 960 || document.documentElement.dataset.preview === "mobile";
+    if (isSmall) {
+      // On mobile, keep the 3D companion strolling along the clean lower deck above bottom nav so it never covers top buttons!
+      const deckY = Math.max(h - 112, h * 0.8);
+      const mobileAnchors = [
+        { x: w - 52, y: deckY },
+        { x: w * 0.5, y: deckY + 4 },
+        { x: 52, y: deckY },
+      ];
+      const candidates = mobileAnchors.filter((pt) => Math.hypot(pt.x - livingActor.x, pt.y - livingActor.y) > 70);
+      const pool = candidates.length ? candidates : mobileAnchors;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+    const m = 76;
+    const bottomSafe = 88;
     const anchors = [
       { x: w - m, y: h - bottomSafe },
-      { x: w - m - Math.min(80, w * 0.08), y: Math.max(150, h * 0.42) },
+      { x: w - m - Math.min(60, w * 0.05), y: Math.max(180, h * 0.52) },
       { x: m, y: h - bottomSafe },
-      { x: m + Math.min(48, w * 0.04), y: Math.max(150, h * 0.48) },
-      { x: w - m, y: Math.max(138, h * 0.25) },
+      { x: m + Math.min(40, w * 0.04), y: Math.max(180, h * 0.54) },
     ];
     const candidates = anchors.filter((pt) => Math.hypot(pt.x - livingActor.x, pt.y - livingActor.y) > 120);
     const pool = candidates.length ? candidates : anchors;
