@@ -2298,23 +2298,34 @@
   }
 
   function wrapCanvasLines(ctx, text, maxWidth, maxLines = 2) {
-    const words = String(text || "").split(/\s+/);
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
     const lines = [];
     let current = "";
-    for (const word of words) {
+    for (let i = 0; i < words.length; i++) {
+      const word = words[i];
       const next = current ? `${current} ${word}` : word;
       if (ctx.measureText(next).width > maxWidth && current) {
+        if (lines.length === maxLines - 1) {
+          let last = current;
+          while (ctx.measureText(`${last}…`).width > maxWidth && last.length > 3) {
+            last = last.slice(0, -1).trimEnd();
+          }
+          lines.push(`${last}…`);
+          return lines;
+        }
         lines.push(current);
         current = word;
-        if (lines.length >= maxLines - 1) break;
       } else {
         current = next;
       }
     }
     if (current) {
       let last = current;
-      while (ctx.measureText(last).width > maxWidth && last.length > 4) {
-        last = `${last.slice(0, -2)}…`;
+      if (ctx.measureText(last).width > maxWidth) {
+        while (ctx.measureText(`${last}…`).width > maxWidth && last.length > 3) {
+          last = last.slice(0, -1).trimEnd();
+        }
+        last = `${last}…`;
       }
       lines.push(last);
     }
@@ -2500,17 +2511,19 @@
     ctx.restore();
 
     // Cute Companion Invitation Speech Pill
-    ctx.fillStyle = "rgba(10, 14, 20, 0.88)";
+    ctx.fillStyle = "rgba(10, 14, 20, 0.9)";
     ctx.strokeStyle = dragon.neon2;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(572, 446, 396, 48, 24);
+    ctx.roundRect(548, 446, 424, 48, 24);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = "#ffffff";
-    ctx.font = "700 18px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    ctx.font = "700 17px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
     const speechLine = `${buddy.short}: "${buddy.slogan}"`;
-    ctx.fillText(wrapCanvasLines(ctx, speechLine, 364, 1)[0], 592, 476);
+    const fittedSpeech = wrapCanvasLines(ctx, speechLine, 392, 1)[0];
+    const speechW = ctx.measureText(fittedSpeech).width;
+    ctx.fillText(fittedSpeech, 548 + (424 - speechW) / 2, 476);
 
     // 4. Match Title & Format Tags
     ctx.fillStyle = "#ffffff";
