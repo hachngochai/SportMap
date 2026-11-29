@@ -439,20 +439,19 @@
         <span id="pino-speech">Pino: Chạm vào mình để mở bảng màu &amp; hướng dẫn nhé!</span>
       </div>
 
-      <!-- True 3D Perspective Floating Companion Actor (All Functions Inside!) -->
+      <!-- True Real-Time WebGL 3D Rigged Companion Actor (All Functions Inside!) -->
       <button
         type="button"
         class="lc-actor"
         id="companion-trigger"
         aria-expanded="false"
         aria-controls="companion-popover"
-        aria-label="Trợ lý SportMap — chạm để mở điều khiển, chọn trợ lý, đổi màu và hướng dẫn"
+        aria-label="Trợ lý 3D SportMap — chạm để mở điều khiển, chọn trợ lý, đổi màu và hướng dẫn"
       >
-        <span class="lc-ring lc-ring--outer" aria-hidden="true"></span>
-        <span class="lc-ring lc-ring--inner" aria-hidden="true"></span>
         <span class="lc-shadow" id="lc-shadow" aria-hidden="true"></span>
         <span class="lc-body" id="lc-body">
-          <img id="companion-actor-img" src="assets/pino-wave.webp" alt="Trợ lý Pino" width="70" height="70" draggable="false">
+          <canvas id="companion-3d-canvas" class="companion-3d-canvas" width="248" height="248" aria-hidden="true"></canvas>
+          <img id="companion-actor-img" class="lc-fallback-img" src="assets/pino-wave.webp" alt="Trợ lý Pino" width="70" height="70" draggable="false" hidden>
         </span>
       </button>
     </div>
@@ -762,6 +761,7 @@
 
   <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
 
+  <script src="companion3d.js" defer></script>
   <script src="stage.js" defer></script>
 </body>
 </html>

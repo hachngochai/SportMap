@@ -1276,10 +1276,10 @@ button:hover .icon-3d {
   position: fixed;
   top: 0;
   left: 0;
-  width: 84px;
-  height: 84px;
-  margin-left: -42px;
-  margin-top: -42px;
+  width: 118px;
+  height: 118px;
+  margin-left: -59px;
+  margin-top: -59px;
   pointer-events: none;
   will-change: transform;
   display: flex;
@@ -1290,8 +1290,8 @@ button:hover .icon-3d {
 .lc-actor {
   position: relative;
   pointer-events: auto;
-  width: 80px;
-  height: 80px;
+  width: 114px;
+  height: 114px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -1303,52 +1303,13 @@ button:hover .icon-3d {
   outline-offset: 6px;
 }
 
-/* 3D Tilted Orbital Hologram Energy Rings under the Living Companion */
-.lc-ring {
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  border-radius: 50%;
-  pointer-events: none;
-  transform-origin: center center;
-}
-.lc-ring--inner {
-  width: 58px;
-  height: 58px;
-  margin-left: -29px;
-  border: 2px solid color-mix(in srgb, var(--sm-neon) 80%, transparent);
-  box-shadow: 0 0 14px var(--sm-glow), inset 0 0 10px var(--sm-glow-soft);
-  transform: translateY(20px) rotateX(74deg);
-  animation: lcRingSpin 5.5s linear infinite;
-}
-.lc-ring--outer {
-  width: 74px;
-  height: 74px;
-  margin-left: -37px;
-  border: 1.5px dashed color-mix(in srgb, var(--sm-neon-2) 60%, transparent);
-  transform: translateY(24px) rotateX(76deg);
-  animation: lcRingSpinRev 9s linear infinite;
-}
-@keyframes lcRingSpin {
-  from { transform: translateY(20px) rotateX(74deg) rotateZ(0deg); }
-  to { transform: translateY(20px) rotateX(74deg) rotateZ(360deg); }
-}
-@keyframes lcRingSpinRev {
-  from { transform: translateY(24px) rotateX(76deg) rotateZ(360deg); }
-  to { transform: translateY(24px) rotateX(76deg) rotateZ(0deg); }
-}
-
-.living-companion[data-buddy="pino"] .lc-ring--inner { border-color: rgba(46, 229, 168, 0.85); box-shadow: 0 0 16px rgba(46, 229, 168, 0.45); }
-.living-companion[data-buddy="bibi"] .lc-ring--inner { border-color: rgba(255, 130, 56, 0.9); box-shadow: 0 0 18px rgba(255, 110, 48, 0.55); }
-.living-companion[data-buddy="kiko"] .lc-ring--inner { border-color: rgba(56, 189, 248, 0.9); box-shadow: 0 0 18px rgba(56, 189, 248, 0.52); }
-
 .lc-shadow {
   position: absolute;
-  bottom: 2px;
-  width: 44px;
-  height: 12px;
+  bottom: 8px;
+  width: 56px;
+  height: 14px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42), transparent 72%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.44), transparent 72%);
   pointer-events: none;
   will-change: transform, opacity;
 }
@@ -1356,29 +1317,36 @@ button:hover .icon-3d {
 .lc-body {
   position: relative;
   z-index: 2;
-  width: 70px;
-  height: 70px;
+  width: 114px;
+  height: 114px;
   display: flex;
   align-items: center;
   justify-content: center;
   will-change: transform;
-  transform-style: preserve-3d;
 }
-.lc-body img {
-  width: 68px;
-  height: 68px;
+.companion-3d-canvas {
+  width: 114px;
+  height: 114px;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.34));
+  transition: transform 200ms var(--sm-ease-spring), filter 200ms ease;
+}
+.lc-actor:hover .companion-3d-canvas {
+  transform: scale(1.06);
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.42)) drop-shadow(0 0 14px var(--sm-glow));
+}
+.lc-fallback-img {
+  width: 72px;
+  height: 72px;
   object-fit: contain;
-  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.38)) drop-shadow(0 0 10px var(--sm-glow-soft));
-  transition: filter 200ms ease;
-}
-.lc-actor:hover .lc-body img {
-  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.44)) drop-shadow(0 0 18px var(--sm-neon));
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.38));
 }
 
 .companion-whisper {
   position: absolute;
-  bottom: 84px;
-  right: -4px;
+  bottom: 112px;
+  right: 4px;
   width: max-content;
   max-width: 248px;
   padding: 8px 13px;
@@ -1708,10 +1676,9 @@ button:hover .icon-3d {
   .list-section, .onboarding-studio { padding: 16px; border-radius: 22px; }
   .game-grid, .game-grid[data-cols="2"], .intent-grid, .locker-grid, .form-grid { grid-template-columns: 1fr; }
   .onboarding-name-row { max-width: 100%; }
-  .living-companion { width: 66px; height: 66px; margin-left: -33px; margin-top: -33px; }
-  .lc-actor { width: 64px; height: 64px; }
-  .lc-body { width: 56px; height: 56px; }
-  .lc-body img { width: 54px; height: 54px; }
+  .living-companion { width: 88px; height: 88px; margin-left: -44px; margin-top: -44px; }
+  .lc-actor { width: 86px; height: 86px; }
+  .lc-body, .companion-3d-canvas { width: 86px; height: 86px; }
   .companion-whisper { display: none; }
   .mobile-bottom-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
