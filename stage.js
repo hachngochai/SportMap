@@ -4349,7 +4349,7 @@
     if (pList) {
       pList.innerHTML = "";
       if (peers.length === 0) {
-        pList.innerHTML = `<p class="chat-empty">Chưa có người thật nào bật hiển thị (hoặc khớp mã tìm kiếm). Bấm <b>🟢 Hiện trong Tìm bạn</b> ở thanh trên hoặc nhập đúng <b>Mã SM-XXXX</b> của bạn bè để nhắn tin 2 người thật!</p>`;
+        pList.innerHTML = `<p class="chat-empty">Chưa có người thật nào bật hiển thị (hoặc khớp mã tìm kiếm). Bấm nút <b>🙈 Đang ẩn · Chỉ nối qua mã</b> ở thanh trên để mở hiển thị, hoặc nhập đúng <b>Mã SM-XXXX</b> của bạn bè để nhắn tin 2 người thật!</p>`;
       } else {
         peers.forEach((p) => {
           const btn = document.createElement("button");
