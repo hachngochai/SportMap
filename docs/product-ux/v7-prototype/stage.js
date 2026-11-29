@@ -1577,21 +1577,35 @@
   function layoutOrbit(pos) {
     const isMobileFrame =
       document.documentElement.dataset.preview === "mobile" || window.innerWidth <= 960;
-    const xStep = isMobileFrame ? 132 : 230;
-    const ySlope = isMobileFrame ? -24 : -42; // Diagonal rising studio arc (like @fbxdigital!)
-    const arcDrop = isMobileFrame ? 16 : 24;
+    const vpW = orbitViewport?.clientWidth || Math.min(340, window.innerWidth - 40);
+    const xStep = isMobileFrame ? Math.min(102, Math.max(80, vpW * 0.295)) : 230;
+    const ySlope = isMobileFrame ? -18 : -42; // Diagonal rising studio arc (like @fbxdigital!)
+    const arcDrop = isMobileFrame ? 12 : 24;
 
     orbitButtons.forEach((btn, idx) => {
       const d = idx - pos;
       const absD = Math.abs(d);
       const isCenter = absD < 0.35;
 
+      // On mobile keep only immediate center + neighbors in layout so no off-screen card protrudes outside stage!
+      if (isMobileFrame && absD > 1.35) {
+        btn.style.display = "none";
+        btn.style.opacity = "0";
+        btn.style.pointerEvents = "none";
+        btn.classList.remove("is-center");
+        btn.setAttribute("aria-current", "false");
+        return;
+      }
+      if (btn.style.display === "none") btn.style.display = "flex";
+
       // Diagonal curved perspective trajectory
       const tx = d * xStep;
       const ty = d * ySlope + absD * absD * arcDrop;
-      const scale = Math.max(0.38, 1.08 - absD * 0.28);
-      const rotZ = d * -7.5;
-      const opacity = absD > 2.6 ? 0 : Math.max(0, 1 - absD * 0.36);
+      const scale = isMobileFrame
+        ? Math.max(0.46, 0.96 - absD * 0.30)
+        : Math.max(0.38, 1.08 - absD * 0.28);
+      const rotZ = d * (isMobileFrame ? -5.5 : -7.5);
+      const opacity = absD > (isMobileFrame ? 1.35 : 2.6) ? 0 : Math.max(0, 1 - absD * (isMobileFrame ? 0.38 : 0.36));
 
       const tiltTransform = isCenter
         ? ` perspective(1000px) rotateX(${(state.tiltY * -8).toFixed(1)}deg) rotateY(${(state.tiltX * 10).toFixed(1)}deg)`
@@ -1600,7 +1614,7 @@
       btn.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0px) scale(${scale.toFixed(3)}) rotate(${rotZ.toFixed(1)}deg)${tiltTransform}`;
       btn.style.opacity = opacity.toFixed(3);
       btn.style.zIndex = String(isCenter ? 40 : Math.round(24 - absD * 5));
-      btn.style.pointerEvents = absD > 2.2 ? "none" : "auto";
+      btn.style.pointerEvents = absD > (isMobileFrame ? 1.25 : 2.2) ? "none" : "auto";
       btn.classList.toggle("is-center", isCenter);
       btn.setAttribute("aria-current", isCenter ? "true" : "false");
     });
@@ -7161,12 +7175,12 @@
     const h = window.innerHeight;
     const isSmall = w <= 960 || document.documentElement.dataset.preview === "mobile";
     if (isSmall) {
-      // On mobile, keep the 3D companion strolling along the clean lower deck above bottom nav so it never covers top buttons!
-      const deckY = Math.max(h - 112, h * 0.8);
+      // On mobile, dock along the clean bottom edge just above the fixed bottom nav so it never covers quick-pick buttons!
+      const deckY = Math.max(h - 92, h * 0.86);
       const mobileAnchors = [
-        { x: w - 52, y: deckY },
-        { x: w * 0.5, y: deckY + 4 },
-        { x: 52, y: deckY },
+        { x: w - 44, y: deckY },
+        { x: w * 0.5, y: deckY },
+        { x: 44, y: deckY },
       ];
       const candidates = mobileAnchors.filter((pt) => Math.hypot(pt.x - livingActor.x, pt.y - livingActor.y) > 70);
       const pool = candidates.length ? candidates : mobileAnchors;
@@ -7201,8 +7215,8 @@
     if (fallbackImg) fallbackImg.hidden = hasWebGL3D;
 
     // Initial comfortable bottom-right resting position
-    livingActor.x = Math.max(66, window.innerWidth - (window.innerWidth <= 960 ? 54 : 76));
-    livingActor.y = Math.max(124, window.innerHeight - (window.innerWidth <= 960 ? 120 : 88));
+    livingActor.x = Math.max(44, window.innerWidth - (window.innerWidth <= 960 ? 44 : 76));
+    livingActor.y = Math.max(124, window.innerHeight - (window.innerWidth <= 960 ? 92 : 88));
     livingActor.tx = livingActor.x;
     livingActor.ty = livingActor.y;
     livingActor.pauseUntil = performance.now() + 2600;
