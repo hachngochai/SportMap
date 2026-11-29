@@ -4082,9 +4082,9 @@
       const lookDx = Math.max(-1, Math.min(1, (livingActor.pointerX - livingActor.x) / 300));
       const lookDy = Math.max(-1, Math.min(1, (livingActor.pointerY - livingActor.y) / 300));
 
-      // True 3D skeletal orientation (radians): turns smoothly into travel path OR faces user when idle/chatting
-      const travelYaw = speed > 10 && !state.tourActive && !state.companionOpen ? Math.atan2(livingActor.vx, 34) * 0.85 : 0;
-      const gazeYaw = lookDx * 0.44;
+      // True 3D skeletal orientation (radians): expressive 3/4 view toward user while leaning smoothly into travel
+      const travelYaw = speed > 10 && !state.tourActive && !state.companionOpen ? Math.max(-0.42, Math.min(0.42, livingActor.vx * 0.008)) : 0;
+      const gazeYaw = lookDx * 0.42;
       const targetYaw = (speed > 12 ? travelYaw : gazeYaw) + livingActor.spinBoost;
       const targetPitch = lookDy * 0.22 + (livingActor.vy * 0.0025);
       const targetRoll = Math.max(-0.26, Math.min(0.26, -livingActor.vx * 0.0036));

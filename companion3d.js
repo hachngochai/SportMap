@@ -270,30 +270,29 @@
       if (!gl_FrontFacing) N = -N;
       vec3 V = normalize(uCamPos - vWorldPos);
 
-      // Soft 3-point Pixar clay studio lighting
-      vec3 keyDir = normalize(vec3(0.58, 0.82, 0.92));
-      vec3 fillDir = normalize(vec3(-0.78, 0.22, 0.58));
+      // Soft 3-point Pixar clay/vinyl studio lighting (solid tactile depth, zero ghosting)
+      vec3 keyDir = normalize(vec3(0.55, 0.78, 0.95));
+      vec3 fillDir = normalize(vec3(-0.76, 0.25, 0.55));
 
-      // Subsurface wrap diffuse for warm soft clay look
-      float keyDiff = clamp(dot(N, keyDir) * 0.58 + 0.42, 0.0, 1.0);
-      float fillDiff = max(dot(N, fillDir), 0.0) * 0.34;
-      vec3 hemi = mix(vec3(0.54, 0.56, 0.64), vec3(1.0, 0.98, 0.96), N.y * 0.5 + 0.5) * 0.38;
+      float keyDiff = clamp(dot(N, keyDir) * 0.62 + 0.38, 0.0, 1.0);
+      float fillDiff = max(dot(N, fillDir), 0.0) * 0.24;
+      vec3 hemi = mix(vec3(0.24, 0.26, 0.34), vec3(0.95, 0.95, 0.98), N.y * 0.5 + 0.5) * 0.30;
 
-      // Clearcoat specular
+      // Clean clay/vinyl clearcoat specular
       vec3 H = normalize(keyDir + V);
-      float specPow = mix(16.0, 88.0, uSpec);
-      float spec = pow(max(dot(N, H), 0.0), specPow) * (0.22 + 0.62 * uSpec);
+      float specPow = mix(22.0, 96.0, uSpec);
+      float spec = pow(max(dot(N, H), 0.0), specPow) * (0.14 + 0.54 * uSpec);
 
-      // Elemental Fresnel rim glow
-      float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.5);
-      vec3 rim = uRimColor * fresnel * 0.58;
+      // Subtle grounded rim light (keeps solid clay weight instead of glass look)
+      float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+      vec3 rim = uRimColor * fresnel * 0.24;
 
-      vec3 lit = uColor * (hemi + keyDiff * 0.82 + fillDiff) + vec3(spec) + rim;
-      vec3 finalCol = mix(lit, uColor * 1.25 + rim * 0.6, uEmissive);
+      vec3 lit = uColor * (hemi + keyDiff * 0.84 + fillDiff) + vec3(spec) + rim;
+      vec3 finalCol = mix(lit, uColor * 1.18 + rim * 0.4, uEmissive);
 
-      // Mild highlight rolloff for rich clay saturation
-      finalCol = finalCol / (finalCol * 0.14 + vec3(0.92));
-      gl_FragColor = vec4(finalCol, uAlpha);
+      // Filmic saturation-preserving rolloff (premultiplied alpha for crisp WebGL compositing)
+      finalCol = clamp(finalCol / (finalCol * 0.16 + vec3(0.90)), 0.0, 1.0);
+      gl_FragColor = vec4(finalCol * uAlpha, uAlpha);
     }
   `;
 
@@ -325,14 +324,14 @@
       this.ready = false;
       this.meshes = {};
       this.proj = mat4Perspective((34 * Math.PI) / 180, 1, 0.1, 30);
-      this.camPos = [0, 0.12, 5.85];
+      this.camPos = [0, 0.12, 5.15];
       this.view = mat4Translate(mat4Create(), -this.camPos[0], -this.camPos[1], -this.camPos[2]);
       this.blinkTimer = 2.4;
       this.blinkAmt = 0;
 
       const gl =
-        canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false, preserveDrawingBuffer: true }) ||
-        canvas.getContext("experimental-webgl", { alpha: true, antialias: true, premultipliedAlpha: false });
+        canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: true }) ||
+        canvas.getContext("experimental-webgl", { alpha: true, antialias: true, premultipliedAlpha: true });
       if (!gl) return;
       this.gl = gl;
 
@@ -370,8 +369,8 @@
       this.uploadMesh("visor", buildVisorBrim(22, 8));
 
       gl.enable(gl.DEPTH_TEST);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthFunc(gl.LEQUAL);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       this.ready = true;
     }
 
@@ -485,15 +484,18 @@
       if (this.blinkAmt > 0) this.blinkAmt = Math.max(0, this.blinkAmt - dt * 7.5);
       const blinkScale = reduced ? 1.0 : 1.0 - Math.sin(this.blinkAmt * Math.PI) * 0.88;
 
-      // Resize canvas cleanly if needed
+      // Resize canvas cleanly if needed (crisp 2x retina buffer)
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const targetPx = Math.round(124 * dpr);
+      const targetPx = Math.round(140 * dpr);
       if (this.canvas.width !== targetPx || this.canvas.height !== targetPx) {
         this.canvas.width = targetPx;
         this.canvas.height = targetPx;
       }
       gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
       gl.clearColor(0, 0, 0, 0);
+      gl.clearDepth(1.0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.useProgram(this.prog);
 
@@ -514,25 +516,16 @@
       const moveFactor = Math.min(1, speed / 42);
       const walkPhase = time * (5.8 + moveFactor * 4.2);
       const breath = reduced ? 0 : Math.sin(time * 2.6) * 0.025;
-      const idleBob = reduced ? 0 : Math.sin(time * (buddy === "bibi" ? 3.8 : buddy === "kiko" ? 2.2 : 2.9)) * 0.09;
-      const strideBob = moveFactor * Math.abs(Math.sin(walkPhase)) * 0.14;
-      const totalY = idleBob + strideBob + hop * 0.045;
+      const idleBob = reduced ? 0 : Math.sin(time * (buddy === "bibi" ? 3.8 : buddy === "kiko" ? 2.2 : 2.9)) * 0.08;
+      const strideBob = moveFactor * Math.abs(Math.sin(walkPhase)) * 0.13;
+      const totalY = idleBob + strideBob + hop * 0.04;
 
-      // 1. Orbiting 3D Luminous Energy Ring under character (ground plane)
-      const ringBase = mat4Translate(mat4Create(), 0, -1.24, 0);
-      const ringMain = mat4Scale(mat4RotateY(ringBase, time * 1.3), 1.08, 0.65, 1.08);
-      this.drawPart("thinTorus", ringMain, buddyRim, { emissive: 0.88, alpha: 0.82, spec: 0.9 });
-      if (buddy === "kiko") {
-        const ringOuter = mat4Scale(mat4RotateY(mat4Translate(ringBase, 0, 0.08, 0), -time * 0.9), 1.32, 0.45, 1.32);
-        this.drawPart("thinTorus", ringOuter, [0.72, 0.95, 1.0], { emissive: 0.8, alpha: 0.5 });
-      }
-
-      // 2. Root Character Transform (true 3D yaw/pitch/roll + organic squash/stretch)
+      // 1. OPAQUE PASS FIRST: 100% solid character geometry with full depth writes (zero bleed-through!)
       const squashY = 1.0 + breath + hop * 0.008;
       const squashXZ = 1.0 / Math.sqrt(squashY);
       let root = mat4Translate(mat4Create(), 0, totalY + 0.08, 0);
       root = mat4RotateY(root, yaw);
-      root = mat4RotateX(root, pitch + moveFactor * 0.16);
+      root = mat4RotateX(root, pitch + moveFactor * 0.14);
       root = mat4RotateZ(root, roll);
       root = mat4Scale(root, squashXZ, squashY, squashXZ);
 
@@ -546,6 +539,19 @@
       } else {
         this.renderKiko(root, time, legSwing, armWave, waveBoost, blinkScale);
       }
+
+      // 2. TRANSLUCENT PASS LAST: Orbiting 3D glowing energy ring with depth-test ON & depth-write OFF
+      gl.enable(gl.BLEND);
+      gl.depthMask(false);
+      const ringBase = mat4Translate(mat4Create(), 0, -1.24, 0);
+      const ringMain = mat4Scale(mat4RotateY(ringBase, time * 1.3), 1.06, 0.62, 1.06);
+      this.drawPart("thinTorus", ringMain, buddyRim, { emissive: 0.88, alpha: 0.82, spec: 0.9 });
+      if (buddy === "kiko") {
+        const ringOuter = mat4Scale(mat4RotateY(mat4Translate(ringBase, 0, 0.07, 0), -time * 0.9), 1.28, 0.44, 1.28);
+        this.drawPart("thinTorus", ringOuter, [0.72, 0.95, 1.0], { emissive: 0.8, alpha: 0.52 });
+      }
+      gl.depthMask(true);
+      gl.disable(gl.BLEND);
     }
 
     renderPino(root, time, legSwing, armWave, waveBoost, blinkScale) {
@@ -566,9 +572,9 @@
       this.drawPart("sphere", leaf2, green, { spec: 0.45 });
 
       // Rounded Creamy Peach Face Plate
-      const face = mat4Scale(mat4Translate(root, 0, 0.2, 0.42), 0.66, 0.56, 0.48);
-      this.drawPart("sphere", face, peach, { spec: 0.25 });
-      this.drawEyesAndFace(root, 0.24, 0.84, 0.23, 0.06, cheek, blinkScale, false);
+      const face = mat4Scale(mat4Translate(root, 0, 0.2, 0.45), 0.7, 0.6, 0.52);
+      this.drawPart("sphere", face, peach, { spec: 0.22 });
+      this.drawEyesAndFace(root, 0.24, 0.89, 0.24, 0.05, cheek, blinkScale, false);
 
       // Articulated Left & Right Arms + Orange Wristbands + Peach Hands
       const leftArm = mat4RotateX(mat4RotateZ(mat4Translate(root, -0.84, -0.08, 0.05), 0.42 + legSwing * 0.4), -legSwing * 0.5);
