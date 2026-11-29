@@ -1,4 +1,4 @@
-export const GITHUB_PAGES_ORIGIN = "https://raw.githubusercontent.com/hachngochai/SportMap/aa30db785ab1451ea074238169f526e0c3f380d7";
+export const GITHUB_PAGES_ORIGIN = "https://raw.githubusercontent.com/hachngochai/SportMap/bccf0ba203d888cf7fff2125c5a0207f2a14bcfa";
 
 export const STATIC_ASSETS = {
   "/": { file: "index.html", type: "text/html; charset=utf-8" },
