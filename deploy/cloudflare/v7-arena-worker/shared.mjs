@@ -590,6 +590,30 @@ export function adminSetUserRoleSql(sql, adminUser, targetUserId, payload) {
   return { user: formatAuthUserRow(updatedRow), overview: getAdminOverviewSql(sql, adminUser) };
 }
 
+export async function ensureBootstrapAdminSql(sql, emailRaw, passwordRaw, displayNameRaw = "Admin SportMap") {
+  const email = sanitizeText(emailRaw, 120).toLowerCase();
+  const password = typeof passwordRaw === "string" ? passwordRaw : "";
+  if (!EMAIL_RE.test(email) || password.length < 6 || password.length > 128) return { provisioned: false };
+  const displayName = sanitizeText(displayNameRaw, 36) || "Admin SportMap";
+  const existing = sql.exec("SELECT id FROM auth_users WHERE email = ?", email).toArray()[0];
+  const saltHex = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+  const passHash = await hashPassword(password, saltHex);
+  const now = new Date().toISOString();
+  if (existing) {
+    sql.exec(
+      "UPDATE auth_users SET display_name = ?, password_hash = ?, password_salt = ?, role = 'admin', partner_badge = '', partner_venue_id = '', partner_venue_name = '' WHERE id = ?",
+      displayName, passHash, saltHex, existing.id
+    );
+    return { provisioned: true, updated: true, userId: existing.id };
+  }
+  const userId = `u_adm_${crypto.randomUUID().slice(0, 8)}`;
+  sql.exec(
+    "INSERT INTO auth_users (id, email, display_name, password_hash, password_salt, city, role, partner_badge, partner_venue_id, partner_venue_name, created_at) VALUES (?, ?, ?, ?, ?, 'hcm', 'admin', '', '', '', ?)",
+    userId, email, displayName, passHash, saltHex, now
+  );
+  return { provisioned: true, updated: false, userId };
+}
+
 export function adminReviewPartnerRequestSql(sql, adminUser, requestId, payload) {
   if (!adminUser || adminUser.role !== "admin") {
     throw new Error("FORBIDDEN: Chỉ Quản trị viên (Admin) mới có quyền duyệt yêu cầu Đối tác.");

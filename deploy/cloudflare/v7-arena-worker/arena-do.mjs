@@ -26,6 +26,7 @@ import {
   checkRateLimitSql,
   claimAdminSql,
   defaultSlotsForSport,
+  ensureBootstrapAdminSql,
   foldVi,
   formatDmThreadSql,
   getAdminOverviewSql,
@@ -435,6 +436,7 @@ export class SportMapArenaDB extends DurableObject {
   async authRegister(payload, ipKey, adminEmails = []) { return authRegisterSql(this.ctx.storage.sql, payload, ipKey, adminEmails); }
   async authLogin(payload, ipKey) { return authLoginSql(this.ctx.storage.sql, payload, ipKey); }
   async authResolveSession(rawToken) { return authResolveSessionSql(this.ctx.storage.sql, rawToken); }
+  async ensureBootstrapAdmin(email, password, displayName) { return ensureBootstrapAdminSql(this.ctx.storage.sql, email, password, displayName); }
   async claimAdmin(authUser, setupKey, expectedKey, ipKey) { return claimAdminSql(this.ctx.storage.sql, authUser, setupKey, expectedKey, ipKey); }
   async submitPartnerRequest(authUser, payload) { return submitPartnerRequestSql(this.ctx.storage.sql, authUser, payload); }
   async getMyPartnerRequest(actorId) { return getMyPartnerRequestSql(this.ctx.storage.sql, actorId); }

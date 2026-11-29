@@ -80,6 +80,10 @@ export default {
           return jsonResponse({ user: res.user, authenticated: true }, 201, { "Set-Cookie": buildSessionCookie(res.sessionToken) });
         }
         if (request.method === "POST" && pathname === "/api/v7/auth/login") {
+          const seedEmail = String(env.SPORTMAP_ADMIN_EMAILS || "").split(",").map((s) => s.trim()).filter(Boolean)[0] || "";
+          if (seedEmail && env.SPORTMAP_SEED_ADMIN_PASSWORD) {
+            await authStub.ensureBootstrapAdmin(seedEmail, env.SPORTMAP_SEED_ADMIN_PASSWORD, "Admin Thành Đạt");
+          }
           const res = await authStub.authLogin(await readJsonBody(request), ipKey);
           return jsonResponse({ user: res.user, authenticated: true }, 200, { "Set-Cookie": buildSessionCookie(res.sessionToken) });
         }
