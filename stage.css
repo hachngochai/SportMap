@@ -2716,9 +2716,10 @@ button:hover .icon-3d {
 .arena-portal[data-portal-state="peeking"] .portal-trio-fallback img { transform: translateY(12px) rotate(-6deg); }
 .arena-portal[data-portal-state="typing"] .portal-trio-fallback img { transform: translateY(-4px) rotate(3deg); }
 .portal-trio-names {
-  position: absolute; left: 0; right: 0; bottom: 48px; display: grid; grid-template-columns: 1fr 1.15fr 1fr;
-  font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; color: var(--sm-muted); opacity: 0;
-  transition: opacity 0.3s;
+  position: absolute; left: 50%; top: 2px; transform: translateX(-50%); width: 296px;
+  display: grid; grid-template-columns: 1fr 1.08fr 1fr;
+  font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; text-align: center;
+  color: color-mix(in srgb, var(--sm-text) 78%, var(--sm-muted)); opacity: 0; transition: opacity 0.3s;
 }
 .arena-portal[data-portal-state="idle"] .portal-trio-names { opacity: 0.85; }
 
