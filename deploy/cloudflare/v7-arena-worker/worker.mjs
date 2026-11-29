@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 
-const GITHUB_PAGES_ORIGIN = "https://raw.githubusercontent.com/hachngochai/SportMap/gh-pages";
+const GITHUB_PAGES_ORIGIN = "https://raw.githubusercontent.com/hachngochai/SportMap/b8d8c40c18db04773906e65ca4872befbc3f1904";
 
 const STATIC_ASSETS = {
   "/": { file: "index.html", type: "text/html; charset=utf-8" },
@@ -1410,7 +1410,7 @@ export default {
       return new Response("Not Found", { status: 404, headers: SECURITY_HEADERS });
     }
     const upstream = await fetch(`${GITHUB_PAGES_ORIGIN}/${asset.file}`, {
-      cf: { cacheEverything: true, cacheTtl: asset.immutable ? 86400 : 30 },
+      cf: { cacheEverything: true, cacheTtl: asset.immutable ? 86400 : 3600 },
       headers: { "User-Agent": "SportMap-V7-Edge-Worker" },
     });
     if (!upstream.ok) {
@@ -1420,7 +1420,7 @@ export default {
     headers.set("Content-Type", asset.type);
     headers.set(
       "Cache-Control",
-      asset.immutable ? "public, max-age=86400, stale-while-revalidate=604800" : "public, max-age=30, stale-while-revalidate=120"
+      asset.immutable ? "public, max-age=86400, stale-while-revalidate=604800" : "no-cache, must-revalidate"
     );
     return new Response(request.method === "HEAD" ? null : upstream.body, { status: 200, headers });
   },
