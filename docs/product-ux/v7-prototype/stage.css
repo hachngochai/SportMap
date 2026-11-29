@@ -1900,16 +1900,18 @@ button:hover .icon-3d {
   .cp-desktop-only { display: none; }
   .app-frame { padding: 6px 12px 84px; }
   .primary-nav { display: none; }
-  .app-header { display: flex; justify-content: space-between; gap: 6px; padding: 4px 0 8px; }
-  .header-left { gap: 6px; }
-  .brand { font-size: 15px; gap: 6px; }
-  .brand-mark { width: 28px; height: 28px; border-radius: 9px; }
-  .header-actions { gap: 5px; }
-  .hdr-icon-btn { width: 32px; height: 32px; }
-  .hdr-account-pill { width: 32px; height: 32px; padding: 0; justify-content: center; }
+  .app-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 0 8px; }
+  .header-left { gap: 5px; flex: 0 1 auto; }
+  .brand { font-size: 14px; gap: 5px; }
+  .brand-mark { width: 26px; height: 26px; border-radius: 8px; }
+  .header-actions { gap: 4px; flex: none; }
+  #btn-open-search { display: none; }
+  .hdr-icon-btn { width: 30px; height: 30px; }
+  .hdr-account-pill { width: 30px; height: 30px; padding: 0; justify-content: center; }
   .hdr-account-pill span { display: none; }
-  .area-pill { height: 31px; padding: 0 8px; font-size: 11.5px; }
-  .cta-pill-dark { height: 32px; padding: 0 10px; font-size: 11.5px; }
+  .area-pill { height: 30px; padding: 0 6px; gap: 4px; font-size: 11px; }
+  .city-select { font-size: 11px; }
+  .cta-pill-dark { height: 30px; padding: 0 9px; gap: 4px; font-size: 11px; }
   .profile-compact-row, .tools-grid, .expense-form { grid-template-columns: 1fr; }
   .list-subtabs { flex-wrap: wrap; }
   .arena-stage { min-height: auto; border-radius: 22px; }
@@ -1965,20 +1967,21 @@ button:hover .icon-3d {
 
 /* ---------------- SIMULATED MOBILE 390px FRAME ON DESKTOP ---------------- */
 :root[data-preview="mobile"] .app-header {
-  display: flex; justify-content: space-between; gap: 5px; padding: 8px 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 8px 10px;
   border-bottom: 1.5px solid var(--sm-border); background: var(--sm-surface);
 }
-:root[data-preview="mobile"] .header-left { gap: 5px; }
-:root[data-preview="mobile"] .brand { font-size: 14.5px; gap: 5px; }
-:root[data-preview="mobile"] .brand-mark { width: 27px; height: 27px; border-radius: 8px; }
+:root[data-preview="mobile"] .header-left { gap: 5px; flex: 0 1 auto; }
+:root[data-preview="mobile"] .brand { font-size: 14px; gap: 5px; }
+:root[data-preview="mobile"] .brand-mark { width: 26px; height: 26px; border-radius: 8px; }
 :root[data-preview="mobile"] .primary-nav { display: none; }
-:root[data-preview="mobile"] .header-actions { gap: 4px; }
+:root[data-preview="mobile"] .header-actions { gap: 4px; flex: none; }
+:root[data-preview="mobile"] #btn-open-search { display: none; }
 :root[data-preview="mobile"] .hdr-icon-btn { width: 30px; height: 30px; }
 :root[data-preview="mobile"] .hdr-account-pill { width: 30px; height: 30px; padding: 0; justify-content: center; }
 :root[data-preview="mobile"] .hdr-account-pill span { display: none; }
-:root[data-preview="mobile"] .area-pill { height: 30px; padding: 0 7px; font-size: 11px; }
+:root[data-preview="mobile"] .area-pill { height: 30px; padding: 0 6px; gap: 4px; font-size: 11px; }
 :root[data-preview="mobile"] .city-select { font-size: 11px; }
-:root[data-preview="mobile"] .cta-pill-dark { height: 30px; padding: 0 9px; font-size: 11px; }
+:root[data-preview="mobile"] .cta-pill-dark { height: 30px; padding: 0 9px; gap: 4px; font-size: 11px; }
 :root[data-preview="mobile"] .profile-compact-row,
 :root[data-preview="mobile"] .tools-grid,
 :root[data-preview="mobile"] .expense-form { grid-template-columns: 1fr; }
