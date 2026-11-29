@@ -1133,10 +1133,11 @@
   const initialCity = CITY_LABELS[initialParams.get("city")] ? initialParams.get("city") : "hcm";
 
   const state = {
-    mode: "stage",          // "stage" | "list" | "onboarding"
-    listTab: "games",       // "games" | "intents"
+    mode: "stage",          // "stage" | "list" | "activity" | "onboarding"
+    listTab: "games",       // "games" | "venues" | "players" | "intents" | "groups"
+    activityTab: "mine",    // "mine" | "recs"
     stageView: "orbit",     // "orbit" | "showcase"
-    panelTab: "slots",      // "slots" | "chat"
+    panelTab: "slots",      // "slots" | "chat" | "expenses" | "tools"
     scenario: "ready",      // "ready" | "empty"
     palette: savedPalette,
     theme: savedTheme,
@@ -1144,6 +1145,7 @@
     posterBuddy: initialCompanion,
     roamEnabled: savedRoam,
     customCursor: savedCursor,
+    bgmEnabled: false,
     tourActive: false,
     tourStep: 0,
     mapOpen: false,
@@ -1151,22 +1153,48 @@
     whisperTimer: null,
     poseTimer: null,
     city: initialCity,
+    cityCenter: { lat: 10.776, lng: 106.688 },
+    playCells: [],
     apiLive: false,
+    authUser: null,
+    authTab: "login",
+    inboxTab: "notifs",
+    unreadNotifications: 0,
+    notifications: [],
+    dmThreads: [],
     clientId: getOrCreateClientId(),
     displayName: readSavedName() || "Thành viên SportMap",
+    profileVisibility: "hidden",
+    profilePlayCell: "",
+    profileSchedule: "",
     activeSportIdx: 1,      // Start on Badminton
     visualPos: 1,
     targetPos: 1,
     velocity: 0,
     activeQuickPick: null,
+    searchQuery: "",
+    timePreset: "all",      // "all" | "today" | "tomorrow" | "weekend"
+    venueFilter: "",
+    radiusActive: false,
+    mapRadiusKm: 3,
+    mapCoarseCenter: null,
+    mapSelectedVenue: null,
     activeMatchIdx: 0,
     selectedSlotId: null,
-    joinedGames: new Map(), // gameId -> { slotId, slotLabel, seats, waitlist }
+    joinedGames: new Map(), // gameId -> { slotId, slotLabel, seats, waitlist, waitlistPosition, needsReconfirmation, attendanceStatus }
+    venues: [],
+    players: [],
+    anonymousClusters: [],
+    radar: null,
+    groups: [],
+    activity: { hosted: [], joined: [], waitlisted: [], groups: [], recommendations: [] },
+    expensesByGame: new Map(),
     intents: [
       {
         id: "demo-intent-1",
         city: "hcm",
         sportId: "badminton",
+        intentType: "session",
         areaLabel: "Quận 10",
         title: "Gom 4 người lập sân cầu lông tối Thứ 4",
         timeWindow: "19:30–21:30 · Thứ 4",
@@ -1179,8 +1207,9 @@
         id: "demo-intent-2",
         city: "hcm",
         sportId: "pickleball",
+        intentType: "regular",
         areaLabel: "Thủ Đức",
-        title: "Tìm nhóm đánh Social Pickleball cuối tuần",
+        title: "Tuyển người đánh Social Pickleball cuối tuần",
         timeWindow: "17:00–19:00 · Thứ 7",
         levelNote: "Chào người mới · 2.5+",
         creatorName: "Ngọc Hải",
@@ -1198,14 +1227,40 @@
     pendingDeepLinkGameId: initialParams.get("game") || null,
   };
 
+  function foldVi(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "D")
+      .toLowerCase()
+      .trim();
+  }
+
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLng = ((lng2 - lng1) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function formatVnd(amount) {
+    return `${Number(amount || 0).toLocaleString("vi-VN")} đ`;
+  }
+
   async function apiRequest(path, options = {}) {
     if (window.location.protocol === "file:") {
       throw new Error("OFFLINE_FILE_MODE");
     }
     const res = await fetch(path, {
+      credentials: "same-origin",
       ...options,
       headers: {
         "Content-Type": "application/json",
+        "X-Client-Id": state.clientId,
         ...(options.headers || {}),
       },
     });
@@ -1221,9 +1276,61 @@
   function applyServerGame(game) {
     const sport = SPORTS.find((s) => s.id === game.sportId);
     if (!sport) return;
+    if (game.status === "cancelled") {
+      sport.games = sport.games.filter((g) => g.id !== game.id);
+      return;
+    }
     const idx = sport.games.findIndex((g) => g.id === game.id);
     if (idx >= 0) sport.games[idx] = game;
     else sport.games.unshift(game);
+  }
+
+  function syncHeaderAuthAndBadges() {
+    const authBtn = $("#btn-open-auth");
+    const authLabel = $("#hdr-auth-label");
+    if (authBtn && authLabel) {
+      if (state.authUser) {
+        authBtn.classList.add("is-signed-in");
+        authLabel.textContent = state.authUser.displayName;
+      } else {
+        authBtn.classList.remove("is-signed-in");
+        authLabel.textContent = "Đăng nhập";
+      }
+    }
+    const badge = $("#inbox-unread-badge");
+    if (badge) {
+      badge.hidden = !state.unreadNotifications;
+      badge.textContent = state.unreadNotifications > 9 ? "9+" : String(state.unreadNotifications || 0);
+    }
+  }
+
+  function populatePlayCellSelects() {
+    const cells = state.playCells || [];
+    const targets = [$("#onboarding-playcell"), $("#radar-cell-select")];
+    targets.forEach((sel) => {
+      if (!sel) return;
+      const cur = sel.value || state.profilePlayCell;
+      sel.innerHTML = "";
+      cells.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.label;
+        sel.appendChild(opt);
+      });
+      if (cur && cells.some((c) => c.id === cur)) sel.value = cur;
+      else if (cells[0]) sel.value = cells[0].id;
+    });
+  }
+
+  function populateVenueDatalist() {
+    const dl = $("#venue-datalist");
+    if (!dl) return;
+    dl.innerHTML = "";
+    (state.venues || []).forEach((v) => {
+      const opt = document.createElement("option");
+      opt.value = v.name;
+      dl.appendChild(opt);
+    });
   }
 
   async function hydrateFromEdge(city = state.city) {
@@ -1235,19 +1342,33 @@
       );
       state.apiLive = true;
       state.city = data.city || city;
+      state.cityCenter = data.cityCenter || state.cityCenter;
+      state.playCells = data.playCells || [];
+      state.venues = data.venues || [];
+      state.groups = data.groups || [];
+      state.authUser = data.authUser || null;
+      state.unreadNotifications = Number(data.unreadNotifications || 0);
+
+      if (state.authUser?.displayName) {
+        state.displayName = state.authUser.displayName;
+        saveLocalName(state.displayName);
+      }
+
       if ($("#ctrl-city")) $("#ctrl-city").value = state.city;
       if (dot) dot.classList.add("is-live");
       if (statusText) {
-        statusText.textContent = `Cloudflare Edge Live · ${data.cityLabel} (${data.stats.totalGames} kèo thật)`;
+        statusText.textContent = `Edge Live · ${data.cityLabel} (${data.stats.totalGames} kèo · ${data.stats.totalVenues || state.venues.length} sân)`;
       }
 
-      // Replace city games cleanly per sport
+      // Replace city games cleanly per sport & sync real venue counts per sport
       const grouped = new Map(SPORTS.map((s) => [s.id, []]));
       for (const g of data.games || []) {
         if (grouped.has(g.sportId)) grouped.get(g.sportId).push(g);
       }
       for (const s of SPORTS) {
         s.games = grouped.get(s.id) || [];
+        const vc = state.venues.filter((v) => v.sports.includes(s.id)).length;
+        if (vc > 0) s.venueCount = vc;
       }
 
       // Sync user participations from Durable Object SQLite
@@ -1258,6 +1379,9 @@
           slotLabel: p.slotLabel,
           seats: p.seats,
           waitlist: !!p.waitlist,
+          waitlistPosition: Number(p.waitlistPosition || 0),
+          needsReconfirmation: !!p.needsReconfirmation,
+          attendanceStatus: p.attendanceStatus || "pending",
         });
       }
 
@@ -1265,11 +1389,20 @@
       if (data.profile) {
         state.displayName = data.profile.displayName || state.displayName;
         saveLocalName(state.displayName);
+        state.profileVisibility = data.profile.visibility || "hidden";
+        state.profilePlayCell = data.profile.playCell || "";
+        state.profileSchedule = data.profile.scheduleNote || data.profile.levelSummary || "";
         if (Array.isArray(data.profile.sports) && data.profile.sports.length > 0) {
           state.onboardingPicks = new Set(data.profile.sports);
         }
       }
       if ($("#onboarding-name")) $("#onboarding-name").value = state.displayName;
+      if ($("#onboarding-visibility")) $("#onboarding-visibility").value = state.profileVisibility;
+      if ($("#onboarding-schedule")) $("#onboarding-schedule").value = state.profileSchedule;
+
+      syncHeaderAuthAndBadges();
+      populatePlayCellSelects();
+      populateVenueDatalist();
 
       // Deep link support (?sport=...&game=...)
       const requestedSport = initialParams.get("sport");
@@ -1291,13 +1424,17 @@
 
       renderOrbitHUD();
       renderBelowStageList();
+      renderVenues();
       renderIntents();
+      renderGroups();
       if (state.stageView === "showcase") renderShowcase();
       if (state.mode === "onboarding") renderOnboarding();
+      if (state.mode === "activity") loadAndRenderActivity();
     } catch {
       state.apiLive = false;
       if (dot) dot.classList.remove("is-live");
       if (statusText) statusText.textContent = "Chế độ tĩnh offline (GitHub Pages / Local)";
+      syncHeaderAuthAndBadges();
       renderIntents();
     }
   }
@@ -1550,9 +1687,42 @@
 
   function getFilteredGames(sport = getActiveSport()) {
     if (state.scenario === "empty") return [];
-    if (!state.activeQuickPick) return sport.games;
-    const matched = sport.games.filter((g) => g.tags.includes(state.activeQuickPick));
-    return matched;
+    let list = [...(sport.games || [])];
+    if (state.activeQuickPick) {
+      list = list.filter((g) => (g.tags || []).includes(state.activeQuickPick));
+    }
+    if (state.venueFilter) {
+      const vf = foldVi(state.venueFilter);
+      list = list.filter((g) => foldVi(g.venue).includes(vf));
+    }
+    if (state.searchQuery) {
+      const sq = foldVi(state.searchQuery);
+      list = list.filter(
+        (g) =>
+          foldVi(g.title).includes(sq) ||
+          foldVi(g.venue).includes(sq) ||
+          foldVi(g.district || "").includes(sq) ||
+          foldVi(g.level || "").includes(sq)
+      );
+    }
+    if (state.timePreset === "today") {
+      list = list.filter((g) => foldVi(g.time).includes("toi nay") || foldVi(g.time).includes("hom nay"));
+    } else if (state.timePreset === "tomorrow") {
+      list = list.filter((g) => foldVi(g.time).includes("ngay mai") || foldVi(g.shortTime).includes("mai"));
+    } else if (state.timePreset === "weekend") {
+      list = list.filter((g) => /thu 7|chu nhat|cuoi tuan|t7|cn/.test(foldVi(`${g.time} ${g.shortTime}`)));
+    }
+    if (state.radiusActive && state.mapCoarseCenter && state.mapRadiusKm) {
+      list = list.filter((g) => {
+        if (g.lat === null || g.lat === undefined || g.lng === null || g.lng === undefined) return true;
+        return haversineKm(state.mapCoarseCenter.lat, state.mapCoarseCenter.lng, g.lat, g.lng) <= state.mapRadiusKm;
+      });
+    }
+    return list;
+  }
+
+  function hasActiveDiscoveryFilters() {
+    return Boolean(state.searchQuery || state.venueFilter || state.radiusActive || state.timePreset !== "all");
   }
 
   function selectSport(idx, playSound = false) {
@@ -1573,6 +1743,8 @@
     ensureLoop();
     renderOrbitHUD();
     renderBelowStageList();
+    renderVenues();
+    if (state.mode === "list" && state.listTab === "players") loadAndRenderPlayers();
     if (state.stageView === "showcase") renderShowcase();
   }
 
@@ -1652,14 +1824,32 @@
   }
 
   function setListTab(tab) {
-    state.listTab = tab === "intents" ? "intents" : "games";
-    const isIntents = state.listTab === "intents";
-    $("#list-games-panel").hidden = isIntents;
-    $("#list-intents-panel").hidden = !isIntents;
-    $("#subtab-games").classList.toggle("is-active", !isIntents);
-    $("#subtab-games").setAttribute("aria-selected", String(!isIntents));
-    $("#subtab-intents").classList.toggle("is-active", isIntents);
-    $("#subtab-intents").setAttribute("aria-selected", String(isIntents));
+    const allowed = new Set(["games", "venues", "players", "intents", "groups"]);
+    state.listTab = allowed.has(tab) ? tab : "games";
+    const map = {
+      games: ["#list-games-panel", "#subtab-games"],
+      venues: ["#list-venues-panel", "#subtab-venues"],
+      players: ["#list-players-panel", "#subtab-players"],
+      intents: ["#list-intents-panel", "#subtab-intents"],
+      groups: ["#list-groups-panel", "#subtab-groups"],
+    };
+    Object.entries(map).forEach(([key, [panelSel, btnSel]]) => {
+      const active = key === state.listTab;
+      const p = $(panelSel);
+      const b = $(btnSel);
+      if (p) p.hidden = !active;
+      if (b) {
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      }
+    });
+    if (state.listTab === "venues") renderVenues();
+    if (state.listTab === "players") {
+      loadAndRenderPlayers();
+      loadAndRenderRadar();
+    }
+    if (state.listTab === "intents") renderIntents();
+    if (state.listTab === "groups") renderGroups();
   }
 
   function renderBelowStageList() {
@@ -1667,11 +1857,19 @@
     const games = getFilteredGames(sport);
     const grid = $("#game-grid");
     if ($("#list-games-count")) $("#list-games-count").textContent = String(games.length);
+    if ($("#list-venues-count")) $("#list-venues-count").textContent = String((state.venues || []).filter((v) => v.sports.includes(sport.id)).length || (state.venues || []).length);
     if ($("#list-intents-count")) $("#list-intents-count").textContent = String((state.intents || []).length);
+    if ($("#list-groups-count")) $("#list-groups-count").textContent = String((state.groups || []).length);
+    if ($("#btn-clear-discovery-filters")) $("#btn-clear-discovery-filters").hidden = !hasActiveDiscoveryFilters();
 
     const cityLabel = CITY_LABELS[state.city] || "TP.HCM";
-    $("#results-heading").textContent = state.activeQuickPick
-      ? `Kèo ${sport.label} · Lọc "${state.activeQuickPick}"`
+    const filterParts = [];
+    if (state.activeQuickPick) filterParts.push(`"${state.activeQuickPick}"`);
+    if (state.venueFilter) filterParts.push(state.venueFilter);
+    if (state.radiusActive) filterParts.push(`≤ ${state.mapRadiusKm} km`);
+    if (state.searchQuery) filterParts.push(`tìm "${state.searchQuery}"`);
+    $("#results-heading").textContent = filterParts.length
+      ? `Kèo ${sport.label} · ${filterParts.join(" · ")}`
       : `Kèo ${sport.label} quanh ${cityLabel}`;
 
     grid.innerHTML = "";
@@ -1793,12 +1991,28 @@
     const filledNow = Math.min(match.totalSeats, match.filledSeats + localExtra);
     const openNow = Math.max(0, match.totalSeats - filledNow);
 
-    // Sync right-panel tab & chat badge
+    // Sync right-panel tab & chat badge & reconfirmation banner & host controls
     const cachedMsgs = state.messagesByGame.get(match.id);
     const msgCount = cachedMsgs ? cachedMsgs.length : (match.messageCount || 0);
     $("#chat-count-badge").textContent = String(msgCount);
+    const reconfBanner = $("#reconfirm-banner");
+    if (reconfBanner) reconfBanner.hidden = !(joined && !joined.waitlist && joined.needsReconfirmation);
+    const hostStrip = $("#host-manage-strip");
+    if (hostStrip) {
+      hostStrip.hidden = !match.isHost;
+      if ($("#host-rev-num")) $("#host-rev-num").textContent = String(match.revision || 1);
+    }
+    const attendSub = $("#attend-status-sub");
+    if (attendSub) {
+      attendSub.textContent = joined?.attendanceStatus === "attended"
+        ? "✓ Bạn đã xác nhận có mặt ở buổi này"
+        : joined && !joined.waitlist
+        ? "Xác nhận có mặt để tăng điểm uy tín"
+        : "Cần chốt suất chính thức để điểm danh";
+    }
     setPanelTab(state.panelTab, false);
     if (state.panelTab === "chat") loadMatchMessages(match.id);
+    if (state.panelTab === "expenses") loadMatchExpenses(match.id);
 
     // Left Visual Diorama + Seat Ring
     $("#diorama-artifact").innerHTML = renderArtifact(sport.id);
@@ -1981,21 +2195,369 @@
   }
 
   // ------------------------------------------------------------------------
-  // 9B. LIVE MATCH CHAT & COMMUNITY INTENTS (CLOUDFLARE EDGE SQLITE)
+  // 9B. LIVE MATCH CHAT, OFF-APP EXPENSES, VENUES, PLAYERS/RADAR, GROUPS & INTENTS
   // ------------------------------------------------------------------------
-  function setPanelTab(tab, loadIfChat = true) {
-    state.panelTab = tab === "chat" ? "chat" : "slots";
-    const isChat = state.panelTab === "chat";
-    $("#panel-slots-body").hidden = isChat;
-    $("#panel-chat-body").hidden = !isChat;
-    $("#tab-slots").classList.toggle("is-active", !isChat);
-    $("#tab-slots").setAttribute("aria-selected", String(!isChat));
-    $("#tab-chat").classList.toggle("is-active", isChat);
-    $("#tab-chat").setAttribute("aria-selected", String(isChat));
-    if (isChat && loadIfChat) {
+  function setPanelTab(tab, loadRemote = true) {
+    const allowed = new Set(["slots", "chat", "expenses", "tools"]);
+    state.panelTab = allowed.has(tab) ? tab : "slots";
+    const mapping = {
+      slots: ["#panel-slots-body", "#tab-slots"],
+      chat: ["#panel-chat-body", "#tab-chat"],
+      expenses: ["#panel-expenses-body", "#tab-expenses"],
+      tools: ["#panel-tools-body", "#tab-tools"],
+    };
+    Object.entries(mapping).forEach(([k, [bodySel, tabSel]]) => {
+      const active = k === state.panelTab;
+      if ($(bodySel)) $(bodySel).hidden = !active;
+      if ($(tabSel)) {
+        $(tabSel).classList.toggle("is-active", active);
+        $(tabSel).setAttribute("aria-selected", String(active));
+      }
+    });
+    if (loadRemote) {
       const match = getFilteredGames()[state.activeMatchIdx];
-      if (match) loadMatchMessages(match.id);
+      if (match && state.panelTab === "chat") loadMatchMessages(match.id);
+      if (match && state.panelTab === "expenses") loadMatchExpenses(match.id);
     }
+  }
+
+  function renderExpenses(gameId) {
+    const data = state.expensesByGame.get(gameId) || { items: [], totalVnd: 0, headcount: 1, perPersonVnd: 0 };
+    if ($("#expense-total-vnd")) $("#expense-total-vnd").textContent = formatVnd(data.totalVnd);
+    if ($("#expense-headcount")) $("#expense-headcount").textContent = String(data.headcount || 1);
+    if ($("#expense-per-person")) $("#expense-per-person").textContent = `${formatVnd(data.perPersonVnd)} / người`;
+    const list = $("#expense-list");
+    if (!list) return;
+    list.innerHTML = "";
+    if (!data.items || data.items.length === 0) {
+      list.innerHTML = `<p class="chat-empty">Chưa có khoản chi nào. Thêm tiền sân/cầu bên dưới để hệ thống tự chia đều.</p>`;
+      return;
+    }
+    data.items.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "expense-row";
+      const left = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = item.label;
+      const small = document.createElement("small");
+      small.textContent = `Ứng trước: ${item.paidBy}`;
+      left.append(strong, small);
+
+      const right = document.createElement("div");
+      right.className = "expense-row-right";
+      const amt = document.createElement("strong");
+      amt.textContent = formatVnd(item.amountVnd);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "qp-pill" + (item.settled ? " is-active" : "");
+      btn.textContent = item.settled ? "✓ Đã chia" : "Chưa xong";
+      btn.addEventListener("click", async () => {
+        if (state.apiLive) {
+          try {
+            const updated = await apiRequest(
+              `/api/v7/games/${encodeURIComponent(gameId)}/expenses/${encodeURIComponent(item.id)}/toggle`,
+              { method: "POST", body: JSON.stringify({ city: state.city }) }
+            );
+            state.expensesByGame.set(gameId, updated);
+          } catch (err) {
+            showToast(err.message);
+            return;
+          }
+        } else {
+          item.settled = !item.settled;
+        }
+        playMechanicalTick(false);
+        renderExpenses(gameId);
+      });
+      right.append(amt, btn);
+      row.append(left, right);
+      list.appendChild(row);
+    });
+  }
+
+  async function loadMatchExpenses(gameId) {
+    if (!state.apiLive) {
+      if (!state.expensesByGame.has(gameId)) {
+        state.expensesByGame.set(gameId, { items: [], totalVnd: 0, headcount: 4, perPersonVnd: 0 });
+      }
+      renderExpenses(gameId);
+      return;
+    }
+    try {
+      const data = await apiRequest(`/api/v7/games/${encodeURIComponent(gameId)}/expenses?city=${encodeURIComponent(state.city)}`);
+      state.expensesByGame.set(gameId, data);
+      renderExpenses(gameId);
+    } catch {
+      renderExpenses(gameId);
+    }
+  }
+
+  function renderVenues() {
+    const grid = $("#venue-grid");
+    if (!grid) return;
+    const sport = getActiveSport();
+    let venues = (state.venues || []).filter((v) => v.sports.includes(sport.id));
+    if (venues.length === 0) venues = [...(state.venues || [])];
+    if (state.searchQuery) {
+      const sq = foldVi(state.searchQuery);
+      venues = venues.filter((v) => foldVi(v.name).includes(sq) || foldVi(v.district).includes(sq) || foldVi(v.address).includes(sq));
+    }
+    if (state.radiusActive && state.mapCoarseCenter && state.mapRadiusKm) {
+      venues = venues
+        .map((v) => ({ ...v, distanceKm: Math.round(haversineKm(state.mapCoarseCenter.lat, state.mapCoarseCenter.lng, v.lat, v.lng) * 10) / 10 }))
+        .filter((v) => v.distanceKm <= state.mapRadiusKm)
+        .sort((a, b) => a.distanceKm - b.distanceKm);
+    }
+
+    if ($("#list-venues-count")) $("#list-venues-count").textContent = String(venues.length);
+    if ($("#venues-heading")) {
+      $("#venues-heading").textContent = `Sân ${sport.label} công cộng tại ${CITY_LABELS[state.city] || state.city}`;
+    }
+
+    grid.innerHTML = "";
+    grid.dataset.cols = venues.length === 1 ? "1" : venues.length === 2 ? "2" : "3";
+    if (venues.length === 0) {
+      grid.innerHTML = `<div class="game-card" style="grid-column:1/-1"><div><h3>Chưa tìm thấy sân khớp bộ lọc</h3><p>Hãy bỏ lọc tìm kiếm hoặc đề xuất sân công cộng mới vào danh mục.</p></div></div>`;
+      return;
+    }
+
+    venues.forEach((v) => {
+      const card = document.createElement("article");
+      card.className = "game-card";
+      const spId = v.sports[0] || sport.id;
+      const distBadge = v.distanceKm !== null && v.distanceKm !== undefined ? ` · ~${v.distanceKm} km` : "";
+      card.innerHTML = `
+        <span class="card-sport-watermark" aria-hidden="true">${renderArtifact(spId)}</span>
+        <div class="game-card-body">
+          <div class="game-card-top">
+            <span class="meta-badge">${v.district}${distBadge}</span>
+            <span class="meta-badge is-neutral">${v.venueType}</span>
+          </div>
+          <h3></h3>
+          <p class="game-card-meta-line"></p>
+          <p class="game-card-level"></p>
+        </div>
+        <div class="game-card-foot">
+          <span class="seats-pill">${v.openGameCount > 0 ? `${v.openGameCount} kèo đang mở` : `Mở cửa ${v.openHours}`}</span>
+          <div class="card-foot-actions">
+            <button type="button" class="qp-pill" data-venue-games="1">Xem kèo</button>
+            <button type="button" class="qp-pill is-active" data-venue-create="1">+ Tạo kèo</button>
+            <a class="qp-pill" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${v.lat},${v.lng}`)}">Maps ↗</a>
+          </div>
+        </div>
+      `;
+      card.querySelector("h3").textContent = v.name;
+      card.querySelector(".game-card-meta-line").textContent = v.address;
+      card.querySelector(".game-card-level").textContent = v.facilities;
+
+      card.querySelector("[data-venue-games]").addEventListener("click", (e) => {
+        triggerCardSportEffect(card, e, spId);
+        state.venueFilter = v.name;
+        setListTab("games");
+        renderBelowStageList();
+      });
+      card.querySelector("[data-venue-create]").addEventListener("click", () => {
+        $("#cg-sport").value = spId;
+        $("#cg-venue").value = v.name;
+        $("#create-game-dialog").showModal();
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  async function loadAndRenderRadar() {
+    const dot = $("#radar-pulse-dot");
+    const txt = $("#radar-status-text");
+    const btn = $("#btn-toggle-radar");
+    const cellSel = $("#radar-cell-select");
+    const sportId = getActiveSport().id;
+    const playCell = cellSel?.value || state.profilePlayCell || state.playCells[0]?.id || "";
+    if (!state.apiLive) {
+      if (txt) txt.textContent = "Kết nối Edge để bật Radar 20 phút ngưỡng nhóm ≥ 3 người.";
+      return;
+    }
+    try {
+      const data = await apiRequest(
+        `/api/v7/radar/scan?city=${encodeURIComponent(state.city)}&sport=${encodeURIComponent(sportId)}&playCell=${encodeURIComponent(playCell)}`
+      );
+      state.radar = data;
+      const active = Boolean(data.myRadar?.active);
+      if (dot) dot.classList.toggle("is-active", active);
+      if (btn) btn.textContent = active ? `Tắt Radar (${data.myRadar.remainingMinutes}p)` : "Bật Radar 20p";
+      if (txt) {
+        txt.textContent = active
+          ? `Radar của bạn ĐANG BẬT (${data.myRadar.remainingMinutes} phút còn lại) · ${data.groupSignal.message}`
+          : data.groupSignal.message;
+      }
+    } catch {
+      if (txt) txt.textContent = "Không thể quét tín hiệu Radar lúc này.";
+    }
+  }
+
+  async function loadAndRenderPlayers() {
+    const grid = $("#player-grid");
+    const anonRow = $("#anonymous-clusters-row");
+    if (!grid) return;
+    const sportId = getActiveSport().id;
+    const playCell = $("#radar-cell-select")?.value || "";
+    if (state.apiLive) {
+      try {
+        const data = await apiRequest(
+          `/api/v7/players?city=${encodeURIComponent(state.city)}&sport=${encodeURIComponent(sportId)}`
+        );
+        state.players = data.players || [];
+        state.anonymousClusters = data.anonymousClusters || [];
+      } catch {}
+    }
+
+    if (anonRow) {
+      anonRow.innerHTML = "";
+      anonRow.hidden = state.anonymousClusters.length === 0;
+      state.anonymousClusters.forEach((cl) => {
+        const chip = document.createElement("div");
+        chip.className = "anon-cluster-chip";
+        const span = document.createElement("span");
+        span.textContent = `🛡️ Nhóm ẩn danh (${cl.count} người đạt ngưỡng ≥ 3) tại ${cl.playCellLabel} · Mã mời hiệu lực ${cl.expiresInSec}s`;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "qp-pill is-active";
+        b.textContent = "Nhắn mở đầu ẩn danh";
+        b.addEventListener("click", () => {
+          openDmRequestModal(cl.targetId, `Bạn chơi ẩn danh (${cl.playCellLabel})`, sportId);
+        });
+        chip.append(span, b);
+        anonRow.appendChild(chip);
+      });
+    }
+
+    grid.innerHTML = "";
+    const list = state.players || [];
+    grid.dataset.cols = list.length === 1 ? "1" : list.length === 2 ? "2" : "3";
+    if (list.length === 0) {
+      grid.innerHTML = `<div class="game-card" style="grid-column:1/-1"><div><h3>Chưa có hồ sơ mở cho môn ${getActiveSport().label}</h3><p>Hồ sơ mặc định Tàng hình. Bạn có thể bật hiển thị ở mục Xếp túi hoặc bật Radar 20 phút phía trên.</p></div></div>`;
+      return;
+    }
+
+    list.forEach((p) => {
+      const card = document.createElement("article");
+      card.className = "game-card";
+      const spLabels = (p.sports || []).map((id) => SPORTS.find((s) => s.id === id)?.label || id).join(" · ");
+      card.innerHTML = `
+        <span class="card-sport-watermark" aria-hidden="true">${renderArtifact(sportId)}</span>
+        <div class="game-card-body">
+          <div class="game-card-top">
+            <span class="meta-badge">${p.playCellLabel}</span>
+            <span class="meta-badge is-neutral">${p.trustRate}% uy tín · ${p.sessionsCount} buổi</span>
+          </div>
+          <h3></h3>
+          <p class="game-card-meta-line"></p>
+          <p class="game-card-level"></p>
+        </div>
+        <div class="game-card-foot">
+          <span class="seats-pill">${spLabels}</span>
+          <button type="button" class="hud-ghost-pill is-compact" data-dm-btn="1">Nhắn mở đầu →</button>
+        </div>
+      `;
+      card.querySelector("h3").textContent = p.displayName;
+      card.querySelector(".game-card-meta-line").textContent = `${p.scheduleNote}${p.bio ? ` · ${p.bio}` : ""}`;
+      card.querySelector(".game-card-level").textContent = p.levelSummary;
+      card.querySelector("[data-dm-btn]").addEventListener("click", () => {
+        openDmRequestModal(p.id, p.displayName, sportId);
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function openDmRequestModal(targetId, targetName, sportId) {
+    $("#dm-req-target-id").value = targetId;
+    $("#dm-req-target-name").value = targetName;
+    $("#dm-req-sport-id").value = sportId;
+    $("#dm-req-title").textContent = `Gửi lời mời kết nối tới ${targetName}`;
+    $("#dm-req-body").value = "";
+    $("#dm-request-dialog").showModal();
+  }
+
+  function renderGroups() {
+    const grid = $("#group-grid");
+    if (!grid) return;
+    const list = state.groups || [];
+    if ($("#list-groups-count")) $("#list-groups-count").textContent = String(list.length);
+    grid.innerHTML = "";
+    if (list.length === 0) {
+      grid.innerHTML = `<div class="intent-card"><p>Chưa có nhóm/CLB nào tại khu vực này. Bấm "+ Tạo nhóm / CLB" để khởi tạo!</p></div>`;
+      return;
+    }
+    list.forEach((grp) => {
+      const sp = SPORTS.find((s) => s.id === grp.sportId);
+      const card = document.createElement("article");
+      card.className = "intent-card";
+      card.innerHTML = `
+        <span class="card-sport-watermark" aria-hidden="true">${renderArtifact(grp.sportId)}</span>
+        <div class="game-card-body">
+          <div class="game-card-top">
+            <span class="meta-badge">${sp ? sp.label : grp.sportId} · ${grp.area}</span>
+            <span class="meta-badge is-neutral">Mã: ${grp.joinCode || "SPORTMAP"}</span>
+          </div>
+          <h3></h3>
+          <p class="game-card-meta-line"></p>
+          <p class="game-card-level"></p>
+        </div>
+        <div class="intent-foot">
+          <span class="seats-pill">${grp.memberCount} TV · RSVP ${grp.rsvpCount}/${grp.maxRsvp}</span>
+          <div class="card-foot-actions">
+            <button type="button" class="interest-btn ${grp.joinedByMe ? "is-active" : ""}" data-grp-join="1">${grp.joinedByMe ? "✓ Thành viên" : "Tham gia"}</button>
+            <button type="button" class="interest-btn ${grp.rsvpedByMe ? "is-active" : ""}" data-grp-rsvp="1">${grp.rsvpedByMe ? "✓ Đã RSVP" : "RSVP tuần này"}</button>
+          </div>
+        </div>
+      `;
+      card.querySelector("h3").textContent = grp.name;
+      card.querySelector(".game-card-meta-line").textContent = `${grp.schedule} · ${grp.venue}`;
+      card.querySelector(".game-card-level").textContent = `${grp.level} · ${grp.note}`;
+
+      card.querySelector("[data-grp-join]").addEventListener("click", async (e) => {
+        triggerCardSportEffect(card, e, grp.sportId);
+        if (state.apiLive) {
+          try {
+            const res = await apiRequest(`/api/v7/groups/${encodeURIComponent(grp.id)}/join`, {
+              method: "POST",
+              body: JSON.stringify({ city: state.city, clientId: state.clientId, memberName: state.displayName }),
+            });
+            state.groups = res.groups || state.groups;
+            showToast(res.group?.joinedByMe ? `Đã tham gia nhóm "${grp.name}"!` : `Đã rời nhóm "${grp.name}".`);
+          } catch (err) {
+            showToast(err.message);
+            return;
+          }
+        } else {
+          grp.joinedByMe = !grp.joinedByMe;
+          grp.memberCount += grp.joinedByMe ? 1 : -1;
+        }
+        renderGroups();
+      });
+
+      card.querySelector("[data-grp-rsvp]").addEventListener("click", async (e) => {
+        triggerCardSportEffect(card, e, grp.sportId);
+        if (state.apiLive) {
+          try {
+            const res = await apiRequest(`/api/v7/groups/${encodeURIComponent(grp.id)}/rsvp`, {
+              method: "POST",
+              body: JSON.stringify({ city: state.city, clientId: state.clientId, memberName: state.displayName }),
+            });
+            state.groups = res.groups || state.groups;
+            showToast(res.group?.rsvpedByMe ? `✓ Đã chốt suất RSVP tuần này cho "${grp.name}"!` : "Đã hủy RSVP tuần này.");
+          } catch (err) {
+            showToast(err.message);
+            return;
+          }
+        } else {
+          grp.rsvpedByMe = !grp.rsvpedByMe;
+          grp.rsvpCount += grp.rsvpedByMe ? 1 : -1;
+        }
+        renderGroups();
+      });
+
+      grid.appendChild(card);
+    });
   }
 
   function renderChatList(gameId) {
@@ -2050,17 +2612,25 @@
     }
   }
 
+  const INTENT_TYPE_LABELS = {
+    session: "Rủ lập kèo",
+    regular: "Tuyển chơi đều",
+    sparring: "Tìm đội giao hữu",
+  };
+
   function renderIntents() {
     const grid = $("#intent-grid");
     if (!grid) return;
     grid.innerHTML = "";
     const items = state.intents || [];
+    if ($("#list-intents-count")) $("#list-intents-count").textContent = String(items.length);
     if (items.length === 0) {
       grid.innerHTML = `<div class="intent-card"><p>Chưa có lời rủ nào ở khu vực này. Bấm "+ Tạo lời rủ" để khởi xướng!</p></div>`;
       return;
     }
-    items.slice(0, 6).forEach((item) => {
+    items.slice(0, 10).forEach((item) => {
       const sport = SPORTS.find((s) => s.id === item.sportId);
+      const typeLabel = INTENT_TYPE_LABELS[item.intentType] || "Rủ lập kèo";
       const card = document.createElement("article");
       card.className = "intent-card";
       const wm = document.createElement("span");
@@ -2070,7 +2640,7 @@
 
       const top = document.createElement("div");
       top.className = "game-card-body";
-      top.innerHTML = `<div class="game-card-top"><span class="meta-badge">${sport ? sport.label : item.sportId}</span><span class="meta-badge is-neutral">${item.areaLabel}</span></div>`;
+      top.innerHTML = `<div class="game-card-top"><span class="meta-badge">${sport ? sport.label : item.sportId} · ${typeLabel}</span><span class="meta-badge is-neutral">${item.areaLabel}</span></div>`;
       const h3 = document.createElement("h3");
       h3.textContent = item.title;
       const meta = document.createElement("p");
@@ -2082,32 +2652,66 @@
       foot.className = "intent-foot";
       const countSpan = document.createElement("span");
       countSpan.className = "seats-pill";
-      countSpan.textContent = `${item.interestCount} người quan tâm`;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "interest-btn" + (item.interestedByMe ? " is-active" : "");
-      btn.textContent = item.interestedByMe ? "✓ Đã quan tâm" : "+1 Quan tâm";
-      btn.addEventListener("click", async (e) => {
-        triggerCardSportEffect(card, e, sport ? sport.id : getActiveSport().id);
-        if (state.apiLive) {
-          try {
-            const res = await apiRequest(`/api/v7/intents/${encodeURIComponent(item.id)}/interest`, {
-              method: "POST",
-              body: JSON.stringify({ city: state.city, clientId: state.clientId }),
-            });
-            item.interestCount = res.interestCount;
-            item.interestedByMe = res.interestedByMe;
-          } catch (err) {
-            showToast(err.message);
-            return;
+      countSpan.textContent = item.linkedGameId
+        ? "✓ Đã chốt thành kèo công khai"
+        : `${item.interestCount} người quan tâm`;
+
+      const rightBtns = document.createElement("div");
+      rightBtns.className = "card-foot-actions";
+
+      if (item.linkedGameId) {
+        const openGameBtn = document.createElement("button");
+        openGameBtn.type = "button";
+        openGameBtn.className = "interest-btn is-active";
+        openGameBtn.textContent = "Mở kèo đã chốt →";
+        openGameBtn.addEventListener("click", () => {
+          jumpToGameById(item.linkedGameId, item.sportId);
+        });
+        rightBtns.appendChild(openGameBtn);
+      } else {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "interest-btn" + (item.interestedByMe ? " is-active" : "");
+        btn.textContent = item.interestedByMe ? "✓ Quan tâm" : "+1 Quan tâm";
+        btn.addEventListener("click", async (e) => {
+          triggerCardSportEffect(card, e, sport ? sport.id : getActiveSport().id);
+          if (state.apiLive) {
+            try {
+              const res = await apiRequest(`/api/v7/intents/${encodeURIComponent(item.id)}/interest`, {
+                method: "POST",
+                body: JSON.stringify({ city: state.city, clientId: state.clientId }),
+              });
+              item.interestCount = res.interestCount;
+              item.interestedByMe = res.interestedByMe;
+            } catch (err) {
+              showToast(err.message);
+              return;
+            }
+          } else {
+            item.interestedByMe = !item.interestedByMe;
+            item.interestCount = Math.max(1, item.interestCount + (item.interestedByMe ? 1 : -1));
           }
-        } else {
-          item.interestedByMe = !item.interestedByMe;
-          item.interestCount = Math.max(1, item.interestCount + (item.interestedByMe ? 1 : -1));
+          playMechanicalTick(false);
+          renderIntents();
+        });
+        rightBtns.appendChild(btn);
+
+        if ((item.intentType || "session") === "session") {
+          const convBtn = document.createElement("button");
+          convBtn.type = "button";
+          convBtn.className = "interest-btn";
+          convBtn.textContent = "Chốt sang kèo →";
+          convBtn.addEventListener("click", () => {
+            $("#cv-intent-id").value = item.id;
+            $("#cv-venue").value = "";
+            $("#cv-time").value = item.timeWindow || "";
+            $("#cv-seats").value = "8";
+            $("#convert-intent-dialog").showModal();
+          });
+          rightBtns.appendChild(convBtn);
         }
-        playMechanicalTick(false);
-        renderIntents();
-      });
+      }
+
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
@@ -2116,10 +2720,37 @@
       card.addEventListener("click", (e) => {
         if (!e.target.closest("button")) triggerCardSportEffect(card, e, sport ? sport.id : getActiveSport().id);
       });
-      foot.append(countSpan, btn);
+      foot.append(countSpan, rightBtns);
       card.append(wm, top, foot);
       grid.appendChild(card);
     });
+  }
+
+  function jumpToGameById(gameId, fallbackSportId = null) {
+    for (let sIdx = 0; sIdx < SPORTS.length; sIdx++) {
+      const mIdx = SPORTS[sIdx].games.findIndex((g) => g.id === gameId);
+      if (mIdx >= 0) {
+        state.activeQuickPick = null;
+        state.venueFilter = "";
+        state.searchQuery = "";
+        state.timePreset = "all";
+        state.radiusActive = false;
+        setAppMode("stage");
+        selectSport(sIdx, false);
+        openShowcase(mIdx);
+        return true;
+      }
+    }
+    if (fallbackSportId) {
+      const sIdx = SPORTS.findIndex((s) => s.id === fallbackSportId);
+      if (sIdx >= 0) {
+        setAppMode("stage");
+        selectSport(sIdx, false);
+        openShowcase(0);
+        return true;
+      }
+    }
+    return false;
   }
 
   // ------------------------------------------------------------------------
@@ -2961,25 +3592,514 @@
   }
 
   // ------------------------------------------------------------------------
-  // 12. NAVIGATION, 3-COMPANION POPOVER & BUTTON BINDINGS
+  // 12. NAVIGATION, ACTIVITY HUB, REAL MAP, AUTH, INBOX/DM, SEARCH & BINDINGS
   // ------------------------------------------------------------------------
   function setAppMode(nextMode) {
     state.mode = nextMode;
     $("#view-stage").hidden = nextMode !== "stage";
     $("#view-list").hidden = nextMode !== "list";
+    if ($("#view-activity")) $("#view-activity").hidden = nextMode !== "activity";
     $("#view-onboarding").hidden = nextMode !== "onboarding";
 
     document.querySelectorAll("[data-mode]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.mode === nextMode);
     });
 
-    if (nextMode === "onboarding") renderOnboarding();
+    if (nextMode === "onboarding") {
+      populatePlayCellSelects();
+      renderOnboarding();
+    }
     if (nextMode === "list") {
       renderBelowStageList();
-      renderIntents();
+      if (state.listTab === "venues") renderVenues();
+      if (state.listTab === "players") { loadAndRenderPlayers(); loadAndRenderRadar(); }
+      if (state.listTab === "intents") renderIntents();
+      if (state.listTab === "groups") renderGroups();
+    }
+    if (nextMode === "activity") {
+      loadAndRenderActivity();
     }
     if (nextMode === "stage") {
       layoutOrbit(state.visualPos);
+    }
+  }
+
+  function setActivityTab(tab) {
+    state.activityTab = tab === "recs" ? "recs" : "mine";
+    const isRecs = state.activityTab === "recs";
+    if ($("#activity-mine-panel")) $("#activity-mine-panel").hidden = isRecs;
+    if ($("#activity-recs-panel")) $("#activity-recs-panel").hidden = !isRecs;
+    if ($("#act-tab-mine")) {
+      $("#act-tab-mine").classList.toggle("is-active", !isRecs);
+      $("#act-tab-mine").setAttribute("aria-selected", String(!isRecs));
+    }
+    if ($("#act-tab-recs")) {
+      $("#act-tab-recs").classList.toggle("is-active", isRecs);
+      $("#act-tab-recs").setAttribute("aria-selected", String(isRecs));
+    }
+  }
+
+  async function loadAndRenderActivity() {
+    if (state.apiLive) {
+      try {
+        state.activity = await apiRequest(`/api/v7/my-activity?city=${encodeURIComponent(state.city)}`);
+      } catch {}
+    } else {
+      const joined = [];
+      for (const [gid, p] of state.joinedGames.entries()) {
+        for (const sp of SPORTS) {
+          const g = sp.games.find((x) => x.id === gid);
+          if (g) joined.push({ gameId: g.id, sportId: sp.id, title: g.title, time: g.time, venue: g.venue, slotLabel: p.slotLabel, seats: p.seats, needsReconfirmation: false });
+        }
+      }
+      state.activity = { hosted: [], joined, waitlisted: [], groups: [], recommendations: SPORTS[state.activeSportIdx].games.slice(0, 3) };
+    }
+
+    const mineGrid = $("#activity-mine-grid");
+    const recsGrid = $("#activity-recs-grid");
+    const myItems = [
+      ...(state.activity.hosted || []).map((g) => ({ kind: "host", gameId: g.id, sportId: g.sportId, title: g.title, time: g.time, venue: g.venue, badge: g.status === "cancelled" ? "Đã hủy" : "Chủ kèo", sub: `${g.filledSeats}/${g.totalSeats} suất · rev #${g.revision}` })),
+      ...(state.activity.joined || []).map((p) => ({ kind: "joined", gameId: p.gameId, sportId: p.sportId, title: p.title, time: p.time, venue: p.venue, badge: p.needsReconfirmation ? "⚠️ Cần xác nhận lại" : "✓ Đã chốt suất", sub: `${p.slotLabel} (${p.seats} suất)`, needsReconfirmation: p.needsReconfirmation })),
+      ...(state.activity.waitlisted || []).map((p) => ({ kind: "wait", gameId: p.gameId, sportId: p.sportId, title: p.title, time: p.time, venue: p.venue, badge: "Hàng chờ", sub: `${p.slotLabel} · Tự đôn khi trống` })),
+    ];
+    const recs = state.activity.recommendations || [];
+
+    if ($("#act-mine-count")) $("#act-mine-count").textContent = String(myItems.length);
+    if ($("#act-recs-count")) $("#act-recs-count").textContent = String(recs.length);
+
+    if (mineGrid) {
+      mineGrid.innerHTML = "";
+      mineGrid.dataset.cols = myItems.length === 1 ? "1" : myItems.length === 2 ? "2" : "3";
+      if (myItems.length === 0) {
+        mineGrid.innerHTML = `<div class="game-card" style="grid-column:1/-1"><div><h3>Bạn chưa tham gia hoặc tạo kèo nào tại ${CITY_LABELS[state.city]}</h3><p>Quay lại Sân khấu 3D để chốt suất đầu tiên hoặc bấm "+ Đăng kèo mới".</p></div><div class="game-card-foot"><button type="button" class="cta-pill-dark" id="act-go-stage">Khám phá Sân khấu 3D →</button></div></div>`;
+        mineGrid.querySelector("#act-go-stage")?.addEventListener("click", () => setAppMode("stage"));
+      } else {
+        myItems.forEach((item) => {
+          const sp = SPORTS.find((s) => s.id === item.sportId);
+          const card = document.createElement("article");
+          card.className = "game-card";
+          card.innerHTML = `
+            <span class="card-sport-watermark" aria-hidden="true">${renderArtifact(item.sportId)}</span>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <span class="meta-badge">${sp ? sp.label : item.sportId}</span>
+                <span class="meta-badge is-neutral">${item.badge}</span>
+              </div>
+              <h3></h3>
+              <p class="game-card-meta-line"></p>
+              <p class="game-card-level"></p>
+            </div>
+            <div class="game-card-foot">
+              <span class="seats-pill">${item.sub}</span>
+              <button type="button" class="hud-ghost-pill is-compact" data-act-open="1">Mở tủ 3D →</button>
+            </div>
+          `;
+          card.querySelector("h3").textContent = item.title;
+          card.querySelector(".game-card-meta-line").textContent = `${item.time} · ${item.venue}`;
+          card.querySelector(".game-card-level").textContent = item.needsReconfirmation
+            ? "Chủ kèo vừa đổi lịch — mở kèo để xác nhận lại suất"
+            : "Đồng bộ thời gian thực trên Cloudflare Edge";
+          card.querySelector("[data-act-open]").addEventListener("click", () => jumpToGameById(item.gameId, item.sportId));
+          mineGrid.appendChild(card);
+        });
+      }
+    }
+
+    if (recsGrid) {
+      recsGrid.innerHTML = "";
+      recsGrid.dataset.cols = recs.length === 1 ? "1" : recs.length === 2 ? "2" : "3";
+      if (recs.length === 0) {
+        recsGrid.innerHTML = `<div class="game-card" style="grid-column:1/-1"><div><h3>Chưa có gợi ý mới</h3><p>Hãy chọn thêm môn yêu thích ở mục Xếp túi 3D.</p></div></div>`;
+      } else {
+        recs.forEach((g) => {
+          const sp = SPORTS.find((s) => s.id === g.sportId);
+          const open = Math.max(0, g.totalSeats - g.filledSeats);
+          const card = document.createElement("article");
+          card.className = "game-card";
+          card.innerHTML = `
+            <span class="card-sport-watermark" aria-hidden="true">${renderArtifact(g.sportId)}</span>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <span class="meta-badge">${sp ? sp.label : g.sportId}</span>
+                <span class="meta-badge is-neutral">Gợi ý minh bạch</span>
+              </div>
+              <h3></h3>
+              <p class="game-card-meta-line"></p>
+              <p class="game-card-level"></p>
+            </div>
+            <div class="game-card-foot">
+              <span class="seats-pill">Còn ${open}/${g.totalSeats} suất</span>
+              <button type="button" class="hud-ghost-pill is-compact" data-rec-open="1">Xem ngay →</button>
+            </div>
+          `;
+          card.querySelector("h3").textContent = g.title;
+          card.querySelector(".game-card-meta-line").textContent = `${g.time} · ${g.venue}`;
+          card.querySelector(".game-card-level").textContent = `✦ ${g.matchReason || g.reason}`;
+          card.querySelector("[data-rec-open]").addEventListener("click", () => jumpToGameById(g.id, g.sportId));
+          recsGrid.appendChild(card);
+        });
+      }
+    }
+  }
+
+  // ---- Real Interactive Map Renderer (Plots Public Venues by Real Lat/Lng) ----
+  function renderInteractiveMap() {
+    const pinsLayer = $("#map-pins-layer");
+    const summary = $("#map-venue-summary");
+    const ring = $("#map-radius-ring");
+    const districtWrap = $("#map-district-chips");
+    if (!pinsLayer) return;
+
+    const sport = getActiveSport();
+    const allVenues = state.venues || [];
+    const sportVenues = allVenues.filter((v) => v.sports.includes(sport.id));
+    const displayVenues = sportVenues.length > 0 ? sportVenues : allVenues;
+
+    if (summary) {
+      summary.textContent = `${displayVenues.length} sân ${sport.label} · ${CITY_LABELS[state.city]} (${state.mapRadiusKm} km)`;
+    }
+    if (ring) {
+      const sizePx = state.mapRadiusKm === 1 ? 82 : state.mapRadiusKm === 3 ? 136 : state.mapRadiusKm === 5 ? 186 : 238;
+      ring.style.width = `${sizePx}px`;
+      ring.style.height = `${sizePx}px`;
+    }
+
+    // Compute city lat/lng bounding box for crisp spatial projection
+    const lats = displayVenues.map((v) => v.lat).filter(Number.isFinite);
+    const lngs = displayVenues.map((v) => v.lng).filter(Number.isFinite);
+    const minLat = lats.length ? Math.min(...lats) - 0.015 : state.cityCenter.lat - 0.05;
+    const maxLat = lats.length ? Math.max(...lats) + 0.015 : state.cityCenter.lat + 0.05;
+    const minLng = lngs.length ? Math.min(...lngs) - 0.02 : state.cityCenter.lng - 0.06;
+    const maxLng = lngs.length ? Math.max(...lngs) + 0.02 : state.cityCenter.lng + 0.06;
+
+    const project = (lat, lng) => {
+      const x = 10 + ((lng - minLng) / Math.max(0.01, maxLng - minLng)) * 80;
+      const y = 14 + (1 - (lat - minLat) / Math.max(0.01, maxLat - minLat)) * 68;
+      return { x: Math.max(8, Math.min(92, x)), y: Math.max(12, Math.min(82, y)) };
+    };
+
+    pinsLayer.innerHTML = "";
+    if (state.mapCoarseCenter) {
+      const cp = project(state.mapCoarseCenter.lat, state.mapCoarseCenter.lng);
+      const uPin = document.createElement("span");
+      uPin.className = "map-venue-pin is-user-coarse";
+      uPin.style.left = `${cp.x.toFixed(1)}%`;
+      uPin.style.top = `${cp.y.toFixed(1)}%`;
+      uPin.textContent = "◎ Tâm 0,01°";
+      uPin.title = "Tâm tìm kiếm đã làm thô (0,01°) — không lưu hồ sơ";
+      pinsLayer.appendChild(uPin);
+    }
+
+    displayVenues.forEach((v) => {
+      const pt = project(v.lat, v.lng);
+      const pin = document.createElement("button");
+      pin.type = "button";
+      pin.className = "map-venue-pin" + (state.mapSelectedVenue?.id === v.id ? " is-selected" : "");
+      pin.style.left = `${pt.x.toFixed(1)}%`;
+      pin.style.top = `${pt.y.toFixed(1)}%`;
+      pin.textContent = v.openGameCount > 0 ? `📍 ${v.openGameCount}` : "📍";
+      pin.title = `${v.name} (${v.district})`;
+      pin.addEventListener("click", () => {
+        state.mapSelectedVenue = v;
+        state.mapCoarseCenter = { lat: Math.round(v.lat * 100) / 100, lng: Math.round(v.lng * 100) / 100 };
+        renderInteractiveMap();
+      });
+      pinsLayer.appendChild(pin);
+    });
+
+    const selCard = $("#map-selected-card");
+    if (selCard) {
+      if (state.mapSelectedVenue) {
+        selCard.hidden = false;
+        $("#map-sel-name").textContent = state.mapSelectedVenue.name;
+        $("#map-sel-meta").textContent = `${state.mapSelectedVenue.district} · ${state.mapSelectedVenue.facilities} (${state.mapSelectedVenue.openGameCount} kèo mở)`;
+      } else {
+        selCard.hidden = true;
+      }
+    }
+
+    if (districtWrap) {
+      districtWrap.innerHTML = "";
+      const districts = [...new Set(displayVenues.map((v) => v.district))];
+      districts.forEach((d) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "qp-pill" + (state.mapSelectedVenue?.district === d ? " is-active" : "");
+        chip.textContent = d;
+        chip.addEventListener("click", () => {
+          const found = displayVenues.find((v) => v.district === d);
+          if (found) {
+            state.mapSelectedVenue = found;
+            state.mapCoarseCenter = { lat: Math.round(found.lat * 100) / 100, lng: Math.round(found.lng * 100) / 100 };
+            renderInteractiveMap();
+          }
+        });
+        districtWrap.appendChild(chip);
+      });
+    }
+  }
+
+  // ---- Grouped Suggestions Renderer (Discovery Combobox + Quick Search Modal) ----
+  let suggestTimer = null;
+  async function fetchAndRenderSuggestions(rawQuery, containerEl, onDone = null) {
+    if (!containerEl) return;
+    let data = { sports: [], areas: [], venues: [], games: [] };
+    if (state.apiLive) {
+      try {
+        data = await apiRequest("/api/v7/suggestions", {
+          method: "POST",
+          body: JSON.stringify({ city: state.city, q: rawQuery }),
+        });
+      } catch {}
+    } else {
+      const q = foldVi(rawQuery);
+      data.sports = SPORTS.filter((s) => !q || foldVi(s.label).includes(q)).slice(0, 4).map((s) => ({ id: s.id, label: s.label }));
+    }
+
+    containerEl.innerHTML = "";
+    const appendGroup = (heading, rows, onPick) => {
+      if (!rows || rows.length === 0) return;
+      const lbl = document.createElement("div");
+      lbl.className = "sug-group-title";
+      lbl.textContent = heading;
+      containerEl.appendChild(lbl);
+      rows.forEach((r) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sug-item";
+        const left = document.createElement("span");
+        left.textContent = r.title || r.name || r.label;
+        const right = document.createElement("small");
+        right.textContent = r.district || r.venue || r.shortTime || "";
+        btn.append(left, right);
+        btn.addEventListener("click", () => {
+          onPick(r);
+          if (onDone) onDone();
+        });
+        containerEl.appendChild(btn);
+      });
+    };
+
+    appendGroup("Môn thể thao", data.sports, (s) => {
+      const idx = SPORTS.findIndex((x) => x.id === s.id);
+      if (idx >= 0) selectSport(idx, true);
+      setAppMode("list");
+      setListTab("games");
+    });
+    appendGroup("Sân công cộng", data.venues, (v) => {
+      if (v.sports?.[0]) {
+        const idx = SPORTS.findIndex((x) => x.id === v.sports[0]);
+        if (idx >= 0) selectSport(idx, false);
+      }
+      state.venueFilter = v.name;
+      setAppMode("list");
+      setListTab("games");
+      renderBelowStageList();
+    });
+    appendGroup("Khu vực", data.areas, (a) => {
+      state.searchQuery = a.label.split("·")[0].trim();
+      if ($("#discovery-search-input")) $("#discovery-search-input").value = state.searchQuery;
+      setAppMode("list");
+      setListTab("games");
+      renderBelowStageList();
+    });
+    appendGroup("Kèo đang mở", data.games, (g) => {
+      jumpToGameById(g.id, g.sportId);
+    });
+
+    if (!containerEl.childElementCount) {
+      containerEl.innerHTML = `<p class="chat-empty">Không tìm thấy kết quả khớp "${rawQuery}".</p>`;
+    }
+    containerEl.hidden = false;
+  }
+
+  // ---- Inbox & DM Threads Modal Renderer ----
+  async function loadAndRenderInbox() {
+    if (state.apiLive) {
+      try {
+        const [nRes, dRes] = await Promise.all([
+          apiRequest("/api/v7/notifications"),
+          apiRequest("/api/v7/dm/threads"),
+        ]);
+        state.notifications = nRes.notifications || [];
+        state.unreadNotifications = Number(nRes.unreadCount || 0);
+        state.dmThreads = dRes.threads || [];
+        syncHeaderAuthAndBadges();
+      } catch {}
+    }
+
+    if ($("#inbox-notif-count")) $("#inbox-notif-count").textContent = String(state.notifications.length);
+    if ($("#inbox-dm-count")) $("#inbox-dm-count").textContent = String(state.dmThreads.length);
+
+    const nPanel = $("#inbox-notifs-panel");
+    if (nPanel) {
+      nPanel.innerHTML = "";
+      if (state.notifications.length === 0) {
+        nPanel.innerHTML = `<p class="chat-empty">Hộp thông báo trống. Khi bạn chốt suất, đổi lịch hoặc có lời mời mới sẽ hiện tại đây.</p>`;
+      } else {
+        state.notifications.forEach((n) => {
+          const card = document.createElement("div");
+          card.className = "inbox-card" + (n.isRead ? "" : " is-unread");
+          const head = document.createElement("div");
+          head.className = "inbox-card-head";
+          const st = document.createElement("strong");
+          st.textContent = n.title;
+          const tm = document.createElement("small");
+          tm.textContent = n.createdAt ? new Date(n.createdAt).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) : "";
+          head.append(st, tm);
+          const p = document.createElement("p");
+          p.textContent = n.body;
+          card.append(head, p);
+          if (n.link?.gameId) {
+            const go = document.createElement("button");
+            go.type = "button";
+            go.className = "qp-pill";
+            go.style.alignSelf = "flex-start";
+            go.textContent = "Mở kèo →";
+            go.addEventListener("click", () => {
+              $("#inbox-dialog").close();
+              jumpToGameById(n.link.gameId, n.link.sportId);
+            });
+            card.appendChild(go);
+          }
+          nPanel.appendChild(card);
+        });
+      }
+    }
+
+    const dPanel = $("#inbox-dm-panel");
+    if (dPanel) {
+      dPanel.innerHTML = "";
+      if (state.dmThreads.length === 0) {
+        dPanel.innerHTML = `<p class="chat-empty">Chưa có hội thoại riêng. Vào Khám phá → Bạn chơi &amp; Radar để gửi 1 lời mở đầu kết nối!</p>`;
+      } else {
+        state.dmThreads.forEach((th) => {
+          const card = document.createElement("div");
+          card.className = "dm-thread-card";
+          const statusLabel = th.status === "accepted" ? "Đã kết nối (2 chiều)" : th.status === "pending" ? "Chờ đồng ý" : "Đã từ chối";
+          const head = document.createElement("div");
+          head.className = "inbox-card-head";
+          const st = document.createElement("strong");
+          st.textContent = `${th.peerName} · ${th.contextNote}`;
+          const badge = document.createElement("span");
+          badge.className = "meta-badge is-neutral";
+          badge.textContent = statusLabel;
+          head.append(st, badge);
+
+          const msgsBox = document.createElement("div");
+          msgsBox.className = "dm-msgs-box";
+          (th.messages || []).forEach((m) => {
+            const b = document.createElement("div");
+            b.className = "dm-bubble" + (m.mine ? " is-mine" : "");
+            b.textContent = `${m.senderName}: ${m.body}`;
+            msgsBox.appendChild(b);
+          });
+
+          card.append(head, msgsBox);
+
+          if (th.canRespond) {
+            const actRow = document.createElement("div");
+            actRow.className = "dm-actions-row";
+            [["accept", "✓ Đồng ý mở chat"], ["reject", "Từ chối"], ["block", "Chặn"]].forEach(([act, lbl]) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "qp-pill" + (act === "accept" ? " is-active" : act === "block" ? " is-danger" : "");
+              btn.textContent = lbl;
+              btn.addEventListener("click", async () => {
+                try {
+                  await apiRequest(`/api/v7/dm/${encodeURIComponent(th.id)}/respond`, {
+                    method: "POST",
+                    body: JSON.stringify({ action: act, clientId: state.clientId }),
+                  });
+                  await loadAndRenderInbox();
+                  showToast("Đã cập nhật trạng thái kết nối.");
+                } catch (err) {
+                  showToast(err.message);
+                }
+              });
+              actRow.appendChild(btn);
+            });
+            card.appendChild(actRow);
+          } else if (th.canReply) {
+            const form = document.createElement("form");
+            form.className = "dm-reply-form";
+            form.innerHTML = `<input type="text" maxlength="400" placeholder="Nhắn hẹn lịch ra sân..." required><button type="submit" class="cta-pill-dark is-compact">Gửi</button>`;
+            form.addEventListener("submit", async (e) => {
+              e.preventDefault();
+              const inp = form.querySelector("input");
+              const body = inp.value.trim();
+              if (!body) return;
+              try {
+                await apiRequest(`/api/v7/dm/${encodeURIComponent(th.id)}/messages`, {
+                  method: "POST",
+                  body: JSON.stringify({ body, clientId: state.clientId, senderName: state.displayName }),
+                });
+                inp.value = "";
+                await loadAndRenderInbox();
+              } catch (err) {
+                showToast(err.message);
+              }
+            });
+            card.appendChild(form);
+          }
+          dPanel.appendChild(card);
+        });
+      }
+    }
+  }
+
+  // ---- Gentle Ambient Web Audio BGM Toggle (Matches Original Pino Audio Setting) ----
+  let bgmTimer = null;
+  function setBgmEnabled(on) {
+    state.bgmEnabled = Boolean(on);
+    const btn = $("#ctrl-bgm");
+    const lbl = $("#lbl-ctrl-bgm");
+    if (btn) btn.setAttribute("aria-pressed", String(state.bgmEnabled));
+    if (lbl) lbl.textContent = state.bgmEnabled ? "Nhạc nền: Bật" : "Nhạc nền: Tắt";
+    clearInterval(bgmTimer);
+    bgmTimer = null;
+    if (!state.bgmEnabled) return;
+    const notes = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63];
+    let step = 0;
+    const pulse = () => {
+      if (!state.bgmEnabled || document.hidden) return;
+      try {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(notes[step++ % notes.length], ctx.currentTime);
+        g.gain.setValueAtTime(0.0001, ctx.currentTime);
+        g.gain.linearRampToValueAtTime(0.018, ctx.currentTime + 0.12);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.1);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.15);
+      } catch {}
+    };
+    pulse();
+    bgmTimer = setInterval(pulse, 1300);
+  }
+
+  function syncAuthDialogView() {
+    const guestEl = $("#auth-guest-view");
+    const memEl = $("#auth-member-view");
+    if (state.authUser) {
+      if (guestEl) guestEl.hidden = true;
+      if (memEl) memEl.hidden = false;
+      if ($("#auth-member-name")) $("#auth-member-name").textContent = state.authUser.displayName;
+      if ($("#auth-member-email")) $("#auth-member-email").textContent = state.authUser.email;
+    } else {
+      if (guestEl) guestEl.hidden = false;
+      if (memEl) memEl.hidden = true;
+      const isReg = state.authTab === "register";
+      if ($("#auth-name-wrap")) $("#auth-name-wrap").hidden = !isReg;
+      if ($("#auth-display-name")) $("#auth-display-name").required = isReg;
+      if ($("#btn-auth-submit")) $("#btn-auth-submit").textContent = isReg ? "Tạo tài khoản →" : "Đăng nhập →";
+      if ($("#auth-tab-login")) $("#auth-tab-login").classList.toggle("is-active", !isReg);
+      if ($("#auth-tab-register")) $("#auth-tab-register").classList.toggle("is-active", isReg);
     }
   }
 
@@ -3033,9 +4153,198 @@
       renderShowcase();
     });
 
-    // Panel tabs (Slots vs Live Chat)
+    // Panel tabs (Slots · Chat · Off-App Expenses · Utility Tools)
     $("#tab-slots").addEventListener("click", () => setPanelTab("slots"));
     $("#tab-chat").addEventListener("click", () => setPanelTab("chat"));
+    $("#tab-expenses")?.addEventListener("click", () => setPanelTab("expenses"));
+    $("#tab-tools")?.addEventListener("click", () => setPanelTab("tools"));
+
+    // Reconfirm seat after host reschedules (B09)
+    $("#btn-reconfirm-seat")?.addEventListener("click", async () => {
+      const match = getFilteredGames()[state.activeMatchIdx];
+      if (!match) return;
+      try {
+        if (state.apiLive) {
+          await apiRequest(`/api/v7/games/${encodeURIComponent(match.id)}/reconfirm`, {
+            method: "POST",
+            body: JSON.stringify({ city: state.city, clientId: state.clientId }),
+          });
+        }
+        const j = state.joinedGames.get(match.id);
+        if (j) j.needsReconfirmation = false;
+        showToast("✓ Đã xác nhận lại suất theo giờ/sân mới!");
+        renderShowcase();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Off-App Expense Form (B07 — Record-Only)
+    $("#expense-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const match = getFilteredGames()[state.activeMatchIdx];
+      if (!match) return;
+      const label = $("#exp-label").value.trim();
+      const amountVnd = Number($("#exp-amount").value);
+      if (!label || !amountVnd) return;
+      try {
+        if (state.apiLive) {
+          const data = await apiRequest(`/api/v7/games/${encodeURIComponent(match.id)}/expenses`, {
+            method: "POST",
+            body: JSON.stringify({ city: state.city, label, amountVnd, paidBy: state.displayName, clientId: state.clientId }),
+          });
+          state.expensesByGame.set(match.id, data);
+        } else {
+          const cur = state.expensesByGame.get(match.id) || { items: [], totalVnd: 0, headcount: match.filledSeats || 4, perPersonVnd: 0 };
+          cur.items.push({ id: String(Date.now()), label, amountVnd, paidBy: state.displayName, settled: false });
+          cur.totalVnd += amountVnd;
+          cur.perPersonVnd = Math.round(cur.totalVnd / Math.max(1, cur.headcount));
+          state.expensesByGame.set(match.id, cur);
+        }
+        $("#exp-label").value = "";
+        $("#exp-amount").value = "";
+        playMechanicalTick(false);
+        renderExpenses(match.id);
+        showToast("✓ Đã ghi khoản chi vào sổ chia phí ngoài app!");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Showcase Utility Tools: .ics Calendar, Copy Link, Attendance Check-In, Safety Report, Host Edit/Cancel
+    $("#btn-download-ics")?.addEventListener("click", () => {
+      const match = getFilteredGames()[state.activeMatchIdx];
+      if (!match) return;
+      if (state.apiLive) {
+        window.open(`/api/v7/games/${encodeURIComponent(match.id)}/ics?city=${encodeURIComponent(state.city)}`, "_blank");
+        showToast("📅 Đang tải tệp lịch .ics (chỉ chứa thông tin công khai)!");
+      } else {
+        showToast("Mở bản Live trên Cloudflare để tải tệp lịch .ics chuẩn RFC 5545.");
+      }
+    });
+
+    $("#btn-copy-link-inline")?.addEventListener("click", async () => {
+      const sport = getActiveSport();
+      const match = getFilteredGames(sport)[state.activeMatchIdx];
+      if (!match) return;
+      const url = buildShareUrl(match, sport);
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("🔗 Đã sao chép link kèo công khai!");
+      } catch {
+        showToast(`Link kèo: ${url}`);
+      }
+    });
+
+    $("#btn-attend-checkin")?.addEventListener("click", async () => {
+      const match = getFilteredGames()[state.activeMatchIdx];
+      if (!match) return;
+      const joined = state.joinedGames.get(match.id);
+      if (!joined || joined.waitlist) {
+        showToast("Bạn cần chốt suất chính thức ở tab Chọn suất trước khi điểm danh.");
+        return;
+      }
+      try {
+        if (state.apiLive) {
+          await apiRequest(`/api/v7/games/${encodeURIComponent(match.id)}/attendance`, {
+            method: "POST",
+            body: JSON.stringify({ city: state.city, status: "attended", clientId: state.clientId }),
+          });
+        }
+        joined.attendanceStatus = "attended";
+        playMechanicalTick(true);
+        showToast("✅ Đã ghi nhận điểm danh có mặt vào hồ sơ uy tín!");
+        renderShowcase();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $("#btn-report-game")?.addEventListener("click", async () => {
+      const match = getFilteredGames()[state.activeMatchIdx];
+      if (!match) return;
+      if (!state.apiLive) {
+        showToast("Báo cáo an toàn cần kết nối máy chủ Edge.");
+        return;
+      }
+      try {
+        const res = await apiRequest("/api/v7/reports", {
+          method: "POST",
+          body: JSON.stringify({
+            city: state.city,
+            clientId: state.clientId,
+            targetType: "game",
+            targetId: match.id,
+            reason: "safety_check",
+            detail: "Người dùng báo cáo rà soát an toàn từ tủ kèo 3D.",
+          }),
+        });
+        showToast(`🛡️ ${res.message} (#${res.reportId})`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $("#btn-host-edit")?.addEventListener("click", () => {
+      const match = getFilteredGames()[state.activeMatchIdx];
+      if (!match) return;
+      $("#he-title").value = match.title;
+      $("#he-time").value = match.time;
+      $("#he-seats").value = String(match.totalSeats);
+      $("#he-venue").value = match.venue;
+      $("#he-fee").value = match.feeNote || "";
+      $("#host-edit-dialog").showModal();
+    });
+    $("#btn-close-host-edit")?.addEventListener("click", () => $("#host-edit-dialog").close());
+    $("#btn-cancel-host-edit")?.addEventListener("click", () => $("#host-edit-dialog").close());
+    $("#host-edit-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const match = getFilteredGames()[state.activeMatchIdx];
+      if (!match) return;
+      try {
+        const res = await apiRequest(`/api/v7/games/${encodeURIComponent(match.id)}/edit`, {
+          method: "POST",
+          body: JSON.stringify({
+            city: state.city,
+            clientId: state.clientId,
+            title: $("#he-title").value.trim(),
+            timeText: $("#he-time").value.trim(),
+            totalSeats: Number($("#he-seats").value),
+            venue: $("#he-venue").value.trim(),
+            feeNote: $("#he-fee").value.trim(),
+          }),
+        });
+        if (res.game) applyServerGame(res.game);
+        $("#host-edit-dialog").close();
+        renderShowcase();
+        renderBelowStageList();
+        showToast(
+          res.scheduleChanged
+            ? `✓ Đã cập nhật kèo (rev #${res.game.revision}) & gửi thông báo xác nhận lại!`
+            : `✓ Đã cập nhật thông tin kèo (rev #${res.game.revision}).`
+        );
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $("#btn-host-cancel")?.addEventListener("click", async () => {
+      const match = getFilteredGames()[state.activeMatchIdx];
+      if (!match) return;
+      try {
+        const res = await apiRequest(`/api/v7/games/${encodeURIComponent(match.id)}/cancel`, {
+          method: "POST",
+          body: JSON.stringify({ city: state.city, clientId: state.clientId, reason: "host_emergency" }),
+        });
+        if (res.game) applyServerGame(res.game);
+        closeShowcase();
+        renderOrbitHUD();
+        renderBelowStageList();
+        showToast(`Đã hủy kèo (${res.reasonLabel}) và thông báo cho người tham gia.`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
 
     // Live Match Chat Submit
     $("#chat-form").addEventListener("submit", async (e) => {
@@ -3169,12 +4478,393 @@
       renderBelowStageList();
     });
 
-    // Dedicated List view subtabs & back to 3D stage
+    // Dedicated Discovery subtabs, search bar, time presets, radar & back to 3D stage
     $("#subtab-games").addEventListener("click", () => setListTab("games"));
+    $("#subtab-venues")?.addEventListener("click", () => setListTab("venues"));
+    $("#subtab-players")?.addEventListener("click", () => setListTab("players"));
     $("#subtab-intents").addEventListener("click", () => setListTab("intents"));
+    $("#subtab-groups")?.addEventListener("click", () => setListTab("groups"));
     $("#btn-list-to-stage").addEventListener("click", () => setAppMode("stage"));
+    $("#btn-edit-my-visibility")?.addEventListener("click", () => setAppMode("onboarding"));
 
-    // Onboarding actions (Real SQLite persistence)
+    // Activity View tabs
+    $("#act-tab-mine")?.addEventListener("click", () => setActivityTab("mine"));
+    $("#act-tab-recs")?.addEventListener("click", () => setActivityTab("recs"));
+    $("#btn-recs-edit-bag")?.addEventListener("click", () => setAppMode("onboarding"));
+    $("#btn-act-create-game")?.addEventListener("click", () => {
+      $("#cg-sport").value = getActiveSport().id;
+      $("#create-game-dialog").showModal();
+    });
+    $("#btn-act-open-inbox")?.addEventListener("click", () => {
+      $("#inbox-dialog").showModal();
+      loadAndRenderInbox();
+    });
+
+    // Discovery Search Combobox + Time Presets + Clear Filters
+    const searchInput = $("#discovery-search-input");
+    const sugDrop = $("#discovery-suggestions");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        state.searchQuery = searchInput.value.trim();
+        renderBelowStageList();
+        renderVenues();
+        clearTimeout(suggestTimer);
+        if (state.searchQuery.length >= 1) {
+          suggestTimer = setTimeout(() => {
+            fetchAndRenderSuggestions(state.searchQuery, sugDrop, () => {
+              if (sugDrop) sugDrop.hidden = true;
+            });
+          }, 180);
+        } else if (sugDrop) {
+          sugDrop.hidden = true;
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (sugDrop && !sugDrop.hidden && !e.target.closest(".search-combo-wrap")) {
+          sugDrop.hidden = true;
+        }
+      });
+    }
+    document.querySelectorAll("[data-time-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.timePreset = btn.dataset.timePreset;
+        document.querySelectorAll("[data-time-preset]").forEach((b) =>
+          b.classList.toggle("is-active", b.dataset.timePreset === state.timePreset)
+        );
+        renderBelowStageList();
+      });
+    });
+    $("#btn-clear-discovery-filters")?.addEventListener("click", () => {
+      state.searchQuery = "";
+      state.venueFilter = "";
+      state.timePreset = "all";
+      state.radiusActive = false;
+      if (searchInput) searchInput.value = "";
+      document.querySelectorAll("[data-time-preset]").forEach((b) =>
+        b.classList.toggle("is-active", b.dataset.timePreset === "all")
+      );
+      renderBelowStageList();
+      renderVenues();
+      showToast("Đã bỏ lọc khu vực & thời gian.");
+    });
+
+    // Ready Radar 20-Min Toggle & Cell Selector
+    $("#radar-cell-select")?.addEventListener("change", () => loadAndRenderRadar());
+    $("#btn-toggle-radar")?.addEventListener("click", async () => {
+      if (!state.apiLive) {
+        showToast("Radar 20 phút yêu cầu kết nối Edge Live.");
+        return;
+      }
+      const nextActive = !Boolean(state.radar?.myRadar?.active);
+      const playCell = $("#radar-cell-select")?.value || state.playCells[0]?.id || "";
+      try {
+        const res = await apiRequest("/api/v7/radar/toggle", {
+          method: "POST",
+          body: JSON.stringify({
+            city: state.city,
+            clientId: state.clientId,
+            active: nextActive,
+            sportId: getActiveSport().id,
+            playCell,
+          }),
+        });
+        state.radar = res;
+        await loadAndRenderRadar();
+        playMechanicalTick(true);
+        showToast(nextActive ? "📡 Đã bật Radar Rảnh ngay (tự tắt sau 20 phút)!" : "Đã tắt Radar Rảnh ngay.");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Header Quick Search Spotlight Modal
+    $("#btn-open-search")?.addEventListener("click", () => {
+      $("#search-dialog").showModal();
+      const inp = $("#modal-search-input");
+      if (inp) {
+        inp.value = "";
+        inp.focus();
+        fetchAndRenderSuggestions("", $("#modal-search-results"), () => $("#search-dialog").close());
+      }
+    });
+    $("#btn-close-search")?.addEventListener("click", () => $("#search-dialog").close());
+    $("#modal-search-input")?.addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      clearTimeout(suggestTimer);
+      suggestTimer = setTimeout(() => {
+        fetchAndRenderSuggestions(val, $("#modal-search-results"), () => $("#search-dialog").close());
+      }, 150);
+    });
+
+    // Header Auth Modal (Login / Register / Logout)
+    $("#btn-open-auth")?.addEventListener("click", () => {
+      syncAuthDialogView();
+      $("#auth-dialog").showModal();
+    });
+    $("#btn-close-auth")?.addEventListener("click", () => $("#auth-dialog").close());
+    $("#auth-tab-login")?.addEventListener("click", () => { state.authTab = "login"; syncAuthDialogView(); });
+    $("#auth-tab-register")?.addEventListener("click", () => { state.authTab = "register"; syncAuthDialogView(); });
+    $("#btn-auth-edit-bag")?.addEventListener("click", () => {
+      $("#auth-dialog").close();
+      setAppMode("onboarding");
+    });
+    $("#auth-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.apiLive) {
+        showToast("Đăng nhập tài khoản hoạt động trên bản Live Cloudflare Edge.");
+        return;
+      }
+      const isReg = state.authTab === "register";
+      const email = $("#auth-email").value.trim();
+      const password = $("#auth-password").value;
+      const displayName = $("#auth-display-name").value.trim();
+      try {
+        const res = await apiRequest(isReg ? "/api/v7/auth/register" : "/api/v7/auth/login", {
+          method: "POST",
+          body: JSON.stringify({ email, password, displayName, city: state.city }),
+        });
+        state.authUser = res.user;
+        state.displayName = res.user.displayName;
+        saveLocalName(state.displayName);
+        $("#auth-form").reset();
+        $("#auth-dialog").close();
+        syncHeaderAuthAndBadges();
+        await hydrateFromEdge(state.city);
+        playCompanionChime(state.companion);
+        showToast(isReg ? `✓ Chào mừng ${res.user.displayName} đến với SportMap!` : `✓ Đã đăng nhập: ${res.user.displayName}`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+    $("#btn-auth-logout")?.addEventListener("click", async () => {
+      try {
+        await apiRequest("/api/v7/auth/logout", { method: "POST", body: "{}" });
+      } catch {}
+      state.authUser = null;
+      $("#auth-dialog").close();
+      syncHeaderAuthAndBadges();
+      await hydrateFromEdge(state.city);
+      showToast("Đã đăng xuất an toàn.");
+    });
+
+    // Header Inbox & DM Modal
+    $("#btn-open-inbox")?.addEventListener("click", () => {
+      $("#inbox-dialog").showModal();
+      loadAndRenderInbox();
+    });
+    $("#btn-close-inbox")?.addEventListener("click", () => $("#inbox-dialog").close());
+    $("#inbox-tab-notifs")?.addEventListener("click", () => {
+      state.inboxTab = "notifs";
+      $("#inbox-notifs-panel").hidden = false;
+      $("#inbox-dm-panel").hidden = true;
+      $("#inbox-tab-notifs").classList.add("is-active");
+      $("#inbox-tab-dm").classList.remove("is-active");
+    });
+    $("#inbox-tab-dm")?.addEventListener("click", () => {
+      state.inboxTab = "dm";
+      $("#inbox-notifs-panel").hidden = true;
+      $("#inbox-dm-panel").hidden = false;
+      $("#inbox-tab-notifs").classList.remove("is-active");
+      $("#inbox-tab-dm").classList.add("is-active");
+    });
+    $("#btn-mark-all-read")?.addEventListener("click", async () => {
+      if (state.apiLive) {
+        try {
+          await apiRequest("/api/v7/notifications/read", { method: "POST", body: JSON.stringify({ clientId: state.clientId }) });
+          await loadAndRenderInbox();
+          showToast("✓ Đã đánh dấu tất cả thông báo là đã đọc.");
+        } catch (err) {
+          showToast(err.message);
+        }
+      }
+    });
+
+    // DM 1-Opening-Message Request Modal
+    $("#btn-close-dm-req")?.addEventListener("click", () => $("#dm-request-dialog").close());
+    $("#btn-cancel-dm-req")?.addEventListener("click", () => $("#dm-request-dialog").close());
+    $("#dm-request-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.apiLive) {
+        showToast("Kết nối nhắn riêng yêu cầu bản Live Cloudflare Edge.");
+        return;
+      }
+      try {
+        await apiRequest("/api/v7/dm/request", {
+          method: "POST",
+          body: JSON.stringify({
+            clientId: state.clientId,
+            senderName: state.displayName,
+            targetId: $("#dm-req-target-id").value,
+            targetName: $("#dm-req-target-name").value,
+            sportId: $("#dm-req-sport-id").value,
+            body: $("#dm-req-body").value.trim(),
+          }),
+        });
+        $("#dm-request-dialog").close();
+        showToast("✓ Đã gửi lời mời kết nối! Mở Hộp thư → Tin nhắn riêng để theo dõi.");
+        await loadAndRenderInbox();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Propose Venue Modal (Pending Moderation Queue)
+    $("#btn-open-propose-venue")?.addEventListener("click", () => {
+      $("#pv-sport").value = getActiveSport().id;
+      $("#propose-venue-dialog").showModal();
+    });
+    $("#btn-close-propose")?.addEventListener("click", () => $("#propose-venue-dialog").close());
+    $("#btn-cancel-propose")?.addEventListener("click", () => $("#propose-venue-dialog").close());
+    $("#propose-venue-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const res = await apiRequest("/api/v7/venues/propose", {
+          method: "POST",
+          body: JSON.stringify({
+            city: state.city,
+            clientId: state.clientId,
+            proposerName: state.displayName,
+            sportId: $("#pv-sport").value,
+            district: $("#pv-district").value.trim(),
+            name: $("#pv-name").value.trim(),
+            address: $("#pv-address").value.trim(),
+            note: $("#pv-note").value.trim(),
+          }),
+        });
+        $("#propose-venue-dialog").close();
+        $("#propose-venue-form").reset();
+        showToast(`✓ ${res.proposal.message}`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Create Recurring Group / Club Modal
+    $("#btn-open-create-group")?.addEventListener("click", () => {
+      $("#grp-sport").value = getActiveSport().id;
+      $("#create-group-dialog").showModal();
+    });
+    $("#btn-close-group")?.addEventListener("click", () => $("#create-group-dialog").close());
+    $("#btn-cancel-group")?.addEventListener("click", () => $("#create-group-dialog").close());
+    $("#create-group-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const res = await apiRequest("/api/v7/groups", {
+          method: "POST",
+          body: JSON.stringify({
+            city: state.city,
+            clientId: state.clientId,
+            ownerName: state.displayName,
+            sportId: $("#grp-sport").value,
+            maxRsvp: Number($("#grp-max").value) || 14,
+            name: $("#grp-name").value.trim(),
+            schedule: $("#grp-schedule").value.trim(),
+            area: $("#grp-area").value.trim(),
+            venue: $("#grp-venue").value.trim(),
+            note: $("#grp-note").value.trim(),
+          }),
+        });
+        state.groups = res.groups || state.groups;
+        $("#create-group-dialog").close();
+        $("#create-group-form").reset();
+        renderGroups();
+        playMechanicalTick(true);
+        showToast(`✓ Đã tạo nhóm/CLB "${res.group?.name || ""}" (Mã: ${res.group?.joinCode || ""})!`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Convert Session Intent -> Public Game Modal
+    $("#btn-close-convert")?.addEventListener("click", () => $("#convert-intent-dialog").close());
+    $("#btn-cancel-convert")?.addEventListener("click", () => $("#convert-intent-dialog").close());
+    $("#convert-intent-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const intentId = $("#cv-intent-id").value;
+      try {
+        const res = await apiRequest(`/api/v7/intents/${encodeURIComponent(intentId)}/convert`, {
+          method: "POST",
+          body: JSON.stringify({
+            city: state.city,
+            clientId: state.clientId,
+            hostName: state.displayName,
+            venue: $("#cv-venue").value.trim(),
+            timeText: $("#cv-time").value.trim(),
+            totalSeats: Number($("#cv-seats").value) || 8,
+          }),
+        });
+        if (res.game) applyServerGame(res.game);
+        const found = state.intents.find((x) => x.id === intentId);
+        if (found) found.linkedGameId = res.game.id;
+        $("#convert-intent-dialog").close();
+        renderIntents();
+        renderBelowStageList();
+        jumpToGameById(res.game.id, res.game.sportId);
+        showToast("✓ Đã chốt lời rủ thành kèo công khai & gửi thông báo cho người quan tâm!");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Public & Member Feedback Box Modal
+    const openFeedbackDialog = async () => {
+      setCompanionPopover(false);
+      $("#feedback-dialog").showModal();
+      const hist = $("#feedback-history-list");
+      if (hist && state.apiLive) {
+        try {
+          const data = await apiRequest("/api/v7/feedback");
+          if (data.items && data.items.length > 0) {
+            hist.hidden = false;
+            hist.innerHTML = "";
+            data.items.slice(0, 4).forEach((item) => {
+              const row = document.createElement("div");
+              row.textContent = `[${item.category === "bug" ? "Báo lỗi" : "Góp ý"} · Đã nhận] ${item.message.slice(0, 90)}`;
+              hist.appendChild(row);
+            });
+          } else {
+            hist.hidden = true;
+          }
+        } catch {
+          hist.hidden = true;
+        }
+      }
+    };
+    $("#ctrl-quick-feedback")?.addEventListener("click", openFeedbackDialog);
+    $("#btn-close-feedback")?.addEventListener("click", () => $("#feedback-dialog").close());
+    $("#btn-cancel-feedback")?.addEventListener("click", () => $("#feedback-dialog").close());
+    $("#fb-allow-contact")?.addEventListener("change", (e) => {
+      if ($("#fb-email-wrap")) $("#fb-email-wrap").hidden = !e.target.checked;
+    });
+    $("#feedback-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await apiRequest("/api/v7/feedback", {
+          method: "POST",
+          body: JSON.stringify({
+            clientId: state.clientId,
+            category: $("#fb-category").value,
+            message: $("#fb-message").value.trim(),
+            allowContact: $("#fb-allow-contact").checked,
+            contactEmail: $("#fb-email")?.value.trim() || "",
+            pageContext: `${state.mode}/${state.city}/${getActiveSport().id}`,
+          }),
+        });
+        $("#feedback-dialog").close();
+        $("#feedback-form").reset();
+        if ($("#fb-email-wrap")) $("#fb-email-wrap").hidden = true;
+        showToast("✓ Cảm ơn bạn! Góp ý đã được lưu vào hệ thống SportMap.");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Ambient BGM Toggle inside Companion Popover
+    $("#ctrl-bgm")?.addEventListener("click", () => {
+      setBgmEnabled(!state.bgmEnabled);
+    });
+
+    // Onboarding actions (Real SQLite persistence including visibility & play_cell)
     $("#btn-skip-onboarding").addEventListener("click", () => {
       setAppMode("stage");
       showToast("Đã giữ bản nháp · Bạn vẫn khám phá được toàn bộ kèo công khai.");
@@ -3185,6 +4875,9 @@
         state.displayName = nameInput;
         saveLocalName(nameInput);
       }
+      state.profileVisibility = $("#onboarding-visibility")?.value || "hidden";
+      state.profilePlayCell = $("#onboarding-playcell")?.value || state.playCells[0]?.id || "";
+      state.profileSchedule = $("#onboarding-schedule")?.value.trim() || "";
       const picks = [...state.onboardingPicks];
       if (state.apiLive) {
         try {
@@ -3195,6 +4888,10 @@
               clientId: state.clientId,
               displayName: state.displayName,
               sports: picks,
+              visibility: state.profileVisibility,
+              playCell: state.profilePlayCell,
+              scheduleNote: state.profileSchedule,
+              levelSummary: state.profileSchedule,
             }),
           });
         } catch (err) {
@@ -3245,10 +4942,11 @@
       showToast("Đã tải thẻ mời PNG (1080×1350) kèm trợ lý & mã QR thật!");
     });
 
-    // Map Modal (pauses ambient FX cleanly while open)
+    // Real Interactive Map Modal (pauses ambient FX cleanly while open; coarse 0.01° GPS only on explicit click!)
     const openMapModal = () => {
       state.mapOpen = true;
-      $("#mock-map-pin").textContent = `📍 Sân công cộng ${getActiveSport().label} · ${CITY_LABELS[state.city]} (bán kính 5 km)`;
+      state.mapSelectedVenue = null;
+      renderInteractiveMap();
       $("#map-dialog").showModal();
     };
     const closeMapModal = () => {
@@ -3256,10 +4954,88 @@
       $("#map-dialog").close();
     };
     $("#btn-map-sim").addEventListener("click", openMapModal);
+    $("#btn-list-open-map")?.addEventListener("click", openMapModal);
     $("#mnav-map").addEventListener("click", openMapModal);
     $("#btn-close-map").addEventListener("click", closeMapModal);
-    $("#btn-apply-map").addEventListener("click", closeMapModal);
     $("#map-dialog").addEventListener("close", () => { state.mapOpen = false; });
+
+    document.querySelectorAll("[data-radius]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mapRadiusKm = Number(btn.dataset.radius) || 3;
+        document.querySelectorAll("[data-radius]").forEach((b) =>
+          b.classList.toggle("is-active", Number(b.dataset.radius) === state.mapRadiusKm)
+        );
+        renderInteractiveMap();
+      });
+    });
+
+    $("#btn-find-nearby")?.addEventListener("click", () => {
+      const applyCoarse = async (rawLat, rawLng, label) => {
+        // Strictly round to 0.01° (~1.1km) BEFORE sending anywhere — exact GPS stays strictly temporary!
+        const cLat = Math.round(rawLat * 100) / 100;
+        const cLng = Math.round(rawLng * 100) / 100;
+        state.mapCoarseCenter = { lat: cLat, lng: cLng };
+        state.radiusActive = true;
+        if (state.apiLive) {
+          try {
+            const res = await apiRequest(
+              `/api/v7/venues?city=${encodeURIComponent(state.city)}&lat=${cLat}&lng=${cLng}&radiusKm=${state.mapRadiusKm}`
+            );
+            showToast(`📍 ${label} · Tìm thấy ${res.venues.length} sân trong ${state.mapRadiusKm} km (tâm làm thô 0,01°).`);
+          } catch {}
+        } else {
+          showToast(`📍 ${label} (tâm làm thô 0,01° · bán kính ${state.mapRadiusKm} km).`);
+        }
+        renderInteractiveMap();
+      };
+
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => applyCoarse(pos.coords.latitude, pos.coords.longitude, "Đã định vị tạm trình duyệt"),
+          () => applyCoarse(state.cityCenter.lat, state.cityCenter.lng, `Dùng tâm khu vực ${CITY_LABELS[state.city]} (chưa cấp GPS)`),
+          { enableHighAccuracy: false, timeout: 4500, maximumAge: 60000 }
+        );
+      } else {
+        applyCoarse(state.cityCenter.lat, state.cityCenter.lng, `Dùng tâm khu vực ${CITY_LABELS[state.city]}`);
+      }
+    });
+
+    $("#btn-map-view-venue-games")?.addEventListener("click", () => {
+      if (state.mapSelectedVenue) {
+        state.venueFilter = state.mapSelectedVenue.name;
+        closeMapModal();
+        setAppMode("list");
+        setListTab("games");
+        renderBelowStageList();
+      }
+    });
+    $("#btn-map-create-at-venue")?.addEventListener("click", () => {
+      if (state.mapSelectedVenue) {
+        const v = state.mapSelectedVenue;
+        closeMapModal();
+        $("#cg-sport").value = v.sports?.[0] || getActiveSport().id;
+        $("#cg-venue").value = v.name;
+        $("#create-game-dialog").showModal();
+      }
+    });
+    $("#btn-reset-map-radius")?.addEventListener("click", () => {
+      state.radiusActive = false;
+      state.mapCoarseCenter = null;
+      state.venueFilter = "";
+      closeMapModal();
+      renderBelowStageList();
+      renderVenues();
+      showToast(`Đang xem toàn bộ sân và kèo tại ${CITY_LABELS[state.city]}.`);
+    });
+    $("#btn-apply-map").addEventListener("click", () => {
+      if (!state.mapCoarseCenter) state.mapCoarseCenter = { ...state.cityCenter };
+      state.radiusActive = true;
+      closeMapModal();
+      setAppMode("list");
+      renderBelowStageList();
+      renderVenues();
+      showToast(`✓ Đã áp dụng bán kính ${state.mapRadiusKm} km quanh vùng đã chọn!`);
+    });
 
     // Guided Voice Tour triggers
     $("#btn-start-tour").addEventListener("click", () => startGuidedTour());
@@ -3283,6 +5059,7 @@
       e.preventDefault();
       const payload = {
         city: state.city,
+        clientId: state.clientId,
         sportId: $("#cg-sport").value,
         totalSeats: Number($("#cg-seats").value) || 8,
         title: $("#cg-title").value.trim(),
@@ -3351,6 +5128,7 @@
       const payload = {
         city: state.city,
         clientId: state.clientId,
+        intentType: $("#ci-type")?.value || "session",
         sportId: $("#ci-sport").value,
         areaLabel: $("#ci-area").value.trim(),
         title: $("#ci-title").value.trim(),
@@ -4152,12 +5930,12 @@
     {
       selector: "#nav-list",
       mobileSelector: '.mnav-item[data-mode="list"]',
-      text: "Tab Danh sách hiển thị tất cả kèo mở và lời rủ gom người dạng khung neon đều tăm tắp, chạm vào sẽ bung hiệu ứng riêng của môn đó.",
+      text: "Tab Khám phá gom gọn Kèo mở, Sân chơi công cộng, Bạn chơi & Radar 20 phút, Lời rủ và Nhóm/CLB dạng thẻ neon đều tăm tắp!",
     },
     {
       selector: "#nav-onboarding",
-      mobileSelector: '.mnav-item[data-mode="onboarding"]',
-      text: "Vào Xếp túi 3D để chọn 1 đến 5 môn sở trường và lưu tên hiển thị của bạn trên sân.",
+      mobileSelector: '.mnav-item[data-mode="activity"]',
+      text: "Vào Xếp túi để chọn 1 đến 5 môn sở trường, ô vùng chơi 2km và chế độ ẩn danh riêng tư của bạn.",
     },
     {
       selector: "#btn-create-toast",

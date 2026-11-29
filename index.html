@@ -13,36 +13,30 @@
   <!-- Companion-Reactive Ambient Background Canvas -->
   <canvas id="ambient-fx-canvas" class="ambient-fx-canvas" aria-hidden="true"></canvas>
 
-  <!-- Ultra-Clean Responsive Shell (Single Viewport Studio) -->
+  <!-- Ultra-Compact Responsive Studio Shell -->
   <div class="device-shell" id="device-shell">
     <div class="app-frame">
-      <!-- Slim 3-Column Symmetrical Header -->
+      <!-- Slim Symmetrical Header (Tight, Balanced, Zero Clutter) -->
       <header class="app-header">
-        <a href="#top" class="brand" id="brand-home" draggable="false">
-          <span class="brand-mark" aria-hidden="true">
-            <svg class="icon-3d" width="22" height="22" viewBox="0 0 28 28" fill="none">
-              <defs>
-                <linearGradient id="icBrandPin" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="55%" stop-color="#e2f8ef"/>
-                  <stop offset="100%" stop-color="#a7f3d0"/>
-                </linearGradient>
-              </defs>
-              <path d="M14 2.5C8.9 2.5 5 6.4 5 11.4c0 6.2 7.4 12.6 8.4 13.4a1 1 0 0 0 1.2 0c1-.8 8.4-7.2 8.4-13.4C23 6.4 19.1 2.5 14 2.5Z" fill="url(#icBrandPin)"/>
-              <circle cx="14" cy="11.2" r="3.8" fill="#0d1814" opacity=".82"/>
-              <circle cx="13.2" cy="10.2" r="1.2" fill="#ffffff" opacity=".85"/>
-            </svg>
-          </span>
-          <span class="brand-word">Sport<span>Map</span></span>
-        </a>
+        <div class="header-left">
+          <a href="#top" class="brand" id="brand-home" draggable="false">
+            <span class="brand-mark" aria-hidden="true">
+              <svg class="icon-3d" width="19" height="19" viewBox="0 0 28 28" fill="none">
+                <defs>
+                  <linearGradient id="icBrandPin" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="55%" stop-color="#e2f8ef"/>
+                    <stop offset="100%" stop-color="#a7f3d0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M14 2.5C8.9 2.5 5 6.4 5 11.4c0 6.2 7.4 12.6 8.4 13.4a1 1 0 0 0 1.2 0c1-.8 8.4-7.2 8.4-13.4C23 6.4 19.1 2.5 14 2.5Z" fill="url(#icBrandPin)"/>
+                <circle cx="14" cy="11.2" r="3.8" fill="#0d1814" opacity=".82"/>
+                <circle cx="13.2" cy="10.2" r="1.2" fill="#ffffff" opacity=".85"/>
+              </svg>
+            </span>
+            <span class="brand-word">Sport<span>Map</span></span>
+          </a>
 
-        <nav class="primary-nav" aria-label="Điều hướng chính">
-          <button type="button" class="nav-pill is-active" id="nav-stage" data-mode="stage">Sân khấu 3D</button>
-          <button type="button" class="nav-pill" id="nav-list" data-mode="list">Danh sách</button>
-          <button type="button" class="nav-pill" id="nav-onboarding" data-mode="onboarding">Xếp túi 3D</button>
-        </nav>
-
-        <div class="header-actions">
           <label class="area-pill" title="Cụm dữ liệu theo thành phố">
             <span class="live-dot" id="live-status-dot" aria-hidden="true"></span>
             <select id="ctrl-city" class="city-select" aria-label="Chọn thành phố">
@@ -51,8 +45,60 @@
               <option value="dn">Đà Nẵng</option>
             </select>
           </label>
-          <button type="button" class="cta-pill-dark" id="btn-create-toast">
+        </div>
+
+        <nav class="primary-nav" aria-label="Điều hướng chính">
+          <button type="button" class="nav-pill is-active" id="nav-stage" data-mode="stage">Sân khấu</button>
+          <button type="button" class="nav-pill" id="nav-list" data-mode="list">Khám phá</button>
+          <button type="button" class="nav-pill" id="nav-activity" data-mode="activity">Hoạt động</button>
+          <button type="button" class="nav-pill" id="nav-onboarding" data-mode="onboarding">Xếp túi</button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="hdr-icon-btn" id="btn-open-search" title="Tìm nhanh môn, sân, khu vực hoặc kèo" aria-label="Tìm kiếm nhanh">
             <svg class="icon-3d" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="icSearch3d" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#bae6fd"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+              </defs>
+              <circle cx="10.5" cy="10.5" r="6.8" fill="url(#icSearch3d)" fill-opacity=".22" stroke="url(#icSearch3d)" stroke-width="2.2"/>
+              <path d="M15.8 15.8L20.5 20.5" stroke="url(#icSearch3d)" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button type="button" class="hdr-icon-btn" id="btn-open-inbox" title="Hộp thư thông báo &amp; Tin nhắn riêng" aria-label="Hộp thư">
+            <svg class="icon-3d" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="icBell3d" x1="5" y1="3" x2="19" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fef08a"/>
+                  <stop offset="60%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 3a6 6 0 0 0-6 6v3.8L4.3 15.4a1 1 0 0 0 .8 1.6h13.8a1 1 0 0 0 .8-1.6L18 12.8V9a6 6 0 0 0-6-6Z" fill="url(#icBell3d)"/>
+              <path d="M9.6 18.5a2.6 2.6 0 0 0 4.8 0" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="hdr-badge" id="inbox-unread-badge" hidden>0</span>
+          </button>
+
+          <button type="button" class="hdr-account-pill" id="btn-open-auth" title="Tài khoản &amp; Quyền riêng tư vị trí">
+            <svg class="icon-3d" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="icUser3d" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#a7f3d0"/>
+                  <stop offset="100%" stop-color="#10b981"/>
+                </linearGradient>
+              </defs>
+              <circle cx="12" cy="8.2" r="4.2" fill="url(#icUser3d)"/>
+              <path d="M4.8 19.6c1.2-3.4 4-5.1 7.2-5.1s6 1.7 7.2 5.1" stroke="url(#icUser3d)" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <span id="hdr-auth-label">Đăng nhập</span>
+          </button>
+
+          <button type="button" class="cta-pill-dark" id="btn-create-toast">
+            <svg class="icon-3d" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="icPlus3d" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#ffffff"/>
@@ -71,7 +117,7 @@
       <main class="app-main" id="app-main">
 
         <!-- ========================================================= -->
-        <!-- VIEW 1: PURE SINGLE-SCREEN 3D ARENA STAGE (ZERO CLUTTER)  -->
+        <!-- VIEW 1: PURE SINGLE-SCREEN 3D ARENA STAGE (ULTRA-COMPACT) -->
         <!-- ========================================================= -->
         <section class="arena-section" id="view-stage" aria-label="Sân khấu chọn kèo 3D SportMap">
           <div class="arena-stage" id="arena-stage" data-view="orbit">
@@ -87,7 +133,6 @@
 
             <!-- ============ LAYER A: 3D DIAGONAL ORBIT ARC ============ -->
             <div class="orbit-layer" id="orbit-layer">
-              <!-- Top-Left Minimalist Editorial HUD -->
               <div class="hud-top-left">
                 <p class="hud-eyebrow">
                   <span id="hud-sport-index">02 / 09</span>
@@ -109,19 +154,19 @@
               <div class="hud-top-right">
                 <div class="trio-switcher" id="trio-switcher" role="group" aria-label="Chọn 1 trợ lý đồng hành">
                   <button type="button" class="trio-btn is-active" data-companion="pino" title="Trợ lý Pino" aria-pressed="true">
-                    <img src="assets/pino-wave.webp" alt="Pino" width="28" height="28" draggable="false">
+                    <img src="assets/pino-wave.webp" alt="Pino" width="26" height="26" draggable="false">
                   </button>
                   <button type="button" class="trio-btn" data-companion="bibi" title="Trợ lý Bibi" aria-pressed="false">
-                    <img src="assets/bibi-wave.webp" alt="Bibi" width="28" height="28" draggable="false">
+                    <img src="assets/bibi-wave.webp" alt="Bibi" width="26" height="26" draggable="false">
                   </button>
                   <button type="button" class="trio-btn" data-companion="kiko" title="Trợ lý Kiko" aria-pressed="false">
-                    <img src="assets/kiko-wave.webp" alt="Kiko" width="28" height="28" draggable="false">
+                    <img src="assets/kiko-wave.webp" alt="Kiko" width="26" height="26" draggable="false">
                   </button>
                 </div>
 
                 <!-- 3D Embossed Speaker Icon Button -->
                 <button type="button" class="hud-ghost-pill" id="btn-start-tour" title="Trợ lý nhảy hướng dẫn người mới kèm giọng nói">
-                  <svg class="icon-3d" width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <svg class="icon-3d" width="18" height="18" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                     <defs>
                       <linearGradient id="icSpkBody" x1="3" y1="4" x2="18" y2="24" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#fde68a"/>
@@ -144,7 +189,7 @@
 
                 <!-- 3D Embossed Map Icon Button -->
                 <button type="button" class="hud-ghost-pill" id="btn-map-sim">
-                  <svg class="icon-3d" width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <svg class="icon-3d" width="18" height="18" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                     <defs>
                       <linearGradient id="icMapL" x1="3" y1="7" x2="11" y2="23" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#6ee7b7"/>
@@ -173,7 +218,7 @@
               <div class="orbit-viewport" id="orbit-viewport" role="region" aria-label="Quỹ đạo 9 môn thể thao. Kéo ngang hoặc dùng phím mũi tên để xoay, bấm vào môn ở tâm để mở kèo.">
                 <div class="orbit-track" id="orbit-track"></div>
                 <div class="orbit-hint" aria-hidden="true">
-                  <span>Lướt ngang để xoay 9 môn · Chạm vật thể ở tâm để mở kèo</span>
+                  <span>Lướt ngang xoay 9 môn · Chạm vật thể ở tâm để mở kèo</span>
                 </div>
               </div>
 
@@ -185,7 +230,6 @@
                   <span class="dial-gesture-label" id="dial-sport-name">Cầu lông</span>
                 </div>
 
-                <!-- Tactile Vernier Scrubber Dial -->
                 <div class="vernier-wrap">
                   <div
                     class="vernier-dial"
@@ -203,7 +247,6 @@
                   </div>
                 </div>
 
-                <!-- Dynamic Sport-Specific Quick-Picks -->
                 <div class="hud-bottom-right">
                   <span class="quickpick-label" id="quickpick-label">Lọc nhanh · Cầu lông</span>
                   <div class="quickpick-row" id="quickpick-row" role="group" aria-label="Lọc nhanh theo đặc thù môn"></div>
@@ -220,7 +263,7 @@
                 </button>
                 <div class="showcase-top-actions">
                   <button type="button" class="hud-ghost-pill" id="btn-open-poster">
-                    <svg class="icon-3d" width="19" height="19" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <svg class="icon-3d" width="17" height="17" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                       <defs>
                         <linearGradient id="icQrCard" x1="3" y1="3" x2="25" y2="25" gradientUnits="userSpaceOnUse">
                           <stop offset="0%" stop-color="#c084fc"/>
@@ -259,20 +302,29 @@
                   </div>
                 </div>
 
-                <!-- Right: Minimalist Studio Configurator -->
+                <!-- Right: Compact 4-Tab Studio Configurator -->
                 <div class="showcase-panel-col">
                   <div class="match-badges" id="showcase-badges"></div>
                   <h2 class="match-title" id="showcase-title">Kèo Cầu lông Đôi TB – TB+</h2>
                   <p class="match-submeta" id="showcase-submeta">Tối nay · 19:00–21:00 · Sân Kỳ Hòa (Q.10)</p>
                   <p class="match-reason" id="showcase-reason"></p>
 
-                  <div class="match-facts" id="showcase-facts"></div>
-
-                  <div class="panel-tabs" role="tablist" aria-label="Chuyển giữa chọn suất và chat kèo">
-                    <button type="button" class="panel-tab is-active" id="tab-slots" data-panel-tab="slots" role="tab" aria-selected="true">Chọn suất</button>
-                    <button type="button" class="panel-tab" id="tab-chat" data-panel-tab="chat" role="tab" aria-selected="false">Chat kèo (<span id="chat-count-badge">0</span>)</button>
+                  <!-- Needs Reconfirmation Alert Banner (B09) -->
+                  <div class="reconfirm-banner" id="reconfirm-banner" hidden>
+                    <span>⚠️ Chủ kèo vừa thay đổi giờ/sân — xác nhận lại suất của bạn</span>
+                    <button type="button" class="qp-pill is-active" id="btn-reconfirm-seat">Xác nhận lại</button>
                   </div>
 
+                  <div class="match-facts" id="showcase-facts"></div>
+
+                  <div class="panel-tabs" role="tablist" aria-label="Nghiệp vụ buổi chơi">
+                    <button type="button" class="panel-tab is-active" id="tab-slots" data-panel-tab="slots" role="tab" aria-selected="true">Chọn suất</button>
+                    <button type="button" class="panel-tab" id="tab-chat" data-panel-tab="chat" role="tab" aria-selected="false">Chat (<span id="chat-count-badge">0</span>)</button>
+                    <button type="button" class="panel-tab" id="tab-expenses" data-panel-tab="expenses" role="tab" aria-selected="false">Chia phí</button>
+                    <button type="button" class="panel-tab" id="tab-tools" data-panel-tab="tools" role="tab" aria-selected="false">Tiện ích</button>
+                  </div>
+
+                  <!-- Tab 1: Slots & Atomic Join -->
                   <div id="panel-slots-body">
                     <div class="slot-selector-block">
                       <div class="slot-selector-head">
@@ -293,12 +345,63 @@
                     </div>
                   </div>
 
+                  <!-- Tab 2: Live Match Chat -->
                   <div id="panel-chat-body" class="chat-panel-body" hidden>
                     <div class="chat-list" id="chat-list" aria-live="polite"></div>
                     <form class="chat-form" id="chat-form">
                       <input type="text" id="chat-input" maxlength="400" placeholder="Nhắn hỏi chủ kèo về sân, giờ, cầu..." required aria-label="Nhập tin nhắn kèo">
                       <button type="submit" class="cta-pill-dark">Gửi</button>
                     </form>
+                  </div>
+
+                  <!-- Tab 3: Off-app Expense Splitter (B07 — Record-Only) -->
+                  <div id="panel-expenses-body" class="expenses-panel-body" hidden>
+                    <div class="expense-summary" id="expense-summary">
+                      <div>
+                        <span>Tổng chi phí ghi nhận</span>
+                        <strong id="expense-total-vnd">0 đ</strong>
+                      </div>
+                      <div>
+                        <span>Ước tính chia đều (<em id="expense-headcount">1</em> suất)</span>
+                        <strong id="expense-per-person">0 đ / người</strong>
+                      </div>
+                    </div>
+                    <div class="expense-list" id="expense-list"></div>
+                    <form class="expense-form" id="expense-form">
+                      <input type="text" id="exp-label" maxlength="80" placeholder="Khoản chi (VD: Tiền sân, cầu)" required>
+                      <input type="number" id="exp-amount" min="1000" max="50000000" step="1000" placeholder="VNĐ" required>
+                      <button type="submit" class="cta-pill-dark">+ Ghi</button>
+                    </form>
+                    <p class="expense-disclaimer">🔒 Sổ chia phí chỉ đối chiếu ngoài app · SportMap không thu tiền hay giữ cọc.</p>
+                  </div>
+
+                  <!-- Tab 4: Calendar .ics, Attendance, Host Manage & Safety Report -->
+                  <div id="panel-tools-body" class="tools-panel-body" hidden>
+                    <div class="tools-grid">
+                      <button type="button" class="tool-card-btn" id="btn-download-ics">
+                        <strong>📅 Tải tệp lịch (.ics)</strong>
+                        <small>Thêm vào Google / Apple Calendar (chỉ dữ liệu công khai)</small>
+                      </button>
+                      <button type="button" class="tool-card-btn" id="btn-copy-link-inline">
+                        <strong>🔗 Sao chép link kèo</strong>
+                        <small>Gửi Facebook / Zalo · Trạng thái suất luôn đồng bộ</small>
+                      </button>
+                      <button type="button" class="tool-card-btn" id="btn-attend-checkin">
+                        <strong>✅ Điểm danh buổi chơi</strong>
+                        <small id="attend-status-sub">Xác nhận có mặt để tăng độ tin cậy uy tín</small>
+                      </button>
+                      <button type="button" class="tool-card-btn" id="btn-report-game">
+                        <strong>🛡️ Báo cáo an toàn</strong>
+                        <small>Chụp bằng chứng máy chủ · Không lộ người báo cáo</small>
+                      </button>
+                    </div>
+                    <div class="host-manage-strip" id="host-manage-strip" hidden>
+                      <span>Quyền chủ kèo (rev #<em id="host-rev-num">1</em>):</span>
+                      <div class="host-manage-btns">
+                        <button type="button" class="qp-pill" id="btn-host-edit">✏️ Sửa giờ / sân</button>
+                        <button type="button" class="qp-pill is-danger" id="btn-host-cancel">✕ Hủy kèo</button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -329,57 +432,183 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- VIEW 2: DEDICATED CLEAN LIST VIEW (NEON UNIFORM CARDS)    -->
+        <!-- VIEW 2: UNIFIED COMPACT DISCOVERY HUB (5 CLEAN SUBTABS)   -->
         <!-- ========================================================= -->
-        <section class="list-section" id="view-list" hidden aria-label="Danh sách kèo và lời rủ">
+        <section class="list-section" id="view-list" hidden aria-label="Khám phá kèo, sân công cộng, bạn chơi, lời rủ và nhóm CLB">
+          <!-- Compact Search & Filter Bar -->
+          <div class="discovery-search-strip">
+            <div class="search-combo-wrap">
+              <input type="search" id="discovery-search-input" class="discovery-search-input" placeholder="Tìm môn, sân, quận hoặc kèo (gõ không dấu được)..." autocomplete="off" aria-label="Tìm môn, sân, khu vực hoặc kèo">
+              <div class="suggestions-dropdown" id="discovery-suggestions" hidden role="listbox" aria-label="Gợi ý tìm kiếm"></div>
+            </div>
+            <div class="time-preset-pills" role="group" aria-label="Lọc theo thời gian">
+              <button type="button" class="qp-pill is-active" data-time-preset="all">Tất cả</button>
+              <button type="button" class="qp-pill" data-time-preset="today">Tối nay</button>
+              <button type="button" class="qp-pill" data-time-preset="tomorrow">Ngày mai</button>
+              <button type="button" class="qp-pill" data-time-preset="weekend">Cuối tuần</button>
+            </div>
+            <button type="button" class="hud-ghost-pill is-compact" id="btn-list-open-map">📍 Bản đồ / Quanh đây</button>
+            <button type="button" class="clear-qp-mini" id="btn-clear-discovery-filters" hidden>Bỏ lọc vùng ✕</button>
+          </div>
+
           <div class="list-toolbar">
-            <div class="list-subtabs" role="tablist" aria-label="Chuyển giữa kèo và lời rủ">
-              <button type="button" class="panel-tab is-active" id="subtab-games" data-list-tab="games" role="tab" aria-selected="true">Kèo đang mở (<span id="list-games-count">4</span>)</button>
-              <button type="button" class="panel-tab" id="subtab-intents" data-list-tab="intents" role="tab" aria-selected="false">Lời rủ gom người (<span id="list-intents-count">2</span>)</button>
+            <div class="list-subtabs" role="tablist" aria-label="Chọn danh mục khám phá">
+              <button type="button" class="panel-tab is-active" id="subtab-games" data-list-tab="games" role="tab" aria-selected="true">Kèo (<span id="list-games-count">4</span>)</button>
+              <button type="button" class="panel-tab" id="subtab-venues" data-list-tab="venues" role="tab" aria-selected="false">Sân chơi (<span id="list-venues-count">20</span>)</button>
+              <button type="button" class="panel-tab" id="subtab-players" data-list-tab="players" role="tab" aria-selected="false">Bạn chơi &amp; Radar</button>
+              <button type="button" class="panel-tab" id="subtab-intents" data-list-tab="intents" role="tab" aria-selected="false">Lời rủ (<span id="list-intents-count">3</span>)</button>
+              <button type="button" class="panel-tab" id="subtab-groups" data-list-tab="groups" role="tab" aria-selected="false">Nhóm/CLB (<span id="list-groups-count">4</span>)</button>
             </div>
             <div class="list-sport-pills" id="list-sport-pills" role="group" aria-label="Chọn môn trong danh sách"></div>
           </div>
 
+          <!-- Subtab 1: Open Games -->
           <div id="list-games-panel">
             <div class="section-head">
               <div>
                 <h2 class="section-title" id="results-heading">Kèo Cầu lông quanh TP.HCM</h2>
-                <p class="section-subtitle">Suất trống cập nhật theo thời gian thực · Chọn thẻ kèo để mở tủ 3D</p>
+                <p class="section-subtitle" id="results-subtitle">Suất trống thật trên Cloudflare SQLite · Chạm thẻ để mở tủ 3D</p>
               </div>
-              <button type="button" class="hud-ghost-pill" id="btn-list-to-stage">Xem trên Sân khấu 3D →</button>
+              <button type="button" class="hud-ghost-pill is-compact" id="btn-list-to-stage">Về Sân khấu 3D →</button>
             </div>
             <div class="game-grid" id="game-grid"></div>
           </div>
 
+          <!-- Subtab 2: Public Venues Catalog -->
+          <div id="list-venues-panel" hidden>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title" id="venues-heading">Danh mục sân công cộng</h2>
+                <p class="section-subtitle">Sân công cộng và điểm hẹn đã xác minh · Mở kèo trực tiếp hoặc xem đường đi</p>
+              </div>
+              <button type="button" class="cta-pill-dark is-compact" id="btn-open-propose-venue">+ Đề xuất sân</button>
+            </div>
+            <div class="game-grid" id="venue-grid"></div>
+          </div>
+
+          <!-- Subtab 3: Players Finder + 20-Min Ready Radar -->
+          <div id="list-players-panel" hidden>
+            <div class="radar-bar" id="radar-bar">
+              <div class="radar-bar-info">
+                <div class="radar-title-row">
+                  <span class="radar-pulse-dot" id="radar-pulse-dot" aria-hidden="true"></span>
+                  <strong>Radar "Rảnh ngay" (20 phút · Ngưỡng ẩn danh ≥ 3 người)</strong>
+                </div>
+                <p id="radar-status-text">Bật tự nguyện trong ô vùng chơi bạn tự chọn — không thu GPS thiết bị.</p>
+              </div>
+              <div class="radar-bar-actions">
+                <select id="radar-cell-select" class="compact-select" aria-label="Chọn ô vùng chơi ~2km"></select>
+                <button type="button" class="cta-pill-dark is-compact" id="btn-toggle-radar">Bật Radar 20p</button>
+              </div>
+            </div>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Bạn chơi cùng môn quanh khu vực</h2>
+                <p class="section-subtitle">Chỉ hiện người tự bật hiển thị · Gửi tối đa 1 lời mở đầu trước khi mở chat riêng 2 chiều</p>
+              </div>
+              <button type="button" class="hud-ghost-pill is-compact" id="btn-edit-my-visibility">Chỉnh hiển thị hồ sơ →</button>
+            </div>
+            <div class="anonymous-clusters-row" id="anonymous-clusters-row" hidden></div>
+            <div class="game-grid" id="player-grid"></div>
+          </div>
+
+          <!-- Subtab 4: Play Intents (3 Types + Convert to Game) -->
           <div id="list-intents-panel" hidden>
             <div class="section-head">
               <div>
                 <h2 class="section-title">Lời rủ đang gom người</h2>
-                <p class="section-subtitle">Chưa chốt sân hoặc giờ? Đăng lời rủ để gom đủ người rồi chốt kèo công khai.</p>
+                <p class="section-subtitle">Hỗ trợ 3 loại: Rủ lập kèo · Tuyển chơi đều · Tìm đội giao hữu · Chủ tin chốt sang kèo 1 chạm</p>
               </div>
-              <button type="button" class="cta-pill-dark" id="btn-open-intent">+ Tạo lời rủ</button>
+              <button type="button" class="cta-pill-dark is-compact" id="btn-open-intent">+ Tạo lời rủ</button>
             </div>
             <div class="intent-grid" id="intent-grid"></div>
+          </div>
+
+          <!-- Subtab 5: Recurring Groups / Clubs / Teams -->
+          <div id="list-groups-panel" hidden>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Nhóm định kỳ &amp; CLB địa phương</h2>
+                <p class="section-subtitle">Lịch tuần ổn định, giữ suất RSVP thành viên và mã gia nhập riêng</p>
+              </div>
+              <button type="button" class="cta-pill-dark is-compact" id="btn-open-create-group">+ Tạo nhóm / CLB</button>
+            </div>
+            <div class="intent-grid" id="group-grid"></div>
           </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- VIEW 3: ONBOARDING 3D "XẾP TÚI RA SÂN (1–5 MÔN)"          -->
+        <!-- VIEW 3: MY ACTIVITY & PERSONALIZED RECOMMENDATIONS        -->
         <!-- ========================================================= -->
-        <section class="onboarding-section" id="view-onboarding" hidden aria-label="Thiết lập hồ sơ Bước 1 dạng Xếp túi 3D">
+        <section class="list-section" id="view-activity" hidden aria-label="Hoạt động của tôi và gợi ý cá nhân hóa">
+          <div class="list-toolbar">
+            <div class="list-subtabs" role="tablist" aria-label="Hoạt động và Gợi ý">
+              <button type="button" class="panel-tab is-active" id="act-tab-mine" data-activity-tab="mine" role="tab" aria-selected="true">Kèo của tôi (<span id="act-mine-count">0</span>)</button>
+              <button type="button" class="panel-tab" id="act-tab-recs" data-activity-tab="recs" role="tab" aria-selected="false">Gợi ý cho bạn (<span id="act-recs-count">0</span>)</button>
+            </div>
+            <div class="activity-quick-actions">
+              <button type="button" class="hud-ghost-pill is-compact" id="btn-act-open-inbox">🔔 Mở hộp thư</button>
+              <button type="button" class="cta-pill-dark is-compact" id="btn-act-create-game">+ Đăng kèo mới</button>
+            </div>
+          </div>
+
+          <div id="activity-mine-panel">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Hoạt động trên sân của bạn</h2>
+                <p class="section-subtitle">Quản lý kèo bạn tạo, suất đã chốt, vị trí hàng chờ và CLB đang tham gia</p>
+              </div>
+            </div>
+            <div class="game-grid" id="activity-mine-grid"></div>
+          </div>
+
+          <div id="activity-recs-panel" hidden>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Gợi ý kèo phù hợp hồ sơ của bạn</h2>
+                <p class="section-subtitle">Đề xuất minh bạch theo môn đã chọn trong Túi đồ 3D và tình trạng suất trống thật</p>
+              </div>
+              <button type="button" class="hud-ghost-pill is-compact" id="btn-recs-edit-bag">Đổi môn trong Xếp túi →</button>
+            </div>
+            <div class="game-grid" id="activity-recs-grid"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 4: ONBOARDING 3D "XẾP TÚI RA SÂN + RIÊNG TƯ VÙNG"    -->
+        <!-- ========================================================= -->
+        <section class="onboarding-section" id="view-onboarding" hidden aria-label="Thiết lập hồ sơ 1 đến 5 môn và vùng chơi">
           <div class="onboarding-studio">
             <div class="onboarding-head">
               <div>
-                <p class="hud-eyebrow">BƯỚC 1 / 3 · KHỞI TẠO HỒ SƠ NHANH</p>
-                <h1 class="onboarding-title">Bạn muốn ra sân môn nào?</h1>
-                <p class="onboarding-sub">Nhập tên hiển thị và chạm xếp 1 đến 5 môn vào túi đồ — lưu trực tiếp trên hệ thống.</p>
+                <p class="hud-eyebrow">HỒ SƠ THỂ THAO &amp; QUYỀN RIÊNG TƯ VỊ TRÍ</p>
+                <h1 class="onboarding-title">Xếp túi 1–5 môn &amp; chọn vùng chơi</h1>
+                <p class="onboarding-sub">Mặc định hồ sơ ở chế độ Ẩn (Tàng hình). Vùng chơi là ô ~2km do bạn tự chọn, hoàn toàn tách khỏi GPS.</p>
               </div>
-              <button type="button" class="hud-ghost-pill" id="btn-skip-onboarding">Khám phá trước →</button>
+              <button type="button" class="hud-ghost-pill is-compact" id="btn-skip-onboarding">Về Sân khấu →</button>
             </div>
 
-            <div class="onboarding-name-row">
-              <label for="onboarding-name">Tên hiển thị của bạn trên sân</label>
-              <input type="text" id="onboarding-name" maxlength="36" placeholder="Ví dụ: Hải, Đạt, Minh Quân...">
+            <div class="profile-compact-row">
+              <label class="profile-field">
+                <span>Tên hiển thị</span>
+                <input type="text" id="onboarding-name" maxlength="36" placeholder="VD: Hải, Đạt, Minh Quân...">
+              </label>
+              <label class="profile-field">
+                <span>Ô vùng muốn chơi (~2km)</span>
+                <select id="onboarding-playcell"></select>
+              </label>
+              <label class="profile-field">
+                <span>Hiển thị ở mục Bạn chơi</span>
+                <select id="onboarding-visibility">
+                  <option value="hidden">Tàng hình (Mặc định)</option>
+                  <option value="area">Ẩn danh theo vùng (ngưỡng ≥ 3)</option>
+                  <option value="profile">Hồ sơ công khai thành viên</option>
+                </select>
+              </label>
+              <label class="profile-field">
+                <span>Trình độ &amp; lịch rảnh</span>
+                <input type="text" id="onboarding-schedule" maxlength="80" placeholder="VD: TB+ · Tối T3, T5 &amp; CN">
+              </label>
             </div>
 
             <div class="locker-grid" id="locker-grid" role="group" aria-label="Chọn 1 đến 5 môn thể thao"></div>
@@ -389,37 +618,38 @@
                 <span class="locker-label">TÚI ĐỒ RA SÂN (<strong id="locker-count">2</strong>/5)</span>
                 <div class="locker-slots" id="locker-slots"></div>
               </div>
-              <button type="button" class="cta-pill-dark" id="btn-finish-onboarding">Lưu &amp; mở Sân khấu →</button>
+              <button type="button" class="cta-pill-dark" id="btn-finish-onboarding">Lưu hồ sơ lên Edge →</button>
             </div>
           </div>
         </section>
       </main>
 
-      <!-- Mobile Bottom Navigation (3D Raised Icons) -->
+      <!-- Mobile Bottom Navigation (4 Ultra-Clean 3D Raised Icons) -->
       <nav class="mobile-bottom-nav" aria-label="Điều hướng di động">
         <button type="button" class="mnav-item is-active" data-mode="stage">
-          <svg class="icon-3d" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg class="icon-3d" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="8.5" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="2"/>
             <circle cx="12" cy="12" r="3.4" fill="currentColor"/>
           </svg>
           <span>Sân khấu</span>
         </button>
         <button type="button" class="mnav-item" data-mode="list">
-          <svg class="icon-3d" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg class="icon-3d" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="3" y="4" width="18" height="4.2" rx="2.1" fill="currentColor"/>
             <rect x="3" y="10" width="14" height="4.2" rx="2.1" fill="currentColor" opacity=".78"/>
             <rect x="3" y="16" width="18" height="4.2" rx="2.1" fill="currentColor" opacity=".55"/>
           </svg>
-          <span>Danh sách</span>
+          <span>Khám phá</span>
         </button>
-        <button type="button" class="mnav-item" data-mode="onboarding">
-          <svg class="icon-3d" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 2.5l2.6 6.2 6.7.6-5.1 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6-5.1-4.4 6.7-.6L12 2.5Z" fill="currentColor"/>
+        <button type="button" class="mnav-item" data-mode="activity">
+          <svg class="icon-3d" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="4" fill="currentColor" opacity=".2" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 12.2l2.6 2.6L16.2 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Xếp túi</span>
+          <span>Hoạt động</span>
         </button>
         <button type="button" class="mnav-item" id="mnav-map">
-          <svg class="icon-3d" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg class="icon-3d" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 2.5C8 2.5 5 5.6 5 9.6c0 5 5.9 10.2 6.6 10.8a.6.6 0 0 0 .8 0C13.1 19.8 19 14.6 19 9.6c0-4-3-7.1-7-7.1Z" fill="currentColor"/>
             <circle cx="12" cy="9.6" r="2.6" fill="#ffffff"/>
           </svg>
@@ -434,12 +664,10 @@
   <!-- ======================================================================= -->
   <div class="living-companion-layer" id="living-companion-layer">
     <div class="living-companion" id="living-companion" data-buddy="pino">
-      <!-- Smooth Floating Whisper Bubble -->
       <div class="companion-whisper" id="companion-whisper" aria-live="polite">
-        <span id="pino-speech">Pino: Chạm vào mình để mở bảng màu &amp; hướng dẫn nhé!</span>
+        <span id="pino-speech">Pino: Chạm vào mình để chọn màu, hướng dẫn hoặc góp ý nhé!</span>
       </div>
 
-      <!-- True Real-Time WebGL 3D Rigged Companion Actor (All Functions Inside!) -->
       <button
         type="button"
         class="lc-actor"
@@ -456,7 +684,7 @@
       </button>
     </div>
 
-    <!-- Integrated Companion Control Popover (Opens smoothly beside the active companion) -->
+    <!-- Integrated Companion Control Popover -->
     <div class="companion-popover" id="companion-popover" hidden role="dialog" aria-label="Bảng điều khiển trợ lý và màu sắc">
       <div class="cp-head">
         <div>
@@ -466,7 +694,6 @@
         <button type="button" class="cp-close" id="btn-close-companion" aria-label="Đóng bảng trợ lý">✕</button>
       </div>
 
-      <!-- Guided Tour Quick Launch with Raised 3D Speaker Icon -->
       <button type="button" class="cp-tour-cta" id="btn-popover-tour">
         <span class="cp-cta-inner">
           <svg class="icon-3d" width="18" height="18" viewBox="0 0 28 28" fill="none" aria-hidden="true">
@@ -480,22 +707,21 @@
         <span aria-hidden="true">→</span>
       </button>
 
-      <!-- Single Active Companion Selector -->
       <div class="cp-section">
         <span class="cp-label">Chọn 1 trợ lý xuất hiện</span>
         <div class="cp-trio-cards">
           <button type="button" class="cp-buddy-card is-active" data-companion="pino">
-            <img src="assets/pino-wave.webp" alt="Trợ lý Pino" width="44" height="44" draggable="false">
+            <img src="assets/pino-wave.webp" alt="Trợ lý Pino" width="40" height="40" draggable="false">
             <span>Pino</span>
             <small>Lá xanh</small>
           </button>
           <button type="button" class="cp-buddy-card" data-companion="bibi">
-            <img src="assets/bibi-wave.webp" alt="Trợ lý Bibi" width="44" height="44" draggable="false">
+            <img src="assets/bibi-wave.webp" alt="Trợ lý Bibi" width="40" height="40" draggable="false">
             <span>Bibi</span>
             <small>Tia lửa</small>
           </button>
           <button type="button" class="cp-buddy-card" data-companion="kiko">
-            <img src="assets/kiko-wave.webp" alt="Trợ lý Kiko" width="44" height="44" draggable="false">
+            <img src="assets/kiko-wave.webp" alt="Trợ lý Kiko" width="40" height="40" draggable="false">
             <span>Kiko</span>
             <small>Cực quang</small>
           </button>
@@ -535,31 +761,37 @@
         </div>
       </div>
 
-      <!-- Experience Toggles with Raised 3D Icons -->
+      <!-- Experience & Backend Utility Toggles -->
       <div class="cp-section cp-toggles">
         <button type="button" class="cp-toggle-btn" id="ctrl-roam" aria-pressed="true">
-          <svg class="icon-3d" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#34d399" opacity=".25"/><path d="M6 15c2-4 5-6 12-7-1 6-3 9-7 11l-1.5-2.5L6 15Z" fill="#34d399"/></svg>
+          <svg class="icon-3d" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#34d399" opacity=".25"/><path d="M6 15c2-4 5-6 12-7-1 6-3 9-7 11l-1.5-2.5L6 15Z" fill="#34d399"/></svg>
           <span id="lbl-ctrl-roam">Dạo quanh: Bật</span>
         </button>
         <button type="button" class="cp-toggle-btn" id="ctrl-sfx" aria-pressed="true">
-          <svg class="icon-3d" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h4l5.5-4.2v13.4L8 14.5H4a1.5 1.5 0 0 1-1.5-1.5v-2A1.5 1.5 0 0 1 4 9.5Z" fill="#fb923c"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-3d" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h4l5.5-4.2v13.4L8 14.5H4a1.5 1.5 0 0 1-1.5-1.5v-2A1.5 1.5 0 0 1 4 9.5Z" fill="#fb923c"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/></svg>
           <span id="lbl-ctrl-sfx">Giọng nói: Bật</span>
         </button>
         <button type="button" class="cp-toggle-btn" id="ctrl-cursor" aria-pressed="true">
-          <svg class="icon-3d" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#a78bfa" stroke-width="2" fill="#a78bfa" fill-opacity=".22"/><circle cx="12" cy="12" r="3" fill="#f472b6"/></svg>
+          <svg class="icon-3d" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#a78bfa" stroke-width="2" fill="#a78bfa" fill-opacity=".22"/><circle cx="12" cy="12" r="3" fill="#f472b6"/></svg>
           <span id="lbl-ctrl-cursor">Con trỏ: Bật</span>
         </button>
         <button type="button" class="cp-toggle-btn" id="ctrl-motion-btn" aria-pressed="false">
-          <svg class="icon-3d" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5l2.3 5.7 6.2.6-4.7 4 1.4 6-5.2-3.2L6.8 18.8l1.4-6-4.7-4 6.2-.6L12 2.5Z" fill="#fbbf24"/></svg>
+          <svg class="icon-3d" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5l2.3 5.7 6.2.6-4.7 4 1.4 6-5.2-3.2L6.8 18.8l1.4-6-4.7-4 6.2-.6L12 2.5Z" fill="#fbbf24"/></svg>
           <span id="lbl-ctrl-motion">Hiệu ứng: Mượt</span>
         </button>
         <button type="button" class="cp-toggle-btn cp-desktop-only" id="ctrl-mobile-preview" aria-pressed="false">
-          <svg class="icon-3d" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="#38bdf8" fill-opacity=".28" stroke="#38bdf8" stroke-width="1.8"/><rect x="10" y="18" width="4" height="1.5" rx=".75" fill="#38bdf8"/></svg>
+          <svg class="icon-3d" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="#38bdf8" fill-opacity=".28" stroke="#38bdf8" stroke-width="1.8"/><rect x="10" y="18" width="4" height="1.5" rx=".75" fill="#38bdf8"/></svg>
           <span id="lbl-ctrl-mobile">Khung 390px</span>
         </button>
+        <button type="button" class="cp-toggle-btn" id="ctrl-quick-feedback">
+          <svg class="icon-3d" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5.5L7 20.5V16H7a3 3 0 0 1-3-3V6Z" fill="#34d399" fill-opacity=".3" stroke="#34d399" stroke-width="1.8"/><circle cx="9.5" cy="9.5" r="1.2" fill="#34d399"/><circle cx="14.5" cy="9.5" r="1.2" fill="#34d399"/></svg>
+          <span>Góp ý &amp; Báo lỗi</span>
+        </button>
         <button type="button" class="cp-toggle-btn" id="ctrl-quick-intent">
-          <svg class="icon-3d" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5.5L7 20.5V16H7a3 3 0 0 1-3-3V6Z" fill="#34d399" fill-opacity=".3" stroke="#34d399" stroke-width="1.8"/><circle cx="9.5" cy="9.5" r="1.2" fill="#34d399"/><circle cx="14.5" cy="9.5" r="1.2" fill="#34d399"/></svg>
-          <span>Đăng lời rủ</span>
+          <span>📣 Đăng lời rủ</span>
+        </button>
+        <button type="button" class="cp-toggle-btn" id="ctrl-bgm" aria-pressed="false">
+          <span id="lbl-ctrl-bgm">Nhạc nền: Tắt</span>
         </button>
       </div>
     </div>
@@ -593,21 +825,22 @@
     </div>
   </aside>
 
-  <!-- Sport-Specific Interactive FX Canvas (Cursor Trail & Card Click Bursts) -->
+  <!-- Sport-Specific Interactive FX Canvas -->
   <canvas id="fx-overlay-canvas" class="fx-overlay-canvas" aria-hidden="true"></canvas>
 
-  <!-- Editorial Marketing Shareable Match Poster Modal (High-Res PNG + QR Code) -->
+  <!-- ================= COMPACT BACKEND MODALS ================= -->
+
+  <!-- 1. Editorial Marketing Shareable Match Poster Modal (High-Res PNG + QR Code) -->
   <dialog class="studio-dialog studio-dialog--poster" id="poster-dialog" aria-labelledby="poster-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-head">
         <div>
-          <h3 id="poster-dialog-title">Thẻ Mời Kèo PNG (Kèm Trợ Lý &amp; Mã QR Quét Vào App)</h3>
-          <p>Thiết kế chuẩn marketing Facebook / Zalo · Chỉ dùng dữ liệu công khai, không lộ SĐT hay vị trí cá nhân.</p>
+          <h3 id="poster-dialog-title">Thẻ Mời Kèo PNG (Trợ Lý &amp; Mã QR Quét Vào App)</h3>
+          <p>Chuẩn chia sẻ Facebook / Zalo · Chỉ dùng dữ liệu công khai, không lộ SĐT hay vị trí cá nhân.</p>
         </div>
         <button type="button" class="circle-nav-btn" id="btn-close-poster" aria-label="Đóng">✕</button>
       </div>
 
-      <!-- Quick Companion Picker for the Invite Card -->
       <div class="poster-custom-bar">
         <span class="poster-custom-label">Trợ lý trên thẻ mời:</span>
         <div class="poster-buddy-pills" id="poster-buddy-pills" role="group" aria-label="Chọn trợ lý in lên thẻ PNG">
@@ -628,34 +861,171 @@
     </div>
   </dialog>
 
-  <!-- Simulated Map Isolation Modal -->
-  <dialog class="studio-dialog" id="map-dialog" aria-labelledby="map-dialog-title">
+  <!-- 2. Real Interactive Public Venue & Radius Map Modal -->
+  <dialog class="studio-dialog studio-dialog--wide" id="map-dialog" aria-labelledby="map-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-head">
         <div>
-          <h3 id="map-dialog-title">Bản đồ sân công cộng</h3>
-          <p>Khi Bản đồ mở, Sân khấu 3D tạm dừng vòng lặp hiệu ứng để giữ độ mượt tối đa trên di động.</p>
+          <h3 id="map-dialog-title">Bản đồ sân công cộng &amp; Quét bán kính</h3>
+          <p>Ghim sân công cộng thật theo tọa độ · GPS chính xác chỉ tồn tại tạm phía trình duyệt, làm thô 0,01° khi bấm Tìm quanh đây.</p>
         </div>
         <button type="button" class="circle-nav-btn" id="btn-close-map" aria-label="Đóng bản đồ">✕</button>
       </div>
-      <div class="mock-map-box">
-        <div class="mock-map-grid" aria-hidden="true"></div>
-        <div class="mock-map-pin" id="mock-map-pin">📍 Sân công cộng trong vùng chọn (5 km)</div>
-        <p class="mock-map-privacy">🔒 GPS chính xác chỉ tồn tại tạm trong trình duyệt để tự xem — không gửi API hay lưu vào hồ sơ.</p>
+
+      <div class="map-controls-row">
+        <button type="button" class="cta-pill-dark is-compact" id="btn-find-nearby">📍 Tìm quanh đây</button>
+        <div class="radius-pills" role="group" aria-label="Chọn bán kính quét">
+          <button type="button" class="qp-pill" data-radius="1">1 km</button>
+          <button type="button" class="qp-pill is-active" data-radius="3">3 km</button>
+          <button type="button" class="qp-pill" data-radius="5">5 km</button>
+          <button type="button" class="qp-pill" data-radius="10">10 km</button>
+        </div>
+        <span class="map-count-pill" id="map-venue-summary">Đang tải sân...</span>
       </div>
+
+      <div class="interactive-map-canvas" id="interactive-map-canvas" role="region" aria-label="Bản đồ tương tác các sân công cộng">
+        <div class="mock-map-grid" aria-hidden="true"></div>
+        <div class="map-radius-ring" id="map-radius-ring" aria-hidden="true"></div>
+        <div class="map-pins-layer" id="map-pins-layer"></div>
+        <div class="map-selected-card" id="map-selected-card" hidden>
+          <strong id="map-sel-name">CLB Cầu lông Kỳ Hòa</strong>
+          <span id="map-sel-meta">Quận 10 · 12 sân thảm</span>
+          <div class="map-sel-actions">
+            <button type="button" class="qp-pill is-active" id="btn-map-view-venue-games">Xem kèo tại sân</button>
+            <button type="button" class="qp-pill" id="btn-map-create-at-venue">+ Tạo kèo ở đây</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-district-chips" id="map-district-chips"></div>
+
       <div class="dialog-foot">
-        <button type="button" class="cta-pill-dark" id="btn-apply-map">Quay lại Sân khấu</button>
+        <button type="button" class="hud-ghost-pill" id="btn-reset-map-radius">Xem toàn thành phố</button>
+        <button type="button" class="cta-pill-dark" id="btn-apply-map">Áp dụng vùng quét →</button>
       </div>
     </div>
   </dialog>
 
-  <!-- Create Game Modal -->
+  <!-- 3. Quick Spotlight Search Modal (Available from any view!) -->
+  <dialog class="studio-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h3 id="search-dialog-title">Tìm nhanh môn, sân, khu vực hoặc kèo</h3>
+          <p>Gợi ý gom nhóm trực tiếp từ máy chủ Cloudflare Edge (hỗ trợ gõ không dấu).</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-search" aria-label="Đóng">✕</button>
+      </div>
+      <input type="search" id="modal-search-input" class="modal-search-input" placeholder="Nhập: ky hoa, cau long, thu duc, san 7, my khe..." autocomplete="off">
+      <div class="modal-search-results" id="modal-search-results"></div>
+    </div>
+  </dialog>
+
+  <!-- 4. Auth & Privacy Account Modal (Login / Register / Logout) -->
+  <dialog class="studio-dialog" id="auth-dialog" aria-labelledby="auth-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h3 id="auth-dialog-title">Tài khoản SportMap &amp; Bảo mật phiên</h3>
+          <p>Phiên cookie HttpOnly · Mật khẩu băm PBKDF2-SHA256 · Dữ liệu đồng bộ xuyên thành phố.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-auth" aria-label="Đóng">✕</button>
+      </div>
+
+      <div id="auth-guest-view">
+        <div class="panel-tabs" role="tablist">
+          <button type="button" class="panel-tab is-active" id="auth-tab-login" data-auth-tab="login">Đăng nhập</button>
+          <button type="button" class="panel-tab" id="auth-tab-register" data-auth-tab="register">Đăng ký mới</button>
+        </div>
+
+        <form id="auth-form" class="form-grid" style="margin-top: 10px;">
+          <label class="form-field is-full" id="auth-name-wrap" hidden>
+            <span>Tên hiển thị trên sân</span>
+            <input type="text" id="auth-display-name" maxlength="36" placeholder="VD: Ngọc Hải">
+          </label>
+          <label class="form-field is-full">
+            <span>Email</span>
+            <input type="email" id="auth-email" maxlength="120" placeholder="tenban@example.com" required>
+          </label>
+          <label class="form-field is-full">
+            <span>Mật khẩu (tối thiểu 10 ký tự khi đăng ký)</span>
+            <input type="password" id="auth-password" minlength="6" maxlength="128" placeholder="••••••••••" required>
+          </label>
+          <div class="dialog-foot is-full">
+            <button type="submit" class="cta-pill-dark" id="btn-auth-submit">Đăng nhập →</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="auth-member-view" hidden>
+        <div class="account-summary-card">
+          <strong id="auth-member-name">Thành viên SportMap</strong>
+          <span id="auth-member-email">user@example.com</span>
+          <p class="privacy-pill-note">🔒 Quyền riêng tư: Hồ sơ mặc định Tàng hình · Không lưu GPS thiết bị · Xác thực cookie an toàn.</p>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" class="hud-ghost-pill" id="btn-auth-edit-bag">Chỉnh hồ sơ &amp; Vùng chơi</button>
+          <button type="button" class="cta-pill-dark" id="btn-auth-logout">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 5. Inbox Modal (Notifications + 2-Way DM Consent Threads) -->
+  <dialog class="studio-dialog studio-dialog--wide" id="inbox-dialog" aria-labelledby="inbox-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h3 id="inbox-dialog-title">Hộp thư &amp; Tin nhắn riêng</h3>
+          <p>Cập nhật suất kèo, đổi lịch, lời rủ chốt kèo và hội thoại riêng 2 chiều có đồng ý.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-inbox" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="cp-row-between">
+        <div class="panel-tabs" role="tablist">
+          <button type="button" class="panel-tab is-active" id="inbox-tab-notifs" data-inbox-tab="notifs">Thông báo (<span id="inbox-notif-count">0</span>)</button>
+          <button type="button" class="panel-tab" id="inbox-tab-dm" data-inbox-tab="dm">Tin nhắn riêng (<span id="inbox-dm-count">0</span>)</button>
+        </div>
+        <button type="button" class="qp-pill" id="btn-mark-all-read">Đánh dấu đã đọc</button>
+      </div>
+
+      <div id="inbox-notifs-panel" class="inbox-scroll-list"></div>
+      <div id="inbox-dm-panel" class="inbox-scroll-list" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- 6. Send 1-Opening-Message DM Request Modal (Consent Gate) -->
+  <dialog class="studio-dialog" id="dm-request-dialog" aria-labelledby="dm-req-title">
+    <form class="dialog-shell" id="dm-request-form">
+      <div class="dialog-head">
+        <div>
+          <h3 id="dm-req-title">Gửi lời mời kết nối bạn chơi</h3>
+          <p id="dm-req-sub">Chỉ gửi tối đa 1 lời mở đầu. Chat hai chiều chỉ mở khi người nhận đồng ý.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-dm-req" aria-label="Đóng">✕</button>
+      </div>
+      <input type="hidden" id="dm-req-target-id">
+      <input type="hidden" id="dm-req-target-name">
+      <input type="hidden" id="dm-req-sport-id">
+      <label class="form-field is-full">
+        <span>Lời nhắn mở đầu (không đưa SĐT/link cá nhân)</span>
+        <textarea id="dm-req-body" rows="3" maxlength="320" placeholder="VD: Chào bạn, mình hay đánh cầu lông tối T3/T5 khu Quận 10, hôm nào giao lưu nhé!" required></textarea>
+      </label>
+      <div class="dialog-foot">
+        <button type="button" class="hud-ghost-pill" id="btn-cancel-dm-req">Hủy</button>
+        <button type="submit" class="cta-pill-dark">Gửi lời mời →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 7. Create Game Modal -->
   <dialog class="studio-dialog" id="create-game-dialog" aria-labelledby="create-game-title">
     <form class="dialog-shell" id="create-game-form">
       <div class="dialog-head">
         <div>
           <h3 id="create-game-title">Tạo kèo thể thao mới</h3>
-          <p>Lưu trực tiếp lên hệ thống · Không nhập SĐT, email hoặc link cá nhân vào mô tả công khai.</p>
+          <p>Lưu trực tiếp lên Cloudflare SQLite · Không nhập SĐT, email hoặc link cá nhân vào mô tả công khai.</p>
         </div>
         <button type="button" class="circle-nav-btn" id="btn-close-create" aria-label="Đóng">✕</button>
       </div>
@@ -684,7 +1054,8 @@
         </label>
         <label class="form-field is-full">
           <span>Tên sân hoặc điểm hẹn công cộng</span>
-          <input type="text" id="cg-venue" maxlength="100" placeholder="VD: CLB Cầu lông Kỳ Hòa (Quận 10)" required>
+          <input type="text" id="cg-venue" list="venue-datalist" maxlength="100" placeholder="Chọn sân công cộng hoặc nhập điểm hẹn..." required>
+          <datalist id="venue-datalist"></datalist>
         </label>
         <label class="form-field">
           <span>Khung giờ</span>
@@ -710,17 +1081,64 @@
     </form>
   </dialog>
 
-  <!-- Create Intent Modal -->
+  <!-- 8. Host Edit Game Modal (Reschedule triggers needs_reconfirmation) -->
+  <dialog class="studio-dialog" id="host-edit-dialog" aria-labelledby="host-edit-title">
+    <form class="dialog-shell" id="host-edit-form">
+      <div class="dialog-head">
+        <div>
+          <h3 id="host-edit-title">Chủ kèo cập nhật buổi chơi</h3>
+          <p>Đổi giờ hoặc sân sẽ tự động tăng revision và gửi thông báo xác nhận lại cho người đã chốt suất.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-host-edit" aria-label="Đóng">✕</button>
+      </div>
+      <div class="form-grid">
+        <label class="form-field is-full">
+          <span>Tiêu đề buổi chơi</span>
+          <input type="text" id="he-title" maxlength="120" required>
+        </label>
+        <label class="form-field">
+          <span>Khung giờ mới</span>
+          <input type="text" id="he-time" maxlength="64" required>
+        </label>
+        <label class="form-field">
+          <span>Tổng suất</span>
+          <input type="number" id="he-seats" min="2" max="30" required>
+        </label>
+        <label class="form-field is-full">
+          <span>Sân hoặc điểm hẹn mới</span>
+          <input type="text" id="he-venue" list="venue-datalist" maxlength="100" required>
+        </label>
+        <label class="form-field is-full">
+          <span>Ghi chú chia phí ngoài app</span>
+          <input type="text" id="he-fee" maxlength="80">
+        </label>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="hud-ghost-pill" id="btn-cancel-host-edit">Đóng</button>
+        <button type="submit" class="cta-pill-dark">Lưu thay đổi →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 9. Create Intent Modal (3 Types: Session / Regular / Sparring) -->
   <dialog class="studio-dialog" id="create-intent-dialog" aria-labelledby="create-intent-title">
     <form class="dialog-shell" id="create-intent-form">
       <div class="dialog-head">
         <div>
           <h3 id="create-intent-title">Đăng lời rủ gom người</h3>
-          <p>Gom đủ người quan tâm rồi mới chốt sân và giờ cụ thể.</p>
+          <p>Gom đủ người quan tâm rồi chốt sang kèo công khai khi đã rõ sân và giờ.</p>
         </div>
         <button type="button" class="circle-nav-btn" id="btn-close-intent" aria-label="Đóng">✕</button>
       </div>
       <div class="form-grid">
+        <label class="form-field">
+          <span>Loại nhu cầu</span>
+          <select id="ci-type" required>
+            <option value="session" selected>Rủ lập 1 buổi chơi</option>
+            <option value="regular">Tuyển người chơi đều</option>
+            <option value="sparring">Tìm đội giao hữu</option>
+          </select>
+        </label>
         <label class="form-field">
           <span>Môn thể thao</span>
           <select id="ci-sport" required>
@@ -735,19 +1153,19 @@
             <option value="swimming">Bơi</option>
           </select>
         </label>
+        <label class="form-field is-full">
+          <span>Nội dung lời rủ</span>
+          <input type="text" id="ci-title" maxlength="110" placeholder="VD: Gom 4 bạn đánh cầu lông tối Thứ 5 sau giờ làm" required>
+        </label>
         <label class="form-field">
           <span>Khu vực muốn chơi</span>
           <input type="text" id="ci-area" maxlength="50" placeholder="VD: Quận 10, Cầu Giấy, Hải Châu" required>
-        </label>
-        <label class="form-field is-full">
-          <span>Nội dung rủ lập kèo</span>
-          <input type="text" id="ci-title" maxlength="110" placeholder="VD: Gom 4 bạn đánh cầu lông tối Thứ 5 sau giờ làm" required>
         </label>
         <label class="form-field">
           <span>Khung giờ dự kiến</span>
           <input type="text" id="ci-time" maxlength="50" placeholder="VD: 19:00–21:00 · Thứ 5">
         </label>
-        <label class="form-field">
+        <label class="form-field is-full">
           <span>Mức chơi mong muốn</span>
           <input type="text" id="ci-level" maxlength="50" placeholder="VD: Giao lưu TB – TB+">
         </label>
@@ -755,6 +1173,183 @@
       <div class="dialog-foot">
         <button type="button" class="hud-ghost-pill" id="btn-cancel-intent">Hủy</button>
         <button type="submit" class="cta-pill-dark">Đăng lời rủ →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 10. Convert Intent to Public Game Modal -->
+  <dialog class="studio-dialog" id="convert-intent-dialog" aria-labelledby="convert-intent-title">
+    <form class="dialog-shell" id="convert-intent-form">
+      <div class="dialog-head">
+        <div>
+          <h3 id="convert-intent-title">Chốt lời rủ sang kèo công khai</h3>
+          <p>Nhập sân và giờ cụ thể — tất cả người đã quan tâm sẽ nhận thông báo để chủ động xin suất.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-convert" aria-label="Đóng">✕</button>
+      </div>
+      <input type="hidden" id="cv-intent-id">
+      <div class="form-grid">
+        <label class="form-field is-full">
+          <span>Sân công cộng / Điểm hẹn</span>
+          <input type="text" id="cv-venue" list="venue-datalist" maxlength="100" placeholder="VD: CLB Cầu lông Kỳ Hòa (Quận 10)" required>
+        </label>
+        <label class="form-field">
+          <span>Khung giờ chốt</span>
+          <input type="text" id="cv-time" maxlength="64" placeholder="VD: Thứ 5 · 19:30–21:30" required>
+        </label>
+        <label class="form-field">
+          <span>Tổng số suất</span>
+          <input type="number" id="cv-seats" min="2" max="30" value="8" required>
+        </label>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="hud-ghost-pill" id="btn-cancel-convert">Hủy</button>
+        <button type="submit" class="cta-pill-dark">Chốt kèo công khai →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 11. Propose Public Venue Modal (Moderation Queue) -->
+  <dialog class="studio-dialog" id="propose-venue-dialog" aria-labelledby="propose-venue-title">
+    <form class="dialog-shell" id="propose-venue-form">
+      <div class="dialog-head">
+        <div>
+          <h3 id="propose-venue-title">Đề xuất sân chơi công cộng mới</h3>
+          <p>Đề xuất đi qua hàng đợi kiểm duyệt nguồn sân — không tự động xuất bản để bảo đảm địa điểm chính xác.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-propose" aria-label="Đóng">✕</button>
+      </div>
+      <div class="form-grid">
+        <label class="form-field">
+          <span>Môn thể thao chính</span>
+          <select id="pv-sport" required>
+            <option value="football">Bóng đá</option>
+            <option value="badminton" selected>Cầu lông</option>
+            <option value="pickleball">Pickleball</option>
+            <option value="tennis">Tennis</option>
+            <option value="basketball">Bóng rổ</option>
+            <option value="billiards">Bi-a</option>
+            <option value="running">Chạy bộ</option>
+            <option value="cycling">Đạp xe</option>
+            <option value="swimming">Bơi</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>Quận / Khu vực</span>
+          <input type="text" id="pv-district" maxlength="60" placeholder="VD: Quận 10, Cầu Giấy..." required>
+        </label>
+        <label class="form-field is-full">
+          <span>Tên sân / Điểm hẹn công cộng</span>
+          <input type="text" id="pv-name" maxlength="100" placeholder="VD: CLB Cầu lông Hoàng Hoa Thám" required>
+        </label>
+        <label class="form-field is-full">
+          <span>Địa chỉ công khai</span>
+          <input type="text" id="pv-address" maxlength="140" placeholder="Số đường, phường, quận...">
+        </label>
+        <label class="form-field is-full">
+          <span>Mô tả mặt sân / tiện ích (không ghi SĐT)</span>
+          <input type="text" id="pv-note" maxlength="220" placeholder="VD: 6 sân thảm, trần cao, có chỗ gửi xe máy">
+        </label>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="hud-ghost-pill" id="btn-cancel-propose">Hủy</button>
+        <button type="submit" class="cta-pill-dark">Gửi duyệt nguồn sân →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 12. Create Recurring Group / Club Modal -->
+  <dialog class="studio-dialog" id="create-group-dialog" aria-labelledby="create-group-title">
+    <form class="dialog-shell" id="create-group-form">
+      <div class="dialog-head">
+        <div>
+          <h3 id="create-group-title">Tạo nhóm định kỳ / CLB thể thao</h3>
+          <p>Sinh hoạt cố định hàng tuần, theo dõi RSVP thành viên và cấp mã tham gia nhóm.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-group" aria-label="Đóng">✕</button>
+      </div>
+      <div class="form-grid">
+        <label class="form-field">
+          <span>Môn thể thao</span>
+          <select id="grp-sport" required>
+            <option value="football">Bóng đá</option>
+            <option value="badminton" selected>Cầu lông</option>
+            <option value="pickleball">Pickleball</option>
+            <option value="tennis">Tennis</option>
+            <option value="basketball">Bóng rổ</option>
+            <option value="billiards">Bi-a</option>
+            <option value="running">Chạy bộ</option>
+            <option value="cycling">Đạp xe</option>
+            <option value="swimming">Bơi</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>Sức chứa mỗi buổi</span>
+          <input type="number" id="grp-max" min="4" max="40" value="14" required>
+        </label>
+        <label class="form-field is-full">
+          <span>Tên nhóm / CLB / Đội</span>
+          <input type="text" id="grp-name" maxlength="80" placeholder="VD: CLB Cầu lông Kỳ Hòa T3-T5" required>
+        </label>
+        <label class="form-field">
+          <span>Lịch sinh hoạt tuần</span>
+          <input type="text" id="grp-schedule" maxlength="70" placeholder="VD: Thứ 3 &amp; 5 · 19:30–21:30" required>
+        </label>
+        <label class="form-field">
+          <span>Khu vực / Quận</span>
+          <input type="text" id="grp-area" maxlength="50" placeholder="VD: Quận 10" required>
+        </label>
+        <label class="form-field is-full">
+          <span>Sân thường chơi</span>
+          <input type="text" id="grp-venue" list="venue-datalist" maxlength="100" placeholder="VD: CLB Cầu lông Kỳ Hòa (Quận 10)">
+        </label>
+        <label class="form-field is-full">
+          <span>Giới thiệu ngắn</span>
+          <input type="text" id="grp-note" maxlength="180" placeholder="VD: Giao lưu vui vẻ, chia tiền cầu minh bạch cuối buổi.">
+        </label>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="hud-ghost-pill" id="btn-cancel-group">Hủy</button>
+        <button type="submit" class="cta-pill-dark">Tạo nhóm ngay →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 13. Public & Member Feedback Box Modal -->
+  <dialog class="studio-dialog" id="feedback-dialog" aria-labelledby="feedback-dialog-title">
+    <form class="dialog-shell" id="feedback-form">
+      <div class="dialog-head">
+        <div>
+          <h3 id="feedback-dialog-title">Hộp góp ý &amp; Báo lỗi SportMap</h3>
+          <p>Mở cho cả khách và thành viên (3–1.500 ký tự). Không tự gửi tọa độ hay dữ liệu riêng tư.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-feedback" aria-label="Đóng">✕</button>
+      </div>
+      <div class="form-grid">
+        <label class="form-field is-full">
+          <span>Phân loại</span>
+          <select id="fb-category">
+            <option value="improve">Đề xuất cải thiện</option>
+            <option value="bug">Báo lỗi ứng dụng</option>
+          </select>
+        </label>
+        <label class="form-field is-full">
+          <span>Nội dung góp ý</span>
+          <textarea id="fb-message" rows="3" minlength="3" maxlength="1500" placeholder="Chia sẻ trải nghiệm hoặc điều bạn muốn SportMap hoàn thiện hơn..." required></textarea>
+        </label>
+        <label class="form-field is-full checkbox-inline">
+          <input type="checkbox" id="fb-allow-contact">
+          <span>Cho phép đội ngũ SportMap liên hệ lại qua email (không bắt buộc)</span>
+        </label>
+        <label class="form-field is-full" id="fb-email-wrap" hidden>
+          <span>Email liên hệ</span>
+          <input type="email" id="fb-email" maxlength="120" placeholder="tenban@example.com">
+        </label>
+      </div>
+      <div id="feedback-history-list" class="feedback-history-list" hidden></div>
+      <div class="dialog-foot">
+        <button type="button" class="hud-ghost-pill" id="btn-cancel-feedback">Đóng</button>
+        <button type="submit" class="cta-pill-dark">Gửi góp ý →</button>
       </div>
     </form>
   </dialog>
