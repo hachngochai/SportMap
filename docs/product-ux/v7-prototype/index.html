@@ -1010,35 +1010,50 @@
     </div>
   </dialog>
 
-  <!-- 5B. Dedicated Live Peer-to-Peer Messenger Chat Modal -->
+  <!-- 5B. Dedicated Live 2-Person Human Messenger Modal (Zero Bots) -->
   <dialog class="studio-dialog studio-dialog--messenger" id="chat-dialog" aria-labelledby="chat-dialog-title">
     <div class="dialog-shell messenger-shell">
       <div class="dialog-head">
         <div>
-          <h3 id="chat-dialog-title">💬 Nhắn tin trực tiếp SportMap</h3>
-          <p>Trò chuyện 2 chiều với bạn chơi &amp; chủ kèo · Chống làm phiền (1 lời mở đầu) · Tự cập nhật trực tiếp.</p>
+          <h3 id="chat-dialog-title">💬 Nhắn tin trực tiếp (Người thật · 2 chiều)</h3>
+          <p>Trò chuyện trực tiếp giữa 2 người chơi thật · Kết nối bằng Mã kết bạn hoặc người đang mở hiển thị · Không dùng bot.</p>
         </div>
         <button type="button" class="circle-nav-btn" id="btn-close-chat" aria-label="Đóng cửa sổ nhắn tin">✕</button>
       </div>
 
+      <!-- Compact Personal Identity, Friend Code & Opt-In Toggle Bar -->
+      <div class="messenger-me-bar">
+        <div class="messenger-me-left">
+          <input type="text" id="messenger-my-name" class="messenger-name-input" maxlength="32" placeholder="Tên của bạn..." aria-label="Tên hiển thị khi nhắn tin">
+          <span class="messenger-code-chip" title="Chia sẻ mã này để bạn bè nhắn trực tiếp cho bạn">
+            Mã: <strong id="messenger-my-code">SM-....</strong>
+          </span>
+          <button type="button" class="qp-pill" id="btn-copy-friend-code" title="Sao chép Mã kết bạn">📋 Mã</button>
+          <button type="button" class="qp-pill" id="btn-copy-chat-link" title="Sao chép link mời nhắn tin trực tiếp">🔗 Link mời</button>
+        </div>
+        <button type="button" class="qp-pill" id="btn-toggle-dm-discoverable" aria-pressed="false" title="Bật để người chơi thật khác thấy bạn trong danh sách Người thật">
+          🙈 Đang ẩn · Chỉ nối qua mã
+        </button>
+      </div>
+
       <div class="messenger-layout">
-        <!-- Left Sidebar: Threads & Discoverable People -->
+        <!-- Left Sidebar: Real Threads & Real Human Peer Finder -->
         <aside class="messenger-sidebar">
-          <input type="search" id="messenger-search-input" class="discovery-search-input" placeholder="Tìm tên bạn chơi, môn, khu vực..." autocomplete="off">
+          <input type="search" id="messenger-search-input" class="discovery-search-input" placeholder="Nhập mã SM-XXXX hoặc tên người thật..." autocomplete="off">
           <div class="messenger-side-tabs" role="tablist">
             <button type="button" class="panel-tab is-active" id="msg-side-threads-tab" data-msg-side="threads">Hội thoại (<span id="msg-threads-count">0</span>)</button>
-            <button type="button" class="panel-tab" id="msg-side-peers-tab" data-msg-side="peers">Tìm bạn (<span id="msg-peers-count">0</span>)</button>
+            <button type="button" class="panel-tab" id="msg-side-peers-tab" data-msg-side="peers">Người thật (<span id="msg-peers-count">0</span>)</button>
           </div>
           <div id="messenger-thread-list" class="messenger-list"></div>
           <div id="messenger-peer-list" class="messenger-list" hidden></div>
         </aside>
 
         <!-- Right Active Conversation Area -->
-        <section class="messenger-main" aria-label="Khung trò chuyện trực tiếp">
+        <section class="messenger-main" aria-label="Khung trò chuyện trực tiếp giữa 2 người">
           <div id="messenger-empty-state" class="messenger-empty-state">
-            <strong>Chọn 1 bạn chơi hoặc chủ kèo để nhắn tin ngay</strong>
-            <p>Bấm sang mục <b>Tìm bạn</b> bên trái để chọn người chơi cùng thành phố, hoặc mở bất kỳ kèo nào và chọn <b>Nhắn riêng chủ kèo</b>.</p>
-            <button type="button" class="cta-pill-dark" id="btn-messenger-browse-peers">+ Chọn người nhắn ngay →</button>
+            <strong>Kết nối &amp; nhắn tin trực tiếp với người thật</strong>
+            <p>Gửi <b>Mã kết bạn</b> hoặc <b>Link mời</b> ở thanh trên cho bạn của bạn, hoặc nhập mã <code>SM-XXXX</code> vào ô tìm kiếm bên trái để bắt đầu trò chuyện 2 chiều trực tiếp.</p>
+            <button type="button" class="cta-pill-dark" id="btn-messenger-browse-peers">Xem người thật đang mở →</button>
           </div>
 
           <div id="messenger-active-pane" class="messenger-active-pane" hidden>

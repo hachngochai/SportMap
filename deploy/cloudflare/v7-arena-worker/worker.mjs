@@ -275,7 +275,19 @@ export default {
         if (request.method === "POST" && pathname === "/api/v7/profile") {
           const body = await readJsonBody(request);
           const city = resolveCity(body.city || url.searchParams.get("city"));
-          return jsonResponse(await env.SPORTMAP_DB.getByName(`city:${city}`).saveProfile(city, resolveActor(body.clientId), body));
+          const actorId = resolveActor(body.clientId);
+          const res = await env.SPORTMAP_DB.getByName(`city:${city}`).saveProfile(city, actorId, body);
+          if (actorId) {
+            try {
+              await authStub.upsertDmPresence(actorId, {
+                displayName: authUser?.displayName || body.displayName,
+                city,
+                sportId: Array.isArray(body.sports) ? body.sports[0] : "badminton",
+                discoverable: body.visibility === "profile",
+              });
+            } catch {}
+          }
+          return jsonResponse(res);
         }
 
         if (request.method === "GET" && pathname === "/api/v7/players") {
@@ -333,9 +345,13 @@ export default {
           return jsonResponse(await authStub.markNotificationsRead(resolveActor(body.clientId), body.notificationId || null));
         }
 
+        if (request.method === "POST" && pathname === "/api/v7/dm/presence") {
+          const body = await readJsonBody(request);
+          const actorId = resolveActor(body.clientId);
+          return jsonResponse(await authStub.upsertDmPresence(actorId, { ...body, displayName: authUser?.displayName || body.displayName }));
+        }
         if (request.method === "GET" && pathname === "/api/v7/dm/peers") {
-          const city = resolveCity(url.searchParams.get("city"));
-          return jsonResponse(await env.SPORTMAP_DB.getByName(`city:${city}`).listDmPeers(city, resolveActor(), url.searchParams.get("q") || ""));
+          return jsonResponse(await authStub.listRealDmPeers(resolveActor(), url.searchParams.get("q") || ""));
         }
         if (request.method === "GET" && pathname === "/api/v7/dm/threads") {
           return jsonResponse(await authStub.listDmThreads(resolveActor()));

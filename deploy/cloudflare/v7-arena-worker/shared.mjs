@@ -389,6 +389,9 @@ export function requestDmSql(sql, actorId, senderName, payload) {
   const sportId = VALID_SPORTS.has(payload?.sportId) ? payload.sportId : "badminton";
   const openingBody = sanitizeText(payload?.body, 320);
   if (!targetId || targetId === actorId) throw new Error("Người nhận không hợp lệ.");
+  if (targetId.startsWith("seed-")) {
+    throw new Error("Đây là hồ sơ mẫu hệ thống, không phải người thật. Hãy nhắn cho người thật bằng Mã kết bạn (SM-XXXX) hoặc mục Tìm bạn!");
+  }
   if (openingBody.length < 3) throw new Error("Vui lòng nhập lời mở đầu ít nhất 3 ký tự.");
   assertNoContactLeak([["lời mở đầu kết nối", openingBody]]);
 
@@ -405,27 +408,16 @@ export function requestDmSql(sql, actorId, senderName, payload) {
 
   const threadId = `dm_${crypto.randomUUID().slice(0, 10)}`;
   const now = new Date().toISOString();
-  const isSeedTarget = targetId.startsWith("seed-");
   const cleanSender = sanitizeText(senderName, 36) || "Thành viên SportMap";
   sql.exec(
-    "INSERT INTO dm_threads (id, sender_id, sender_name, target_id, target_name, sport_id, context_note, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-    threadId, actorId, cleanSender, targetId, targetName, sportId, `Kết nối môn ${SPORT_META[sportId]?.label || sportId}`, isSeedTarget ? "accepted" : "pending", now, now
+    "INSERT INTO dm_threads (id, sender_id, sender_name, target_id, target_name, sport_id, context_note, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)",
+    threadId, actorId, cleanSender, targetId, targetName, sportId, `Kết nối môn ${SPORT_META[sportId]?.label || sportId}`, now, now
   );
   sql.exec(
     "INSERT INTO dm_messages (id, thread_id, sender_id, sender_name, body, created_at) VALUES (?, ?, ?, ?, ?, ?)",
     crypto.randomUUID(), threadId, actorId, cleanSender, openingBody, now
   );
-  if (isSeedTarget) {
-    sql.exec(
-      "INSERT INTO dm_messages (id, thread_id, sender_id, sender_name, body, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-      crypto.randomUUID(), threadId, targetId, targetName,
-      `Chào ${cleanSender}! Mình đã đồng ý kết nối. Cuối tuần này bạn rảnh khung giờ nào để rủ lập sân ${SPORT_META[sportId]?.label || ""} nhé?`,
-      new Date(Date.now() + 800).toISOString()
-    );
-    pushNotificationSql(sql, actorId, "dm_accepted", `${targetName} đã đồng ý kết nối`, `Hội thoại riêng môn ${SPORT_META[sportId]?.label || sportId} đã mở.`, { threadId });
-  } else {
-    pushNotificationSql(sql, targetId, "dm_request", `Lời mời kết nối từ ${cleanSender}`, `Môn ${SPORT_META[sportId]?.label || sportId}: "${openingBody.slice(0, 90)}"`, { threadId });
-  }
+  pushNotificationSql(sql, targetId, "dm_request", `Lời mời kết nối từ ${cleanSender}`, `Môn ${SPORT_META[sportId]?.label || sportId}: "${openingBody.slice(0, 90)}"`, { threadId });
   return { thread: formatDmThreadSql(sql, sql.exec("SELECT * FROM dm_threads WHERE id = ?", threadId).one(), actorId) };
 }
 

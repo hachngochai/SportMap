@@ -1244,7 +1244,7 @@
         title: "Gom 4 người lập sân cầu lông tối Thứ 4",
         timeWindow: "19:30–21:30 · Thứ 4",
         levelNote: "Mức TB – TB+",
-        creatorName: "Thanh Đạt",
+        creatorName: "Thành Đạt",
         interestCount: 3,
         interestedByMe: false,
       },
@@ -1270,6 +1270,10 @@
     rafId: null,
     lastDetent: 1,
     pendingDeepLinkGameId: initialParams.get("game") || null,
+    pendingChatCode: initialParams.get("chat") || null,
+    dmFriendCode: "",
+    dmDiscoverable: false,
+    lastKnownDmCount: 0,
   };
 
   function foldVi(str) {
@@ -1459,8 +1463,13 @@
       populatePlayCellSelects();
       populateVenueDatalist();
 
-      // Deep link support (?sport=...&game=...)
+      // Deep link support (?sport=...&game=... or ?chat=SM-XXXX)
       const requestedSport = initialParams.get("sport");
+      if (state.pendingChatCode) {
+        const code = state.pendingChatCode;
+        state.pendingChatCode = null;
+        openMessengerChatByCode(code);
+      }
       if (state.pendingDeepLinkGameId) {
         const targetId = state.pendingDeepLinkGameId;
         state.pendingDeepLinkGameId = null;
@@ -2547,6 +2556,10 @@
       card.querySelector(".game-card-meta-line").textContent = `${p.scheduleNote}${p.bio ? ` · ${p.bio}` : ""}`;
       card.querySelector(".game-card-level").textContent = p.levelSummary;
       card.querySelector("[data-dm-btn]").addEventListener("click", () => {
+        if (String(p.id || "").startsWith("seed-")) {
+          showToast("Hồ sơ mẫu minh họa · Bấm 💬 Tin nhắn trên thanh đầu trang để kết nối người chơi thật qua Mã kết bạn (SM-XXXX)!");
+          return;
+        }
         openMessengerChat({ id: p.id, displayName: p.displayName, sportId, areaLabel: p.playCellLabel });
       });
       grid.appendChild(card);
@@ -4179,6 +4192,50 @@
     }
   }
 
+  function renderMessengerMeBar() {
+    const nameInp = $("#messenger-my-name");
+    if (nameInp && document.activeElement !== nameInp) {
+      nameInp.value = state.displayName || "";
+    }
+    const codeEl = $("#messenger-my-code");
+    if (codeEl) codeEl.textContent = state.dmFriendCode || "SM-....";
+    const discBtn = $("#btn-toggle-dm-discoverable");
+    if (discBtn) {
+      discBtn.setAttribute("aria-pressed", String(Boolean(state.dmDiscoverable)));
+      discBtn.classList.toggle("is-active", Boolean(state.dmDiscoverable));
+      discBtn.textContent = state.dmDiscoverable
+        ? "🟢 Đang mở · Người thật thấy bạn"
+        : "🙈 Đang ẩn · Chỉ nối qua mã";
+    }
+  }
+
+  async function syncDmPresence(overrideDiscoverable) {
+    if (!state.apiLive) return null;
+    try {
+      const payload = {
+        clientId: state.clientId,
+        displayName: state.displayName,
+        city: state.city,
+        sportId: getActiveSport().id,
+      };
+      if (overrideDiscoverable !== undefined) {
+        payload.discoverable = Boolean(overrideDiscoverable);
+      }
+      const res = await apiRequest("/api/v7/dm/presence", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+      if (res?.me) {
+        state.dmFriendCode = res.me.friendCode || state.dmFriendCode;
+        state.dmDiscoverable = Boolean(res.me.discoverable);
+        renderMessengerMeBar();
+      }
+      return res?.me || null;
+    } catch {
+      return null;
+    }
+  }
+
   function startMessengerPoll() {
     stopMessengerPoll();
     state.messengerPollTimer = setInterval(() => {
@@ -4190,7 +4247,7 @@
       if (!document.hidden && state.apiLive) {
         loadMessengerData(true);
       }
-    }, 3500);
+    }, 2500);
   }
 
   async function loadMessengerData(silent = false) {
@@ -4199,20 +4256,43 @@
       try {
         const [dRes, pRes] = await Promise.all([
           apiRequest("/api/v7/dm/threads"),
-          apiRequest(`/api/v7/dm/peers?city=${encodeURIComponent(state.city)}&q=${encodeURIComponent(q)}`),
+          apiRequest(`/api/v7/dm/peers?q=${encodeURIComponent(q)}`),
+          !silent ? syncDmPresence() : Promise.resolve(null),
         ]);
-        state.dmThreads = dRes.threads || [];
+        const nextThreads = dRes.threads || [];
+        const totalMsgs = nextThreads.reduce((acc, t) => acc + (t.messages || []).length, 0);
+        const gotNewIncoming = silent && totalMsgs > state.lastKnownDmCount;
+        state.lastKnownDmCount = totalMsgs;
+        state.dmThreads = nextThreads;
         state.pendingDmCount = Number(dRes.pendingIncoming || 0);
         state.dmPeers = pRes.peers || [];
         syncHeaderAuthAndBadges();
+        if (gotNewIncoming) playMechanicalTick(false);
+        if (q && state.dmPeers.some((p) => p.matchedByCode)) {
+          setMessengerSideTab("peers");
+        }
       } catch {}
-    } else if (state.dmPeers.length === 0) {
-      state.dmPeers = [
-        { id: "seed-p1", displayName: "Minh Khôi", sportId: "badminton", areaLabel: "Quận 10", subtitle: "Đánh đôi TB+" },
-        { id: "seed-p2", displayName: "Thanh Thảo", sportId: "pickleball", areaLabel: "Thủ Đức", subtitle: "Social cuối tuần" },
-      ];
+    } else {
+      state.dmPeers = [];
     }
+    renderMessengerMeBar();
     renderMessengerUI(!silent);
+  }
+
+  async function openMessengerChatByCode(codeRaw) {
+    const clean = String(codeRaw || "").trim().toUpperCase();
+    if (!clean) return openMessengerChat();
+    await openMessengerChat();
+    const inp = $("#messenger-search-input");
+    if (inp) inp.value = clean;
+    setMessengerSideTab("peers");
+    await loadMessengerData(false);
+    const hit = (state.dmPeers || []).find((p) => p.matchedByCode || String(p.friendCode || "").toUpperCase() === clean);
+    if (hit) {
+      selectMessengerPeer(hit);
+    } else {
+      showToast(`Chưa tìm thấy người chơi với mã ${clean}. Hãy kiểm tra lại mã hoặc bảo bạn mở mục Tin nhắn trước nhé!`);
+    }
   }
 
   function renderMessengerUI(shouldScroll = false) {
@@ -4221,18 +4301,18 @@
       !q || foldVi(`${th.peerName} ${th.contextNote} ${(th.messages || []).map((m) => m.body).join(" ")}`).includes(q)
     );
     const peers = (state.dmPeers || []).filter((p) =>
-      !q || foldVi(`${p.displayName} ${p.areaLabel} ${p.subtitle}`).includes(q)
+      !q || p.matchedByCode || foldVi(`${p.displayName} ${p.friendCode || ""} ${p.areaLabel} ${p.subtitle}`).includes(q)
     );
 
     if ($("#msg-threads-count")) $("#msg-threads-count").textContent = String((state.dmThreads || []).length);
     if ($("#msg-peers-count")) $("#msg-peers-count").textContent = String((state.dmPeers || []).length);
 
-    // 1. Render Threads Sidebar
+    // 1. Render Threads Sidebar (100% Real Human Threads)
     const tList = $("#messenger-thread-list");
     if (tList) {
       tList.innerHTML = "";
       if (threads.length === 0) {
-        tList.innerHTML = `<p class="chat-empty">Chưa có hội thoại nào. Chuyển sang mục <b>Tìm bạn</b> để chọn người nhắn ngay!</p>`;
+        tList.innerHTML = `<p class="chat-empty">Chưa có hội thoại với người thật. Hãy gửi <b>Mã kết bạn (${state.dmFriendCode || "SM-..."})</b> cho bạn bè hoặc nhập mã của họ vào ô tìm kiếm phía trên!</p>`;
       } else {
         threads.forEach((th) => {
           const btn = document.createElement("button");
@@ -4264,12 +4344,12 @@
       }
     }
 
-    // 2. Render Discoverable Peers Sidebar
+    // 2. Render Real Opt-In Humans Sidebar (ZERO BOTS / SEEDS!)
     const pList = $("#messenger-peer-list");
     if (pList) {
       pList.innerHTML = "";
       if (peers.length === 0) {
-        pList.innerHTML = `<p class="chat-empty">Không tìm thấy bạn chơi khớp từ khóa. Thử xóa bộ lọc tìm kiếm nhé!</p>`;
+        pList.innerHTML = `<p class="chat-empty">Chưa có người thật nào bật hiển thị (hoặc khớp mã tìm kiếm). Bấm <b>🟢 Hiện trong Tìm bạn</b> ở thanh trên hoặc nhập đúng <b>Mã SM-XXXX</b> của bạn bè để nhắn tin 2 người thật!</p>`;
       } else {
         peers.forEach((p) => {
           const btn = document.createElement("button");
@@ -4285,8 +4365,15 @@
             </span>
           `;
           btn.querySelector(".messenger-avatar").textContent = initialsForName(p.displayName);
-          btn.querySelector("strong").textContent = p.displayName;
-          btn.querySelector("small").textContent = `${spLabel} · ${p.areaLabel || p.subtitle}`;
+          const strongEl = btn.querySelector("strong");
+          if (p.online) {
+            const dot = document.createElement("span");
+            dot.className = "messenger-online-dot";
+            dot.title = "Đang hoạt động";
+            strongEl.appendChild(dot);
+          }
+          strongEl.appendChild(document.createTextNode(p.displayName));
+          btn.querySelector("small").textContent = `${p.friendCode ? `${p.friendCode} · ` : ""}${spLabel} · ${p.areaLabel || ""}`;
           btn.addEventListener("click", () => {
             selectMessengerPeer(p);
           });
@@ -5067,13 +5154,79 @@
         showToast("Bạn chính là chủ kèo này — dùng khung Chat kèo bên dưới để nhắn với cả nhóm nhé!");
         return;
       }
+      if (!match.hostId || String(match.hostId).startsWith("seed-")) {
+        showToast("Kèo mẫu hệ thống không có chủ kèo thật · Bấm 💬 Tin nhắn trên thanh đầu trang để kết nối người chơi thật bằng Mã SM-XXXX!");
+        return;
+      }
       openMessengerChat({
-        id: match.hostId || `seed-host-${state.city}-${match.sportId}`,
+        id: match.hostId,
         displayName: match.hostName || "Chủ kèo SportMap",
         sportId: match.sportId || getActiveSport().id,
         areaLabel: match.district || match.venue || "",
       });
     });
+
+    // Personal Identity, Friend Code Copy & Discoverable Opt-In inside Messenger
+    $("#messenger-my-name")?.addEventListener("change", async (e) => {
+      const val = e.target.value.trim();
+      if (val.length < 2) return;
+      state.displayName = val;
+      saveLocalName(val);
+      await syncDmPresence();
+      showToast(`✓ Đã cập nhật tên hiển thị: ${val}`);
+    });
+    $("#btn-copy-friend-code")?.addEventListener("click", async () => {
+      if (!state.dmFriendCode) await syncDmPresence();
+      if (!state.dmFriendCode) return;
+      try {
+        await navigator.clipboard.writeText(state.dmFriendCode);
+        showToast(`✓ Đã sao chép mã kết bạn ${state.dmFriendCode} — gửi cho bạn bè nhập vào ô tìm kiếm!`);
+      } catch {
+        showToast(`Mã kết bạn của bạn: ${state.dmFriendCode}`);
+      }
+    });
+    $("#btn-copy-chat-link")?.addEventListener("click", async () => {
+      if (!state.dmFriendCode) await syncDmPresence();
+      if (!state.dmFriendCode) return;
+      const inviteUrl = `${window.location.origin}/?chat=${encodeURIComponent(state.dmFriendCode)}`;
+      try {
+        await navigator.clipboard.writeText(inviteUrl);
+        showToast("✓ Đã sao chép link mời nhắn tin trực tiếp! Gửi cho bạn bè mở là chat 2 chiều ngay.");
+      } catch {
+        showToast(inviteUrl);
+      }
+    });
+    $("#btn-toggle-dm-discoverable")?.addEventListener("click", async () => {
+      const next = !state.dmDiscoverable;
+      const me = await syncDmPresence(next);
+      if (me) {
+        playMechanicalTick(false);
+        showToast(
+          next
+            ? `🟢 Đã bật hiển thị! Người chơi thật khác sẽ thấy "${me.displayName}" (${me.friendCode}) trong mục Người thật.`
+            : "🙈 Đã ẩn khỏi danh sách công khai — chỉ bạn bè có Mã kết bạn mới nhắn được."
+        );
+      }
+    });
+
+    // Lightweight background check (12s) for incoming real-human messages/requests while tab is visible
+    setInterval(async () => {
+      if (document.hidden || !state.apiLive) return;
+      const dlg = $("#chat-dialog");
+      if (dlg && dlg.open) return;
+      try {
+        const dRes = await apiRequest("/api/v7/dm/threads");
+        const prevPending = state.pendingDmCount;
+        state.dmThreads = dRes.threads || [];
+        state.pendingDmCount = Number(dRes.pendingIncoming || 0);
+        const totalMsgs = state.dmThreads.reduce((acc, t) => acc + (t.messages || []).length, 0);
+        if (state.pendingDmCount > prevPending || (state.lastKnownDmCount > 0 && totalMsgs > state.lastKnownDmCount)) {
+          playMechanicalTick(false);
+        }
+        state.lastKnownDmCount = totalMsgs;
+        syncHeaderAuthAndBadges();
+      } catch {}
+    }, 12000);
 
     const handleMessengerConsent = async (action) => {
       const threadId = state.activeDmThreadId;
