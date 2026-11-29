@@ -830,28 +830,34 @@
   ];
 
   // ------------------------------------------------------------------------
-  // 3. PROCEDURAL TACTILE MECHANICAL SFX (Web Audio API — opt-in only)
+  // 3. PROCEDURAL SFX + VIETNAMESE VOICE GUIDANCE (WEB AUDIO + WEB SPEECH)
   // ------------------------------------------------------------------------
   let audioCtx = null;
-  let sfxEnabled = false;
+  let sfxEnabled = true;
+
+  function ensureAudioCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
 
   function playMechanicalTick(accent = false) {
     if (!sfxEnabled) return;
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
       osc.type = accent ? "triangle" : "sine";
       osc.frequency.setValueAtTime(accent ? 680 : 1240, now);
       osc.frequency.exponentialRampToValueAtTime(accent ? 260 : 420, now + (accent ? 0.065 : 0.028));
-      gain.gain.setValueAtTime(accent ? 0.08 : 0.045, now);
+      gain.gain.setValueAtTime(accent ? 0.075 : 0.04, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + (accent ? 0.07 : 0.03));
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(ctx.destination);
       osc.start(now);
       osc.stop(now + (accent ? 0.075 : 0.032));
     } catch {
@@ -859,8 +865,75 @@
     }
   }
 
+  function playCompanionChime(buddyId = "pino") {
+    if (!sfxEnabled) return;
+    try {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes =
+        buddyId === "bibi"
+          ? [587.33, 880, 1174.66]
+          : buddyId === "kiko"
+          ? [523.25, 659.25, 987.77]
+          : [440, 554.37, 659.25];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = buddyId === "kiko" ? "sine" : "triangle";
+        const t = now + i * 0.065;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.055, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.24);
+      });
+    } catch {}
+  }
+
+  function stopSpeaking() {
+    try {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    } catch {}
+    const wave = $("#tour-voice-wave");
+    if (wave) wave.classList.remove("is-speaking");
+  }
+
+  function speakCompanion(text, buddyId = state?.companion || "pino") {
+    if (!sfxEnabled || !text) return;
+    playCompanionChime(buddyId);
+    const wave = $("#tour-voice-wave");
+    try {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const cleanText = text.replace(/^(Pino|Bibi|Kiko):\s*/i, "");
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = "vi-VN";
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const viVoice = voices.find((v) => /^vi/i.test(v.lang)) || voices.find((v) => /vietnam/i.test(v.name));
+      if (viVoice) utter.voice = viVoice;
+      if (buddyId === "bibi") {
+        utter.pitch = 1.2;
+        utter.rate = 1.08;
+      } else if (buddyId === "kiko") {
+        utter.pitch = 1.02;
+        utter.rate = 0.98;
+      } else {
+        utter.pitch = 1.12;
+        utter.rate = 1.03;
+      }
+      utter.onstart = () => { if (wave) wave.classList.add("is-speaking"); };
+      utter.onend = () => { if (wave) wave.classList.remove("is-speaking"); };
+      utter.onerror = () => { if (wave) wave.classList.remove("is-speaking"); };
+      window.speechSynthesis.speak(utter);
+    } catch {}
+  }
+
   // ------------------------------------------------------------------------
-  // 4. APPLICATION STATE & CLOUDFLARE EDGE CLIENT
+  // 4. APPLICATION STATE, 5 KIOSTORE DRAGONS & CLOUDFLARE EDGE CLIENT
   // ------------------------------------------------------------------------
   function getOrCreateClientId() {
     const key = "sportmap:v7:clientId";
@@ -882,10 +955,52 @@
     try { window.localStorage.setItem("sportmap:v7:displayName", name); } catch {}
   }
 
+  const DRAGON_PALETTES = {
+    fire:      { id: "fire",      name: "Hỏa Long",   badge: "🔥 HỎA LONG",   neon: "#ff6e35", neon2: "#ffc268", bg1: "#1f0c07", bg2: "#0a0403", card: "#1a0c08", rgb: [255, 110, 53] },
+    ice:       { id: "ice",       name: "Băng Long",  badge: "❄️ BĂNG LONG",  neon: "#44d2ff", neon2: "#a5f3fc", bg1: "#081a29", bg2: "#040b12", card: "#0c1e2e", rgb: [68, 210, 255] },
+    wind:      { id: "wind",      name: "Phong Long", badge: "🍃 PHONG LONG", neon: "#30eba8", neon2: "#9dfce0", bg1: "#072119", bg2: "#030e0b", card: "#0a221b", rgb: [48, 235, 168] },
+    earth:     { id: "earth",     name: "Địa Long",   badge: "🏔️ ĐỊA LONG",   neon: "#f5b942", neon2: "#ffe59c", bg1: "#1f1508", bg2: "#0c0803", card: "#1f160a", rgb: [245, 185, 66] },
+    lightning: { id: "lightning", name: "Lôi Long",   badge: "⚡ LÔI LONG",   neon: "#b678ff", neon2: "#e3c4ff", bg1: "#170b29", bg2: "#090412", card: "#190d2b", rgb: [182, 120, 255] },
+  };
+  const LEGACY_PALETTE_MAP = { emerald: "wind", forest: "wind", mint: "wind", ocean: "ice", ivory: "earth" };
+
   const COMPANIONS = {
-    pino: { id: "pino", short: "Pino", full: "Trợ lý Pino", greeting: "Pino: Lướt ngang để xoay 9 môn nhé!" },
-    bibi: { id: "bibi", short: "Bibi", full: "Trợ lý Bibi", greeting: "Bibi: Hôm nay mình ra sân môn nào đây?" },
-    kiko: { id: "kiko", short: "Kiko", full: "Trợ lý Kiko", greeting: "Kiko: Chọn nhanh môn rồi chốt suất ngay nhé!" },
+    pino: {
+      id: "pino",
+      short: "Pino",
+      full: "Trợ lý Pino · Mầm Xanh",
+      greeting: "Pino: Chào bạn! Lướt ngang xoay 9 môn hoặc bấm Hướng dẫn nhé!",
+      slogan: "Ra sân vận động cùng Pino ngay nhé!",
+      accent: "#30eba8",
+    },
+    bibi: {
+      id: "bibi",
+      short: "Bibi",
+      full: "Trợ lý Bibi · Tia Lửa",
+      greeting: "Bibi: Lên đồ chiến ngay thôi! Hôm nay mình cháy hết mình môn nào?",
+      slogan: "Chốt suất liền tay — Bibi giữ chỗ cho bạn!",
+      accent: "#ff6e35",
+    },
+    kiko: {
+      id: "kiko",
+      short: "Kiko",
+      full: "Trợ lý Kiko · Cực Quang",
+      greeting: "Kiko: Mọi kèo thật đều hiển thị rõ suất trống. Chạm để xem ngay nhé!",
+      slogan: "Quét QR cùng Kiko vào sân cực mượt!",
+      accent: "#44d2ff",
+    },
+  };
+
+  const SPORT_FX = {
+    football:   { primary: "#2ee5a8", secondary: "#ffffff", kind: "football" },
+    badminton:  { primary: "#30eba8", secondary: "#fbbf24", kind: "badminton" },
+    pickleball: { primary: "#a3e635", secondary: "#f97316", kind: "pickleball" },
+    tennis:     { primary: "#d9f99d", secondary: "#facc15", kind: "tennis" },
+    basketball: { primary: "#fb923c", secondary: "#fde047", kind: "basketball" },
+    billiards:  { primary: "#c084fc", secondary: "#38bdf8", kind: "billiards" },
+    running:    { primary: "#fb7185", secondary: "#fde68a", kind: "running" },
+    cycling:    { primary: "#f5b942", secondary: "#38bdf8", kind: "cycling" },
+    swimming:   { primary: "#38bdf8", secondary: "#a5f3fc", kind: "swimming" },
   };
 
   function readSavedPref(key, fallback) {
@@ -901,11 +1016,18 @@
 
   const savedCompanion = readSavedPref("sportmap:mascot-companion", "pino");
   const initialCompanion = COMPANIONS[savedCompanion] ? savedCompanion : "pino";
-  const savedPalette = readSavedPref("sportmap:v7:palette", "emerald");
-  const savedTheme = readSavedPref("sportmap:v7:theme", "light");
+  const rawSavedPalette = readSavedPref("sportmap:v7:palette", "fire");
+  const mappedPalette = LEGACY_PALETTE_MAP[rawSavedPalette] || rawSavedPalette;
+  const savedPalette = DRAGON_PALETTES[mappedPalette] ? mappedPalette : "fire";
+  const savedTheme = readSavedPref("sportmap:v7:theme", "dark");
+  const savedRoam = readSavedPref("sportmap:v7:roam", "on") !== "off";
+  const savedCursor = readSavedPref("sportmap:v7:cursor", "on") !== "off";
+  sfxEnabled = readSavedPref("sportmap:v7:voice", "on") !== "off";
+
   document.documentElement.dataset.palette = savedPalette;
   document.documentElement.dataset.theme = savedTheme;
   document.documentElement.dataset.mascotCompanion = initialCompanion;
+  document.documentElement.dataset.customCursor = savedCursor ? "on" : "off";
 
   const CITY_LABELS = { hcm: "TP.HCM", hn: "Hà Nội", dn: "Đà Nẵng" };
   const initialParams = new URLSearchParams(window.location.search);
@@ -917,7 +1039,15 @@
     stageView: "orbit",     // "orbit" | "showcase"
     panelTab: "slots",      // "slots" | "chat"
     scenario: "ready",      // "ready" | "empty"
+    palette: savedPalette,
+    theme: savedTheme,
     companion: initialCompanion,
+    posterBuddy: initialCompanion,
+    roamEnabled: savedRoam,
+    customCursor: savedCursor,
+    tourActive: false,
+    tourStep: 0,
+    mapOpen: false,
     companionOpen: false,
     whisperTimer: null,
     poseTimer: null,
@@ -1178,6 +1308,7 @@
   function setCompanion(id, announce = true) {
     if (!COMPANIONS[id]) return;
     state.companion = id;
+    state.posterBuddy = id;
     document.documentElement.dataset.mascotCompanion = id;
     savePref("sportmap:mascot-companion", id);
 
@@ -1195,10 +1326,24 @@
       btn.classList.toggle("is-active", active);
       if (btn.hasAttribute("aria-pressed")) btn.setAttribute("aria-pressed", String(active));
     });
+    document.querySelectorAll("[data-poster-buddy]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.posterBuddy === id);
+    });
+    document.querySelectorAll(".roam-buddy").forEach((el) => {
+      el.classList.toggle("is-active-leader", el.dataset.buddyId === id);
+    });
+
+    if (typeof resetAmbientParticles === "function") resetAmbientParticles();
 
     if (announce) {
-      playMechanicalTick(true);
+      playCompanionChime(id);
       cueCompanion("wave", meta.greeting);
+      if (typeof speakCompanion === "function") speakCompanion(meta.greeting, id);
+      if (typeof spawnSportBurst === "function") {
+        const fab = $("#companion-fab");
+        const rect = fab ? fab.getBoundingClientRect() : null;
+        if (rect) spawnSportBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, getActiveSport().id);
+      }
     }
   }
 
@@ -1298,6 +1443,10 @@
     const changed = clamped !== state.activeSportIdx;
     state.activeSportIdx = clamped;
     state.targetPos = clamped;
+    const activeSport = SPORTS[clamped];
+    if (activeSport) {
+      document.documentElement.dataset.sport = activeSport.id;
+    }
     if (changed) {
       state.activeQuickPick = null;
       state.activeMatchIdx = 0;
@@ -1446,25 +1595,36 @@
       const openSeats = Math.max(0, g.totalSeats - g.filledSeats - localExtra);
       const card = document.createElement("article");
       card.className = "game-card";
+      card.dataset.sportId = sport.id;
       card.innerHTML = `
-        <div>
+        <span class="card-sport-watermark" aria-hidden="true">${renderArtifact(sport.id)}</span>
+        <div class="game-card-body">
           <div class="game-card-top">
             <span class="meta-badge">${g.format}</span>
             <span class="meta-badge is-neutral">${g.sourceBadge}</span>
           </div>
           <h3>${g.title}</h3>
-          <p>${g.time} · ${g.venue}</p>
-          <p style="margin-top:4px;color:var(--sm-primary);font-weight:600">${g.level}</p>
+          <p class="game-card-meta-line">${g.time} · ${g.venue}</p>
+          <p class="game-card-level">${g.level}</p>
         </div>
         <div class="game-card-foot">
           <span class="seats-pill">${joined ? (joined.waitlist ? "Đã vào hàng chờ" : "✓ Bạn đã gửi yêu cầu") : openSeats > 0 ? `Còn ${openSeats}/${g.totalSeats} suất` : "Đã đầy · Có hàng chờ"}</span>
           <button type="button" class="hud-ghost-pill" data-open-match="${idx}">Mở tủ 3D →</button>
         </div>
       `;
-      card.querySelector("[data-open-match]").addEventListener("click", () => {
-        if (state.mode !== "stage") setAppMode("stage");
-        openShowcase(idx);
-        arenaStage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+      });
+      card.addEventListener("click", (e) => {
+        triggerCardSportEffect(card, e, sport.id);
+        if (e.target.closest("[data-open-match]")) {
+          setTimeout(() => {
+            if (state.mode !== "stage") setAppMode("stage");
+            openShowcase(idx);
+          }, 160);
+        }
       });
       grid.appendChild(card);
     });
@@ -1791,11 +1951,18 @@
       const sport = SPORTS.find((s) => s.id === item.sportId);
       const card = document.createElement("article");
       card.className = "intent-card";
+      const wm = document.createElement("span");
+      wm.className = "card-sport-watermark";
+      wm.setAttribute("aria-hidden", "true");
+      wm.innerHTML = renderArtifact(sport ? sport.id : "badminton");
+
       const top = document.createElement("div");
-      top.innerHTML = `<span class="meta-badge">${sport ? sport.label : item.sportId}</span> <span class="meta-badge is-neutral">${item.areaLabel}</span>`;
+      top.className = "game-card-body";
+      top.innerHTML = `<div class="game-card-top"><span class="meta-badge">${sport ? sport.label : item.sportId}</span><span class="meta-badge is-neutral">${item.areaLabel}</span></div>`;
       const h3 = document.createElement("h3");
       h3.textContent = item.title;
       const meta = document.createElement("p");
+      meta.className = "game-card-meta-line";
       meta.textContent = `${item.timeWindow} · ${item.levelNote} · bởi ${item.creatorName}`;
       top.append(h3, meta);
 
@@ -1808,7 +1975,8 @@
       btn.type = "button";
       btn.className = "interest-btn" + (item.interestedByMe ? " is-active" : "");
       btn.textContent = item.interestedByMe ? "✓ Đã quan tâm" : "+1 Quan tâm";
-      btn.addEventListener("click", async () => {
+      btn.addEventListener("click", async (e) => {
+        triggerCardSportEffect(card, e, sport ? sport.id : getActiveSport().id);
         if (state.apiLive) {
           try {
             const res = await apiRequest(`/api/v7/intents/${encodeURIComponent(item.id)}/interest`, {
@@ -1828,14 +1996,289 @@
         playMechanicalTick(false);
         renderIntents();
       });
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+      });
+      card.addEventListener("click", (e) => {
+        if (!e.target.closest("button")) triggerCardSportEffect(card, e, sport ? sport.id : getActiveSport().id);
+      });
       foot.append(countSpan, btn);
-      card.append(top, foot);
+      card.append(wm, top, foot);
       grid.appendChild(card);
     });
   }
 
   // ------------------------------------------------------------------------
-  // 10. EDITORIAL SHARE POSTER MODAL + REAL PNG CANVAS EXPORT (A05 PRIVACY-SAFE)
+  // 10. PURE-JS GENUINE ISO/IEC 18004 QR CODE ENCODER (BYTE MODE, ECC-M)
+  //     Produces 100% camera-scannable QR codes (Versions 3–7, up to 122B)
+  // ------------------------------------------------------------------------
+  const QR_GF_EXP = new Uint8Array(512);
+  const QR_GF_LOG = new Uint8Array(256);
+  (() => {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      QR_GF_EXP[i] = x;
+      QR_GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+  })();
+
+  function qrRsPoly(ecLen) {
+    let poly = [1];
+    for (let i = 0; i < ecLen; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      const factor = QR_GF_EXP[i];
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        if (poly[j] !== 0) {
+          next[j + 1] ^= QR_GF_EXP[(QR_GF_LOG[poly[j]] + QR_GF_LOG[factor]) % 255];
+        }
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function qrRsRemainder(data, ecLen) {
+    const gen = qrRsPoly(ecLen);
+    const buf = new Uint8Array(data.length + ecLen);
+    buf.set(data, 0);
+    for (let i = 0; i < data.length; i++) {
+      const coef = buf[i];
+      if (coef !== 0) {
+        const logC = QR_GF_LOG[coef];
+        for (let j = 1; j < gen.length; j++) {
+          if (gen[j] !== 0) {
+            buf[i + j] ^= QR_GF_EXP[(QR_GF_LOG[gen[j]] + logC) % 255];
+          }
+        }
+      }
+    }
+    return buf.slice(data.length);
+  }
+
+  // ISO/IEC 18004 ECC-M specs for Versions 3–7
+  const QR_SPECS_M = [
+    { ver: 3, size: 29, dataBytes: 44, blocks: 1, blockData: 44, ecPerBlock: 26, align: [6, 22], verBits: 0 },
+    { ver: 4, size: 33, dataBytes: 64, blocks: 2, blockData: 32, ecPerBlock: 18, align: [6, 26], verBits: 0 },
+    { ver: 5, size: 37, dataBytes: 86, blocks: 2, blockData: 43, ecPerBlock: 24, align: [6, 30], verBits: 0 },
+    { ver: 6, size: 41, dataBytes: 108, blocks: 4, blockData: 27, ecPerBlock: 16, align: [6, 34], verBits: 0 },
+    { ver: 7, size: 45, dataBytes: 124, blocks: 4, blockData: 31, ecPerBlock: 18, align: [6, 22, 38], verBits: 0x07c94 },
+  ];
+
+  function generateQrMatrix(text) {
+    const utf8 = new TextEncoder().encode(text);
+    const bytes = utf8.length > 120 ? utf8.slice(0, 120) : utf8;
+    const spec = QR_SPECS_M.find((s) => bytes.length + 2 <= s.dataBytes) || QR_SPECS_M[QR_SPECS_M.length - 1];
+    const { size, dataBytes, blocks, blockData, ecPerBlock, align, verBits } = spec;
+
+    // 1. Pack Byte-mode bitstream (0100 + 8-bit length + bytes + terminator + 0xEC/0x11 pad)
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, 8);
+    for (const b of bytes) pushBits(b, 8);
+    const maxBits = dataBytes * 8;
+    for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const codewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      codewords.push(b);
+    }
+    const pads = [0xec, 0x11];
+    let padIdx = 0;
+    while (codewords.length < dataBytes) codewords.push(pads[padIdx++ & 1]);
+
+    // 2. Split into RS blocks & interleave
+    const dataBlocks = [];
+    const ecBlocks = [];
+    for (let b = 0; b < blocks; b++) {
+      const slice = codewords.slice(b * blockData, (b + 1) * blockData);
+      dataBlocks.push(slice);
+      ecBlocks.push(qrRsRemainder(slice, ecPerBlock));
+    }
+    const stream = [];
+    for (let i = 0; i < blockData; i++) for (let b = 0; b < blocks; b++) stream.push(dataBlocks[b][i]);
+    for (let i = 0; i < ecPerBlock; i++) for (let b = 0; b < blocks; b++) stream.push(ecBlocks[b][i]);
+
+    // 3. Build function module map
+    const modules = Array.from({ length: size }, () => new Uint8Array(size));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+    const setMod = (r, c, dark) => {
+      if (r < 0 || c < 0 || r >= size || c >= size) return;
+      modules[r][c] = dark ? 1 : 0;
+      isFunc[r][c] = 1;
+    };
+
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const inCore = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const dark =
+            inCore &&
+            (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setMod(r0 + dr, c0 + dc, dark);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    // Timing patterns
+    for (let i = 8; i < size - 8; i++) {
+      setMod(6, i, i % 2 === 0);
+      setMod(i, 6, i % 2 === 0);
+    }
+
+    // Alignment patterns
+    for (const r of align) {
+      for (const c of align) {
+        if ((r <= 8 && c <= 8) || (r <= 8 && c >= size - 9) || (r >= size - 9 && c <= 8)) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+            setMod(r + dr, c + dc, dark);
+          }
+        }
+      }
+    }
+
+    // Reserve format areas + dark module
+    for (let i = 0; i <= 8; i++) {
+      if (!isFunc[8][i]) setMod(8, i, false);
+      if (!isFunc[i][8]) setMod(i, 8, false);
+    }
+    for (let i = size - 8; i < size; i++) {
+      setMod(8, i, false);
+      setMod(i, 8, false);
+    }
+    setMod(size - 8, 8, true);
+
+    // Optional Version 7 18-bit version info
+    if (verBits) {
+      for (let i = 0; i < 18; i++) {
+        const bit = ((verBits >> i) & 1) === 1;
+        const a = Math.floor(i / 3);
+        const b = size - 11 + (i % 3);
+        setMod(a, b, bit);
+        setMod(b, a, bit);
+      }
+    }
+
+    // 4. Zig-zag data bit placement
+    let bitIdx = 0;
+    const totalStreamBits = stream.length * 8;
+    let upward = true;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) {
+        const r = upward ? size - 1 - vert : vert;
+        for (let j = 0; j < 2; j++) {
+          const c = right - j;
+          if (isFunc[r][c]) continue;
+          let dark = false;
+          if (bitIdx < totalStreamBits) {
+            dark = ((stream[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1) === 1;
+            bitIdx++;
+          }
+          modules[r][c] = dark ? 1 : 0;
+        }
+      }
+      upward = !upward;
+    }
+
+    // 5. Choose mask with lowest penalty (Mask 0..7)
+    const maskFn = [
+      (r, c) => (r + c) % 2 === 0,
+      (r) => r % 2 === 0,
+      (_, c) => c % 3 === 0,
+      (r, c) => (r + c) % 3 === 0,
+      (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+      (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+      (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+      (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0,
+    ];
+
+    const writeFormat = (grid, mask) => {
+      // ECC Level M = 00
+      let data = (0b00 << 3) | mask;
+      let rem = data << 10;
+      for (let i = 14; i >= 10; i--) {
+        if ((rem >> i) & 1) rem ^= 0x537 << (i - 10);
+      }
+      const fmt = ((data << 10) | rem) ^ 0x5412;
+      for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >> (14 - i)) & 1;
+      grid[8][7] = (fmt >> 8) & 1;
+      grid[8][8] = (fmt >> 7) & 1;
+      grid[7][8] = (fmt >> 6) & 1;
+      for (let i = 0; i <= 5; i++) grid[5 - i][8] = (fmt >> (5 - i)) & 1;
+      for (let i = 0; i <= 7; i++) grid[8][size - 1 - i] = (fmt >> i) & 1;
+      for (let i = 0; i <= 6; i++) grid[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+    };
+
+    const scoreGrid = (grid) => {
+      let score = 0;
+      let darkCount = 0;
+      for (let r = 0; r < size; r++) {
+        let run = 1;
+        for (let c = 0; c < size; c++) {
+          darkCount += grid[r][c];
+          if (c > 0 && grid[r][c] === grid[r][c - 1]) {
+            run++;
+            if (run === 5) score += 3;
+            else if (run > 5) score += 1;
+          } else run = 1;
+          if (r > 0 && c > 0 && grid[r][c] === grid[r - 1][c] && grid[r][c] === grid[r][c - 1] && grid[r][c] === grid[r - 1][c - 1]) {
+            score += 3;
+          }
+        }
+      }
+      for (let c = 0; c < size; c++) {
+        let run = 1;
+        for (let r = 1; r < size; r++) {
+          if (grid[r][c] === grid[r - 1][c]) {
+            run++;
+            if (run === 5) score += 3;
+            else if (run > 5) score += 1;
+          } else run = 1;
+        }
+      }
+      const pct = Math.abs((darkCount * 100) / (size * size) - 50);
+      score += Math.floor(pct / 5) * 10;
+      return score;
+    };
+
+    let bestGrid = null;
+    let bestScore = Infinity;
+    for (let m = 0; m < 8; m++) {
+      const candidate = modules.map((row, r) => {
+        const copy = new Uint8Array(row);
+        for (let c = 0; c < size; c++) {
+          if (!isFunc[r][c] && maskFn[m](r, c)) copy[c] ^= 1;
+        }
+        return copy;
+      });
+      writeFormat(candidate, m);
+      const sc = scoreGrid(candidate);
+      if (sc < bestScore) {
+        bestScore = sc;
+        bestGrid = candidate;
+      }
+    }
+    return bestGrid;
+  }
+
+  // ------------------------------------------------------------------------
+  // 10B. MARKETING PNG INVITATION CARD GENERATOR (1080×1350 + ICON + BUDDY + QR)
   // ------------------------------------------------------------------------
   function buildShareUrl(match, sport) {
     const base = window.location.protocol === "file:"
@@ -1844,109 +2287,400 @@
     return `${base}?city=${encodeURIComponent(state.city)}&sport=${encodeURIComponent(sport.id)}&game=${encodeURIComponent(match.id)}`;
   }
 
-  function downloadPosterPng(match, sport) {
-    const canvas = document.createElement("canvas");
-    canvas.width = 1080;
-    canvas.height = 600;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const cs = getComputedStyle(document.documentElement);
-    const bg = cs.getPropertyValue("--sm-stage-bg").trim() || "#f2f4f3";
-    const fg = cs.getPropertyValue("--sm-text").trim() || "#111c19";
-    const muted = cs.getPropertyValue("--sm-muted").trim() || "#52665f";
-    const primary = cs.getPropertyValue("--sm-primary").trim() || "#006b50";
-    const surface = cs.getPropertyValue("--sm-surface").trim() || "#ffffff";
-
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 1080, 600);
-
-    // Subtle gallery card surface
-    ctx.fillStyle = surface;
-    ctx.beginPath();
-    ctx.roundRect(42, 42, 996, 516, 36);
-    ctx.fill();
-
-    // Accent pill
-    ctx.fillStyle = primary;
-    ctx.beginPath();
-    ctx.roundRect(84, 86, 290, 44, 22);
-    ctx.fill();
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "700 20px 'Segoe UI', system-ui, sans-serif";
-    ctx.fillText(`${sport.label.toUpperCase()} · ${CITY_LABELS[state.city] || "VN"}`, 108, 115);
-
-    // Title wrap
-    ctx.fillStyle = fg;
-    ctx.font = "800 38px 'Segoe UI', system-ui, sans-serif";
-    const words = match.title.split(" ");
-    let line = "";
-    let y = 196;
-    for (const w of words) {
-      const test = line ? `${line} ${w}` : w;
-      if (ctx.measureText(test).width > 880 && line) {
-        ctx.fillText(line, 84, y);
-        line = w;
-        y += 50;
-        if (y > 296) break;
-      } else {
-        line = test;
-      }
-    }
-    if (line && y <= 310) ctx.fillText(line, 84, y);
-
-    // Meta rows
-    ctx.fillStyle = muted;
-    ctx.font = "600 24px 'Segoe UI', system-ui, sans-serif";
-    ctx.fillText(`⏰  ${match.time}`, 84, 344);
-    ctx.fillText(`📍  ${match.venue} (${match.sourceBadge})`, 84, 388);
-    ctx.fillText(`🎯  ${match.format} · ${match.level}`, 84, 432);
-
-    const openNow = Math.max(0, match.totalSeats - match.filledSeats);
-    ctx.fillStyle = primary;
-    ctx.font = "800 24px 'Segoe UI', system-ui, sans-serif";
-    ctx.fillText(
-      openNow > 0 ? `✓ Còn ${openNow}/${match.totalSeats} suất trống · ${match.feeNote}` : `⏳ Kèo đã đầy · Mở danh sách chờ`,
-      84,
-      482
-    );
-
-    // Footer (privacy-safe public link only)
-    ctx.fillStyle = muted;
-    ctx.font = "600 18px 'Segoe UI', system-ui, sans-serif";
-    ctx.fillText(`SportMap V7 · Link công khai (không lộ SĐT/danh sách người chơi)`, 84, 530);
-
-    const link = document.createElement("a");
-    link.download = `sportmap-${match.id}.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+  function loadImageAsset(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
   }
 
-  function openPosterDialog() {
+  function wrapCanvasLines(ctx, text, maxWidth, maxLines = 2) {
+    const words = String(text || "").split(/\s+/);
+    const lines = [];
+    let current = "";
+    for (const word of words) {
+      const next = current ? `${current} ${word}` : word;
+      if (ctx.measureText(next).width > maxWidth && current) {
+        lines.push(current);
+        current = word;
+        if (lines.length >= maxLines - 1) break;
+      } else {
+        current = next;
+      }
+    }
+    if (current) {
+      let last = current;
+      while (ctx.measureText(last).width > maxWidth && last.length > 4) {
+        last = `${last.slice(0, -2)}…`;
+      }
+      lines.push(last);
+    }
+    return lines.slice(0, maxLines);
+  }
+
+  async function renderPosterCanvas(match, sport, buddyId = state.posterBuddy || state.companion) {
+    const canvas = $("#poster-canvas");
+    if (!canvas) return null;
+    const W = 1080;
+    const H = 1350;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    const dragon = DRAGON_PALETTES[state.palette] || DRAGON_PALETTES.fire;
+    const buddy = COMPANIONS[buddyId] || COMPANIONS.pino;
+    const shareUrl = buildShareUrl(match, sport);
+    const openNow = Math.max(0, match.totalSeats - match.filledSeats);
+    const ratio = Math.max(0, Math.min(1, match.filledSeats / Math.max(1, match.totalSeats)));
+
+    // Preload bespoke Sport SVG + 3D Clay Companion WebP in parallel
+    const svgRaw = renderArtifact(sport.id).trim();
+    const svgSrc = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgRaw)}`;
+    const [sportImg, buddyImg] = await Promise.all([
+      loadImageAsset(svgSrc),
+      loadImageAsset(companionArtPath(buddy.id, "wave")),
+    ]);
+
+    // 1. Deep KioStore Dragon Obsidian Backdrop
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, dragon.bg1);
+    bgGrad.addColorStop(0.55, dragon.bg2);
+    bgGrad.addColorStop(1, "#050609");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Ambient Radial Neon Spotlights
+    const glow1 = ctx.createRadialGradient(260, 320, 20, 260, 320, 520);
+    glow1.addColorStop(0, `rgba(${dragon.rgb.join(",")}, 0.34)`);
+    glow1.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow1;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow2 = ctx.createRadialGradient(840, 1060, 10, 840, 1060, 460);
+    glow2.addColorStop(0, `rgba(${dragon.rgb.join(",")}, 0.24)`);
+    glow2.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow2;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle Court Geometry Blueprint Watermark
+    ctx.save();
+    ctx.strokeStyle = `rgba(${dragon.rgb.join(",")}, 0.12)`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(W / 2, 430, 440, 150, -0.08, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([8, 12]);
+    ctx.beginPath();
+    ctx.arc(W / 2, 430, 130, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // Outer Glowing Neon Frame
+    ctx.save();
+    ctx.strokeStyle = dragon.neon;
+    ctx.lineWidth = 4;
+    ctx.shadowColor = dragon.neon;
+    ctx.shadowBlur = 24;
+    ctx.beginPath();
+    ctx.roundRect(34, 34, W - 68, H - 68, 42);
+    ctx.stroke();
+    ctx.restore();
+
+    // Inner Hairline Border
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(48, 48, W - 96, H - 96, 34);
+    ctx.stroke();
+
+    // Top Neon Accent Filament Bar
+    const topBarGrad = ctx.createLinearGradient(160, 0, W - 160, 0);
+    topBarGrad.addColorStop(0, "rgba(255,255,255,0)");
+    topBarGrad.addColorStop(0.5, dragon.neon2);
+    topBarGrad.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = topBarGrad;
+    ctx.fillRect(160, 34, W - 320, 5);
+
+    // 2. Top Brand Header + Dragon Element Pill
+    ctx.fillStyle = dragon.neon;
+    ctx.beginPath();
+    ctx.roundRect(80, 78, 56, 56, 16);
+    ctx.fill();
+    // Pin icon inside brand mark
+    ctx.fillStyle = "#0a0e12";
+    ctx.beginPath();
+    ctx.arc(108, 102, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(98, 108);
+    ctx.lineTo(108, 124);
+    ctx.lineTo(118, 108);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 34px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    ctx.fillText("SportMap", 152, 112);
+    ctx.fillStyle = dragon.neon2;
+    ctx.font = "700 17px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    ctx.fillText("THẺ MỜI RA SÂN CHÍNH THỨC", 152, 136);
+
+    // Right Pill: City + Dragon
+    const cityChip = `${CITY_LABELS[state.city] || "TP.HCM"} · ${dragon.badge}`;
+    ctx.font = "800 19px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    const chipW = Math.min(340, ctx.measureText(cityChip).width + 44);
+    ctx.fillStyle = `rgba(${dragon.rgb.join(",")}, 0.18)`;
+    ctx.strokeStyle = dragon.neon;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(W - 80 - chipW, 82, chipW, 48, 24);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(cityChip, W - 80 - chipW + 22, 113);
+
+    // 3. Hero Visual Arena Box (Sport 3D Equipment + 3D Clay Companion!)
+    const heroGrad = ctx.createLinearGradient(80, 174, W - 80, 520);
+    heroGrad.addColorStop(0, "rgba(255,255,255,0.06)");
+    heroGrad.addColorStop(1, "rgba(0,0,0,0.28)");
+    ctx.fillStyle = heroGrad;
+    ctx.strokeStyle = `rgba(${dragon.rgb.join(",")}, 0.45)`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(80, 172, W - 160, 344, 34);
+    ctx.fill();
+    ctx.stroke();
+
+    // Left Sport Halo + Large Equipment Artwork
+    const artHalo = ctx.createRadialGradient(340, 345, 20, 340, 345, 165);
+    artHalo.addColorStop(0, `rgba(${dragon.rgb.join(",")}, 0.42)`);
+    artHalo.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = artHalo;
+    ctx.beginPath();
+    ctx.arc(340, 345, 165, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (sportImg) {
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.45)";
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 14;
+      ctx.drawImage(sportImg, 175, 204, 330, 285);
+      ctx.restore();
+    }
+
+    // Sport Label Pill inside Hero
+    ctx.fillStyle = dragon.neon;
+    ctx.beginPath();
+    ctx.roundRect(112, 200, 196, 40, 20);
+    ctx.fill();
+    ctx.fillStyle = "#090c10";
+    ctx.font = "800 19px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    ctx.fillText(sport.label.toUpperCase(), 132, 227);
+
+    // Right Companion Spotlight (Pino / Bibi / Kiko) + Speech Bubble
+    ctx.save();
+    const buddyHalo = ctx.createRadialGradient(780, 355, 18, 780, 355, 140);
+    buddyHalo.addColorStop(0, "rgba(255,255,255,0.22)");
+    buddyHalo.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = buddyHalo;
+    ctx.beginPath();
+    ctx.arc(780, 355, 140, 0, Math.PI * 2);
+    ctx.fill();
+    if (buddyImg) {
+      ctx.shadowColor = "rgba(0,0,0,0.5)";
+      ctx.shadowBlur = 20;
+      ctx.shadowOffsetY = 12;
+      ctx.drawImage(buddyImg, 668, 232, 226, 226);
+    }
+    ctx.restore();
+
+    // Cute Companion Invitation Speech Pill
+    ctx.fillStyle = "rgba(10, 14, 20, 0.88)";
+    ctx.strokeStyle = dragon.neon2;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(572, 446, 396, 48, 24);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 18px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    const speechLine = `${buddy.short}: "${buddy.slogan}"`;
+    ctx.fillText(wrapCanvasLines(ctx, speechLine, 364, 1)[0], 592, 476);
+
+    // 4. Match Title & Format Tags
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 42px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    const titleLines = wrapCanvasLines(ctx, match.title, W - 160, 2);
+    titleLines.forEach((ln, idx) => {
+      ctx.fillText(ln, 80, 586 + idx * 54);
+    });
+
+    // 5. Four Structured Dark-Neon Info Tiles (2x2 Grid)
+    const infoTiles = [
+      { label: "THỜI GIAN", val: match.time, icon: "⏰" },
+      { label: "ĐỊA ĐIỂM SÂN", val: `${match.venue}`, icon: "📍" },
+      { label: "THỂ THỨC & TRÌNH ĐỘ", val: `${match.format} · ${match.level}`, icon: "🎯" },
+      { label: "CHI PHÍ NGOÀI APP", val: match.feeNote || "Chia sân công khai", icon: "💸" },
+    ];
+    const tileY0 = titleLines.length > 1 ? 684 : 644;
+    const tileW = (W - 180) / 2;
+    const tileH = 104;
+    infoTiles.forEach((tile, i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const tx = 80 + col * (tileW + 20);
+      const ty = tileY0 + row * (tileH + 16);
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
+      ctx.strokeStyle = `rgba(${dragon.rgb.join(",")}, 0.42)`;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(tx, ty, tileW, tileH, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = dragon.neon2;
+      ctx.font = "800 15px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+      ctx.fillText(`${tile.icon}  ${tile.label}`, tx + 22, ty + 35);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "700 22px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+      ctx.fillText(wrapCanvasLines(ctx, tile.val, tileW - 44, 1)[0], tx + 22, ty + 74);
+    });
+
+    // 6. Live Seat Availability Progress Strip
+    const barY = tileY0 + 242;
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    ctx.strokeStyle = `rgba(${dragon.rgb.join(",")}, 0.35)`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(80, barY, W - 160, 74, 22);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 22px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    ctx.fillText(
+      openNow > 0 ? `CÒN ${openNow} / ${match.totalSeats} SUẤT TRỐNG` : `ĐÃ ĐỦ ${match.totalSeats}/${match.totalSeats} SUẤT · MỞ HÀNG CHỜ`,
+      106,
+      barY + 33
+    );
+    ctx.fillStyle = dragon.neon2;
+    ctx.font = "700 18px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    const trustText = match.hostTrust || "Chốt suất nguyên tử";
+    ctx.fillText(trustText, W - 106 - ctx.measureText(trustText).width, barY + 33);
+
+    // Progress Track + Fill
+    ctx.fillStyle = "rgba(255,255,255,0.12)";
+    ctx.beginPath();
+    ctx.roundRect(106, barY + 48, W - 212, 12, 6);
+    ctx.fill();
+    const fillGrad = ctx.createLinearGradient(106, 0, W - 106, 0);
+    fillGrad.addColorStop(0, dragon.neon);
+    fillGrad.addColorStop(1, dragon.neon2);
+    ctx.fillStyle = fillGrad;
+    ctx.beginPath();
+    ctx.roundRect(106, barY + 48, Math.max(24, (W - 212) * ratio), 12, 6);
+    ctx.fill();
+
+    // 7. Bottom Viral Marketing QR Dock (Genuine Scannable QR Code!)
+    const dockY = 1018;
+    const dockH = 258;
+    const dockGrad = ctx.createLinearGradient(80, dockY, W - 80, dockY + dockH);
+    dockGrad.addColorStop(0, `rgba(${dragon.rgb.join(",")}, 0.22)`);
+    dockGrad.addColorStop(1, "rgba(10, 14, 20, 0.92)");
+    ctx.fillStyle = dockGrad;
+    ctx.strokeStyle = dragon.neon;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(80, dockY, W - 160, dockH, 30);
+    ctx.fill();
+    ctx.stroke();
+
+    // Crisp White QR Card with Quiet Zone
+    const qrBoxSize = 216;
+    const qrX = 104;
+    const qrY = dockY + 21;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.roundRect(qrX, qrY, qrBoxSize, qrBoxSize, 20);
+    ctx.fill();
+
+    const qrMatrix = generateQrMatrix(shareUrl);
+    const qSize = qrMatrix.length;
+    const quiet = 3;
+    const cell = (qrBoxSize - 24) / (qSize + quiet * 2);
+    const startX = qrX + 12 + quiet * cell;
+    const startY = qrY + 12 + quiet * cell;
+    ctx.fillStyle = "#090c10";
+    for (let r = 0; r < qSize; r++) {
+      for (let c = 0; c < qSize; c++) {
+        if (qrMatrix[r][c]) {
+          ctx.fillRect(
+            Math.floor(startX + c * cell),
+            Math.floor(startY + r * cell),
+            Math.ceil(cell),
+            Math.ceil(cell)
+          );
+        }
+      }
+    }
+
+    // Marketing CTA beside QR
+    const ctaX = qrX + qrBoxSize + 34;
+    ctx.fillStyle = dragon.neon2;
+    ctx.font = "800 18px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    ctx.fillText("QUÉT MÃ QR ĐỂ TRUY CẬP SPORTMAP", ctaX, dockY + 62);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 34px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    ctx.fillText("Vào sân chốt suất 1 chạm", ctaX, dockY + 108);
+
+    ctx.fillStyle = "rgba(255,255,255,0.78)";
+    ctx.font = "600 20px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    ctx.fillText("✓ Miễn phí · ✓ Suất trống thật theo thời gian thực", ctaX, dockY + 150);
+    ctx.fillText("✓ Không lộ SĐT cá nhân · ✓ Trợ lý Pino · Bibi · Kiko", ctaX, dockY + 184);
+
+    // Public URL pill
+    ctx.fillStyle = "rgba(255,255,255,0.1)";
+    ctx.beginPath();
+    ctx.roundRect(ctaX, dockY + 202, 560, 38, 19);
+    ctx.fill();
+    ctx.fillStyle = dragon.neon2;
+    ctx.font = "700 18px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
+    ctx.fillText(shareUrl.replace(/^https?:\/\//, "").slice(0, 52), ctaX + 18, dockY + 227);
+
+    return canvas;
+  }
+
+  async function downloadPosterPng(match, sport) {
+    const canvas = await renderPosterCanvas(match, sport, state.posterBuddy || state.companion);
+    if (!canvas) return;
+    try {
+      const link = document.createElement("a");
+      link.download = `sportmap-${sport.id}-${match.id}-qr.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    } catch {
+      showToast("Trình duyệt đang chặn xuất PNG trực tiếp từ tệp local — hãy mở trên bản web Live!");
+    }
+  }
+
+  async function openPosterDialog() {
     const sport = getActiveSport();
     const games = getFilteredGames(sport);
     const match = games[state.activeMatchIdx];
     if (!match) return;
-    const openNow = Math.max(0, match.totalSeats - match.filledSeats);
-    const shareUrl = buildShareUrl(match, sport);
-
-    $("#poster-preview").innerHTML = `
-      <div class="poster-card">
-        <div>
-          <span class="meta-badge">${sport.label} · ${match.format}</span>
-          <h4>${match.title}</h4>
-          <p><strong>${match.time}</strong></p>
-          <p>${match.venue} (${match.sourceBadge})</p>
-          <span class="meta-badge is-neutral">${openNow > 0 ? `Còn ${openNow}/${match.totalSeats} suất` : "Đang mở hàng chờ"} · ${match.level}</span>
-        </div>
-        <div class="poster-art">${renderArtifact(sport.id)}</div>
-        <div class="poster-footer">
-          <span>SportMap · Link công khai</span>
-          <span>${shareUrl.replace(/^https?:\/\//, "").slice(0, 46)}</span>
-        </div>
-      </div>
-    `;
+    document.querySelectorAll("[data-poster-buddy]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.posterBuddy === state.posterBuddy);
+    });
     $("#poster-dialog").showModal();
+    await renderPosterCanvas(match, sport, state.posterBuddy);
   }
 
   // ------------------------------------------------------------------------
@@ -2350,9 +3084,21 @@
       showToast(`Đã lưu hồ sơ "${state.displayName}" (${picks.length} môn) lên Cloudflare Edge!`);
     });
 
-    // Poster & Real PNG Export + Clipboard Deep Link
+    // Poster & Real Marketing PNG + QR Export + Clipboard Deep Link
     $("#btn-open-poster").addEventListener("click", openPosterDialog);
     $("#btn-close-poster").addEventListener("click", () => $("#poster-dialog").close());
+    document.querySelectorAll("[data-poster-buddy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        state.posterBuddy = btn.dataset.posterBuddy;
+        document.querySelectorAll("[data-poster-buddy]").forEach((b) =>
+          b.classList.toggle("is-active", b.dataset.posterBuddy === state.posterBuddy)
+        );
+        playMechanicalTick(false);
+        const sport = getActiveSport();
+        const match = getFilteredGames(sport)[state.activeMatchIdx];
+        if (match) await renderPosterCanvas(match, sport, state.posterBuddy);
+      });
+    });
     $("#btn-copy-link").addEventListener("click", async () => {
       const sport = getActiveSport();
       const match = getFilteredGames(sport)[state.activeMatchIdx];
@@ -2365,23 +3111,40 @@
         showToast(`Link kèo: ${url}`);
       }
     });
-    $("#btn-download-poster").addEventListener("click", () => {
+    $("#btn-download-poster").addEventListener("click", async () => {
       const sport = getActiveSport();
       const match = getFilteredGames(sport)[state.activeMatchIdx];
       if (!match) return;
-      downloadPosterPng(match, sport);
-      showToast("Đã tải ảnh thẻ kèo PNG (an toàn chia sẻ Facebook/Zalo)!");
+      await downloadPosterPng(match, sport);
+      playCompanionChime(state.posterBuddy || state.companion);
+      showToast("Đã tải thẻ mời PNG (1080×1350) kèm trợ lý & mã QR thật!");
     });
 
-    // Map Modal
+    // Map Modal (pauses ambient FX cleanly while open)
     const openMapModal = () => {
+      state.mapOpen = true;
       $("#mock-map-pin").textContent = `📍 Sân công cộng ${getActiveSport().label} · ${CITY_LABELS[state.city]} (bán kính 5 km)`;
       $("#map-dialog").showModal();
     };
+    const closeMapModal = () => {
+      state.mapOpen = false;
+      $("#map-dialog").close();
+    };
     $("#btn-map-sim").addEventListener("click", openMapModal);
     $("#mnav-map").addEventListener("click", openMapModal);
-    $("#btn-close-map").addEventListener("click", () => $("#map-dialog").close());
-    $("#btn-apply-map").addEventListener("click", () => $("#map-dialog").close());
+    $("#btn-close-map").addEventListener("click", closeMapModal);
+    $("#btn-apply-map").addEventListener("click", closeMapModal);
+    $("#map-dialog").addEventListener("close", () => { state.mapOpen = false; });
+
+    // Guided Voice Tour triggers
+    $("#btn-start-tour").addEventListener("click", () => startGuidedTour());
+    $("#btn-popover-tour").addEventListener("click", () => {
+      setCompanionPopover(false);
+      startGuidedTour();
+    });
+    $("#btn-tour-next").addEventListener("click", () => nextTourStep());
+    $("#btn-tour-replay").addEventListener("click", () => replayTourVoice());
+    $("#btn-tour-stop").addEventListener("click", () => stopGuidedTour());
 
     // Real Create Game Modal (+ Tạo kèo)
     const openCreateGame = () => {
@@ -2520,26 +3283,32 @@
     });
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && state.companionOpen) setCompanionPopover(false);
+      if (e.key === "Escape" && state.tourActive) stopGuidedTour();
     });
 
-    // 5 Palettes & Light/Dark inside Companion Popover
+    // 5 KioStore Dragon Palettes & Light (Sculpted Bevel) / Dark (Neon)
     document.querySelectorAll("[data-palette-btn]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.paletteBtn === savedPalette);
+      btn.classList.toggle("is-active", btn.dataset.paletteBtn === state.palette);
       btn.addEventListener("click", () => {
         const pal = btn.dataset.paletteBtn;
+        if (!DRAGON_PALETTES[pal]) return;
+        state.palette = pal;
         document.documentElement.dataset.palette = pal;
         savePref("sportmap:v7:palette", pal);
         document.querySelectorAll("[data-palette-btn]").forEach((b) =>
           b.classList.toggle("is-active", b.dataset.paletteBtn === pal)
         );
-        playMechanicalTick(false);
+        resetAmbientParticles();
+        playCompanionChime(state.companion);
+        showToast(`Đã đổi bảng màu ${DRAGON_PALETTES[pal].badge}`);
       });
     });
 
     document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.themeBtn === savedTheme));
+      btn.setAttribute("aria-pressed", String(btn.dataset.themeBtn === state.theme));
       btn.addEventListener("click", () => {
         const theme = btn.dataset.themeBtn;
+        state.theme = theme;
         document.documentElement.dataset.theme = theme;
         savePref("sportmap:v7:theme", theme);
         document.querySelectorAll("[data-theme-btn]").forEach((b) =>
@@ -2549,11 +3318,39 @@
       });
     });
 
+    const syncToggleButtons = () => {
+      $("#ctrl-roam").setAttribute("aria-pressed", String(state.roamEnabled));
+      $("#ctrl-roam").textContent = state.roamEnabled ? "🐾 Dạo màn hình: Bật" : "🐾 Dạo màn hình: Tắt";
+      $("#ctrl-sfx").setAttribute("aria-pressed", String(sfxEnabled));
+      $("#ctrl-sfx").textContent = sfxEnabled ? "🔊 Giọng nói: Bật" : "🔇 Giọng nói: Tắt";
+      $("#ctrl-cursor").setAttribute("aria-pressed", String(state.customCursor));
+      $("#ctrl-cursor").textContent = state.customCursor ? "🎯 Con trỏ môn: Bật" : "🎯 Con trỏ môn: Tắt";
+    };
+    syncToggleButtons();
+
+    $("#ctrl-roam").addEventListener("click", () => {
+      state.roamEnabled = !state.roamEnabled;
+      savePref("sportmap:v7:roam", state.roamEnabled ? "on" : "off");
+      const layer = $("#roam-layer");
+      if (layer) layer.hidden = !state.roamEnabled && !state.tourActive;
+      syncToggleButtons();
+      playMechanicalTick(false);
+    });
+
     $("#ctrl-sfx").addEventListener("click", () => {
       sfxEnabled = !sfxEnabled;
-      $("#ctrl-sfx").setAttribute("aria-pressed", String(sfxEnabled));
-      $("#ctrl-sfx").textContent = sfxEnabled ? "♪ Âm thanh: Bật" : "♪ Âm thanh: Tắt";
-      if (sfxEnabled) playMechanicalTick(true);
+      savePref("sportmap:v7:voice", sfxEnabled ? "on" : "off");
+      if (!sfxEnabled) stopSpeaking();
+      syncToggleButtons();
+      if (sfxEnabled) playCompanionChime(state.companion);
+    });
+
+    $("#ctrl-cursor").addEventListener("click", () => {
+      state.customCursor = !state.customCursor;
+      savePref("sportmap:v7:cursor", state.customCursor ? "on" : "off");
+      document.documentElement.dataset.customCursor = state.customCursor ? "on" : "off";
+      syncToggleButtons();
+      playMechanicalTick(false);
     });
 
     $("#ctrl-motion-btn").addEventListener("click", () => {
@@ -2578,7 +3375,644 @@
       $("#create-intent-dialog").showModal();
     });
 
-    window.addEventListener("resize", () => layoutOrbit(state.visualPos));
+    window.addEventListener("resize", () => {
+      layoutOrbit(state.visualPos);
+      resizeFxCanvases();
+      if (state.tourActive) positionTourStep(state.tourStep, false);
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 13. COMPANION AMBIENT BACKGROUND FX (PINO · BIBI · KIKO × 5 DRAGONS)
+  // ------------------------------------------------------------------------
+  const ambientCanvas = $("#ambient-fx-canvas");
+  const ambientCtx = ambientCanvas ? ambientCanvas.getContext("2d") : null;
+  const fxCanvas = $("#fx-overlay-canvas");
+  const fxCtx = fxCanvas ? fxCanvas.getContext("2d") : null;
+  let ambientParticles = [];
+  let ambientRings = [];
+  let fxParticles = [];
+  let fxRings = [];
+  let ambientClock = 0;
+
+  function resizeFxCanvases() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (ambientCanvas) {
+      ambientCanvas.width = Math.floor(w * dpr);
+      ambientCanvas.height = Math.floor(h * dpr);
+      if (ambientCtx) ambientCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    if (fxCanvas) {
+      fxCanvas.width = Math.floor(w * dpr);
+      fxCanvas.height = Math.floor(h * dpr);
+      if (fxCtx) fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+
+  function resetAmbientParticles() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const count = w < 760 ? 22 : 42;
+    ambientParticles = [];
+    ambientRings = [];
+    for (let i = 0; i < count; i++) {
+      ambientParticles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.8 + Math.random() * 4.2,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: -0.25 - Math.random() * 0.85,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.22 + Math.random() * 0.55,
+      });
+    }
+  }
+
+  function tickAmbientFx() {
+    if (!ambientCtx || document.hidden || state.mapOpen || document.documentElement.dataset.motion === "reduced") {
+      if (ambientCtx && document.documentElement.dataset.motion === "reduced") {
+        ambientCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+      requestAnimationFrame(tickAmbientFx);
+      return;
+    }
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ambientClock += 0.016;
+    ambientCtx.clearRect(0, 0, w, h);
+
+    const dragon = DRAGON_PALETTES[state.palette] || DRAGON_PALETTES.fire;
+    const isLight = state.theme === "light";
+    const [dr, dg, db] = dragon.rgb;
+    const buddy = state.companion;
+
+    if (buddy === "pino") {
+      // PINO WORLD: Bioluminescent floating leaf motes + expanding court-pulse rings
+      if (Math.random() < 0.016 && ambientRings.length < 4) {
+        ambientRings.push({
+          x: Math.random() < 0.5 ? w * 0.14 : w * 0.86,
+          y: h * (0.25 + Math.random() * 0.55),
+          r: 10,
+          maxR: 160 + Math.random() * 110,
+          alpha: 0.34,
+        });
+      }
+      for (let i = ambientRings.length - 1; i >= 0; i--) {
+        const rg = ambientRings[i];
+        rg.r += 1.25;
+        rg.alpha *= 0.985;
+        ambientCtx.strokeStyle = `rgba(48, 235, 168, ${rg.alpha * (isLight ? 0.55 : 0.9)})`;
+        ambientCtx.lineWidth = 1.4;
+        ambientCtx.beginPath();
+        ambientCtx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+        ambientCtx.stroke();
+        if (rg.r > rg.maxR || rg.alpha < 0.02) ambientRings.splice(i, 1);
+      }
+      for (const p of ambientParticles) {
+        p.x += Math.sin(ambientClock + p.phase) * 0.45 + p.vx * 0.4;
+        p.y += p.vy * 0.45;
+        if (p.y < -16) { p.y = h + 14; p.x = Math.random() * w; }
+        if (p.x < -16) p.x = w + 14;
+        if (p.x > w + 16) p.x = -14;
+        const a = p.alpha * (0.65 + 0.35 * Math.sin(ambientClock * 2 + p.phase)) * (isLight ? 0.55 : 0.85);
+        ambientCtx.save();
+        ambientCtx.translate(p.x, p.y);
+        ambientCtx.rotate(ambientClock * 0.6 + p.phase);
+        ambientCtx.fillStyle = p.phase > 3.14 ? `rgba(48, 235, 168, ${a})` : `rgba(${dr}, ${dg}, ${db}, ${a})`;
+        ambientCtx.beginPath();
+        ambientCtx.ellipse(0, 0, p.r * 1.4, p.r * 0.65, 0, 0, Math.PI * 2);
+        ambientCtx.fill();
+        ambientCtx.restore();
+      }
+    } else if (buddy === "bibi") {
+      // BIBI WORLD: Energetic rising dragon embers + diagonal kinetic spark streaks
+      for (const p of ambientParticles) {
+        p.x += Math.sin(ambientClock * 3.1 + p.phase) * 0.9 + 0.32;
+        p.y += p.vy * 1.35 - 0.35;
+        if (p.y < -18) { p.y = h + 16; p.x = Math.random() * w; }
+        if (p.x > w + 18) p.x = -14;
+        const a = p.alpha * (0.6 + 0.4 * Math.sin(ambientClock * 5 + p.phase)) * (isLight ? 0.58 : 0.92);
+        const grad = ambientCtx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, p.r * 2.4);
+        grad.addColorStop(0, `rgba(255, 224, 138, ${a})`);
+        grad.addColorStop(0.5, `rgba(${dr}, ${dg}, ${db}, ${a * 0.78})`);
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ambientCtx.fillStyle = grad;
+        ambientCtx.beginPath();
+        ambientCtx.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2);
+        ambientCtx.fill();
+        // Kinetic upward tail
+        ambientCtx.strokeStyle = `rgba(255, 130, 62, ${a * 0.45})`;
+        ambientCtx.lineWidth = 1.2;
+        ambientCtx.beginPath();
+        ambientCtx.moveTo(p.x, p.y);
+        ambientCtx.lineTo(p.x - 4, p.y + 11);
+        ambientCtx.stroke();
+      }
+    } else {
+      // KIKO WORLD: Flowing Aurora Light Ribbons + Twinkling Frost Constellations
+      for (let band = 0; band < 2; band++) {
+        ambientCtx.beginPath();
+        const baseY = h * (0.16 + band * 0.14);
+        for (let x = 0; x <= w; x += 36) {
+          const y = baseY + Math.sin(x * 0.0045 + ambientClock * (0.7 + band * 0.3) + band * 2) * 34;
+          if (x === 0) ambientCtx.moveTo(x, y);
+          else ambientCtx.lineTo(x, y);
+        }
+        ambientCtx.strokeStyle = band === 0
+          ? `rgba(68, 210, 255, ${isLight ? 0.18 : 0.22})`
+          : `rgba(${dr}, ${dg}, ${db}, ${isLight ? 0.14 : 0.18})`;
+        ambientCtx.lineWidth = 28;
+        ambientCtx.lineCap = "round";
+        ambientCtx.stroke();
+      }
+      for (let i = 0; i < ambientParticles.length; i++) {
+        const p = ambientParticles[i];
+        p.x += p.vx * 0.35;
+        p.y += Math.cos(ambientClock * 0.9 + p.phase) * 0.22;
+        if (p.x < -14) p.x = w + 12;
+        if (p.x > w + 14) p.x = -12;
+        const twinkle = 0.45 + 0.55 * Math.abs(Math.sin(ambientClock * 2.2 + p.phase));
+        const a = p.alpha * twinkle * (isLight ? 0.6 : 0.95);
+        ambientCtx.fillStyle = i % 2 === 0 ? `rgba(140, 232, 255, ${a})` : `rgba(${dr}, ${dg}, ${db}, ${a})`;
+        ambientCtx.beginPath();
+        ambientCtx.arc(p.x, p.y, p.r * 0.78, 0, Math.PI * 2);
+        ambientCtx.fill();
+        // Constellation micro-lines for close frost stars
+        if (i + 1 < ambientParticles.length) {
+          const q = ambientParticles[i + 1];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < 115) {
+            ambientCtx.strokeStyle = `rgba(110, 224, 255, ${(1 - dist / 115) * (isLight ? 0.16 : 0.22)})`;
+            ambientCtx.lineWidth = 0.9;
+            ambientCtx.beginPath();
+            ambientCtx.moveTo(p.x, p.y);
+            ambientCtx.lineTo(q.x, q.y);
+            ambientCtx.stroke();
+          }
+        }
+      }
+    }
+
+    requestAnimationFrame(tickAmbientFx);
+  }
+
+  // ------------------------------------------------------------------------
+  // 14. SPORT-SPECIFIC CURSOR TRAIL & CLICK IMPACT BURSTS (9 UNIQUE FX)
+  // ------------------------------------------------------------------------
+  function spawnSportBurst(x, y, sportId = getActiveSport().id) {
+    if (!fxCtx || document.documentElement.dataset.motion === "reduced") return;
+    const fx = SPORT_FX[sportId] || SPORT_FX.badminton;
+    const dragon = DRAGON_PALETTES[state.palette] || DRAGON_PALETTES.fire;
+
+    // Expanding shockwave ring(s)
+    const ringCount = sportId === "swimming" ? 3 : sportId === "cycling" ? 2 : 1;
+    for (let r = 0; r < ringCount; r++) {
+      fxRings.push({
+        x,
+        y,
+        r: 8 + r * 6,
+        speed: 3.4 - r * 0.55,
+        alpha: 0.82 - r * 0.16,
+        color: r === 0 ? fx.primary : dragon.neon,
+        dashed: sportId === "cycling" || sportId === "football",
+      });
+    }
+
+    const count = sportId === "billiards" ? 10 : sportId === "swimming" ? 14 : 16;
+    const poolColors = ["#facc15", "#2563eb", "#ef4444", "#9333ea", "#f97316", "#16a34a", "#111827"];
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      const spd = 2.4 + Math.random() * 4.6;
+      fxParticles.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - (sportId === "basketball" || sportId === "badminton" ? 1.8 : 0),
+        r: sportId === "billiards" ? 5.2 : 2.5 + Math.random() * 3.4,
+        alpha: 1,
+        decay: 0.024 + Math.random() * 0.016,
+        gravity: sportId === "swimming" ? -0.05 : sportId === "basketball" || sportId === "football" ? 0.14 : 0.04,
+        color:
+          sportId === "billiards"
+            ? poolColors[i % poolColors.length]
+            : i % 3 === 0
+            ? dragon.neon
+            : i % 2 === 0
+            ? fx.primary
+            : fx.secondary,
+        shape:
+          sportId === "running" || sportId === "badminton"
+            ? "streak"
+            : sportId === "swimming"
+            ? "bubble"
+            : sportId === "pickleball" || sportId === "tennis"
+            ? "spark"
+            : "orb",
+      });
+    }
+  }
+
+  function triggerCardSportEffect(card, event, sportId) {
+    card.classList.remove("is-sport-impact");
+    void card.offsetWidth;
+    card.classList.add("is-sport-impact");
+    playMechanicalTick(true);
+    const rect = card.getBoundingClientRect();
+    const x = event?.clientX || rect.left + rect.width / 2;
+    const y = event?.clientY || rect.top + rect.height / 2;
+    spawnSportBurst(x, y, sportId);
+  }
+
+  let lastTrailTs = 0;
+  function bindCursorTrailAndShield() {
+    // Subtle sport-colored cursor trail on fine pointers
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (!state.customCursor || e.pointerType !== "mouse" || document.documentElement.dataset.motion === "reduced") return;
+        const now = performance.now();
+        if (now - lastTrailTs < 34) return;
+        lastTrailTs = now;
+        const fx = SPORT_FX[getActiveSport().id] || SPORT_FX.badminton;
+        fxParticles.push({
+          x: e.clientX + 12,
+          y: e.clientY + 12,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: (Math.random() - 0.5) * 0.8 - 0.25,
+          r: 2.2 + Math.random() * 2,
+          alpha: 0.65,
+          decay: 0.045,
+          gravity: 0,
+          color: fx.primary,
+          shape: getActiveSport().id === "swimming" ? "bubble" : "orb",
+        });
+      },
+      { passive: true }
+    );
+
+    // Click burst on interactive stage buttons / sport pills
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".orbit-item, .qp-pill, .cta-pill-dark, .primary-studio-cta, .locker-card")) {
+        spawnSportBurst(e.clientX, e.clientY, getActiveSport().id);
+      }
+    });
+
+    // Global Anti-Copy / Anti-Long-Press Drag Protection (preserves Inputs/Textareas!)
+    document.addEventListener("dragstart", (e) => {
+      if (!e.target.closest("input, textarea, [data-selectable]")) e.preventDefault();
+    });
+    document.addEventListener("contextmenu", (e) => {
+      if (e.target.closest(".arena-stage, .roam-buddy, .companion-fab, .trio-switcher, .game-card, .intent-card, .locker-card")) {
+        e.preventDefault();
+      }
+    });
+  }
+
+  function tickFxOverlay() {
+    if (!fxCtx || document.hidden) {
+      requestAnimationFrame(tickFxOverlay);
+      return;
+    }
+    if (fxParticles.length === 0 && fxRings.length === 0) {
+      requestAnimationFrame(tickFxOverlay);
+      return;
+    }
+    fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    for (let i = fxRings.length - 1; i >= 0; i--) {
+      const rg = fxRings[i];
+      rg.r += rg.speed;
+      rg.alpha *= 0.92;
+      fxCtx.save();
+      fxCtx.strokeStyle = rg.color;
+      fxCtx.globalAlpha = rg.alpha;
+      fxCtx.lineWidth = 2.2;
+      if (rg.dashed) fxCtx.setLineDash([6, 5]);
+      fxCtx.beginPath();
+      fxCtx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+      fxCtx.stroke();
+      fxCtx.restore();
+      if (rg.alpha < 0.03) fxRings.splice(i, 1);
+    }
+
+    for (let i = fxParticles.length - 1; i >= 0; i--) {
+      const p = fxParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.gravity;
+      p.vx *= 0.96;
+      p.alpha -= p.decay;
+      if (p.alpha <= 0.02) {
+        fxParticles.splice(i, 1);
+        continue;
+      }
+      fxCtx.save();
+      fxCtx.globalAlpha = p.alpha;
+      if (p.shape === "streak") {
+        fxCtx.strokeStyle = p.color;
+        fxCtx.lineWidth = 2.4;
+        fxCtx.lineCap = "round";
+        fxCtx.beginPath();
+        fxCtx.moveTo(p.x, p.y);
+        fxCtx.lineTo(p.x - p.vx * 3.2, p.y - p.vy * 3.2);
+        fxCtx.stroke();
+      } else if (p.shape === "bubble") {
+        fxCtx.strokeStyle = p.color;
+        fxCtx.lineWidth = 1.6;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        fxCtx.stroke();
+      } else if (p.shape === "spark") {
+        fxCtx.fillStyle = p.color;
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(Math.atan2(p.vy, p.vx));
+        fxCtx.fillRect(-p.r * 1.4, -p.r * 0.45, p.r * 2.8, p.r * 0.9);
+      } else {
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      fxCtx.restore();
+    }
+
+    requestAnimationFrame(tickFxOverlay);
+  }
+
+  // ------------------------------------------------------------------------
+  // 15. FREELY ROAMING 3 COMPANIONS + JUMPING VOICE-GUIDED ONBOARDING TOUR
+  // ------------------------------------------------------------------------
+  const roamActors = [];
+
+  function pickRoamWaypoint(actorIdx) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const isSmall = w <= 960;
+    const m = isSmall ? 34 : 52;
+    // Keep roaming lively across the perimeter corridors without obscuring central interactive forms
+    const zones = [
+      { x: m + Math.random() * (w * 0.2), y: 74 + Math.random() * 54 },
+      { x: w - m - Math.random() * (w * 0.22), y: 78 + Math.random() * 64 },
+      { x: m + Math.random() * 36, y: h * 0.34 + Math.random() * (h * 0.38) },
+      { x: w - m - Math.random() * 38, y: h * 0.28 + Math.random() * (h * 0.34) },
+      { x: m + Math.random() * (w * 0.34), y: h - (isSmall ? 100 : 54) },
+      { x: w * 0.45 + Math.random() * (w * 0.28), y: h - (isSmall ? 104 : 52) },
+    ];
+    return zones[(actorIdx * 2 + Math.floor(Math.random() * zones.length)) % zones.length];
+  }
+
+  function initRoamingCompanions() {
+    const layer = $("#roam-layer");
+    if (!layer) return;
+    layer.innerHTML = "";
+    layer.hidden = !state.roamEnabled;
+
+    const specs = [
+      { id: "pino", speed: 58, x: 54, y: Math.min(220, window.innerHeight * 0.3) },
+      { id: "bibi", speed: 92, x: Math.max(120, window.innerWidth - 62), y: Math.min(260, window.innerHeight * 0.36) },
+      { id: "kiko", speed: 44, x: 64, y: Math.max(220, window.innerHeight - 96) },
+    ];
+
+    roamActors.length = 0;
+    specs.forEach((sp, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `roam-buddy roam-buddy--${sp.id}${sp.id === state.companion ? " is-active-leader" : ""}`;
+      btn.dataset.buddyId = sp.id;
+      btn.setAttribute("aria-label", `Trợ lý ${COMPANIONS[sp.id].short} đang dạo chơi — bấm để trò chuyện`);
+      btn.innerHTML = `
+        <span class="roam-buddy-sprite">
+          <span class="roam-buddy-aura" aria-hidden="true"></span>
+          <img src="${companionArtPath(sp.id, "wave")}" alt="${COMPANIONS[sp.id].short}" width="52" height="52" draggable="false">
+        </span>
+        <span class="roam-buddy-tag">${COMPANIONS[sp.id].short}</span>
+      `;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setCompanion(sp.id, true);
+        spawnSportBurst(e.clientX, e.clientY, getActiveSport().id);
+      });
+      layer.appendChild(btn);
+
+      const wp = pickRoamWaypoint(i);
+      roamActors.push({
+        id: sp.id,
+        el: btn,
+        x: sp.x,
+        y: sp.y,
+        tx: wp.x,
+        ty: wp.y,
+        speed: sp.speed,
+        pauseUntil: 0,
+        leap: null,
+      });
+    });
+
+    let lastTs = performance.now();
+    function roamLoop(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+
+      const reduced = document.documentElement.dataset.motion === "reduced";
+      const modalOpen = Boolean(document.querySelector("dialog[open]"));
+
+      roamActors.forEach((a, idx) => {
+        const isTourGuide = state.tourActive && a.id === state.companion;
+        if (!state.roamEnabled && !isTourGuide) {
+          a.el.style.opacity = "0";
+          a.el.style.pointerEvents = "none";
+          return;
+        }
+        a.el.style.opacity = modalOpen && !isTourGuide ? "0.22" : "1";
+        a.el.style.pointerEvents = modalOpen && !isTourGuide ? "none" : "auto";
+
+        if (a.leap) {
+          const t = Math.min(1, (now - a.leap.start) / a.leap.duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          const arc = Math.sin(t * Math.PI) * a.leap.height;
+          a.x = a.leap.sx + (a.leap.tx - a.leap.sx) * ease;
+          a.y = a.leap.sy + (a.leap.ty - a.leap.sy) * ease - arc;
+          a.el.classList.toggle("is-flipped", a.leap.tx < a.leap.sx);
+          if (t >= 1) {
+            a.x = a.leap.tx;
+            a.y = a.leap.ty;
+            a.el.classList.add("is-tour-leaping");
+            spawnSportBurst(a.x, a.y, getActiveSport().id);
+            a.leap = null;
+          }
+        } else if (!isTourGuide && !reduced && !modalOpen && now >= a.pauseUntil) {
+          const dx = a.tx - a.x;
+          const dy = a.ty - a.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 10) {
+            a.pauseUntil = now + 1400 + Math.random() * 2400;
+            const next = pickRoamWaypoint(idx);
+            a.tx = next.x;
+            a.ty = next.y;
+          } else {
+            const step = Math.min(dist, a.speed * dt);
+            a.x += (dx / dist) * step;
+            a.y += (dy / dist) * step;
+            a.el.classList.toggle("is-flipped", dx < -2);
+          }
+        }
+
+        // Clamp safely inside viewport
+        const clampedX = Math.max(28, Math.min(window.innerWidth - 28, a.x));
+        const clampedY = Math.max(36, Math.min(window.innerHeight - 36, a.y));
+        a.el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0)`;
+      });
+
+      requestAnimationFrame(roamLoop);
+    }
+    requestAnimationFrame(roamLoop);
+  }
+
+  function leapActiveCompanionTo(targetX, targetY) {
+    const actor = roamActors.find((a) => a.id === state.companion);
+    if (!actor) return;
+    const layer = $("#roam-layer");
+    if (layer) layer.hidden = false;
+    actor.el.classList.remove("is-tour-leaping");
+    actor.leap = {
+      sx: actor.x,
+      sy: actor.y,
+      tx: Math.max(36, Math.min(window.innerWidth - 36, targetX)),
+      ty: Math.max(44, Math.min(window.innerHeight - 44, targetY)),
+      start: performance.now(),
+      duration: 560,
+      height: 78,
+    };
+  }
+
+  const TOUR_STEPS = [
+    {
+      selector: "#orbit-viewport",
+      text: "Chào bạn mới! Lướt ngang vòng 3D ở giữa này để xoay qua 9 môn thể thao, và để ý con trỏ chuột biến hình theo từng môn nhé!",
+    },
+    {
+      selector: "#vernier-dial",
+      text: "Thanh thước Vernier ở dưới dùng để kéo nhanh từng môn cực mượt như vòng xoay cơ học.",
+    },
+    {
+      selector: "#btn-open-showcase",
+      text: "Chạm vật thể ở tâm hoặc bấm vào đây để mở tủ kèo 3D, xem sơ đồ suất thật và xuất thẻ PNG có mã QR chia sẻ!",
+    },
+    {
+      selector: "#nav-list",
+      mobileSelector: '.mnav-item[data-mode="list"]',
+      text: "Tab Danh sách hiển thị tất cả kèo mở và lời rủ gom người dạng khung neon đều tăm tắp, chạm vào sẽ bung hiệu ứng riêng của môn đó.",
+    },
+    {
+      selector: "#nav-onboarding",
+      mobileSelector: '.mnav-item[data-mode="onboarding"]',
+      text: "Vào Xếp túi 3D để chọn 1 đến 5 môn sở trường và lưu tên hiển thị của bạn trên sân.",
+    },
+    {
+      selector: "#btn-create-toast",
+      text: "Cuối cùng, bấm Tạo kèo ở góc trên phải bất cứ lúc nào để mở sân mới và mời bạn bè quét QR tham gia ngay!",
+    },
+  ];
+
+  function resolveTourTarget(step) {
+    const isMobile = window.innerWidth <= 960 || document.documentElement.dataset.preview === "mobile";
+    let el = isMobile && step.mobileSelector ? document.querySelector(step.mobileSelector) : document.querySelector(step.selector);
+    if (!el || el.getBoundingClientRect().width === 0) {
+      el = document.querySelector(step.mobileSelector || step.selector);
+    }
+    return el;
+  }
+
+  function positionTourStep(idx, speak = true) {
+    const step = TOUR_STEPS[idx];
+    if (!step) {
+      stopGuidedTour();
+      return;
+    }
+    const target = resolveTourTarget(step);
+    const spot = $("#tour-spotlight");
+    const bubble = $("#tour-bubble");
+    if (!target || !spot || !bubble) return;
+
+    const r = target.getBoundingClientRect();
+    const pad = 8;
+    spot.hidden = false;
+    spot.style.top = `${Math.max(4, r.top - pad)}px`;
+    spot.style.left = `${Math.max(4, r.left - pad)}px`;
+    spot.style.width = `${Math.min(window.innerWidth - 8, r.width + pad * 2)}px`;
+    spot.style.height = `${Math.min(window.innerHeight - 8, r.height + pad * 2)}px`;
+
+    // Leap active companion onto the top-right edge of the target zone!
+    const jumpX = Math.min(window.innerWidth - 46, r.right + 14);
+    const jumpY = Math.max(48, r.top - 8);
+    leapActiveCompanionTo(jumpX, jumpY);
+
+    // Populate dialogue bubble
+    const meta = COMPANIONS[state.companion] || COMPANIONS.pino;
+    $("#tour-buddy-img").src = companionArtPath(meta.id, "wave");
+    $("#tour-buddy-name").textContent = meta.full;
+    $("#tour-step-badge").textContent = `Bước ${idx + 1} / ${TOUR_STEPS.length}`;
+    $("#tour-bubble-text").textContent = step.text;
+    $("#btn-tour-next").textContent = idx === TOUR_STEPS.length - 1 ? "Hoàn tất ✓" : "Tiếp theo →";
+    bubble.hidden = false;
+
+    // Position bubble smartly inside viewport bounds
+    const bw = Math.min(344, window.innerWidth - 24);
+    const bh = 166;
+    let bx = r.left + r.width / 2 - bw / 2;
+    bx = Math.max(12, Math.min(window.innerWidth - bw - 12, bx));
+    let by = r.bottom + 18;
+    if (by + bh > window.innerHeight - 16) {
+      by = Math.max(16, r.top - bh - 18);
+    }
+    bubble.style.left = `${bx.toFixed(0)}px`;
+    bubble.style.top = `${by.toFixed(0)}px`;
+
+    if (speak) {
+      speakCompanion(step.text, meta.id);
+    }
+  }
+
+  function startGuidedTour() {
+    if (state.mode !== "stage") setAppMode("stage");
+    if (state.stageView !== "orbit") closeShowcase();
+    state.tourActive = true;
+    state.tourStep = 0;
+    const layer = $("#roam-layer");
+    if (layer) layer.hidden = false;
+    requestAnimationFrame(() => positionTourStep(0, true));
+  }
+
+  function nextTourStep() {
+    if (!state.tourActive) return;
+    if (state.tourStep >= TOUR_STEPS.length - 1) {
+      stopGuidedTour();
+      cueCompanion("cheer", `${COMPANIONS[state.companion].short}: Tuyệt vời! Bạn đã sẵn sàng ra sân rồi đó!`);
+      playCompanionChime(state.companion);
+      return;
+    }
+    state.tourStep += 1;
+    positionTourStep(state.tourStep, true);
+  }
+
+  function replayTourVoice() {
+    const step = TOUR_STEPS[state.tourStep];
+    if (step) speakCompanion(step.text, state.companion);
+  }
+
+  function stopGuidedTour() {
+    state.tourActive = false;
+    stopSpeaking();
+    const spot = $("#tour-spotlight");
+    const bubble = $("#tour-bubble");
+    if (spot) spot.hidden = true;
+    if (bubble) bubble.hidden = true;
+    roamActors.forEach((a) => a.el.classList.remove("is-tour-leaping"));
+    const layer = $("#roam-layer");
+    if (layer && !state.roamEnabled) layer.hidden = true;
   }
 
   // ------------------------------------------------------------------------
@@ -2587,10 +4021,16 @@
   buildOrbitDOM();
   bindInteractiveGestures();
   bindControls();
+  bindCursorTrailAndShield();
+  resizeFxCanvases();
+  resetAmbientParticles();
+  initRoamingCompanions();
+  requestAnimationFrame(tickAmbientFx);
+  requestAnimationFrame(tickFxOverlay);
   setCompanion(state.companion, false);
   selectSport(1, false);
   layoutOrbit(state.visualPos);
   renderIntents();
   hydrateFromEdge(state.city);
-  setTimeout(() => cueCompanion("wave", COMPANIONS[state.companion].greeting), 600);
+  setTimeout(() => cueCompanion("wave", COMPANIONS[state.companion].greeting), 650);
 })();
