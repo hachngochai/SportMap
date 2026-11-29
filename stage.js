@@ -1440,7 +1440,9 @@
         spawnSportBurst(livingActor.x, livingActor.y, getActiveSport().id);
       }
       if (typeof livingActor !== "undefined") {
-        livingActor.spinBoost = 360;
+        livingActor.spinBoost = Math.PI * 2;
+        livingActor.waveBoost = 1.0;
+        livingActor.hopBoost = 8;
       }
     }
   }
@@ -3871,17 +3873,18 @@
   //     (Only the 1 selected companion renders — silky 60fps 3D banking)
   // ------------------------------------------------------------------------
   const livingActor = {
-    x: Math.max(90, window.innerWidth - 68),
-    y: Math.max(120, window.innerHeight - 84),
+    x: Math.max(90, window.innerWidth - 78),
+    y: Math.max(120, window.innerHeight - 92),
     vx: 0,
     vy: 0,
-    tx: Math.max(90, window.innerWidth - 68),
-    ty: Math.max(120, window.innerHeight - 84),
+    tx: Math.max(90, window.innerWidth - 78),
+    ty: Math.max(120, window.innerHeight - 92),
     rotY: 0,
     rotX: 0,
     rotZ: 0,
     spinBoost: 0,
     hopBoost: 0,
+    waveBoost: 0,
     hovered: false,
     dragging: false,
     pauseUntil: 0,
@@ -3894,16 +3897,15 @@
     const w = window.innerWidth;
     const h = window.innerHeight;
     const isSmall = w <= 960;
-    const m = isSmall ? 46 : 64;
-    const bottomSafe = isSmall ? 112 : 76;
+    const m = isSmall ? 54 : 76;
+    const bottomSafe = isSmall ? 120 : 88;
     const anchors = [
       { x: w - m, y: h - bottomSafe },
       { x: w - m - Math.min(80, w * 0.08), y: Math.max(150, h * 0.42) },
       { x: m, y: h - bottomSafe },
       { x: m + Math.min(48, w * 0.04), y: Math.max(150, h * 0.48) },
-      { x: w - m, y: Math.max(132, h * 0.24) },
+      { x: w - m, y: Math.max(138, h * 0.25) },
     ];
-    // Pick a different comfortable perimeter anchor from current position
     const candidates = anchors.filter((pt) => Math.hypot(pt.x - livingActor.x, pt.y - livingActor.y) > 120);
     const pool = candidates.length ? candidates : anchors;
     return pool[Math.floor(Math.random() * pool.length)];
@@ -3914,16 +3916,22 @@
     const trigger = $("#companion-trigger");
     const bodyEl = $("#lc-body");
     const shadowEl = $("#lc-shadow");
+    const canvas3d = $("#companion-3d-canvas");
+    const fallbackImg = $("#companion-actor-img");
     if (!container || !trigger || !bodyEl) return;
 
+    const renderer3d = canvas3d && window.SportMapCompanion3D ? new window.SportMapCompanion3D(canvas3d) : null;
+    const hasWebGL3D = Boolean(renderer3d && renderer3d.ready);
+    if (canvas3d) canvas3d.hidden = !hasWebGL3D;
+    if (fallbackImg) fallbackImg.hidden = hasWebGL3D;
+
     // Initial comfortable bottom-right resting position
-    livingActor.x = Math.max(60, window.innerWidth - (window.innerWidth <= 960 ? 48 : 66));
-    livingActor.y = Math.max(120, window.innerHeight - (window.innerWidth <= 960 ? 114 : 74));
+    livingActor.x = Math.max(66, window.innerWidth - (window.innerWidth <= 960 ? 54 : 76));
+    livingActor.y = Math.max(124, window.innerHeight - (window.innerWidth <= 960 ? 120 : 88));
     livingActor.tx = livingActor.x;
     livingActor.ty = livingActor.y;
     livingActor.pauseUntil = performance.now() + 2600;
 
-    // Track gentle pointer parallax
     window.addEventListener(
       "pointermove",
       (e) => {
@@ -3933,7 +3941,10 @@
       { passive: true }
     );
 
-    trigger.addEventListener("pointerenter", () => { livingActor.hovered = true; });
+    trigger.addEventListener("pointerenter", () => {
+      livingActor.hovered = true;
+      livingActor.waveBoost = 0.85;
+    });
     trigger.addEventListener("pointerleave", () => { livingActor.hovered = false; });
 
     // Smooth click-to-open integrated menu OR drag-to-reposition
@@ -3964,12 +3975,12 @@
         if (state.companionOpen) setCompanionPopover(false);
       }
       if (!moved) return;
-      livingActor.x = Math.max(44, Math.min(window.innerWidth - 44, startAX + dx));
-      livingActor.y = Math.max(54, Math.min(window.innerHeight - 54, startAY + dy));
+      livingActor.x = Math.max(54, Math.min(window.innerWidth - 54, startAX + dx));
+      livingActor.y = Math.max(64, Math.min(window.innerHeight - 64, startAY + dy));
       livingActor.tx = livingActor.x;
       livingActor.ty = livingActor.y;
-      livingActor.vx = dx * 0.08;
-      livingActor.vy = dy * 0.08;
+      livingActor.vx = dx * 0.14;
+      livingActor.vy = dy * 0.14;
     });
 
     const endActorPointer = (e) => {
@@ -3978,6 +3989,7 @@
       activePid = null;
       if (!moved) {
         setCompanionPopover(!state.companionOpen);
+        livingActor.waveBoost = 1.0;
         playMechanicalTick(false);
       } else {
         livingActor.pauseUntil = performance.now() + 4200;
@@ -3994,12 +4006,10 @@
       const reduced = document.documentElement.dataset.motion === "reduced";
       const modalOpen = Boolean(document.querySelector("dialog[open]"));
 
-      // Fade unobtrusively behind open dialogs unless guiding tour
       container.style.opacity = modalOpen && !state.tourActive ? "0.24" : "1";
       trigger.style.pointerEvents = modalOpen && !state.tourActive ? "none" : "auto";
 
       if (livingActor.leap) {
-        // Silky 3D parabolic leap for Guided Voice Tour
         const prog = Math.min(1, (now - livingActor.leap.start) / livingActor.leap.duration);
         const ease = 1 - Math.pow(1 - prog, 3);
         const arc = Math.sin(prog * Math.PI) * livingActor.leap.height;
@@ -4016,7 +4026,8 @@
           livingActor.ty = livingActor.y;
           livingActor.vx = 0;
           livingActor.vy = 0;
-          livingActor.hopBoost = 12;
+          livingActor.hopBoost = 9;
+          livingActor.waveBoost = 1.0;
           spawnSportBurst(livingActor.x, livingActor.y, getActiveSport().id);
           livingActor.leap = null;
         }
@@ -4031,7 +4042,6 @@
             livingActor.tx = wp.x;
             livingActor.ty = wp.y;
           } else if (now >= livingActor.pauseUntil) {
-            // Smooth critically-damped velocity steering (zero abrupt turns!)
             const maxSpd = state.companion === "bibi" ? 72 : state.companion === "kiko" ? 42 : 54;
             const desiredVx = (dx / Math.max(1, dist)) * Math.min(maxSpd, dist * 1.4);
             const desiredVy = (dy / Math.max(1, dist)) * Math.min(maxSpd, dist * 1.4);
@@ -4046,9 +4056,8 @@
             livingActor.y += livingActor.vy * dt;
           }
         } else {
-          // Rest smoothly at clean bottom-right station when roam is paused
-          const restX = Math.max(56, window.innerWidth - (window.innerWidth <= 960 ? 46 : 64));
-          const restY = Math.max(120, window.innerHeight - (window.innerWidth <= 960 ? 112 : 74));
+          const restX = Math.max(66, window.innerWidth - (window.innerWidth <= 960 ? 54 : 76));
+          const restY = Math.max(124, window.innerHeight - (window.innerWidth <= 960 ? 120 : 88));
           livingActor.x += (restX - livingActor.x) * Math.min(1, dt * 4.5);
           livingActor.y += (restY - livingActor.y) * Math.min(1, dt * 4.5);
           livingActor.vx *= 0.85;
@@ -4059,45 +4068,54 @@
         livingActor.vy *= 0.82;
       }
 
-      // Clamp cleanly inside viewport bounds
-      livingActor.x = Math.max(44, Math.min(window.innerWidth - 44, livingActor.x));
-      livingActor.y = Math.max(54, Math.min(window.innerHeight - 54, livingActor.y));
+      livingActor.x = Math.max(54, Math.min(window.innerWidth - 54, livingActor.x));
+      livingActor.y = Math.max(64, Math.min(window.innerHeight - 64, livingActor.y));
       container.classList.toggle("is-left-side", livingActor.x < window.innerWidth * 0.36);
-
-      // Compute silky organic 3D perspective float + velocity banking + gaze tilt
-      livingActor.spinBoost *= 0.88;
-      livingActor.hopBoost *= 0.86;
-      const buddy = state.companion;
-      const floatY = reduced
-        ? 0
-        : buddy === "pino"
-        ? -Math.abs(Math.sin(tSec * 2.3)) * 7.5
-        : buddy === "bibi"
-        ? Math.sin(tSec * 3.4) * 5.5
-        : Math.sin(tSec * 1.8) * 7.0;
-
-      const lookDx = Math.max(-1, Math.min(1, (livingActor.pointerX - livingActor.x) / 280));
-      const lookDy = Math.max(-1, Math.min(1, (livingActor.pointerY - livingActor.y) / 280));
-
-      const targetRotY = Math.max(-24, Math.min(24, livingActor.vx * 0.28 + lookDx * 14)) + livingActor.spinBoost;
-      const targetRotX = Math.max(-16, Math.min(16, -livingActor.vy * 0.16 - lookDy * 10));
-      const targetRotZ = Math.max(-12, Math.min(12, livingActor.vx * 0.11));
-
-      livingActor.rotY += (targetRotY - livingActor.rotY) * 0.14;
-      livingActor.rotX += (targetRotX - livingActor.rotX) * 0.14;
-      livingActor.rotZ += (targetRotZ - livingActor.rotZ) * 0.14;
-
-      const totalFloat = floatY - livingActor.hopBoost;
-      const squashY = 1 + Math.max(-0.04, Math.min(0.06, -totalFloat * 0.004));
-      const squashX = 1 / squashY;
-
       container.style.transform = `translate3d(${livingActor.x.toFixed(1)}px, ${livingActor.y.toFixed(1)}px, 0)`;
-      bodyEl.style.transform = `translate3d(0, ${totalFloat.toFixed(1)}px, 0) perspective(700px) rotateX(${livingActor.rotX.toFixed(1)}deg) rotateY(${livingActor.rotY.toFixed(1)}deg) rotateZ(${livingActor.rotZ.toFixed(1)}deg) scale3d(${squashX.toFixed(3)}, ${squashY.toFixed(3)}, 1)`;
+
+      // Decay kinetic boosts smoothly
+      livingActor.spinBoost *= Math.pow(0.06, dt);
+      livingActor.hopBoost *= Math.pow(0.08, dt);
+      livingActor.waveBoost = Math.max(state.tourActive ? 0.8 : 0, livingActor.waveBoost * Math.pow(0.28, dt));
+
+      const speed = Math.hypot(livingActor.vx, livingActor.vy);
+      const lookDx = Math.max(-1, Math.min(1, (livingActor.pointerX - livingActor.x) / 300));
+      const lookDy = Math.max(-1, Math.min(1, (livingActor.pointerY - livingActor.y) / 300));
+
+      // True 3D skeletal orientation (radians): turns smoothly into travel path OR faces user when idle/chatting
+      const travelYaw = speed > 10 && !state.tourActive && !state.companionOpen ? Math.atan2(livingActor.vx, 34) * 0.85 : 0;
+      const gazeYaw = lookDx * 0.44;
+      const targetYaw = (speed > 12 ? travelYaw : gazeYaw) + livingActor.spinBoost;
+      const targetPitch = lookDy * 0.22 + (livingActor.vy * 0.0025);
+      const targetRoll = Math.max(-0.26, Math.min(0.26, -livingActor.vx * 0.0036));
+
+      livingActor.rotY += (targetYaw - livingActor.rotY) * Math.min(1, dt * 8.5);
+      livingActor.rotX += (targetPitch - livingActor.rotX) * Math.min(1, dt * 8.5);
+      livingActor.rotZ += (targetRoll - livingActor.rotZ) * Math.min(1, dt * 8.5);
+
+      if (hasWebGL3D) {
+        const pal = DRAGON_PALETTES[state.palette] || DRAGON_PALETTES.fire;
+        renderer3d.render({
+          buddy: state.companion,
+          time: tSec,
+          dt,
+          yaw: livingActor.rotY,
+          pitch: livingActor.rotX,
+          roll: livingActor.rotZ,
+          speed,
+          waveBoost: livingActor.waveBoost,
+          hop: livingActor.hopBoost,
+          accentHex: pal.neon,
+          reduced,
+        });
+      } else {
+        const floatY = reduced ? 0 : Math.sin(tSec * 2.6) * 6;
+        bodyEl.style.transform = `translate3d(0, ${(floatY - livingActor.hopBoost).toFixed(1)}px, 0)`;
+      }
 
       if (shadowEl) {
-        const sScale = Math.max(0.68, 1 + totalFloat * 0.018);
+        const sScale = Math.max(0.72, 1 - livingActor.hopBoost * 0.02);
         shadowEl.style.transform = `scale(${sScale.toFixed(3)})`;
-        shadowEl.style.opacity = String(Math.max(0.24, 0.52 + totalFloat * 0.015).toFixed(2));
       }
 
       requestAnimationFrame(livingLoop);
@@ -4106,14 +4124,15 @@
   }
 
   function leapActiveCompanionTo(targetX, targetY) {
+    livingActor.spinBoost = Math.PI * 2;
     livingActor.leap = {
       sx: livingActor.x,
       sy: livingActor.y,
-      tx: Math.max(52, Math.min(window.innerWidth - 52, targetX)),
-      ty: Math.max(60, Math.min(window.innerHeight - 60, targetY)),
+      tx: Math.max(60, Math.min(window.innerWidth - 60, targetX)),
+      ty: Math.max(70, Math.min(window.innerHeight - 70, targetY)),
       start: performance.now(),
-      duration: 620,
-      height: 76,
+      duration: 640,
+      height: 82,
     };
   }
 
