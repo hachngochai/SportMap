@@ -676,10 +676,11 @@
         aria-controls="companion-popover"
         aria-label="Trợ lý 3D SportMap — chạm để mở điều khiển, chọn trợ lý, đổi màu và hướng dẫn"
       >
+        <span class="lc-neon-aura" aria-hidden="true"></span>
         <span class="lc-shadow" id="lc-shadow" aria-hidden="true"></span>
         <span class="lc-body" id="lc-body">
-          <canvas id="companion-3d-canvas" class="companion-3d-canvas" width="248" height="248" aria-hidden="true"></canvas>
-          <img id="companion-actor-img" class="lc-fallback-img" src="assets/pino-wave.webp" alt="Trợ lý Pino" width="70" height="70" draggable="false" hidden>
+          <canvas id="companion-3d-canvas" class="companion-3d-canvas" width="288" height="288" aria-hidden="true"></canvas>
+          <img id="companion-actor-img" class="lc-fallback-img" src="assets/pino-wave.webp" alt="Trợ lý Pino" width="84" height="84" draggable="false" hidden>
         </span>
       </button>
     </div>
@@ -728,37 +729,27 @@
         </div>
       </div>
 
-      <!-- 5 Clean Color Palettes: Đỏ · Xanh · Lục · Cam · Tím -->
+      <!-- Complete 20-Color Spectrum Vault with Arrow-Stepper Picker -->
       <div class="cp-section">
         <div class="cp-row-between">
-          <span class="cp-label">Bảng màu</span>
+          <span class="cp-label">Kho màu sắc (20 màu)</span>
           <div class="cp-seg" role="group" aria-label="Chế độ sáng tối">
             <button type="button" data-theme-btn="light" aria-pressed="false">Sáng</button>
             <button type="button" data-theme-btn="dark" aria-pressed="true">Tối</button>
           </div>
         </div>
-        <div class="cp-dragon-grid" role="group" aria-label="5 bảng màu chủ đạo">
-          <button type="button" class="dragon-swatch is-active" data-palette-btn="fire" title="Màu Đỏ">
-            <i style="background:linear-gradient(135deg,#ff3b3b,#ff9b8a)"></i>
-            <span>Đỏ</span>
+        <div class="cp-palette-stepper" id="palette-stepper" role="group" aria-label="Chọn màu bằng mũi tên chuyển màu">
+          <button type="button" class="palette-arrow-btn" id="btn-palette-prev" aria-label="Màu trước" title="Màu trước (←)">‹</button>
+          <button type="button" class="palette-display-pill" id="palette-display-pill" aria-live="polite" title="Bấm để chuyển màu tiếp theo hoặc dùng phím mũi tên ← →">
+            <span class="palette-orb" id="palette-active-orb" aria-hidden="true"></span>
+            <span class="palette-display-meta">
+              <strong id="palette-active-name">Đỏ</strong>
+              <small id="palette-active-count">1 / 20</small>
+            </span>
           </button>
-          <button type="button" class="dragon-swatch" data-palette-btn="ice" title="Màu Xanh">
-            <i style="background:linear-gradient(135deg,#0ea5e9,#8ce8ff)"></i>
-            <span>Xanh</span>
-          </button>
-          <button type="button" class="dragon-swatch" data-palette-btn="wind" title="Màu Lục">
-            <i style="background:linear-gradient(135deg,#10b981,#7cf5cb)"></i>
-            <span>Lục</span>
-          </button>
-          <button type="button" class="dragon-swatch" data-palette-btn="earth" title="Màu Cam">
-            <i style="background:linear-gradient(135deg,#f97316,#ffd08a)"></i>
-            <span>Cam</span>
-          </button>
-          <button type="button" class="dragon-swatch" data-palette-btn="lightning" title="Màu Tím">
-            <i style="background:linear-gradient(135deg,#9333ea,#dfb8ff)"></i>
-            <span>Tím</span>
-          </button>
+          <button type="button" class="palette-arrow-btn" id="btn-palette-next" aria-label="Màu tiếp theo" title="Màu tiếp theo (→)">›</button>
         </div>
+        <div class="palette-spectrum-bar" id="palette-spectrum-bar" role="listbox" aria-label="Dải 20 màu trong kho"></div>
       </div>
 
       <!-- Experience & Backend Utility Toggles -->

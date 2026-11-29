@@ -1054,14 +1054,52 @@
     try { window.localStorage.setItem("sportmap:v7:displayName", name); } catch {}
   }
 
+  const PALETTE_ORDER = [
+    "fire",
+    "coral",
+    "rose",
+    "pink",
+    "fuchsia",
+    "lightning",
+    "indigo",
+    "cobalt",
+    "ice",
+    "cyan",
+    "teal",
+    "wind",
+    "forest",
+    "lime",
+    "yellow",
+    "amber",
+    "earth",
+    "bronze",
+    "silver",
+    "obsidian",
+  ];
+
   const DRAGON_PALETTES = {
-    fire:      { id: "fire",      name: "Đỏ",   badge: "ĐỎ",   neon: "#ff4d4d", neon2: "#ff9c8f", bg1: "#1f0808", bg2: "#0a0303", card: "#1a0808", rgb: [255, 77, 77] },
-    ice:       { id: "ice",       name: "Xanh", badge: "XANH", neon: "#38bdf8", neon2: "#9ee8ff", bg1: "#081a29", bg2: "#040b12", card: "#0c1e2e", rgb: [56, 189, 248] },
-    wind:      { id: "wind",      name: "Lục",  badge: "LỤC",  neon: "#2ee5a8", neon2: "#98fce0", bg1: "#072119", bg2: "#030e0b", card: "#0a221b", rgb: [46, 229, 168] },
-    earth:     { id: "earth",     name: "Cam",  badge: "CAM",  neon: "#ff922b", neon2: "#ffd18c", bg1: "#211206", bg2: "#0c0703", card: "#1f1208", rgb: [255, 146, 43] },
-    lightning: { id: "lightning", name: "Tím",  badge: "TÍM",  neon: "#b574ff", neon2: "#e3c4ff", bg1: "#170b29", bg2: "#090412", card: "#190d2b", rgb: [181, 116, 255] },
+    fire:      { id: "fire",      name: "Đỏ",          badge: "ĐỎ",       neon: "#ff4d4d", neon2: "#ff9c8f", bg1: "#1f0808", bg2: "#0a0303", card: "#1a0808", rgb: [255, 77, 77],   swatch: "linear-gradient(135deg,#ef4444,#ff9c8f)" },
+    coral:     { id: "coral",     name: "Đỏ san hô",   badge: "SAN HÔ",   neon: "#ff6b7a", neon2: "#ffb8c0", bg1: "#21090d", bg2: "#0c0406", card: "#1c090d", rgb: [255, 107, 122], swatch: "linear-gradient(135deg,#e11d48,#ffb8c0)" },
+    rose:      { id: "rose",      name: "Hồng đào",    badge: "HỒNG ĐÀO", neon: "#fb7185", neon2: "#fecdd3", bg1: "#210a10", bg2: "#0b0407", card: "#1c0a10", rgb: [251, 113, 133], swatch: "linear-gradient(135deg,#f43f5e,#fecdd3)" },
+    pink:      { id: "pink",      name: "Hồng neon",   badge: "HỒNG",     neon: "#ff3ea5", neon2: "#ff9ed2", bg1: "#210817", bg2: "#0c0309", card: "#1d0815", rgb: [255, 62, 165],  swatch: "linear-gradient(135deg,#ec4899,#ff9ed2)" },
+    fuchsia:   { id: "fuchsia",   name: "Tím hồng",    badge: "TÍM HỒNG", neon: "#e879f9", neon2: "#f5d0fe", bg1: "#1d0924", bg2: "#0a030d", card: "#190820", rgb: [232, 121, 249], swatch: "linear-gradient(135deg,#d946ef,#f5d0fe)" },
+    lightning: { id: "lightning", name: "Tím",         badge: "TÍM",      neon: "#b574ff", neon2: "#e3c4ff", bg1: "#170b29", bg2: "#090412", card: "#190d2b", rgb: [181, 116, 255], swatch: "linear-gradient(135deg,#9333ea,#e3c4ff)" },
+    indigo:    { id: "indigo",    name: "Chàm",        badge: "CHÀM",     neon: "#818cf8", neon2: "#c7d2fe", bg1: "#0c0e29", bg2: "#050614", card: "#0e102b", rgb: [129, 140, 248], swatch: "linear-gradient(135deg,#4f46e5,#c7d2fe)" },
+    cobalt:    { id: "cobalt",    name: "Xanh coban",  badge: "COBAN",    neon: "#4f95ff", neon2: "#a8cbff", bg1: "#08142b", bg2: "#030914", card: "#0a172e", rgb: [79, 149, 255],  swatch: "linear-gradient(135deg,#2563eb,#a8cbff)" },
+    ice:       { id: "ice",       name: "Xanh dương",  badge: "XANH",     neon: "#38bdf8", neon2: "#9ee8ff", bg1: "#081a29", bg2: "#040b12", card: "#0c1e2e", rgb: [56, 189, 248],  swatch: "linear-gradient(135deg,#0ea5e9,#9ee8ff)" },
+    cyan:      { id: "cyan",      name: "Ngọc lam",    badge: "NGỌC LAM", neon: "#00e5ff", neon2: "#9cf6ff", bg1: "#051f26", bg2: "#020d11", card: "#072229", rgb: [0, 229, 255],   swatch: "linear-gradient(135deg,#06b6d4,#9cf6ff)" },
+    teal:      { id: "teal",      name: "Xanh ngọc",   badge: "XANH NGỌC",neon: "#2dd4bf", neon2: "#99f6e4", bg1: "#06211f", bg2: "#020d0d", card: "#082422", rgb: [45, 212, 191],  swatch: "linear-gradient(135deg,#0d9488,#99f6e4)" },
+    wind:      { id: "wind",      name: "Lục",         badge: "LỤC",      neon: "#2ee5a8", neon2: "#98fce0", bg1: "#072119", bg2: "#030e0b", card: "#0a221b", rgb: [46, 229, 168],  swatch: "linear-gradient(135deg,#10b981,#98fce0)" },
+    forest:    { id: "forest",    name: "Xanh lá đậm", badge: "LÁ ĐẬM",   neon: "#4ade80", neon2: "#bbf7d0", bg1: "#082111", bg2: "#030d06", card: "#0a2413", rgb: [74, 222, 128],  swatch: "linear-gradient(135deg,#16a34a,#bbf7d0)" },
+    lime:      { id: "lime",      name: "Vàng chanh",  badge: "CHANH",    neon: "#a3e635", neon2: "#d9f99d", bg1: "#162107", bg2: "#090d03", card: "#172408", rgb: [163, 230, 53],  swatch: "linear-gradient(135deg,#65a30d,#d9f99d)" },
+    yellow:    { id: "yellow",    name: "Vàng",        badge: "VÀNG",     neon: "#facc15", neon2: "#fef08a", bg1: "#211b05", bg2: "#0d0a02", card: "#221c07", rgb: [250, 204, 21],  swatch: "linear-gradient(135deg,#eab308,#fef08a)" },
+    amber:     { id: "amber",     name: "Hổ phách",    badge: "HỔ PHÁCH", neon: "#fbbf24", neon2: "#fde68a", bg1: "#211606", bg2: "#0d0902", card: "#211707", rgb: [251, 191, 36],  swatch: "linear-gradient(135deg,#d97706,#fde68a)" },
+    earth:     { id: "earth",     name: "Cam",         badge: "CAM",      neon: "#ff922b", neon2: "#ffd18c", bg1: "#211206", bg2: "#0c0703", card: "#1f1208", rgb: [255, 146, 43],  swatch: "linear-gradient(135deg,#f97316,#ffd18c)" },
+    bronze:    { id: "bronze",    name: "Nâu đồng",    badge: "NÂU ĐỒNG", neon: "#e09f67", neon2: "#f7d4b2", bg1: "#1f140c", bg2: "#0c0805", card: "#1d130b", rgb: [224, 159, 103], swatch: "linear-gradient(135deg,#a86432,#f7d4b2)" },
+    silver:    { id: "silver",    name: "Trắng bạc",   badge: "BẠC",      neon: "#e2e8f0", neon2: "#ffffff", bg1: "#141922", bg2: "#080a0f", card: "#151a24", rgb: [226, 232, 240], swatch: "linear-gradient(135deg,#64748b,#f8fafc)" },
+    obsidian:  { id: "obsidian",  name: "Đen than",    badge: "ĐEN THAN", neon: "#cbd5e1", neon2: "#ffffff", bg1: "#0d1016", bg2: "#040507", card: "#11151d", rgb: [203, 213, 225], swatch: "linear-gradient(135deg,#0f172a,#94a3b8)" },
   };
-  const LEGACY_PALETTE_MAP = { emerald: "wind", forest: "wind", mint: "wind", ocean: "ice", ivory: "earth" };
+  const LEGACY_PALETTE_MAP = { emerald: "wind", forest: "forest", mint: "teal", ocean: "ice", ivory: "amber" };
 
   const COMPANIONS = {
     pino: {
@@ -1142,6 +1180,7 @@
     palette: savedPalette,
     theme: savedTheme,
     companion: initialCompanion,
+    companionPose: "wave",
     posterBuddy: initialCompanion,
     roamEnabled: savedRoam,
     customCursor: savedCursor,
@@ -1539,8 +1578,27 @@
   }
 
   // ------------------------------------------------------------------------
-  // 6B. SINGLE LIVING 3D COMPANION SYSTEM (ONLY SELECTED COMPANION APPEARS)
+  // 6B. SINGLE LIVING 3D COMPANION SYSTEM (DAT'S 3D MODELS + DARK NEON GLOW)
   // ------------------------------------------------------------------------
+  let companionRenderer3d = null;
+  const SPORT_TRICK_MAP = {
+    football: "juggle",
+    badminton: "smash",
+    pickleball: "smash",
+    tennis: "smash",
+    basketball: "dunk",
+    billiards: "twirl",
+    running: "whistle",
+    cycling: "radar",
+    swimming: "cheer",
+  };
+
+  function triggerCompanionTrick(trick) {
+    if (!companionRenderer3d || !trick) return;
+    const dir = typeof livingActor !== "undefined" && livingActor.x > window.innerWidth * 0.5 ? -1 : 1;
+    companionRenderer3d.fireTrick(trick, dir);
+  }
+
   function setCompanion(id, announce = true) {
     if (!COMPANIONS[id]) return;
     state.companion = id;
@@ -1572,6 +1630,7 @@
     if (announce) {
       playCompanionChime(id);
       cueCompanion("wave", meta.greeting);
+      triggerCompanionTrick("signature");
       if (typeof speakCompanion === "function") speakCompanion(meta.greeting, id);
       if (typeof spawnSportBurst === "function" && typeof livingActor !== "undefined") {
         spawnSportBurst(livingActor.x, livingActor.y, getActiveSport().id);
@@ -1585,6 +1644,7 @@
   }
 
   function cueCompanion(pose = "wave", text = "") {
+    state.companionPose = pose;
     const actorImg = $("#companion-actor-img");
     const whisper = $("#companion-whisper");
     const speech = $("#pino-speech");
@@ -1592,11 +1652,15 @@
     if (typeof livingActor !== "undefined") {
       livingActor.hopBoost = 14;
     }
+    if (pose === "cheer") triggerCompanionTrick("cheer");
+    else if (pose === "radar") triggerCompanionTrick("radar");
+    else if (pose === "peek") triggerCompanionTrick("scout");
     clearTimeout(state.poseTimer);
     if (pose !== "wave" && !state.companionOpen) {
       state.poseTimer = setTimeout(() => {
+        state.companionPose = "wave";
         if (actorImg && !state.companionOpen) actorImg.src = companionArtPath(state.companion, "wave");
-      }, 2200);
+      }, 2400);
     }
     if (text && speech && whisper) {
       const label = COMPANIONS[state.companion]?.short || "Pino";
@@ -1738,7 +1802,12 @@
       state.activeQuickPick = null;
       state.activeMatchIdx = 0;
       state.selectedSlotId = null;
-      if (playSound) playMechanicalTick(false);
+      if (playSound) {
+        playMechanicalTick(false);
+        if (activeSport && SPORT_TRICK_MAP[activeSport.id]) {
+          triggerCompanionTrick(SPORT_TRICK_MAP[activeSport.id]);
+        }
+      }
     }
     ensureLoop();
     renderOrbitHUD();
@@ -5188,22 +5257,83 @@
       if (e.key === "Escape" && state.tourActive) stopGuidedTour();
     });
 
-    // 5 Clean Color Palettes (Đỏ · Xanh · Lục · Cam · Tím) + Light / Dark
-    document.querySelectorAll("[data-palette-btn]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.paletteBtn === state.palette);
-      btn.addEventListener("click", () => {
-        const pal = btn.dataset.paletteBtn;
-        if (!DRAGON_PALETTES[pal]) return;
-        state.palette = pal;
-        document.documentElement.dataset.palette = pal;
-        savePref("sportmap:v7:palette", pal);
-        document.querySelectorAll("[data-palette-btn]").forEach((b) =>
-          b.classList.toggle("is-active", b.dataset.paletteBtn === pal)
-        );
-        resetAmbientParticles();
-        playCompanionChime(state.companion);
-        showToast(`Đã đổi sang bảng màu ${DRAGON_PALETTES[pal].name}`);
+    // Complete 20-Color Spectrum Vault with Arrow-Stepper Picker + Light / Dark
+    const spectrumBar = $("#palette-spectrum-bar");
+    if (spectrumBar) {
+      spectrumBar.innerHTML = "";
+      PALETTE_ORDER.forEach((palId, idx) => {
+        const meta = DRAGON_PALETTES[palId];
+        if (!meta) return;
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "spectrum-dot";
+        dot.dataset.paletteId = palId;
+        dot.setAttribute("role", "option");
+        dot.setAttribute("aria-label", `${meta.name} (${idx + 1}/${PALETTE_ORDER.length})`);
+        dot.title = `${meta.name} (${idx + 1}/${PALETTE_ORDER.length})`;
+        dot.style.setProperty("--dot-bg", meta.swatch || meta.neon);
+        dot.style.setProperty("--dot-glow", meta.neon);
+        dot.addEventListener("click", () => applyPalette(palId, true));
+        spectrumBar.appendChild(dot);
       });
+    }
+
+    function syncPalettePickerUI() {
+      const idx = Math.max(0, PALETTE_ORDER.indexOf(state.palette));
+      const palId = PALETTE_ORDER[idx] || "fire";
+      const meta = DRAGON_PALETTES[palId] || DRAGON_PALETTES.fire;
+      const orb = $("#palette-active-orb");
+      const nameEl = $("#palette-active-name");
+      const countEl = $("#palette-active-count");
+      if (orb) orb.style.background = meta.swatch || `linear-gradient(135deg, ${meta.neon}, ${meta.neon2})`;
+      if (nameEl) nameEl.textContent = meta.name;
+      if (countEl) countEl.textContent = `${idx + 1} / ${PALETTE_ORDER.length}`;
+      if (spectrumBar) {
+        spectrumBar.querySelectorAll(".spectrum-dot").forEach((dot) => {
+          const isCur = dot.dataset.paletteId === palId;
+          dot.classList.toggle("is-active", isCur);
+          dot.setAttribute("aria-selected", String(isCur));
+        });
+      }
+    }
+
+    function applyPalette(palId, announce = true) {
+      if (!DRAGON_PALETTES[palId]) return;
+      state.palette = palId;
+      document.documentElement.dataset.palette = palId;
+      savePref("sportmap:v7:palette", palId);
+      syncPalettePickerUI();
+      resetAmbientParticles();
+      if (announce) {
+        playMechanicalTick(true);
+        if (typeof livingActor !== "undefined") livingActor.hopBoost = 6;
+        if (typeof spawnSportBurst === "function" && typeof livingActor !== "undefined") {
+          spawnSportBurst(livingActor.x, livingActor.y, getActiveSport().id);
+        }
+        const meta = DRAGON_PALETTES[palId];
+        const idx = PALETTE_ORDER.indexOf(palId) + 1;
+        showToast(`Bảng màu: ${meta.name} (${idx}/${PALETTE_ORDER.length})`);
+      }
+    }
+
+    function stepPalette(delta) {
+      const curIdx = Math.max(0, PALETTE_ORDER.indexOf(state.palette));
+      const nextIdx = (curIdx + delta + PALETTE_ORDER.length) % PALETTE_ORDER.length;
+      applyPalette(PALETTE_ORDER[nextIdx], true);
+    }
+
+    syncPalettePickerUI();
+    $("#btn-palette-prev")?.addEventListener("click", () => stepPalette(-1));
+    $("#btn-palette-next")?.addEventListener("click", () => stepPalette(1));
+    $("#palette-display-pill")?.addEventListener("click", () => stepPalette(1));
+    $("#palette-stepper")?.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepPalette(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepPalette(1);
+      }
     });
 
     document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
@@ -5217,6 +5347,12 @@
           b.setAttribute("aria-pressed", String(b.dataset.themeBtn === theme))
         );
         playMechanicalTick(false);
+        if (theme === "dark") {
+          triggerCompanionTrick("twirl");
+          if (typeof spawnSportBurst === "function" && typeof livingActor !== "undefined") {
+            spawnSportBurst(livingActor.x, livingActor.y, getActiveSport().id);
+          }
+        }
       });
     });
 
@@ -5710,7 +5846,8 @@
     if (!container || !trigger || !bodyEl) return;
 
     const renderer3d = canvas3d && window.SportMapCompanion3D ? new window.SportMapCompanion3D(canvas3d) : null;
-    const hasWebGL3D = Boolean(renderer3d && renderer3d.ready);
+    companionRenderer3d = renderer3d && renderer3d.ready ? renderer3d : null;
+    const hasWebGL3D = Boolean(companionRenderer3d);
     if (canvas3d) canvas3d.hidden = !hasWebGL3D;
     if (fallbackImg) fallbackImg.hidden = hasWebGL3D;
 
@@ -5884,17 +6021,29 @@
 
       if (hasWebGL3D) {
         const pal = DRAGON_PALETTES[state.palette] || DRAGON_PALETTES.fire;
+        const walkDir =
+          !livingActor.dragging && !state.companionOpen && !state.tourActive && Math.abs(livingActor.vx) > 10
+            ? livingActor.vx > 0
+              ? 1
+              : -1
+            : 0;
         renderer3d.render({
           buddy: state.companion,
+          pose: state.companionOpen ? "think" : state.companionPose || "wave",
+          walkDir,
           time: tSec,
           dt,
           yaw: livingActor.rotY,
           pitch: livingActor.rotX,
           roll: livingActor.rotZ,
           speed,
+          pointerX: lookDx,
+          pointerY: lookDy,
           waveBoost: livingActor.waveBoost,
           hop: livingActor.hopBoost,
           accentHex: pal.neon,
+          darkMode: state.theme !== "light",
+          autonomous: state.roamEnabled && !state.companionOpen && !state.tourActive && !livingActor.dragging && !livingActor.hovered,
           reduced,
         });
       } else {
@@ -5914,6 +6063,7 @@
 
   function leapActiveCompanionTo(targetX, targetY) {
     livingActor.spinBoost = Math.PI * 2;
+    triggerCompanionTrick("somersault");
     livingActor.leap = {
       sx: livingActor.x,
       sy: livingActor.y,
