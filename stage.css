@@ -2274,7 +2274,7 @@ button:hover .icon-3d {
   min-width: 0;
 }
 .messenger-peer-id strong { display: block; font-size: 13.5px; line-height: 1.25; }
-.messenger-peer-id span { display: block; font-size: 11px; color: var(--sm-muted); }
+.messenger-peer-id > div span { display: block; font-size: 11px; color: var(--sm-muted); }
 .messenger-consent-bar {
   padding: 9px 13px;
   border-bottom: 1px solid var(--sm-border);
