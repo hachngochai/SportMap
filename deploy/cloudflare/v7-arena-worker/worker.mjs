@@ -1,11 +1,12 @@
 import { DurableObject } from "cloudflare:workers";
 
-const GITHUB_PAGES_ORIGIN = "https://raw.githubusercontent.com/hachngochai/SportMap/4aa1033b36b8d50995923827a248375ea5717a6d";
+const GITHUB_PAGES_ORIGIN = "https://raw.githubusercontent.com/hachngochai/SportMap/34c2dbea734ff1e12c0dd3349497656da36517f7";
 
 const STATIC_ASSETS = {
   "/": { file: "index.html", type: "text/html; charset=utf-8" },
   "/index.html": { file: "index.html", type: "text/html; charset=utf-8" },
   "/stage.css": { file: "stage.css", type: "text/css; charset=utf-8" },
+  "/companion3d.js": { file: "companion3d.js", type: "application/javascript; charset=utf-8" },
   "/stage.js": { file: "stage.js", type: "application/javascript; charset=utf-8" },
   "/README.md": { file: "README.md", type: "text/markdown; charset=utf-8" },
   "/assets/pino-wave.webp": { file: "assets/pino-wave.webp", type: "image/webp", immutable: true },
