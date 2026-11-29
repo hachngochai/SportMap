@@ -91,11 +91,18 @@ export default {
           const city = resolveCity(url.searchParams.get("city"));
           const actorId = resolveActor();
           const stub = env.SPORTMAP_DB.getByName(`city:${city}`);
-          const [data, notifData] = await Promise.all([
+          const [data, notifData, dmData] = await Promise.all([
             stub.getBootstrap(city, actorId),
             actorId ? authStub.listNotifications(actorId) : Promise.resolve({ unreadCount: 0 }),
+            actorId ? authStub.listDmThreads(actorId) : Promise.resolve({ threads: [], pendingIncoming: 0 }),
           ]);
-          return jsonResponse({ ...data, authUser, unreadNotifications: notifData.unreadCount });
+          return jsonResponse({
+            ...data,
+            authUser,
+            unreadNotifications: notifData.unreadCount,
+            pendingDmCount: Number(dmData.pendingIncoming || 0),
+            dmThreadCount: (dmData.threads || []).length,
+          });
         }
 
         if (request.method === "GET" && pathname === "/api/v7/venues") {
@@ -326,6 +333,10 @@ export default {
           return jsonResponse(await authStub.markNotificationsRead(resolveActor(body.clientId), body.notificationId || null));
         }
 
+        if (request.method === "GET" && pathname === "/api/v7/dm/peers") {
+          const city = resolveCity(url.searchParams.get("city"));
+          return jsonResponse(await env.SPORTMAP_DB.getByName(`city:${city}`).listDmPeers(city, resolveActor(), url.searchParams.get("q") || ""));
+        }
         if (request.method === "GET" && pathname === "/api/v7/dm/threads") {
           return jsonResponse(await authStub.listDmThreads(resolveActor()));
         }

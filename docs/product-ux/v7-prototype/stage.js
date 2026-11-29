@@ -1199,8 +1199,14 @@
     authTab: "login",
     inboxTab: "notifs",
     unreadNotifications: 0,
+    pendingDmCount: 0,
     notifications: [],
     dmThreads: [],
+    dmPeers: [],
+    messengerSideTab: "threads",
+    activeDmThreadId: null,
+    draftDmPeer: null,
+    messengerPollTimer: null,
     clientId: getOrCreateClientId(),
     displayName: readSavedName() || "Thành viên SportMap",
     profileVisibility: "hidden",
@@ -1341,6 +1347,15 @@
       badge.hidden = !state.unreadNotifications;
       badge.textContent = state.unreadNotifications > 9 ? "9+" : String(state.unreadNotifications || 0);
     }
+    const chatBadge = $("#chat-unread-badge");
+    if (chatBadge) {
+      const dmNotifCount = (state.notifications || []).filter(
+        (n) => !n.isRead && (n.kind === "dm_request" || n.kind === "dm_message" || n.kind === "dm_accepted")
+      ).length;
+      const count = Math.max(Number(state.pendingDmCount || 0), dmNotifCount);
+      chatBadge.hidden = count <= 0;
+      chatBadge.textContent = count > 9 ? "9+" : String(count);
+    }
   }
 
   function populatePlayCellSelects() {
@@ -1387,6 +1402,7 @@
       state.groups = data.groups || [];
       state.authUser = data.authUser || null;
       state.unreadNotifications = Number(data.unreadNotifications || 0);
+      state.pendingDmCount = Number(data.pendingDmCount || 0);
 
       if (state.authUser?.displayName) {
         state.displayName = state.authUser.displayName;
@@ -2524,26 +2540,21 @@
         </div>
         <div class="game-card-foot">
           <span class="seats-pill">${spLabels}</span>
-          <button type="button" class="hud-ghost-pill is-compact" data-dm-btn="1">Nhắn mở đầu →</button>
+          <button type="button" class="hud-ghost-pill is-compact" data-dm-btn="1">💬 Nhắn tin →</button>
         </div>
       `;
       card.querySelector("h3").textContent = p.displayName;
       card.querySelector(".game-card-meta-line").textContent = `${p.scheduleNote}${p.bio ? ` · ${p.bio}` : ""}`;
       card.querySelector(".game-card-level").textContent = p.levelSummary;
       card.querySelector("[data-dm-btn]").addEventListener("click", () => {
-        openDmRequestModal(p.id, p.displayName, sportId);
+        openMessengerChat({ id: p.id, displayName: p.displayName, sportId, areaLabel: p.playCellLabel });
       });
       grid.appendChild(card);
     });
   }
 
   function openDmRequestModal(targetId, targetName, sportId) {
-    $("#dm-req-target-id").value = targetId;
-    $("#dm-req-target-name").value = targetName;
-    $("#dm-req-sport-id").value = sportId;
-    $("#dm-req-title").textContent = `Gửi lời mời kết nối tới ${targetName}`;
-    $("#dm-req-body").value = "";
-    $("#dm-request-dialog").showModal();
+    openMessengerChat({ id: targetId, displayName: targetName, sportId });
   }
 
   function renderGroups() {
@@ -2778,6 +2789,22 @@
             $("#convert-intent-dialog").showModal();
           });
           rightBtns.appendChild(convBtn);
+        }
+
+        if (!item.isCreator && item.creatorId) {
+          const dmBtn = document.createElement("button");
+          dmBtn.type = "button";
+          dmBtn.className = "interest-btn";
+          dmBtn.textContent = "💬 Nhắn";
+          dmBtn.addEventListener("click", () => {
+            openMessengerChat({
+              id: item.creatorId,
+              displayName: item.creatorName || "Người rủ kèo",
+              sportId: item.sportId || getActiveSport().id,
+              areaLabel: item.areaLabel || "",
+            });
+          });
+          rightBtns.appendChild(dmBtn);
         }
       }
 
@@ -4030,6 +4057,17 @@
               jumpToGameById(n.link.gameId, n.link.sportId);
             });
             card.appendChild(go);
+          } else if (n.link?.threadId) {
+            const go = document.createElement("button");
+            go.type = "button";
+            go.className = "qp-pill is-active";
+            go.style.alignSelf = "flex-start";
+            go.textContent = "💬 Mở tin nhắn →";
+            go.addEventListener("click", () => {
+              $("#inbox-dialog").close();
+              openMessengerChat(null, n.link.threadId);
+            });
+            card.appendChild(go);
           }
           nPanel.appendChild(card);
         });
@@ -4115,6 +4153,286 @@
         });
       }
     }
+  }
+
+  // ---- Dedicated 2-Pane Live Peer-to-Peer Messenger Controller ----
+  function initialsForName(name) {
+    const parts = String(name || "SM").trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return "SM";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function setMessengerSideTab(tab) {
+    state.messengerSideTab = tab === "peers" ? "peers" : "threads";
+    const isPeers = state.messengerSideTab === "peers";
+    if ($("#messenger-thread-list")) $("#messenger-thread-list").hidden = isPeers;
+    if ($("#messenger-peer-list")) $("#messenger-peer-list").hidden = !isPeers;
+    $("#msg-side-threads-tab")?.classList.toggle("is-active", !isPeers);
+    $("#msg-side-peers-tab")?.classList.toggle("is-active", isPeers);
+  }
+
+  function stopMessengerPoll() {
+    if (state.messengerPollTimer) {
+      clearInterval(state.messengerPollTimer);
+      state.messengerPollTimer = null;
+    }
+  }
+
+  function startMessengerPoll() {
+    stopMessengerPoll();
+    state.messengerPollTimer = setInterval(() => {
+      const dlg = $("#chat-dialog");
+      if (!dlg || !dlg.open) {
+        stopMessengerPoll();
+        return;
+      }
+      if (!document.hidden && state.apiLive) {
+        loadMessengerData(true);
+      }
+    }, 3500);
+  }
+
+  async function loadMessengerData(silent = false) {
+    const q = ($("#messenger-search-input")?.value || "").trim();
+    if (state.apiLive) {
+      try {
+        const [dRes, pRes] = await Promise.all([
+          apiRequest("/api/v7/dm/threads"),
+          apiRequest(`/api/v7/dm/peers?city=${encodeURIComponent(state.city)}&q=${encodeURIComponent(q)}`),
+        ]);
+        state.dmThreads = dRes.threads || [];
+        state.pendingDmCount = Number(dRes.pendingIncoming || 0);
+        state.dmPeers = pRes.peers || [];
+        syncHeaderAuthAndBadges();
+      } catch {}
+    } else if (state.dmPeers.length === 0) {
+      state.dmPeers = [
+        { id: "seed-p1", displayName: "Minh Khôi", sportId: "badminton", areaLabel: "Quận 10", subtitle: "Đánh đôi TB+" },
+        { id: "seed-p2", displayName: "Thanh Thảo", sportId: "pickleball", areaLabel: "Thủ Đức", subtitle: "Social cuối tuần" },
+      ];
+    }
+    renderMessengerUI(!silent);
+  }
+
+  function renderMessengerUI(shouldScroll = false) {
+    const q = foldVi($("#messenger-search-input")?.value || "");
+    const threads = (state.dmThreads || []).filter((th) =>
+      !q || foldVi(`${th.peerName} ${th.contextNote} ${(th.messages || []).map((m) => m.body).join(" ")}`).includes(q)
+    );
+    const peers = (state.dmPeers || []).filter((p) =>
+      !q || foldVi(`${p.displayName} ${p.areaLabel} ${p.subtitle}`).includes(q)
+    );
+
+    if ($("#msg-threads-count")) $("#msg-threads-count").textContent = String((state.dmThreads || []).length);
+    if ($("#msg-peers-count")) $("#msg-peers-count").textContent = String((state.dmPeers || []).length);
+
+    // 1. Render Threads Sidebar
+    const tList = $("#messenger-thread-list");
+    if (tList) {
+      tList.innerHTML = "";
+      if (threads.length === 0) {
+        tList.innerHTML = `<p class="chat-empty">Chưa có hội thoại nào. Chuyển sang mục <b>Tìm bạn</b> để chọn người nhắn ngay!</p>`;
+      } else {
+        threads.forEach((th) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "messenger-row-btn" + (state.activeDmThreadId === th.id ? " is-active" : "");
+          const lastMsg = (th.messages || [])[th.messages.length - 1];
+          const preview = lastMsg ? `${lastMsg.mine ? "Bạn: " : ""}${lastMsg.body}` : th.contextNote;
+          btn.innerHTML = `
+            <span class="messenger-avatar" aria-hidden="true"></span>
+            <span class="messenger-row-meta">
+              <span class="messenger-row-top">
+                <strong></strong>
+                ${th.canRespond ? `<span class="messenger-pill-dot" title="Lời mời kết nối mới"></span>` : ""}
+              </span>
+              <small></small>
+            </span>
+          `;
+          btn.querySelector(".messenger-avatar").textContent = initialsForName(th.peerName);
+          btn.querySelector("strong").textContent = th.peerName;
+          btn.querySelector("small").textContent = preview;
+          btn.addEventListener("click", () => {
+            state.activeDmThreadId = th.id;
+            state.draftDmPeer = null;
+            renderMessengerUI(true);
+            $("#messenger-composer-input")?.focus();
+          });
+          tList.appendChild(btn);
+        });
+      }
+    }
+
+    // 2. Render Discoverable Peers Sidebar
+    const pList = $("#messenger-peer-list");
+    if (pList) {
+      pList.innerHTML = "";
+      if (peers.length === 0) {
+        pList.innerHTML = `<p class="chat-empty">Không tìm thấy bạn chơi khớp từ khóa. Thử xóa bộ lọc tìm kiếm nhé!</p>`;
+      } else {
+        peers.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isCurDraft = state.draftDmPeer && state.draftDmPeer.id === p.id;
+          btn.className = "messenger-row-btn" + (isCurDraft ? " is-active" : "");
+          const spLabel = SPORTS.find((s) => s.id === p.sportId)?.label || "Thể thao";
+          btn.innerHTML = `
+            <span class="messenger-avatar" aria-hidden="true"></span>
+            <span class="messenger-row-meta">
+              <span class="messenger-row-top"><strong></strong></span>
+              <small></small>
+            </span>
+          `;
+          btn.querySelector(".messenger-avatar").textContent = initialsForName(p.displayName);
+          btn.querySelector("strong").textContent = p.displayName;
+          btn.querySelector("small").textContent = `${spLabel} · ${p.areaLabel || p.subtitle}`;
+          btn.addEventListener("click", () => {
+            selectMessengerPeer(p);
+          });
+          pList.appendChild(btn);
+        });
+      }
+    }
+
+    // 3. Render Right Active Conversation Pane
+    const emptyEl = $("#messenger-empty-state");
+    const activeEl = $("#messenger-active-pane");
+    const activeThread = (state.dmThreads || []).find((t) => t.id === state.activeDmThreadId) || null;
+    const draft = !activeThread ? state.draftDmPeer : null;
+
+    if (!activeThread && !draft) {
+      if (emptyEl) emptyEl.hidden = false;
+      if (activeEl) activeEl.hidden = true;
+      return;
+    }
+
+    if (emptyEl) emptyEl.hidden = true;
+    if (activeEl) activeEl.hidden = false;
+
+    const peerName = activeThread ? activeThread.peerName : draft.displayName;
+    const sportId = activeThread ? activeThread.sportId : draft.sportId || getActiveSport().id;
+    const sportLbl = SPORTS.find((s) => s.id === sportId)?.label || "Thể thao";
+    if ($("#messenger-peer-avatar")) $("#messenger-peer-avatar").textContent = initialsForName(peerName);
+    if ($("#messenger-peer-name")) $("#messenger-peer-name").textContent = peerName;
+    if ($("#messenger-peer-meta")) {
+      $("#messenger-peer-meta").textContent = activeThread
+        ? activeThread.contextNote
+        : `Bắt đầu kết nối · Môn ${sportLbl}${draft.areaLabel ? ` · ${draft.areaLabel}` : ""}`;
+    }
+
+    const statusBadge = $("#messenger-peer-status");
+    const consentBar = $("#messenger-consent-bar");
+    const msgsList = $("#messenger-messages-list");
+    const hintEl = $("#messenger-composer-hint");
+    const compForm = $("#messenger-composer-form");
+    const compInput = $("#messenger-composer-input");
+
+    if (activeThread) {
+      const statusText =
+        activeThread.status === "accepted"
+          ? "✓ Chat 2 chiều"
+          : activeThread.canRespond
+          ? "Lời mời mới"
+          : activeThread.status === "pending"
+          ? "Chờ đồng ý"
+          : "Đã đóng";
+      if (statusBadge) statusBadge.textContent = statusText;
+      if (consentBar) consentBar.hidden = !activeThread.canRespond;
+
+      if (msgsList) {
+        const prevCount = msgsList.childElementCount;
+        msgsList.innerHTML = "";
+        (activeThread.messages || []).forEach((m) => {
+          const wrap = document.createElement("div");
+          wrap.className = "msg-bubble-wrap" + (m.mine ? " is-mine" : "");
+          const bubble = document.createElement("div");
+          bubble.className = "msg-bubble";
+          bubble.textContent = m.body;
+          const tm = document.createElement("span");
+          tm.className = "msg-bubble-time";
+          tm.textContent = `${m.mine ? "Bạn" : m.senderName} · ${
+            m.createdAt ? new Date(m.createdAt).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) : "Vừa xong"
+          }`;
+          wrap.append(bubble, tm);
+          msgsList.appendChild(wrap);
+        });
+        if (shouldScroll || msgsList.childElementCount > prevCount) {
+          msgsList.scrollTop = msgsList.scrollHeight;
+        }
+      }
+
+      if (activeThread.canReply) {
+        if (hintEl) hintEl.hidden = true;
+        if (compForm) compForm.hidden = false;
+        if (compInput) compInput.placeholder = `Nhắn cho ${peerName} (hẹn giờ, chọn sân...)`;
+      } else {
+        if (compForm) compForm.hidden = true;
+        if (hintEl) {
+          hintEl.hidden = false;
+          hintEl.textContent = activeThread.canRespond
+            ? "Bấm '✓ Đồng ý mở chat' ở trên để bắt đầu trò chuyện 2 chiều."
+            : activeThread.status === "pending"
+            ? "Đã gửi 1 lời mở đầu. Chat 2 chiều sẽ tự mở ngay khi người nhận đồng ý."
+            : "Hội thoại này đã kết thúc.";
+        }
+      }
+    } else if (draft) {
+      if (statusBadge) statusBadge.textContent = "Hội thoại mới";
+      if (consentBar) consentBar.hidden = true;
+      if (msgsList) {
+        msgsList.innerHTML = `<p class="chat-empty">Hãy gửi 1 lời mở đầu lịch sự để kết nối với <b>${peerName}</b> (không kèm SĐT hay link ngoài). Chat 2 chiều mở ngay khi đối phương đồng ý!</p>`;
+      }
+      if (hintEl) {
+        hintEl.hidden = false;
+        hintEl.textContent = "🛡️ Chống làm phiền SportMap: gửi 1 lời mở đầu, không đưa SĐT/email/link ngoài.";
+      }
+      if (compForm) compForm.hidden = false;
+      if (compInput) compInput.placeholder = `Gửi lời chào mở đầu cho ${peerName}...`;
+    }
+  }
+
+  function selectMessengerPeer(peer) {
+    if (!peer || !peer.id) return;
+    const existing = (state.dmThreads || []).find((th) => th.peerId === peer.id);
+    if (existing) {
+      state.activeDmThreadId = existing.id;
+      state.draftDmPeer = null;
+      setMessengerSideTab("threads");
+    } else {
+      state.activeDmThreadId = null;
+      state.draftDmPeer = {
+        id: peer.id,
+        displayName: peer.displayName || "Người chơi SportMap",
+        sportId: peer.sportId || getActiveSport().id,
+        areaLabel: peer.areaLabel || "",
+      };
+    }
+    renderMessengerUI(true);
+    $("#messenger-composer-input")?.focus();
+  }
+
+  async function openMessengerChat(presetPeer = null, presetThreadId = null) {
+    setCompanionPopover(false);
+    const dlg = $("#chat-dialog");
+    if (!dlg) return;
+    if (!dlg.open) dlg.showModal();
+    await loadMessengerData(false);
+
+    if (presetThreadId) {
+      state.activeDmThreadId = presetThreadId;
+      state.draftDmPeer = null;
+      setMessengerSideTab("threads");
+    } else if (presetPeer && presetPeer.id) {
+      selectMessengerPeer(presetPeer);
+    } else if ((state.dmThreads || []).length > 0) {
+      setMessengerSideTab("threads");
+      if (!state.activeDmThreadId) state.activeDmThreadId = state.dmThreads[0].id;
+    } else {
+      setMessengerSideTab("peers");
+    }
+    renderMessengerUI(true);
+    startMessengerPoll();
   }
 
   // ---- Gentle Ambient Web Audio BGM Toggle (Matches Original Pino Audio Setting) ----
@@ -4714,6 +5032,144 @@
       syncHeaderAuthAndBadges();
       await hydrateFromEdge(state.city);
       showToast("Đã đăng xuất an toàn.");
+    });
+
+    // Dedicated Live Messenger Chat Modal & Quick Entry Points
+    $("#btn-open-chat")?.addEventListener("click", () => openMessengerChat());
+    $("#ctrl-quick-chat")?.addEventListener("click", () => openMessengerChat());
+    $("#btn-close-chat")?.addEventListener("click", () => {
+      stopMessengerPoll();
+      $("#chat-dialog")?.close();
+    });
+    $("#chat-dialog")?.addEventListener("close", () => stopMessengerPoll());
+    $("#msg-side-threads-tab")?.addEventListener("click", () => {
+      setMessengerSideTab("threads");
+      renderMessengerUI(false);
+    });
+    $("#msg-side-peers-tab")?.addEventListener("click", () => {
+      setMessengerSideTab("peers");
+      renderMessengerUI(false);
+    });
+    $("#btn-messenger-browse-peers")?.addEventListener("click", () => {
+      setMessengerSideTab("peers");
+      $("#messenger-search-input")?.focus();
+    });
+    let msgSearchTimer = null;
+    $("#messenger-search-input")?.addEventListener("input", () => {
+      clearTimeout(msgSearchTimer);
+      msgSearchTimer = setTimeout(() => loadMessengerData(true), 180);
+    });
+
+    $("#btn-dm-match-host")?.addEventListener("click", () => {
+      const match = getFilteredGames()[state.activeMatchIdx];
+      if (!match) return;
+      if (match.isHost) {
+        showToast("Bạn chính là chủ kèo này — dùng khung Chat kèo bên dưới để nhắn với cả nhóm nhé!");
+        return;
+      }
+      openMessengerChat({
+        id: match.hostId || `seed-host-${state.city}-${match.sportId}`,
+        displayName: match.hostName || "Chủ kèo SportMap",
+        sportId: match.sportId || getActiveSport().id,
+        areaLabel: match.district || match.venue || "",
+      });
+    });
+
+    const handleMessengerConsent = async (action) => {
+      const threadId = state.activeDmThreadId;
+      if (!threadId || !state.apiLive) return;
+      try {
+        await apiRequest(`/api/v7/dm/${encodeURIComponent(threadId)}/respond`, {
+          method: "POST",
+          body: JSON.stringify({ action, clientId: state.clientId }),
+        });
+        await loadMessengerData(false);
+        playMechanicalTick(true);
+        showToast(action === "accept" ? "✓ Đã mở chat 2 chiều!" : "Đã cập nhật trạng thái hội thoại.");
+      } catch (err) {
+        showToast(err.message);
+      }
+    };
+    $("#btn-msg-accept")?.addEventListener("click", () => handleMessengerConsent("accept"));
+    $("#btn-msg-reject")?.addEventListener("click", () => handleMessengerConsent("reject"));
+    $("#btn-msg-block")?.addEventListener("click", () => handleMessengerConsent("block"));
+
+    $("#messenger-composer-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = $("#messenger-composer-input");
+      const body = (input?.value || "").trim();
+      if (!body) return;
+
+      const activeThread = (state.dmThreads || []).find((t) => t.id === state.activeDmThreadId) || null;
+      const draft = !activeThread ? state.draftDmPeer : null;
+
+      if (!state.apiLive) {
+        const now = new Date().toISOString();
+        if (activeThread) {
+          activeThread.messages.push({ id: `l-${Date.now()}`, senderName: state.displayName, body, mine: true, createdAt: now });
+        } else if (draft) {
+          const localTh = {
+            id: `local-dm-${Date.now()}`,
+            peerId: draft.id,
+            peerName: draft.displayName,
+            sportId: draft.sportId,
+            contextNote: `Kết nối môn ${SPORTS.find((s) => s.id === draft.sportId)?.label || ""}`,
+            status: "accepted",
+            canRespond: false,
+            canReply: true,
+            messages: [{ id: `l-${Date.now()}`, senderName: state.displayName, body, mine: true, createdAt: now }],
+          };
+          state.dmThreads.unshift(localTh);
+          state.activeDmThreadId = localTh.id;
+          state.draftDmPeer = null;
+          setMessengerSideTab("threads");
+        }
+        input.value = "";
+        renderMessengerUI(true);
+        return;
+      }
+
+      try {
+        if (activeThread && activeThread.canReply) {
+          const res = await apiRequest(`/api/v7/dm/${encodeURIComponent(activeThread.id)}/messages`, {
+            method: "POST",
+            body: JSON.stringify({ body, clientId: state.clientId, senderName: state.displayName }),
+          });
+          if (res.thread) {
+            const idx = state.dmThreads.findIndex((t) => t.id === res.thread.id);
+            if (idx >= 0) state.dmThreads[idx] = res.thread;
+            else state.dmThreads.unshift(res.thread);
+          }
+          input.value = "";
+          playMechanicalTick(false);
+          renderMessengerUI(true);
+        } else if (draft) {
+          const res = await apiRequest("/api/v7/dm/request", {
+            method: "POST",
+            body: JSON.stringify({
+              clientId: state.clientId,
+              senderName: state.displayName,
+              targetId: draft.id,
+              targetName: draft.displayName,
+              sportId: draft.sportId,
+              body,
+            }),
+          });
+          if (res.thread) {
+            const idx = state.dmThreads.findIndex((t) => t.id === res.thread.id);
+            if (idx >= 0) state.dmThreads[idx] = res.thread;
+            else state.dmThreads.unshift(res.thread);
+            state.activeDmThreadId = res.thread.id;
+            state.draftDmPeer = null;
+            setMessengerSideTab("threads");
+          }
+          input.value = "";
+          playCompanionChime(state.companion);
+          renderMessengerUI(true);
+        }
+      } catch (err) {
+        showToast(err.message);
+      }
     });
 
     // Header Inbox & DM Modal

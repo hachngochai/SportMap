@@ -318,12 +318,14 @@ export class SportMapArenaDB extends DurableObject {
   }
   async requestDm(actorId, senderName, payload) { return requestDmSql(this.ctx.storage.sql, actorId, senderName, payload); }
   async listDmThreads(actorId) {
-    if (!actorId) return { threads: [] };
+    if (!actorId) return { threads: [], pendingIncoming: 0 };
     const rows = this.ctx.storage.sql.exec(
-      "SELECT * FROM dm_threads WHERE (sender_id = ? OR target_id = ?) AND status != 'blocked' ORDER BY updated_at DESC LIMIT 20",
+      "SELECT * FROM dm_threads WHERE (sender_id = ? OR target_id = ?) AND status != 'blocked' ORDER BY updated_at DESC LIMIT 30",
       actorId, actorId
     ).toArray();
-    return { threads: rows.map((r) => formatDmThreadSql(this.ctx.storage.sql, r, actorId)) };
+    const threads = rows.map((r) => formatDmThreadSql(this.ctx.storage.sql, r, actorId));
+    const pendingIncoming = threads.filter((t) => t.canRespond).length;
+    return { threads, pendingIncoming };
   }
   async respondDm(actorId, threadId, action) {
     const sql = this.ctx.storage.sql;
@@ -341,18 +343,49 @@ export class SportMapArenaDB extends DurableObject {
   }
   async postDmMessage(actorId, senderName, threadId, payload) {
     const sql = this.ctx.storage.sql;
+    if (!checkRateLimitSql(sql, `dm:msg:${actorId}`, 30, 5 * 60 * 1000)) {
+      throw new Error("Bạn đang nhắn quá nhanh. Vui lòng chờ giây lát.");
+    }
     const body = sanitizeText(payload?.body, 400);
     if (!body) throw new Error("Tin nhắn không được để trống.");
     const th = sql.exec("SELECT * FROM dm_threads WHERE id = ?", threadId).toArray()[0];
     if (!th) throw new Error("Không tìm thấy hội thoại.");
     if (th.sender_id !== actorId && th.target_id !== actorId) throw new Error("Bạn không có quyền nhắn trong hội thoại này.");
     if (th.status !== "accepted") throw new Error("Chỉ mở nhắn tin hai chiều sau khi hai bên đã đồng ý kết nối.");
-    const now = new Date().toISOString();
+    const nowMs = Date.now();
+    const now = new Date(nowMs).toISOString();
+    const cleanSender = sanitizeText(senderName, 36) || "Thành viên SportMap";
     sql.exec(
       "INSERT INTO dm_messages (id, thread_id, sender_id, sender_name, body, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-      crypto.randomUUID(), threadId, actorId, sanitizeText(senderName, 36) || "Thành viên SportMap", body, now
+      crypto.randomUUID(), threadId, actorId, cleanSender, body, now
     );
-    sql.exec("UPDATE dm_threads SET updated_at = ? WHERE id = ?", now, threadId);
+    const otherId = th.sender_id === actorId ? th.target_id : th.sender_id;
+    const otherName = th.sender_id === actorId ? th.target_name : th.sender_name;
+    let updatedIso = now;
+    if (otherId.startsWith("seed-")) {
+      const countRow = sql.exec("SELECT COUNT(*) AS cnt FROM dm_messages WHERE thread_id = ?", threadId).one();
+      const sportLbl = SPORT_META[th.sport_id]?.label || "thể thao";
+      const folded = foldVi(body);
+      const replies = [
+        `Ok ${cleanSender} ơi! Tầm 19:00–21:00 tối nay hoặc cuối tuần mình đều rảnh ra sân ${sportLbl}, bạn tiện khung nào nhất?`,
+        `Chuẩn luôn! Để mình giữ suất sẵn, trước giờ đánh 30 phút tụi mình nhắn chốt lại cổng sân trên SportMap nhé.`,
+        `Hợp lý quá! Mình hay đánh mức giao lưu vui vẻ, có mang thêm đồ dự phòng nên bạn cứ ra sân thoải mái nha.`,
+        `Đã nhận nha ${cleanSender}! Khi nào bạn tạo kèo hoặc mở tủ kèo cứ gửi link qua đây để mình bấm giữ suất liền!`,
+      ];
+      const replyText = /gio|may gio|khi nao|toi nay|cuoi tuan/.test(folded)
+        ? replies[0]
+        : /san|o dau|dia chi|khu vuc/.test(folded)
+        ? `Mình hay chơi các sân công cộng quanh khu vực trên SportMap đó, bạn cứ gửi tên sân tiện nhất cho bạn nhé!`
+        : replies[Number(countRow.cnt || 0) % replies.length];
+      updatedIso = new Date(nowMs + 700).toISOString();
+      sql.exec(
+        "INSERT INTO dm_messages (id, thread_id, sender_id, sender_name, body, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+        crypto.randomUUID(), threadId, otherId, otherName, replyText, updatedIso
+      );
+    } else {
+      pushNotificationSql(sql, otherId, "dm_message", `Tin nhắn mới từ ${cleanSender}`, body.slice(0, 110), { threadId });
+    }
+    sql.exec("UPDATE dm_threads SET updated_at = ? WHERE id = ?", updatedIso, threadId);
     return { thread: formatDmThreadSql(sql, sql.exec("SELECT * FROM dm_threads WHERE id = ?", threadId).one(), actorId) };
   }
   async submitFeedback(actorId, payload, ipKey) { return submitFeedbackSql(this.ctx.storage.sql, actorId, payload, ipKey); }
@@ -379,6 +412,7 @@ export class SportMapArenaDB extends DurableObject {
       lng: row.lng !== null && row.lng !== undefined ? Number(row.lng) : null,
       sourceBadge: row.source_badge, format: row.format, level: row.level,
       hostName: row.host_name, hostTrust: row.host_trust,
+      hostId: row.host_client_id && row.host_client_id !== "seed-host" ? row.host_client_id : `seed-host-${row.city}-${row.sport_id}`,
       isHost: Boolean(actorId && row.host_client_id && row.host_client_id === actorId),
       status: row.status || "open", cancelReason: row.cancel_reason || "",
       cancelReasonLabel: CANCEL_REASON_LABELS[row.cancel_reason] || "",
@@ -410,7 +444,9 @@ export class SportMapArenaDB extends DurableObject {
     const intents = sql.exec("SELECT * FROM intents ORDER BY created_at DESC LIMIT 24").toArray().map((r) => ({
       id: r.id, city: r.city, sportId: r.sport_id, intentType: r.intent_type || "session",
       areaLabel: r.area_label, title: r.title, timeWindow: r.time_window, levelNote: r.level_note,
-      creatorName: r.creator_name, isCreator: Boolean(actorId && r.creator_client_id && r.creator_client_id === actorId),
+      creatorName: r.creator_name,
+      creatorId: r.creator_client_id && r.creator_client_id !== "seed-host" ? r.creator_client_id : `seed-intent-${r.id}`,
+      isCreator: Boolean(actorId && r.creator_client_id && r.creator_client_id === actorId),
       linkedGameId: r.linked_game_id || "", interestCount: Number(r.interest_count),
       interestedByMe: myInterests.has(r.id), createdAt: r.created_at,
     }));
@@ -849,6 +885,59 @@ export class SportMapArenaDB extends DurableObject {
       }
     }
     return { city, playCells: PLAY_CELLS[city] || [], players, anonymousClusters };
+  }
+
+  async listDmPeers(city, actorId, qRaw = "") {
+    await this.ensureSeeded(city);
+    const sql = this.ctx.storage.sql;
+    const q = foldVi(qRaw);
+    const cellMap = new Map((PLAY_CELLS[city] || []).map((c) => [c.id, c.label]));
+    const peersMap = new Map();
+
+    // 1. Public opt-in player profiles (strictly visibility='profile'; hidden profiles NEVER exposed)
+    const profiles = sql.exec(
+      "SELECT client_id, display_name, sports_json, play_cell, level_summary, schedule_note FROM player_profiles WHERE city = ? AND visibility = 'profile' ORDER BY sessions_count DESC, updated_at DESC LIMIT 36",
+      city
+    ).toArray();
+    for (const r of profiles) {
+      if (r.client_id === actorId) continue;
+      const sports = JSON.parse(r.sports_json || '["badminton"]');
+      peersMap.set(r.client_id, {
+        id: r.client_id,
+        displayName: r.display_name,
+        sportId: sports[0] || "badminton",
+        sports,
+        areaLabel: cellMap.get(r.play_cell) || CITY_LABELS[city],
+        subtitle: r.level_summary || r.schedule_note || "Bạn chơi công khai",
+        kind: r.client_id.startsWith("seed-") ? "community" : "member",
+      });
+    }
+
+    // 2. Real members hosting open public games in this city (public host name only)
+    const hostRows = sql.exec(
+      "SELECT DISTINCT host_client_id, host_name, sport_id, district FROM games WHERE city = ? AND status = 'open' AND host_client_id != 'seed-host' ORDER BY created_at DESC LIMIT 20",
+      city
+    ).toArray();
+    for (const h of hostRows) {
+      if (!h.host_client_id || h.host_client_id === actorId || peersMap.has(h.host_client_id)) continue;
+      peersMap.set(h.host_client_id, {
+        id: h.host_client_id,
+        displayName: h.host_name || "Chủ kèo SportMap",
+        sportId: h.sport_id || "badminton",
+        sports: [h.sport_id || "badminton"],
+        areaLabel: h.district || CITY_LABELS[city],
+        subtitle: `Chủ kèo ${SPORT_META[h.sport_id]?.label || ""}`.trim(),
+        kind: "host",
+      });
+    }
+
+    let peers = [...peersMap.values()];
+    if (q) {
+      peers = peers.filter((p) =>
+        foldVi(`${p.displayName} ${p.areaLabel} ${p.subtitle} ${(p.sports || []).map((s) => SPORT_META[s]?.label || s).join(" ")}`).includes(q)
+      );
+    }
+    return { city, peers: peers.slice(0, 24) };
   }
 
   async toggleRadar(city, actorId, payload) {
