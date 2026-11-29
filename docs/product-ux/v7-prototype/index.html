@@ -502,7 +502,10 @@
                 <h2 class="section-title" id="venues-heading">Danh mục sân công cộng</h2>
                 <p class="section-subtitle">Sân công cộng và điểm hẹn đã xác minh · Mở kèo trực tiếp hoặc xem đường đi</p>
               </div>
-              <button type="button" class="cta-pill-dark is-compact" id="btn-open-propose-venue">+ Đề xuất sân</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="hud-ghost-pill is-compact" id="btn-venues-open-events">🏟️ Sự kiện sân (<span id="venue-events-count">0</span>)</button>
+                <button type="button" class="cta-pill-dark is-compact" id="btn-open-propose-venue">+ Đề xuất sân</button>
+              </div>
             </div>
             <div class="game-grid" id="venue-grid"></div>
           </div>
@@ -805,6 +808,9 @@
         <button type="button" class="cp-toggle-btn" id="ctrl-quick-intent">
           <span>📣 Đăng lời rủ</span>
         </button>
+        <button type="button" class="cp-toggle-btn" id="ctrl-quick-events">
+          <span>🏟️ Sự kiện sân</span>
+        </button>
         <button type="button" class="cp-toggle-btn" id="ctrl-bgm" aria-pressed="false">
           <span id="lbl-ctrl-bgm">Nhạc nền: Tắt</span>
         </button>
@@ -936,53 +942,258 @@
     </div>
   </dialog>
 
-  <!-- 4. Auth & Privacy Account Modal (Login / Register / Logout) -->
-  <dialog class="studio-dialog" id="auth-dialog" aria-labelledby="auth-dialog-title">
+  <!-- 4. Arena Portal Login (KioStore concept · 3 live 3D companions react to every keystroke) -->
+  <dialog class="arena-portal" id="auth-dialog" aria-labelledby="auth-dialog-title" data-portal-state="idle" data-portal-role="guys">
+    <div class="portal-backdrop" aria-hidden="true">
+      <span class="portal-ambient portal-ambient--left"></span>
+      <span class="portal-ambient portal-ambient--right"></span>
+      <div class="portal-sparks" id="portal-sparks"></div>
+    </div>
+
+    <div class="portal-top-controls">
+      <button type="button" class="portal-top-btn" id="btn-portal-theme" aria-label="Đổi chế độ Sáng / Tối" title="Đổi chế độ Sáng / Tối">☀️</button>
+      <button type="button" class="portal-close" id="btn-close-auth" aria-label="Đóng cổng đăng nhập">✕</button>
+    </div>
+    <span class="portal-side-pill portal-side-pill--left" aria-hidden="true">● ĐẤU TRƯỜNG SPORTMAP<br><small>3 TRỢ LÝ CANH CỔNG</small></span>
+    <span class="portal-side-pill portal-side-pill--right" aria-hidden="true">EST. 2026</span>
+
+    <section class="portal-scene">
+      <!-- Live 3D trio perched on the card rim -->
+      <div class="portal-trio" id="portal-trio" aria-hidden="true">
+        <canvas class="portal-trio-canvas" id="login-trio-canvas" width="920" height="352"></canvas>
+        <div class="portal-trio-fallback" id="portal-trio-fallback" hidden>
+          <img src="assets/bibi-wave.webp" alt="" width="84" height="84" draggable="false">
+          <img src="assets/pino-wave.webp" alt="" width="96" height="96" draggable="false">
+          <img src="assets/kiko-wave.webp" alt="" width="84" height="84" draggable="false">
+        </div>
+        <div class="portal-trio-names"><span>Bibi</span><span>Pino</span><span>Kiko</span></div>
+      </div>
+
+      <div class="portal-card">
+        <div class="portal-card-rim" aria-hidden="true"></div>
+        <header class="portal-brand">
+          <span class="portal-emblem" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="38" height="38" fill="none"><circle cx="20" cy="20" r="17" fill="url(#pe-g)"/><path d="M11 22c4-1 7-4 9-10 2 6 5 9 9 10-4 1-7 3-9 7-2-4-5-6-9-7Z" fill="#fff" opacity=".92"/><defs><linearGradient id="pe-g" x1="4" y1="4" x2="36" y2="36"><stop stop-color="#34d399"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs></svg>
+          </span>
+          <div>
+            <h3 id="auth-dialog-title">SportMap · Chào mừng trở lại</h3>
+            <p>PLAY TODAY, MEET TOMORROW</p>
+          </div>
+        </header>
+
+        <div id="auth-guest-view">
+          <!-- Role lane picker: Guys · Đối tác sân · Admin -->
+          <div class="portal-role-lanes" role="radiogroup" aria-label="Vào cổng với vai trò">
+            <button type="button" class="portal-lane is-active" data-portal-lane="guys" role="radio" aria-checked="true">
+              <span class="lane-ico" aria-hidden="true">🏸</span><span>Guys</span><small>Người chơi</small>
+            </button>
+            <button type="button" class="portal-lane" data-portal-lane="partner" role="radio" aria-checked="false">
+              <span class="lane-ico" aria-hidden="true">🤝</span><span>Đối tác</span><small>Chủ sân · CLB</small>
+            </button>
+            <button type="button" class="portal-lane" data-portal-lane="admin" role="radio" aria-checked="false">
+              <span class="lane-ico" aria-hidden="true">👑</span><span>Admin</span><small>Quản trị</small>
+            </button>
+          </div>
+          <p class="portal-lane-hint" id="portal-lane-hint">Tìm kèo, giữ suất và nhắn tin với người chơi thật.</p>
+
+          <div class="portal-tabs" role="tablist" hidden>
+            <button type="button" id="auth-tab-login" data-auth-tab="login" class="is-active">Đăng nhập</button>
+            <button type="button" id="auth-tab-register" data-auth-tab="register">Đăng ký</button>
+          </div>
+          <div class="portal-intro" id="portal-intro" hidden><span class="intro-line"></span><h4>Bắt đầu hành trình</h4><span class="intro-line"></span></div>
+
+          <form id="auth-form" class="portal-form" autocomplete="on">
+            <label class="portal-field" id="auth-name-wrap" hidden>
+              <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="pf-divider" aria-hidden="true"></span>
+              <input type="text" id="auth-display-name" maxlength="36" placeholder="Tên hiển thị trên sân" autocomplete="nickname">
+            </label>
+            <label class="portal-field">
+              <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="pf-divider" aria-hidden="true"></span>
+              <input type="email" id="auth-email" maxlength="120" placeholder="Email của bạn" autocomplete="email" required>
+            </label>
+            <label class="portal-field">
+              <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+              <span class="pf-divider" aria-hidden="true"></span>
+              <input type="password" id="auth-password" minlength="6" maxlength="128" placeholder="Mật khẩu (đăng ký tối thiểu 10 ký tự)" autocomplete="current-password" required>
+              <button type="button" class="pf-eye" id="btn-toggle-auth-pw" aria-pressed="false" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+                <span class="pf-rune" aria-hidden="true"></span>
+              </button>
+            </label>
+            <div class="portal-row">
+              <span class="portal-secure-note">🔒 Cookie HttpOnly · Mật khẩu băm PBKDF2</span>
+            </div>
+            <button type="submit" class="portal-submit" id="btn-auth-submit">Đăng nhập →</button>
+            <p class="portal-switch" id="portal-switch-login">Chưa có tài khoản? <button type="button" class="portal-link" id="btn-portal-to-register">Đăng ký ngay</button></p>
+            <button type="button" class="portal-back" id="btn-portal-to-login" hidden>← Quay lại đăng nhập</button>
+          </form>
+        </div>
+
+        <div id="auth-member-view" hidden>
+          <div class="portal-member">
+            <div class="portal-member-top">
+              <span class="portal-member-avatar" id="auth-member-avatar" aria-hidden="true">SM</span>
+              <div>
+                <strong id="auth-member-name">Thành viên SportMap</strong>
+                <span id="auth-member-email">user@example.com</span>
+              </div>
+            </div>
+            <div class="portal-role-row">
+              <span class="role-badge" id="auth-role-badge" data-role="member">Thành viên (Guys)</span>
+              <span class="role-badge role-badge--partner" id="auth-partner-badge" hidden>🤝 Đối tác sân</span>
+            </div>
+            <p class="privacy-pill-note">🔒 Hồ sơ mặc định Tàng hình · Không lưu GPS thiết bị · Phân quyền kiểm tra lại ở máy chủ.</p>
+
+            <div class="portal-role-actions">
+              <button type="button" class="portal-action portal-action--admin" id="btn-open-admin-console" hidden>👑 Bảng Quản trị · Gắn mác Đối tác</button>
+              <button type="button" class="portal-action portal-action--partner" id="btn-open-event-studio" hidden>🏟️ Cập nhật sự kiện sân</button>
+              <button type="button" class="portal-action" id="btn-open-partner-request">🤝 Đăng ký làm Bên hợp tác (chờ Admin gắn mác)</button>
+              <p class="portal-request-status" id="portal-request-status" hidden></p>
+            </div>
+
+            <details class="portal-admin-claim" id="portal-admin-claim">
+              <summary>Kích hoạt quyền Admin bằng khóa máy chủ</summary>
+              <form id="admin-claim-form" class="portal-claim-form">
+                <input type="password" id="admin-setup-key" maxlength="128" placeholder="Khóa kích hoạt Admin" autocomplete="off" required>
+                <button type="submit" class="hud-ghost-pill">Kích hoạt</button>
+              </form>
+            </details>
+          </div>
+          <div class="dialog-foot">
+            <button type="button" class="hud-ghost-pill" id="btn-auth-edit-bag">Chỉnh hồ sơ &amp; Vùng chơi</button>
+            <button type="button" class="cta-pill-dark" id="btn-auth-logout">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="portal-status-pill" id="portal-status-pill" aria-live="polite">Ba người bạn đồng hành. Một sân chơi chung.</p>
+    </section>
+  </dialog>
+
+  <!-- 4b. Partner badge request (Bên hợp tác → Admin duyệt gắn mác) -->
+  <dialog class="studio-dialog" id="partner-request-dialog" aria-labelledby="partner-req-title">
+    <form class="dialog-shell" id="partner-request-form">
+      <div class="dialog-head">
+        <div>
+          <h3 id="partner-req-title">🤝 Đăng ký làm Bên hợp tác sân</h3>
+          <p>Admin sẽ xác minh và gắn mác Đối tác cho tài khoản. Sau khi được gắn mác, bạn mở khóa quyền cập nhật sự kiện sân.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-partner-req" aria-label="Đóng">✕</button>
+      </div>
+      <div class="form-grid">
+        <label class="form-field is-full">
+          <span>Sân / cụm sân hợp tác</span>
+          <input type="text" id="pr-venue-name" list="venue-datalist" maxlength="90" placeholder="Chọn sân công cộng hoặc nhập tên sân..." required>
+        </label>
+        <label class="form-field is-full">
+          <span>Nhãn Đối tác mong muốn</span>
+          <input type="text" id="pr-badge" maxlength="48" placeholder="VD: Đối tác Sân Kỳ Hòa">
+        </label>
+        <label class="form-field is-full">
+          <span>Ghi chú xác minh (không đưa SĐT/link)</span>
+          <textarea id="pr-note" rows="3" maxlength="220" placeholder="VD: Mình là quản lý ca tối của cụm sân, muốn đăng lịch giải và giờ giao lưu."></textarea>
+        </label>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="hud-ghost-pill" id="btn-cancel-partner-req">Hủy</button>
+        <button type="submit" class="cta-pill-dark">Gửi yêu cầu →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 4c. Admin Console (phân quyền · gắn mác Đối tác · nhật ký) -->
+  <dialog class="studio-dialog studio-dialog--wide" id="admin-dialog" aria-labelledby="admin-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-head">
         <div>
-          <h3 id="auth-dialog-title">Tài khoản SportMap &amp; Bảo mật phiên</h3>
-          <p>Phiên cookie HttpOnly · Mật khẩu băm PBKDF2-SHA256 · Dữ liệu đồng bộ xuyên thành phố.</p>
+          <h3 id="admin-dialog-title">👑 Bảng Quản trị · Phân quyền</h3>
+          <p>Gắn mác Đối tác sân, duyệt yêu cầu hợp tác và xem nhật ký thao tác. Mọi thay đổi đều được kiểm tra lại ở máy chủ.</p>
         </div>
-        <button type="button" class="circle-nav-btn" id="btn-close-auth" aria-label="Đóng">✕</button>
+        <button type="button" class="circle-nav-btn" id="btn-close-admin" aria-label="Đóng">✕</button>
+      </div>
+      <div class="admin-stats" id="admin-stats"></div>
+      <div class="panel-tabs" role="tablist">
+        <button type="button" class="panel-tab is-active" data-admin-tab="requests" id="admin-tab-requests">Yêu cầu hợp tác</button>
+        <button type="button" class="panel-tab" data-admin-tab="users" id="admin-tab-users">Tài khoản</button>
+        <button type="button" class="panel-tab" data-admin-tab="audit" id="admin-tab-audit">Nhật ký</button>
+      </div>
+      <div class="admin-pane" id="admin-requests-list"></div>
+      <div class="admin-pane" id="admin-users-pane" hidden>
+        <input type="search" id="admin-user-search" class="discovery-search-input" placeholder="Tìm tên hoặc email..." autocomplete="off">
+        <div id="admin-users-list"></div>
+      </div>
+      <div class="admin-pane" id="admin-audit-list" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- 4d. Venue Events (public xem · Đối tác/Admin đăng & cập nhật) -->
+  <dialog class="studio-dialog studio-dialog--wide" id="event-studio-dialog" aria-labelledby="event-studio-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <h3 id="event-studio-title">🏟️ Sự kiện sân</h3>
+          <p id="event-studio-sub">Giải đấu, giờ giao lưu và ưu đãi do Bên hợp tác đã được Admin gắn mác đăng tải.</p>
+        </div>
+        <button type="button" class="circle-nav-btn" id="btn-close-events" aria-label="Đóng">✕</button>
       </div>
 
-      <div id="auth-guest-view">
-        <div class="panel-tabs" role="tablist">
-          <button type="button" class="panel-tab is-active" id="auth-tab-login" data-auth-tab="login">Đăng nhập</button>
-          <button type="button" class="panel-tab" id="auth-tab-register" data-auth-tab="register">Đăng ký mới</button>
-        </div>
-
-        <form id="auth-form" class="form-grid" style="margin-top: 10px;">
-          <label class="form-field is-full" id="auth-name-wrap" hidden>
-            <span>Tên hiển thị trên sân</span>
-            <input type="text" id="auth-display-name" maxlength="36" placeholder="VD: Ngọc Hải">
+      <form id="venue-event-form" class="event-form" hidden>
+        <input type="hidden" id="ve-id">
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Môn thể thao</span>
+            <select id="ve-sport">
+              <option value="football">Bóng đá</option>
+              <option value="badminton" selected>Cầu lông</option>
+              <option value="pickleball">Pickleball</option>
+              <option value="tennis">Tennis</option>
+              <option value="basketball">Bóng rổ</option>
+              <option value="billiards">Bi-a</option>
+              <option value="running">Chạy bộ</option>
+              <option value="cycling">Đạp xe</option>
+              <option value="swimming">Bơi</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Loại sự kiện</span>
+            <select id="ve-type">
+              <option value="tournament">Giải đấu</option>
+              <option value="open_play" selected>Giao lưu mở</option>
+              <option value="promo">Ưu đãi sân</option>
+              <option value="notice">Thông báo sân</option>
+            </select>
           </label>
           <label class="form-field is-full">
-            <span>Email</span>
-            <input type="email" id="auth-email" maxlength="120" placeholder="tenban@example.com" required>
+            <span>Tiêu đề sự kiện</span>
+            <input type="text" id="ve-title" maxlength="120" placeholder="VD: Giải Cầu lông Phong trào Mở rộng tháng 12" required>
+          </label>
+          <label class="form-field">
+            <span>Sân tổ chức</span>
+            <input type="text" id="ve-venue" list="venue-datalist" maxlength="100" placeholder="Chọn hoặc nhập tên sân" required>
+          </label>
+          <label class="form-field">
+            <span>Thời gian</span>
+            <input type="text" id="ve-time" maxlength="72" placeholder="VD: Chủ nhật · 08:00–17:00" required>
           </label>
           <label class="form-field is-full">
-            <span>Mật khẩu (tối thiểu 10 ký tự khi đăng ký)</span>
-            <input type="password" id="auth-password" minlength="6" maxlength="128" placeholder="••••••••••" required>
+            <span>Phí / Ưu đãi (chia ngoài app)</span>
+            <input type="text" id="ve-fee" maxlength="90" placeholder="VD: Giảm 20% tiền sân cho thành viên SportMap">
           </label>
-          <div class="dialog-foot is-full">
-            <button type="submit" class="cta-pill-dark" id="btn-auth-submit">Đăng nhập →</button>
-          </div>
-        </form>
-      </div>
-
-      <div id="auth-member-view" hidden>
-        <div class="account-summary-card">
-          <strong id="auth-member-name">Thành viên SportMap</strong>
-          <span id="auth-member-email">user@example.com</span>
-          <p class="privacy-pill-note">🔒 Quyền riêng tư: Hồ sơ mặc định Tàng hình · Không lưu GPS thiết bị · Xác thực cookie an toàn.</p>
+          <label class="form-field is-full">
+            <span>Mô tả ngắn (không đưa SĐT/link)</span>
+            <textarea id="ve-desc" rows="2" maxlength="380" required placeholder="Thể thức, trình độ phù hợp, lưu ý khi tới sân..."></textarea>
+          </label>
         </div>
         <div class="dialog-foot">
-          <button type="button" class="hud-ghost-pill" id="btn-auth-edit-bag">Chỉnh hồ sơ &amp; Vùng chơi</button>
-          <button type="button" class="cta-pill-dark" id="btn-auth-logout">Đăng xuất</button>
+          <button type="button" class="hud-ghost-pill" id="btn-ve-reset">Làm mới</button>
+          <button type="submit" class="cta-pill-dark" id="btn-ve-submit">Đăng sự kiện →</button>
         </div>
-      </div>
+      </form>
+
+      <p class="event-locked-note" id="event-locked-note">🔒 Chỉ <b>Bên hợp tác đã được Admin gắn mác</b> hoặc <b>Admin</b> mới đăng/cập nhật sự kiện sân. <button type="button" class="portal-link" id="btn-events-become-partner">Đăng ký làm Bên hợp tác →</button></p>
+      <div class="event-list" id="venue-event-list"></div>
     </div>
   </dialog>
 

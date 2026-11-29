@@ -75,7 +75,8 @@ export default {
           return jsonResponse({ user: authUser, authenticated: Boolean(authUser) });
         }
         if (request.method === "POST" && pathname === "/api/v7/auth/register") {
-          const res = await authStub.authRegister(await readJsonBody(request), ipKey);
+          const adminEmails = String(env.SPORTMAP_ADMIN_EMAILS || "").split(",").map((s) => s.trim()).filter(Boolean);
+          const res = await authStub.authRegister(await readJsonBody(request), ipKey, adminEmails);
           return jsonResponse({ user: res.user, authenticated: true }, 201, { "Set-Cookie": buildSessionCookie(res.sessionToken) });
         }
         if (request.method === "POST" && pathname === "/api/v7/auth/login") {
@@ -85,6 +86,59 @@ export default {
         if (request.method === "POST" && pathname === "/api/v7/auth/logout") {
           await authStub.authLogout(rawSessionToken);
           return jsonResponse({ ok: true, authenticated: false }, 200, { "Set-Cookie": buildSessionCookie("", true) });
+        }
+
+        // ---- Role-Based Access: Admin claim, Partner badge requests, Admin console ----
+        const requireUser = () => {
+          if (!authUser) throw new Error("UNAUTHORIZED: Vui lòng đăng nhập tài khoản để dùng tính năng này.");
+          return authUser;
+        };
+        const requireAdmin = () => {
+          const u = requireUser();
+          if (u.role !== "admin") throw new Error("FORBIDDEN: Chỉ Quản trị viên (Admin) mới có quyền truy cập.");
+          return u;
+        };
+        if (request.method === "POST" && pathname === "/api/v7/auth/claim-admin") {
+          const body = await readJsonBody(request);
+          return jsonResponse(await authStub.claimAdmin(requireUser(), body.setupKey, env.SPORTMAP_ADMIN_SETUP_KEY || "", ipKey));
+        }
+        if (pathname === "/api/v7/partner/request") {
+          if (request.method === "GET") return jsonResponse({ request: authUser ? await authStub.getMyPartnerRequest(authUser.id) : null, user: authUser });
+          if (request.method === "POST") return jsonResponse(await authStub.submitPartnerRequest(requireUser(), await readJsonBody(request)), 201);
+        }
+        if (request.method === "GET" && pathname === "/api/v7/admin/overview") {
+          return jsonResponse(await authStub.getAdminOverview(requireAdmin()));
+        }
+        const adminRoleMatch = pathname.match(/^\/api\/v7\/admin\/users\/([^/]+)\/role$/);
+        if (request.method === "POST" && adminRoleMatch) {
+          return jsonResponse(await authStub.adminSetUserRole(requireAdmin(), decodeURIComponent(adminRoleMatch[1]), await readJsonBody(request)));
+        }
+        const adminReqMatch = pathname.match(/^\/api\/v7\/admin\/partner-requests\/([^/]+)\/review$/);
+        if (request.method === "POST" && adminReqMatch) {
+          return jsonResponse(await authStub.adminReviewPartnerRequest(requireAdmin(), decodeURIComponent(adminReqMatch[1]), await readJsonBody(request)));
+        }
+
+        // ---- Venue Events (public read · Partner/Admin write) ----
+        if (pathname === "/api/v7/venue-events") {
+          if (request.method === "GET") {
+            const city = resolveCity(url.searchParams.get("city"));
+            return jsonResponse(await env.SPORTMAP_DB.getByName(`city:${city}`).listVenueEvents(city, { sport: url.searchParams.get("sport"), venueId: url.searchParams.get("venueId") }, authUser?.id || "", authUser?.role === "admin"));
+          }
+          if (request.method === "POST") {
+            const u = requireUser();
+            const body = await readJsonBody(request);
+            const city = resolveCity(body.city || url.searchParams.get("city"));
+            return jsonResponse(await env.SPORTMAP_DB.getByName(`city:${city}`).createVenueEvent(city, u, body), 201);
+          }
+        }
+        const veMatch = pathname.match(/^\/api\/v7\/venue-events\/([^/]+)$/);
+        if (veMatch && (request.method === "PUT" || request.method === "DELETE")) {
+          const u = requireUser();
+          const body = request.method === "PUT" ? await readJsonBody(request) : {};
+          const city = resolveCity(body.city || url.searchParams.get("city"));
+          const stub = env.SPORTMAP_DB.getByName(`city:${city}`);
+          const evId = decodeURIComponent(veMatch[1]);
+          return jsonResponse(request.method === "PUT" ? await stub.editVenueEvent(city, evId, u, body) : await stub.deleteVenueEvent(city, evId, u));
         }
 
         if (request.method === "GET" && pathname === "/api/v7/bootstrap") {
@@ -387,9 +441,11 @@ export default {
 
         return jsonResponse({ error: "API route không tồn tại." }, 404);
       } catch (err) {
-        const message = err instanceof Error ? err.message : "Lỗi xử lý máy chủ.";
-        console.error(JSON.stringify({ event: "sportmap_v7_api_error", pathname, message }));
-        return jsonResponse({ error: message }, 400);
+        const raw = err instanceof Error ? err.message : "Lỗi xử lý máy chủ.";
+        const status = raw.startsWith("UNAUTHORIZED:") ? 401 : raw.startsWith("FORBIDDEN:") ? 403 : 400;
+        const message = raw.replace(/^(UNAUTHORIZED|FORBIDDEN):\s*/, "");
+        console.error(JSON.stringify({ event: "sportmap_v7_api_error", pathname, status }));
+        return jsonResponse({ error: message, code: status === 401 ? "unauthorized" : status === 403 ? "forbidden" : "bad_request" }, status);
       }
     }
 

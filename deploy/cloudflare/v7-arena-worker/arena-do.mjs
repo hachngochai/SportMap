@@ -4,6 +4,7 @@ import {
   CANCEL_REASON_LABELS,
   CITY_CENTERS,
   CITY_LABELS,
+  EVENT_TYPE_LABELS,
   GITHUB_PAGES_ORIGIN,
   GRANT_TTL_MS,
   PLAY_CELLS,
@@ -12,17 +13,23 @@ import {
   SPORT_META,
   VALID_ATTENDANCE,
   VALID_CANCEL_REASONS,
+  VALID_EVENT_TYPES,
   VALID_INTENT_TYPES,
   VALID_SPORTS,
   VALID_VISIBILITIES,
+  adminReviewPartnerRequestSql,
+  adminSetUserRoleSql,
   assertNoContactLeak,
   authLoginSql,
   authRegisterSql,
   authResolveSessionSql,
   checkRateLimitSql,
+  claimAdminSql,
   defaultSlotsForSport,
   foldVi,
   formatDmThreadSql,
+  getAdminOverviewSql,
+  getMyPartnerRequestSql,
   haversineKm,
   listNotificationsSql,
   pushNotificationSql,
@@ -31,6 +38,7 @@ import {
   sanitizeText,
   sha256Hex,
   submitFeedbackSql,
+  submitPartnerRequestSql,
 } from "./shared.mjs";
 
 export class SportMapArenaDB extends DurableObject {
@@ -157,6 +165,24 @@ export class SportMapArenaDB extends DurableObject {
         city TEXT NOT NULL DEFAULT 'hcm', sport_id TEXT NOT NULL DEFAULT 'badminton',
         discoverable INTEGER NOT NULL DEFAULT 0, last_seen_at INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS partner_requests (
+        id TEXT PRIMARY KEY, user_id TEXT NOT NULL, user_name TEXT NOT NULL, user_email TEXT NOT NULL,
+        city TEXT NOT NULL DEFAULT 'hcm', venue_id TEXT NOT NULL DEFAULT '', venue_name TEXT NOT NULL,
+        badge_requested TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'pending',
+        created_at TEXT NOT NULL, reviewed_at TEXT NOT NULL DEFAULT '', reviewed_by TEXT NOT NULL DEFAULT ''
+      );
+      CREATE TABLE IF NOT EXISTS admin_audit_logs (
+        id TEXT PRIMARY KEY, admin_id TEXT NOT NULL, admin_name TEXT NOT NULL,
+        target_user_id TEXT NOT NULL, target_name TEXT NOT NULL, action TEXT NOT NULL,
+        detail TEXT NOT NULL, created_at TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS venue_events (
+        id TEXT PRIMARY KEY, city TEXT NOT NULL, venue_id TEXT NOT NULL DEFAULT '', venue_name TEXT NOT NULL,
+        sport_id TEXT NOT NULL, event_type TEXT NOT NULL DEFAULT 'open_play', title TEXT NOT NULL,
+        time_window TEXT NOT NULL, fee_note TEXT NOT NULL DEFAULT '', description TEXT NOT NULL,
+        organizer_id TEXT NOT NULL DEFAULT '', organizer_name TEXT NOT NULL, organizer_badge TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'active', created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+      );
       CREATE INDEX IF NOT EXISTS idx_games_sport ON games(sport_id, created_at DESC);
       CREATE INDEX IF NOT EXISTS idx_messages_game ON game_messages(game_id, created_at ASC);
       CREATE INDEX IF NOT EXISTS idx_participations_game ON participations(game_id, is_waitlist, created_at ASC);
@@ -168,7 +194,13 @@ export class SportMapArenaDB extends DurableObject {
       CREATE INDEX IF NOT EXISTS idx_dm_msgs ON dm_messages(thread_id, created_at ASC);
       CREATE INDEX IF NOT EXISTS idx_dm_dir_code ON dm_directory(friend_code);
       CREATE INDEX IF NOT EXISTS idx_dm_dir_disc ON dm_directory(discoverable, last_seen_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_venue_events_city ON venue_events(city, status, created_at DESC);
     `);
+
+    this.ensureColumn("auth_users", "role", "TEXT NOT NULL DEFAULT 'member'");
+    this.ensureColumn("auth_users", "partner_badge", "TEXT NOT NULL DEFAULT ''");
+    this.ensureColumn("auth_users", "partner_venue_id", "TEXT NOT NULL DEFAULT ''");
+    this.ensureColumn("auth_users", "partner_venue_name", "TEXT NOT NULL DEFAULT ''");
 
     this.ensureColumn("games", "host_client_id", "TEXT NOT NULL DEFAULT ''");
     this.ensureColumn("games", "status", "TEXT NOT NULL DEFAULT 'open'");
@@ -313,12 +345,102 @@ export class SportMapArenaDB extends DurableObject {
         );
       }
     }
+
+    const evCnt = Number(sql.exec("SELECT COUNT(*) AS cnt FROM venue_events WHERE city = ?", city).one().cnt);
+    if (evCnt === 0) {
+      const starterEvents = {
+        hcm: [
+          {
+            id: "ev-hcm-kyhoa-cup",
+            venueId: "v-hcm-kyhoa",
+            venueName: "Nhà thi đấu Kỳ Hòa · Quận 10",
+            sportId: "badminton",
+            eventType: "tournament",
+            title: "Giải Cầu lông Phong trào Mở rộng Kỳ Hòa Cup",
+            timeWindow: "Chủ nhật · 08:00–17:00",
+            feeNote: "Lệ phí chia ngoài app · Tặng ống cầu thi đấu",
+            description: "Giải giao lưu đôi nam & đôi nam nữ dành cho người chơi phong trào TB đến Khá, thi đấu chia bảng đảm bảo tối thiểu 3 trận.",
+            organizerName: "BQL Sân Kỳ Hòa",
+            organizerBadge: "Đối tác Sân Kỳ Hòa",
+          },
+          {
+            id: "ev-hcm-thuduc-pick",
+            venueId: "v-hcm-thuduc-pb",
+            venueName: "Cụm sân Pickleball An Phú · Thủ Đức",
+            sportId: "pickleball",
+            eventType: "open_play",
+            title: "Đêm Giao lưu Open-Play Pickleball 6 Sân Có Mái Che",
+            timeWindow: "Thứ 6 hàng tuần · 19:00–22:00",
+            feeNote: "Ưu đãi giờ vàng · Miễn phí mượn vợt cho người mới",
+            description: "Xoay vòng ghép cặp ngẫu nhiên mọi trình độ, có hướng dẫn luật nhanh 15 phút đầu cho thành viên mới.",
+            organizerName: "An Phú Pickleball Club",
+            organizerBadge: "Đối tác Cụm sân An Phú",
+          },
+        ],
+        hn: [
+          {
+            id: "ev-hn-caugiay-cup",
+            venueId: "v-hn-cg-bad",
+            venueName: "Nhà thi đấu Cầu Giấy · Hà Nội",
+            sportId: "badminton",
+            eventType: "tournament",
+            title: "Mini-Cup Cầu lông Giao lưu Cầu Giấy Weekend",
+            timeWindow: "Thứ 7 · 14:00–18:30",
+            feeNote: "Chia phí sân cầu ngoài app · Quà lưu niệm SportMap",
+            description: "Sân thảm tiêu chuẩn, chia 2 bảng Trình độ Mới–TB và TB+–Khá cho cộng đồng cầu lông Hà Nội.",
+            organizerName: "BQL Nhà thi đấu Cầu Giấy",
+            organizerBadge: "Đối tác Sân Cầu Giấy",
+          },
+          {
+            id: "ev-hn-tayho-run",
+            venueId: "v-hn-tayho",
+            venueName: "Hồ Tây · Trích Sài",
+            sportId: "running",
+            eventType: "open_play",
+            title: "Sáng Chủ nhật Long-Run Hồ Tây (Pace 5:30 – 7:00)",
+            timeWindow: "Chủ nhật · 05:30–07:30",
+            feeNote: "Miễn phí · Có trạm nước tiếp sức tại vạch xuất phát",
+            description: "Chạy bộ nhóm cộng đồng có pacer dẫn tốc theo 3 nhóm cự ly 5km, 10km và 15km.",
+            organizerName: "West Lake Runners",
+            organizerBadge: "Đối tác Cộng đồng Hồ Tây",
+          },
+        ],
+        dn: [
+          {
+            id: "ev-dn-mykhe-pick",
+            venueId: "v-dn-mykhe",
+            venueName: "Tổ hợp Thể thao Mỹ Khê · Sơn Trà",
+            sportId: "pickleball",
+            eventType: "open_play",
+            title: "Sunset Pickleball & Cầu lông Giao lưu Biển Mỹ Khê",
+            timeWindow: "Thứ 7 · 17:00–20:30",
+            feeNote: "Giảm 20% tiền sân cho thành viên SportMap",
+            description: "Sự kiện mở kết nối bạn chơi địa phương và khách du lịch tại Đà Nẵng, ghép trình tự động theo bảng.",
+            organizerName: "Mỹ Khê Sport Hub",
+            organizerBadge: "Đối tác Sân Mỹ Khê",
+          },
+        ],
+      };
+      for (const ev of starterEvents[city] || starterEvents.hcm) {
+        sql.exec(
+          `INSERT OR IGNORE INTO venue_events (id, city, venue_id, venue_name, sport_id, event_type, title, time_window, fee_note, description, organizer_id, organizer_name, organizer_badge, status, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'seed-partner', ?, ?, 'active', ?, ?)`,
+          ev.id, city, ev.venueId, ev.venueName, ev.sportId, ev.eventType, ev.title, ev.timeWindow, ev.feeNote, ev.description, ev.organizerName, ev.organizerBadge, now, now
+        );
+      }
+    }
   }
 
   // ---- Global Shard Delegates ----
-  async authRegister(payload, ipKey) { return authRegisterSql(this.ctx.storage.sql, payload, ipKey); }
+  async authRegister(payload, ipKey, adminEmails = []) { return authRegisterSql(this.ctx.storage.sql, payload, ipKey, adminEmails); }
   async authLogin(payload, ipKey) { return authLoginSql(this.ctx.storage.sql, payload, ipKey); }
   async authResolveSession(rawToken) { return authResolveSessionSql(this.ctx.storage.sql, rawToken); }
+  async claimAdmin(authUser, setupKey, expectedKey, ipKey) { return claimAdminSql(this.ctx.storage.sql, authUser, setupKey, expectedKey, ipKey); }
+  async submitPartnerRequest(authUser, payload) { return submitPartnerRequestSql(this.ctx.storage.sql, authUser, payload); }
+  async getMyPartnerRequest(actorId) { return getMyPartnerRequestSql(this.ctx.storage.sql, actorId); }
+  async getAdminOverview(adminUser) { return getAdminOverviewSql(this.ctx.storage.sql, adminUser); }
+  async adminSetUserRole(adminUser, targetUserId, payload) { return adminSetUserRoleSql(this.ctx.storage.sql, adminUser, targetUserId, payload); }
+  async adminReviewPartnerRequest(adminUser, requestId, payload) { return adminReviewPartnerRequestSql(this.ctx.storage.sql, adminUser, requestId, payload); }
   async authLogout(rawToken) {
     if (rawToken) this.ctx.storage.sql.exec("DELETE FROM auth_sessions WHERE token_hash = ?", await sha256Hex(rawToken));
     return { ok: true };
@@ -554,9 +676,10 @@ export class SportMapArenaDB extends DurableObject {
     }
     const venues = (await this.listVenues(city, {})).venues;
     const groups = (await this.listGroups(city, actorId)).groups;
+    const venueEvents = (await this.listVenueEvents(city, {}, actorId)).events;
     return {
       city, cityLabel: CITY_LABELS[city] || city, cityCenter: CITY_CENTERS[city] || CITY_CENTERS.hcm,
-      playCells: PLAY_CELLS[city] || PLAY_CELLS.hcm, games, venues, groups, myParticipations, intents, profile,
+      playCells: PLAY_CELLS[city] || PLAY_CELLS.hcm, games, venues, groups, venueEvents, myParticipations, intents, profile,
       stats: {
         totalGames: games.length, totalVenues: venues.length, totalGroups: groups.length,
         totalOpenSeats: games.reduce((sum, g) => sum + Math.max(0, g.totalSeats - g.filledSeats), 0),
@@ -1196,5 +1319,133 @@ export class SportMapArenaDB extends DurableObject {
     await this.ensureSeeded(city);
     const row = this.ctx.storage.sql.exec("SELECT * FROM games WHERE id = ?", gameId).toArray()[0];
     return row ? this.formatGameRow(row) : null;
+  }
+
+  // ---- Verified Partner & Admin Venue Events ----
+  formatVenueEventRow(r, viewerId = "", isAdmin = false) {
+    return {
+      id: r.id,
+      city: r.city,
+      venueId: r.venue_id || "",
+      venueName: r.venue_name,
+      sportId: r.sport_id,
+      sportLabel: SPORT_META[r.sport_id]?.label || r.sport_id,
+      eventType: r.event_type || "open_play",
+      eventTypeLabel: EVENT_TYPE_LABELS[r.event_type] || "Sự kiện sân",
+      title: r.title,
+      timeWindow: r.time_window,
+      feeNote: r.fee_note || "",
+      description: r.description,
+      organizerId: r.organizer_id && r.organizer_id !== "seed-partner" ? r.organizer_id : "",
+      organizerName: r.organizer_name,
+      organizerBadge: r.organizer_badge || "Đối tác sân chính thức",
+      canEdit: Boolean(isAdmin || (viewerId && r.organizer_id === viewerId)),
+      status: r.status || "active",
+      createdAt: r.created_at,
+      updatedAt: r.updated_at,
+    };
+  }
+
+  async listVenueEvents(city, filters = {}, viewerId = "", isAdmin = false) {
+    await this.ensureSeeded(city);
+    const rows = this.ctx.storage.sql
+      .exec("SELECT * FROM venue_events WHERE city = ? AND status = 'active' ORDER BY updated_at DESC, created_at DESC LIMIT 40", city)
+      .toArray();
+    const sport = VALID_SPORTS.has(filters?.sport) ? filters.sport : "";
+    const venueId = sanitizeText(filters?.venueId, 64);
+    const events = rows
+      .filter((r) => (!sport || r.sport_id === sport) && (!venueId || r.venue_id === venueId))
+      .map((r) => this.formatVenueEventRow(r, viewerId, isAdmin));
+    return { city, events };
+  }
+
+  async createVenueEvent(city, authUser, payload) {
+    await this.ensureSeeded(city);
+    if (!authUser || (authUser.role !== "partner" && authUser.role !== "admin")) {
+      throw new Error("FORBIDDEN: Chỉ Bên hợp tác được Admin gắn mác Đối tác sân (hoặc Admin) mới được đăng sự kiện sân.");
+    }
+    const sql = this.ctx.storage.sql;
+    if (!checkRateLimitSql(sql, `ve:create:${authUser.id}`, 20, 60 * 60 * 1000)) {
+      throw new Error("Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.");
+    }
+    const sportId = VALID_SPORTS.has(payload?.sportId) ? payload.sportId : "badminton";
+    const eventType = VALID_EVENT_TYPES.has(payload?.eventType) ? payload.eventType : "open_play";
+    const title = sanitizeText(payload?.title, 120);
+    const venueName = sanitizeText(payload?.venueName, 100) || authUser.partnerVenueName || "";
+    const venueId = sanitizeText(payload?.venueId, 64) || authUser.partnerVenueId || "";
+    const timeWindow = sanitizeText(payload?.timeWindow, 72);
+    const feeNote = sanitizeText(payload?.feeNote, 90);
+    const description = sanitizeText(payload?.description, 380);
+    if (title.length < 4) throw new Error("Tiêu đề sự kiện sân cần ít nhất 4 ký tự.");
+    if (venueName.length < 2) throw new Error("Vui lòng chọn hoặc nhập tên sân tổ chức sự kiện.");
+    if (timeWindow.length < 3) throw new Error("Vui lòng nhập thời gian diễn ra sự kiện.");
+    if (description.length < 6) throw new Error("Vui lòng nhập mô tả ngắn về sự kiện sân.");
+    assertNoContactLeak([
+      ["tiêu đề sự kiện", title],
+      ["tên sân", venueName],
+      ["ghi chú phí/ưu đãi", feeNote],
+      ["mô tả sự kiện", description],
+    ]);
+    const id = `ev_${city}_${crypto.randomUUID().slice(0, 8)}`;
+    const now = new Date().toISOString();
+    const organizerBadge =
+      authUser.role === "admin"
+        ? sanitizeText(payload?.organizerBadge, 48) || "Ban Quản trị SportMap"
+        : authUser.partnerBadge || "Đối tác sân chính thức";
+    sql.exec(
+      `INSERT INTO venue_events (id, city, venue_id, venue_name, sport_id, event_type, title, time_window, fee_note, description, organizer_id, organizer_name, organizer_badge, status, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?)`,
+      id, city, venueId, venueName, sportId, eventType, title, timeWindow, feeNote || "Xem chi tiết trực tiếp tại sân", description,
+      authUser.id, authUser.displayName, organizerBadge, now, now
+    );
+    const row = sql.exec("SELECT * FROM venue_events WHERE id = ?", id).one();
+    const list = await this.listVenueEvents(city, {}, authUser.id, authUser.role === "admin");
+    return { event: this.formatVenueEventRow(row, authUser.id, authUser.role === "admin"), events: list.events };
+  }
+
+  async editVenueEvent(city, eventId, authUser, payload) {
+    await this.ensureSeeded(city);
+    if (!authUser || (authUser.role !== "partner" && authUser.role !== "admin")) {
+      throw new Error("FORBIDDEN: Chỉ Đối tác sân hoặc Admin mới có quyền cập nhật sự kiện sân.");
+    }
+    const sql = this.ctx.storage.sql;
+    const row = sql.exec("SELECT * FROM venue_events WHERE id = ? AND city = ?", eventId, city).toArray()[0];
+    if (!row) throw new Error("Không tìm thấy sự kiện sân này.");
+    if (authUser.role !== "admin" && row.organizer_id !== authUser.id) {
+      throw new Error("FORBIDDEN: Bạn chỉ có thể chỉnh sửa sự kiện sân do chính tài khoản của bạn đăng.");
+    }
+    const title = sanitizeText(payload?.title, 120) || row.title;
+    const venueName = sanitizeText(payload?.venueName, 100) || row.venue_name;
+    const venueId = payload?.venueId !== undefined ? sanitizeText(payload.venueId, 64) : row.venue_id;
+    const sportId = VALID_SPORTS.has(payload?.sportId) ? payload.sportId : row.sport_id;
+    const eventType = VALID_EVENT_TYPES.has(payload?.eventType) ? payload.eventType : row.event_type;
+    const timeWindow = sanitizeText(payload?.timeWindow, 72) || row.time_window;
+    const feeNote = payload?.feeNote !== undefined ? sanitizeText(payload.feeNote, 90) : row.fee_note;
+    const description = sanitizeText(payload?.description, 380) || row.description;
+    assertNoContactLeak([["tiêu đề sự kiện", title], ["tên sân", venueName], ["ghi chú", feeNote], ["mô tả", description]]);
+    const now = new Date().toISOString();
+    sql.exec(
+      "UPDATE venue_events SET venue_id = ?, venue_name = ?, sport_id = ?, event_type = ?, title = ?, time_window = ?, fee_note = ?, description = ?, updated_at = ? WHERE id = ?",
+      venueId, venueName, sportId, eventType, title, timeWindow, feeNote, description, now, eventId
+    );
+    const updated = sql.exec("SELECT * FROM venue_events WHERE id = ?", eventId).one();
+    const list = await this.listVenueEvents(city, {}, authUser.id, authUser.role === "admin");
+    return { event: this.formatVenueEventRow(updated, authUser.id, authUser.role === "admin"), events: list.events };
+  }
+
+  async deleteVenueEvent(city, eventId, authUser) {
+    await this.ensureSeeded(city);
+    if (!authUser || (authUser.role !== "partner" && authUser.role !== "admin")) {
+      throw new Error("FORBIDDEN: Chỉ Đối tác sân hoặc Admin mới có quyền gỡ sự kiện sân.");
+    }
+    const sql = this.ctx.storage.sql;
+    const row = sql.exec("SELECT * FROM venue_events WHERE id = ? AND city = ?", eventId, city).toArray()[0];
+    if (!row) throw new Error("Không tìm thấy sự kiện sân này.");
+    if (authUser.role !== "admin" && row.organizer_id !== authUser.id) {
+      throw new Error("FORBIDDEN: Bạn chỉ có thể gỡ sự kiện sân do chính tài khoản của bạn đăng.");
+    }
+    sql.exec("UPDATE venue_events SET status = 'archived', updated_at = ? WHERE id = ?", new Date().toISOString(), eventId);
+    const list = await this.listVenueEvents(city, {}, authUser.id, authUser.role === "admin");
+    return { deleted: true, eventId, events: list.events };
   }
 }

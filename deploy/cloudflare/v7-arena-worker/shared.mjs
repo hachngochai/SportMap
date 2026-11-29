@@ -85,6 +85,20 @@ export const CANCEL_REASON_LABELS = {
   host_emergency: "Chủ kèo có việc đột xuất",
 };
 export const VALID_ATTENDANCE = new Set(["attended", "late", "no_show"]);
+export const VALID_ROLES = new Set(["member", "partner", "admin"]);
+export const ROLE_LABELS = {
+  guest: "Khách (Guys)",
+  member: "Thành viên (Guys)",
+  partner: "Đối tác sân",
+  admin: "Quản trị viên",
+};
+export const VALID_EVENT_TYPES = new Set(["tournament", "open_play", "promo", "notice"]);
+export const EVENT_TYPE_LABELS = {
+  tournament: "Giải đấu",
+  open_play: "Giao lưu mở",
+  promo: "Ưu đãi sân",
+  notice: "Thông báo sân",
+};
 
 export const SESSION_COOKIE = "sm_v7_session";
 export const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -290,7 +304,27 @@ export function listNotificationsSql(sql, actorId) {
   return { notifications, unreadCount: notifications.filter((n) => !n.isRead).length };
 }
 
-export async function authRegisterSql(sql, payload, ipKey) {
+export function formatAuthUserRow(r) {
+  if (!r) return null;
+  const role = VALID_ROLES.has(r.role) ? r.role : "member";
+  return {
+    id: r.id,
+    email: r.email,
+    displayName: r.display_name,
+    city: r.city,
+    role,
+    roleLabel: ROLE_LABELS[role] || ROLE_LABELS.member,
+    partnerBadge: role === "partner" ? (r.partner_badge || "Đối tác sân chính thức") : "",
+    partnerVenueId: role === "partner" ? (r.partner_venue_id || "") : "",
+    partnerVenueName: role === "partner" ? (r.partner_venue_name || "") : "",
+    canManageEvents: role === "partner" || role === "admin",
+    isAdmin: role === "admin",
+    isPartner: role === "partner",
+    createdAt: r.created_at,
+  };
+}
+
+export async function authRegisterSql(sql, payload, ipKey, adminEmails = []) {
   if (!checkRateLimitSql(sql, `auth:reg:${ipKey}`, 10, 15 * 60 * 1000)) {
     throw new Error("Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.");
   }
@@ -306,21 +340,33 @@ export async function authRegisterSql(sql, payload, ipKey) {
   if (sql.exec("SELECT id FROM auth_users WHERE email = ?", email).toArray().length > 0) {
     throw new Error("Không thể đăng ký với email này. Hãy thử đăng nhập hoặc dùng email khác.");
   }
+  const normalizedAdmins = new Set((adminEmails || []).map((e) => String(e || "").trim().toLowerCase()).filter(Boolean));
+  const initialRole = normalizedAdmins.has(email) ? "admin" : "member";
   const userId = `u_${crypto.randomUUID().slice(0, 12)}`;
   const saltHex = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
   const passHash = await hashPassword(password, saltHex);
   const now = new Date().toISOString();
   sql.exec(
-    "INSERT INTO auth_users (id, email, display_name, password_hash, password_salt, city, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-    userId, email, displayName, passHash, saltHex, city, now
+    "INSERT INTO auth_users (id, email, display_name, password_hash, password_salt, city, role, partner_badge, partner_venue_id, partner_venue_name, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, '', '', '', ?)",
+    userId, email, displayName, passHash, saltHex, city, initialRole, now
   );
   const token = bytesToHex(crypto.getRandomValues(new Uint8Array(32)));
   sql.exec(
     "INSERT INTO auth_sessions (token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
     await sha256Hex(token), userId, Date.now() + SESSION_TTL_MS, now
   );
-  pushNotificationSql(sql, userId, "welcome", "Chào mừng đến với SportMap!", "Hồ sơ mặc định ở chế độ Ẩn (Tàng hình). Bạn có thể bật hiển thị hoặc Radar 20 phút bất kỳ lúc nào.", { tab: "account" });
-  return { user: { id: userId, email, displayName, city, createdAt: now }, sessionToken: token };
+  pushNotificationSql(
+    sql,
+    userId,
+    "welcome",
+    initialRole === "admin" ? "Chào mừng Quản trị viên SportMap!" : "Chào mừng đến với SportMap!",
+    initialRole === "admin"
+      ? "Tài khoản của bạn đã có quyền Quản trị viên (gắn mác Đối tác sân & quản lý sự kiện sân)."
+      : "Hồ sơ mặc định ở chế độ Ẩn (Tàng hình). Nếu bạn là chủ sân/CLB hợp tác, hãy gửi yêu cầu gắn mác Đối tác sân để Admin duyệt.",
+    { tab: "account" }
+  );
+  const created = sql.exec("SELECT id, email, display_name, city, role, partner_badge, partner_venue_id, partner_venue_name, created_at FROM auth_users WHERE id = ?", userId).one();
+  return { user: formatAuthUserRow(created), sessionToken: token };
 }
 
 export async function authLoginSql(sql, payload, ipKey) {
@@ -341,14 +387,14 @@ export async function authLoginSql(sql, payload, ipKey) {
     "INSERT INTO auth_sessions (token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
     await sha256Hex(token), u.id, Date.now() + SESSION_TTL_MS, new Date().toISOString()
   );
-  return { user: { id: u.id, email: u.email, displayName: u.display_name, city: u.city, createdAt: u.created_at }, sessionToken: token };
+  return { user: formatAuthUserRow(u), sessionToken: token };
 }
 
 export async function authResolveSessionSql(sql, rawToken) {
   if (!rawToken || rawToken.length < 32) return null;
   const tokenHash = await sha256Hex(rawToken);
   const rows = sql.exec(
-    "SELECT s.expires_at, u.id, u.email, u.display_name, u.city, u.created_at FROM auth_sessions s JOIN auth_users u ON u.id = s.user_id WHERE s.token_hash = ?",
+    "SELECT s.expires_at, u.id, u.email, u.display_name, u.city, u.role, u.partner_badge, u.partner_venue_id, u.partner_venue_name, u.created_at FROM auth_sessions s JOIN auth_users u ON u.id = s.user_id WHERE s.token_hash = ?",
     tokenHash
   ).toArray();
   if (rows.length === 0) return null;
@@ -357,7 +403,223 @@ export async function authResolveSessionSql(sql, rawToken) {
     sql.exec("DELETE FROM auth_sessions WHERE token_hash = ?", tokenHash);
     return null;
   }
-  return { id: r.id, email: r.email, displayName: r.display_name, city: r.city, createdAt: r.created_at };
+  return formatAuthUserRow(r);
+}
+
+export function writeAdminAuditSql(sql, adminUser, targetUserId, targetName, action, detail) {
+  sql.exec(
+    "INSERT INTO admin_audit_logs (id, admin_id, admin_name, target_user_id, target_name, action, detail, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    `aud_${crypto.randomUUID().slice(0, 10)}`,
+    adminUser.id,
+    sanitizeText(adminUser.displayName, 40) || "Admin",
+    sanitizeText(targetUserId, 64),
+    sanitizeText(targetName, 48),
+    sanitizeText(action, 40),
+    sanitizeText(detail, 260),
+    new Date().toISOString()
+  );
+}
+
+export function claimAdminSql(sql, authUser, setupKeyInput, expectedKey, ipKey) {
+  if (!authUser?.id) throw new Error("UNAUTHORIZED: Vui lòng đăng nhập tài khoản trước khi kích hoạt Admin.");
+  if (!checkRateLimitSql(sql, `admin:claim:${ipKey}`, 6, 15 * 60 * 1000)) {
+    throw new Error("Bạn thử mã kích hoạt quá nhiều lần. Vui lòng đợi 15 phút.");
+  }
+  const expected = String(expectedKey || "").trim();
+  const provided = String(setupKeyInput || "").trim();
+  if (!expected) throw new Error("FORBIDDEN: Máy chủ chưa cấu hình khóa kích hoạt Admin.");
+  if (!provided || !timingSafeEqual(provided, expected)) {
+    throw new Error("FORBIDDEN: Mã kích hoạt Quản trị viên không chính xác.");
+  }
+  sql.exec("UPDATE auth_users SET role = 'admin', partner_badge = '', partner_venue_id = '', partner_venue_name = '' WHERE id = ?", authUser.id);
+  writeAdminAuditSql(sql, authUser, authUser.id, authUser.displayName, "admin_claim", "Kích hoạt quyền Quản trị viên qua khóa máy chủ hợp lệ.");
+  pushNotificationSql(sql, authUser.id, "role_updated", "👑 Đã kích hoạt quyền Quản trị viên!", "Bạn có thể mở Bảng Quản trị để gắn mác Đối tác sân và quản lý sự kiện sân.", { tab: "admin" });
+  const refreshed = sql.exec("SELECT id, email, display_name, city, role, partner_badge, partner_venue_id, partner_venue_name, created_at FROM auth_users WHERE id = ?", authUser.id).one();
+  return { user: formatAuthUserRow(refreshed) };
+}
+
+export function submitPartnerRequestSql(sql, authUser, payload) {
+  if (!authUser?.id) throw new Error("UNAUTHORIZED: Vui lòng đăng nhập để gửi yêu cầu gắn mác Đối tác sân.");
+  if (authUser.role === "admin" || authUser.role === "partner") {
+    throw new Error("Tài khoản của bạn đã có quyền cập nhật sự kiện sân rồi!");
+  }
+  if (!checkRateLimitSql(sql, `partner:req:${authUser.id}`, 4, 24 * 60 * 60 * 1000)) {
+    throw new Error("Bạn đã gửi yêu cầu gần đây. Vui lòng chờ Quản trị viên duyệt.");
+  }
+  const city = VALID_CITIES.has(payload?.city) ? payload.city : authUser.city || "hcm";
+  const venueId = sanitizeText(payload?.venueId, 64);
+  const venueName = sanitizeText(payload?.venueName, 90);
+  const badgeRequested = sanitizeText(payload?.badgeRequested, 48) || (venueName ? `Đối tác · ${venueName.slice(0, 34)}` : "Đối tác sân chính thức");
+  const note = sanitizeText(payload?.note, 220);
+  if (venueName.length < 2) throw new Error("Vui lòng nhập hoặc chọn tên sân/cụm sân hợp tác.");
+  assertNoContactLeak([["tên sân hợp tác", venueName], ["nhãn đối tác", badgeRequested], ["ghi chú hợp tác", note]]);
+
+  sql.exec("DELETE FROM partner_requests WHERE user_id = ? AND status = 'pending'", authUser.id);
+  const id = `pr_${crypto.randomUUID().slice(0, 10)}`;
+  const now = new Date().toISOString();
+  sql.exec(
+    "INSERT INTO partner_requests (id, user_id, user_name, user_email, city, venue_id, venue_name, badge_requested, note, status, created_at, reviewed_at, reviewed_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, '', '')",
+    id, authUser.id, authUser.displayName, authUser.email, city, venueId, venueName, badgeRequested, note || "Đề nghị gắn mác Đối tác sân để đăng tải và cập nhật sự kiện sân.", now
+  );
+  const admins = sql.exec("SELECT id FROM auth_users WHERE role = 'admin'").toArray();
+  for (const adm of admins) {
+    pushNotificationSql(sql, adm.id, "partner_request", `Yêu cầu gắn mác Đối tác mới từ ${authUser.displayName}`, `${venueName} · Nhãn đề xuất: ${badgeRequested}`, { tab: "admin", requestId: id });
+  }
+  return {
+    request: { id, userId: authUser.id, userName: authUser.displayName, city, venueId, venueName, badgeRequested, note, status: "pending", createdAt: now },
+  };
+}
+
+export function getMyPartnerRequestSql(sql, actorId) {
+  if (!actorId) return null;
+  const r = sql.exec("SELECT * FROM partner_requests WHERE user_id = ? ORDER BY created_at DESC LIMIT 1", actorId).toArray()[0];
+  if (!r) return null;
+  return {
+    id: r.id,
+    city: r.city,
+    venueId: r.venue_id,
+    venueName: r.venue_name,
+    badgeRequested: r.badge_requested,
+    note: r.note,
+    status: r.status,
+    createdAt: r.created_at,
+    reviewedAt: r.reviewed_at,
+  };
+}
+
+export function getAdminOverviewSql(sql, adminUser) {
+  if (!adminUser || adminUser.role !== "admin") {
+    throw new Error("FORBIDDEN: Chỉ Quản trị viên (Admin) mới có quyền truy cập bảng phân quyền.");
+  }
+  const users = sql.exec(
+    "SELECT id, email, display_name, city, role, partner_badge, partner_venue_id, partner_venue_name, created_at FROM auth_users ORDER BY CASE role WHEN 'admin' THEN 0 WHEN 'partner' THEN 1 ELSE 2 END, created_at DESC LIMIT 120"
+  ).toArray().map(formatAuthUserRow);
+
+  const partnerRequests = sql.exec(
+    "SELECT * FROM partner_requests ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, created_at DESC LIMIT 50"
+  ).toArray().map((r) => ({
+    id: r.id,
+    userId: r.user_id,
+    userName: r.user_name,
+    userEmail: r.user_email,
+    city: r.city,
+    venueId: r.venue_id,
+    venueName: r.venue_name,
+    badgeRequested: r.badge_requested,
+    note: r.note,
+    status: r.status,
+    createdAt: r.created_at,
+    reviewedAt: r.reviewed_at,
+    reviewedBy: r.reviewed_by,
+  }));
+
+  const auditLogs = sql.exec("SELECT * FROM admin_audit_logs ORDER BY created_at DESC LIMIT 40").toArray().map((r) => ({
+    id: r.id,
+    adminId: r.admin_id,
+    adminName: r.admin_name,
+    targetUserId: r.target_user_id,
+    targetName: r.target_name,
+    action: r.action,
+    detail: r.detail,
+    createdAt: r.created_at,
+  }));
+
+  return {
+    users,
+    partnerRequests,
+    auditLogs,
+    stats: {
+      totalUsers: users.length,
+      admins: users.filter((u) => u.role === "admin").length,
+      partners: users.filter((u) => u.role === "partner").length,
+      members: users.filter((u) => u.role === "member").length,
+      pendingPartnerRequests: partnerRequests.filter((r) => r.status === "pending").length,
+    },
+  };
+}
+
+export function adminSetUserRoleSql(sql, adminUser, targetUserId, payload) {
+  if (!adminUser || adminUser.role !== "admin") {
+    throw new Error("FORBIDDEN: Chỉ Quản trị viên (Admin) mới có quyền phân quyền tài khoản.");
+  }
+  const target = sql.exec("SELECT * FROM auth_users WHERE id = ?", targetUserId).toArray()[0];
+  if (!target) throw new Error("Không tìm thấy tài khoản cần phân quyền.");
+  const nextRole = VALID_ROLES.has(payload?.role) ? payload.role : "";
+  if (!nextRole) throw new Error("Vai trò không hợp lệ (chỉ chấp nhận member, partner, admin).");
+  if (target.role === "admin" && nextRole !== "admin") {
+    const adminCount = Number(sql.exec("SELECT COUNT(*) AS cnt FROM auth_users WHERE role = 'admin'").one().cnt);
+    if (adminCount <= 1) throw new Error("Không thể hạ quyền Quản trị viên cuối cùng của hệ thống.");
+  }
+  const partnerBadge = nextRole === "partner" ? (sanitizeText(payload?.partnerBadge, 48) || "Đối tác sân chính thức") : "";
+  const partnerVenueId = nextRole === "partner" ? sanitizeText(payload?.partnerVenueId, 64) : "";
+  const partnerVenueName = nextRole === "partner" ? sanitizeText(payload?.partnerVenueName, 90) : "";
+  const reason = sanitizeText(payload?.reason, 160);
+  if (nextRole === "partner") {
+    assertNoContactLeak([["nhãn đối tác", partnerBadge], ["tên sân hợp tác", partnerVenueName]]);
+  }
+
+  sql.exec(
+    "UPDATE auth_users SET role = ?, partner_badge = ?, partner_venue_id = ?, partner_venue_name = ? WHERE id = ?",
+    nextRole, partnerBadge, partnerVenueId, partnerVenueName, targetUserId
+  );
+  const now = new Date().toISOString();
+  if (nextRole === "partner") {
+    sql.exec("UPDATE partner_requests SET status = 'approved', reviewed_at = ?, reviewed_by = ? WHERE user_id = ? AND status = 'pending'", now, adminUser.displayName, targetUserId);
+  }
+  const detail = nextRole === "partner"
+    ? `Gắn mác Đối tác sân: "${partnerBadge}"${partnerVenueName ? ` · Sân: ${partnerVenueName}` : ""}${reason ? ` · ${reason}` : ""}`
+    : `Đổi vai trò ${target.role} → ${nextRole}${reason ? ` · ${reason}` : ""}`;
+  writeAdminAuditSql(sql, adminUser, target.id, target.display_name, `role_${nextRole}`, detail);
+
+  if (nextRole === "partner") {
+    pushNotificationSql(
+      sql,
+      target.id,
+      "partner_granted",
+      `🤝 Admin đã gắn mác "${partnerBadge}" cho bạn!`,
+      `Tài khoản của bạn đã được mở khóa quyền Cập nhật sự kiện sân${partnerVenueName ? ` (${partnerVenueName})` : ""}.`,
+      { tab: "events" }
+    );
+  } else if (nextRole === "admin") {
+    pushNotificationSql(sql, target.id, "role_updated", "👑 Tài khoản của bạn được cấp quyền Admin", "Bạn có thể quản lý phân quyền và sự kiện sân trên SportMap.", { tab: "admin" });
+  } else {
+    pushNotificationSql(sql, target.id, "role_updated", "Cập nhật vai trò tài khoản", "Vai trò tài khoản của bạn đã chuyển về Thành viên (Guys).", { tab: "account" });
+  }
+
+  const updatedRow = sql.exec("SELECT id, email, display_name, city, role, partner_badge, partner_venue_id, partner_venue_name, created_at FROM auth_users WHERE id = ?", targetUserId).one();
+  return { user: formatAuthUserRow(updatedRow), overview: getAdminOverviewSql(sql, adminUser) };
+}
+
+export function adminReviewPartnerRequestSql(sql, adminUser, requestId, payload) {
+  if (!adminUser || adminUser.role !== "admin") {
+    throw new Error("FORBIDDEN: Chỉ Quản trị viên (Admin) mới có quyền duyệt yêu cầu Đối tác.");
+  }
+  const req = sql.exec("SELECT * FROM partner_requests WHERE id = ?", requestId).toArray()[0];
+  if (!req) throw new Error("Không tìm thấy yêu cầu gắn mác Đối tác này.");
+  const action = payload?.action === "approve" ? "approve" : payload?.action === "reject" ? "reject" : "";
+  if (!action) throw new Error("Thao tác duyệt không hợp lệ.");
+  const now = new Date().toISOString();
+
+  if (action === "approve") {
+    const badge = sanitizeText(payload?.partnerBadge, 48) || req.badge_requested || "Đối tác sân chính thức";
+    const venueId = sanitizeText(payload?.partnerVenueId, 64) || req.venue_id;
+    const venueName = sanitizeText(payload?.partnerVenueName, 90) || req.venue_name;
+    const res = adminSetUserRoleSql(sql, adminUser, req.user_id, {
+      role: "partner",
+      partnerBadge: badge,
+      partnerVenueId: venueId,
+      partnerVenueName: venueName,
+      reason: `Duyệt yêu cầu #${req.id}`,
+    });
+    sql.exec("UPDATE partner_requests SET status = 'approved', reviewed_at = ?, reviewed_by = ? WHERE id = ?", now, adminUser.displayName, requestId);
+    return { approved: true, user: res.user, overview: getAdminOverviewSql(sql, adminUser) };
+  }
+
+  const reason = sanitizeText(payload?.reason, 160) || "Chưa đủ thông tin xác minh sân hợp tác.";
+  sql.exec("UPDATE partner_requests SET status = 'rejected', reviewed_at = ?, reviewed_by = ? WHERE id = ?", now, adminUser.displayName, requestId);
+  writeAdminAuditSql(sql, adminUser, req.user_id, req.user_name, "partner_rejected", `Từ chối yêu cầu #${req.id}: ${reason}`);
+  pushNotificationSql(sql, req.user_id, "partner_rejected", "Yêu cầu gắn mác Đối tác sân chưa được duyệt", reason, { tab: "account" });
+  return { approved: false, overview: getAdminOverviewSql(sql, adminUser) };
 }
 
 export function formatDmThreadSql(sql, row, viewerId) {
