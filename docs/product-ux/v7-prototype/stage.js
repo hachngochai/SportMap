@@ -4615,7 +4615,8 @@
   function derivePortalFocusState() {
     const active = document.activeElement;
     const pw = $("#auth-password");
-    if (active === pw) return pw.type === "text" ? "peeking" : "hidden";
+    const pwBtn = $("#btn-toggle-auth-pw");
+    if (active === pw || active === pwBtn) return pw && pw.type === "text" ? "peeking" : "hidden";
     if (active && active.closest && active.closest("#auth-form") && active.tagName === "INPUT") return "typing";
     return state.authTab === "register" ? "register" : "idle";
   }
@@ -5688,6 +5689,8 @@
         }, 120);
       });
     }
+    pwToggle?.addEventListener("pointerdown", (e) => e.preventDefault());
+    pwToggle?.addEventListener("mousedown", (e) => e.preventDefault());
     pwToggle?.addEventListener("click", () => {
       if (!pwInput) return;
       const show = pwInput.type === "password";
@@ -5695,6 +5698,7 @@
       pwToggle.setAttribute("aria-pressed", String(show));
       pwToggle.setAttribute("aria-label", show ? "Ẩn mật khẩu" : "Hiện mật khẩu");
       pwToggle.title = show ? "Ẩn mật khẩu" : "Hiện mật khẩu";
+      pwInput.focus();
       setPortalState(show ? "peeking" : "hidden");
       playMechanicalTick(false);
     });
