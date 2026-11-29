@@ -14,284 +14,383 @@
     football: `
       <svg viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <radialGradient id="fbBall" cx="35%" cy="28%" r="68%">
+          <radialGradient id="fbLeather" cx="32%" cy="26%" r="72%">
             <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="68%" stop-color="#e5ece8"/>
-            <stop offset="100%" stop-color="#b8c9c0"/>
+            <stop offset="52%" stop-color="#edf2ef"/>
+            <stop offset="84%" stop-color="#c3d0c9"/>
+            <stop offset="100%" stop-color="#7f9188"/>
           </radialGradient>
-          <linearGradient id="fbGlove" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#10b981"/>
-            <stop offset="100%" stop-color="#065f46"/>
-          </linearGradient>
+          <radialGradient id="fbPanel" cx="35%" cy="28%" r="75%">
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="55%" stop-color="#111827"/>
+            <stop offset="100%" stop-color="#020617"/>
+          </radialGradient>
+          <radialGradient id="fbRim" cx="72%" cy="76%" r="55%">
+            <stop offset="0%" stop-color="#34d399" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="fbClip"><circle cx="110" cy="96" r="68"/></clipPath>
         </defs>
-        <!-- Floating mini GK glove accent -->
-        <g transform="translate(132 22) rotate(18)">
-          <rect x="6" y="16" width="44" height="50" rx="18" fill="url(#fbGlove)"/>
-          <rect x="11" y="2" width="10" height="24" rx="5" fill="#10b981"/>
-          <rect x="23" y="0" width="10" height="26" rx="5" fill="#0d9468"/>
-          <rect x="35" y="4" width="10" height="23" rx="5" fill="#059669"/>
-          <rect x="12" y="54" width="32" height="10" rx="5" fill="#f8fafc" opacity=".92"/>
+        <!-- Photorealistic Match Soccer Ball -->
+        <circle cx="110" cy="96" r="68" fill="url(#fbLeather)" stroke="#94a3b8" stroke-width="1.2"/>
+        <circle cx="110" cy="96" r="68" fill="url(#fbRim)"/>
+        <g clip-path="url(#fbClip)">
+          <!-- Hex seam grooves -->
+          <path d="M110 68V34M135 85L168 74M125 114L147 144M95 114L73 144M85 85L52 74" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M110 34L142 46L168 74L165 114L147 144L110 156L73 144L55 114L52 74L78 46Z" fill="none" stroke="#94a3b8" stroke-width="1.5" opacity=".75"/>
+          <!-- Center shaded pentagon -->
+          <polygon points="110,67 136,85 126,115 94,115 84,85" fill="url(#fbPanel)" stroke="#0f172a" stroke-width="1.5"/>
+          <!-- Perimeter 3D foreshortened pentagons -->
+          <polygon points="110,20 132,34 123,45 97,45 88,34" fill="url(#fbPanel)"/>
+          <polygon points="174,64 184,92 169,112 155,96 159,74" fill="url(#fbPanel)"/>
+          <polygon points="46,64 61,74 65,96 51,112 36,92" fill="url(#fbPanel)"/>
+          <polygon points="148,136 164,148 148,166 126,160 131,142" fill="url(#fbPanel)"/>
+          <polygon points="72,136 89,142 94,160 72,166 56,148" fill="url(#fbPanel)"/>
+          <!-- Studio specular reflection & subtle stitching highlights -->
+          <ellipse cx="84" cy="58" rx="22" ry="11" transform="rotate(-30 84 58)" fill="#ffffff" opacity=".76"/>
+          <ellipse cx="76" cy="52" rx="9" ry="4" transform="rotate(-30 76 52)" fill="#ffffff" opacity=".92"/>
+          <path d="M98 73L122 73" stroke="#94a3b8" stroke-width="1" opacity=".35"/>
         </g>
-        <!-- Sculpted Soccer Ball -->
-        <circle cx="96" cy="100" r="64" fill="url(#fbBall)" stroke="#d0ddd6" stroke-width="1.5"/>
-        <polygon points="96,74 117,89 109,113 83,113 75,89" fill="#172420"/>
-        <path d="M96 74V46M117 89l25-8M109 113l18 22M83 113l-18 22M75 89L50 81" stroke="#364a43" stroke-width="2.4" stroke-linecap="round"/>
-        <polygon points="96,37 112,48 106,57 86,57 80,48" fill="#1d2f29" opacity=".88"/>
-        <polygon points="146,74 157,92 146,108 136,96 139,80" fill="#1d2f29" opacity=".85"/>
-        <polygon points="46,74 53,80 56,96 46,108 35,92" fill="#1d2f29" opacity=".82"/>
-        <polygon points="124,136 138,144 126,156 108,153 112,139" fill="#1d2f29" opacity=".8"/>
-        <polygon points="68,136 80,139 84,153 66,156 54,144" fill="#1d2f29" opacity=".8"/>
-        <!-- Studio Softbox Specular -->
-        <ellipse cx="74" cy="68" rx="18" ry="10" transform="rotate(-26 74 68)" fill="#ffffff" opacity=".72"/>
+        <circle cx="110" cy="96" r="67.5" fill="none" stroke="#ffffff" stroke-opacity=".32" stroke-width="1.4"/>
       </svg>`,
 
     badminton: `
       <svg viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <linearGradient id="bmFrame" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0f766e"/>
-            <stop offset="55%" stop-color="#064e3b"/>
-            <stop offset="100%" stop-color="#111c19"/>
+          <linearGradient id="bmGraphite" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#34d399"/>
+            <stop offset="32%" stop-color="#0f766e"/>
+            <stop offset="68%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#334155"/>
           </linearGradient>
-          <linearGradient id="bmCork" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fffbeb"/>
-            <stop offset="100%" stop-color="#f59e0b"/>
+          <linearGradient id="bmGrip" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#064e3b"/>
+            <stop offset="50%" stop-color="#10b981"/>
+            <stop offset="100%" stop-color="#022c22"/>
           </linearGradient>
+          <linearGradient id="bmFeather" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="72%" stop-color="#e2e8f0"/>
+            <stop offset="100%" stop-color="#94a3b8"/>
+          </linearGradient>
+          <radialGradient id="bmCork" cx="35%" cy="32%" r="70%">
+            <stop offset="0%" stop-color="#fef9c3"/>
+            <stop offset="55%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#92400e"/>
+          </radialGradient>
         </defs>
-        <!-- Tilted Carbon Racket -->
-        <g transform="translate(100 94) rotate(-34)">
-          <ellipse cx="0" cy="-26" rx="41" ry="54" fill="#ffffff" fill-opacity=".32" stroke="url(#bmFrame)" stroke-width="8"/>
-          <g stroke="#334155" stroke-width="1" opacity=".32">
-            <line x1="-24" y1="-68" x2="-24" y2="16"/>
-            <line x1="-12" y1="-77" x2="-12" y2="25"/>
-            <line x1="0" y1="-79" x2="0" y2="27"/>
-            <line x1="12" y1="-77" x2="12" y2="25"/>
-            <line x1="24" y1="-68" x2="24" y2="16"/>
-            <line x1="-36" y1="-52" x2="36" y2="-52"/>
-            <line x1="-40" y1="-36" x2="40" y2="-36"/>
-            <line x1="-40" y1="-20" x2="40" y2="-20"/>
-            <line x1="-36" y1="-4" x2="36" y2="-4"/>
+        <!-- Pro Isometric Graphite Badminton Racket -->
+        <g transform="translate(94 94) rotate(-35)">
+          <ellipse cx="0" cy="-28" rx="42" ry="55" fill="#ffffff" fill-opacity=".14" stroke="url(#bmGraphite)" stroke-width="7.5"/>
+          <ellipse cx="0" cy="-28" rx="42" ry="55" stroke="#a7f3d0" stroke-width="1.3" stroke-dasharray="36 220" stroke-dashoffset="-12" opacity=".85"/>
+          <!-- High-tension string bed -->
+          <g stroke="#e2e8f0" stroke-width=".95" opacity=".52">
+            <line x1="-28" y1="-68" x2="-28" y2="12"/><line x1="-20" y1="-76" x2="-20" y2="20"/>
+            <line x1="-12" y1="-81" x2="-12" y2="25"/><line x1="-4" y1="-83" x2="-4" y2="27"/>
+            <line x1="4" y1="-83" x2="4" y2="27"/><line x1="12" y1="-81" x2="12" y2="25"/>
+            <line x1="20" y1="-76" x2="20" y2="20"/><line x1="28" y1="-68" x2="28" y2="12"/>
+            <line x1="-35" y1="-60" x2="35" y2="-60"/><line x1="-40" y1="-48" x2="40" y2="-48"/>
+            <line x1="-42" y1="-36" x2="42" y2="-36"/><line x1="-42" y1="-24" x2="42" y2="-24"/>
+            <line x1="-40" y1="-12" x2="40" y2="-12"/><line x1="-35" y1="0" x2="35" y2="0"/>
             <line x1="-26" y1="12" x2="26" y2="12"/>
           </g>
-          <rect x="-3.5" y="28" width="7" height="44" rx="3.5" fill="#1e293b"/>
-          <rect x="-6.5" y="68" width="13" height="32" rx="6" fill="#006b50"/>
-          <path d="M-6.5 76h13M-6.5 84h13M-6.5 92h13" stroke="#a7f3d0" stroke-width="1.5" opacity=".7"/>
+          <!-- Sculpted T-Joint, Shaft & Wrapped Cushion Grip -->
+          <path d="M-8 25 L-3.5 34 H3.5 L8 25 Z" fill="#0f172a"/>
+          <rect x="-3" y="32" width="6" height="40" rx="3" fill="#1e293b"/>
+          <rect x="-2" y="32" width="1.6" height="40" fill="#94a3b8" opacity=".45"/>
+          <path d="M-5 66 H5 L7 74 H-7 Z" fill="#0f172a"/>
+          <rect x="-6.8" y="73" width="13.6" height="32" rx="4.5" fill="url(#bmGrip)"/>
+          <path d="M-6.8 79 L6.8 83 M-6.8 86 L6.8 90 M-6.8 93 L6.8 97" stroke="#a7f3d0" stroke-width="1.3" opacity=".65"/>
+          <rect x="-7.4" y="101" width="14.8" height="4.5" rx="2" fill="#0f172a"/>
         </g>
-        <!-- Floating Ivory Shuttlecock -->
-        <g transform="translate(154 96) rotate(24)">
-          <path d="M-19 -28L-8 10H8L19 -28C11 -34 -11 -34 -19 -28Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <line x1="-10" y1="-28" x2="-4" y2="8" stroke="#cbd5e1" stroke-width="1.4"/>
-          <line x1="0" y1="-30" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.4"/>
-          <line x1="10" y1="-28" x2="4" y2="8" stroke="#cbd5e1" stroke-width="1.4"/>
-          <rect x="-12" y="-12" width="24" height="3.5" rx="1.7" fill="#10b981"/>
-          <path d="M-11 10H11C11 21 6 28 0 28C-6 28 -11 21 -11 10Z" fill="url(#bmCork)"/>
+        <!-- Realistic Goose-Feather Shuttlecock -->
+        <g transform="translate(154 102) rotate(26)">
+          <!-- Overlapping individual feathers -->
+          <path d="M-21 -30 C-18 -34 -12 -34 -9 -29 L-4 10 H-10 Z" fill="url(#bmFeather)" stroke="#94a3b8" stroke-width=".9"/>
+          <path d="M-12 -32 C-8 -36 -2 -36 1 -31 L1 10 H-5 Z" fill="#ffffff" stroke="#94a3b8" stroke-width=".9"/>
+          <path d="M-1 -32 C3 -36 9 -36 12 -31 L6 10 H0 Z" fill="url(#bmFeather)" stroke="#94a3b8" stroke-width=".9"/>
+          <path d="M9 -30 C13 -34 19 -34 21 -29 L10 10 H5 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width=".9"/>
+          <!-- Stitched silk thread rings -->
+          <path d="M-15 -14 Q0 -11 15 -14" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M-12 -4 Q0 -1.5 12 -4" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>
+          <rect x="-11" y="6" width="22" height="5" rx="2" fill="#059669"/>
+          <!-- Rounded PU Cork Base -->
+          <path d="M-11 10 H11 C11 22 6 29 0 29 C-6 29 -11 22 -11 10 Z" fill="url(#bmCork)" stroke="#78350f" stroke-width="1"/>
+          <ellipse cx="-4" cy="18" rx="3.2" ry="5" transform="rotate(-14 -4 18)" fill="#ffffff" opacity=".42"/>
         </g>
       </svg>`,
 
     pickleball: `
       <svg viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <linearGradient id="pbFace" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1e293b"/>
-            <stop offset="100%" stop-color="#0f172a"/>
+          <linearGradient id="pbCarbon" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="48%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#020617"/>
           </linearGradient>
-          <radialGradient id="pbBall" cx="35%" cy="30%" r="65%">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="65%" stop-color="#84cc16"/>
-            <stop offset="100%" stop-color="#4d7c0f"/>
+          <linearGradient id="pbRim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fb923c"/>
+            <stop offset="50%" stop-color="#ea580c"/>
+            <stop offset="100%" stop-color="#9a3412"/>
+          </linearGradient>
+          <radialGradient id="pbBall3d" cx="32%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#fef9c3"/>
+            <stop offset="52%" stop-color="#84cc16"/>
+            <stop offset="100%" stop-color="#3f6212"/>
           </radialGradient>
         </defs>
-        <!-- Honeycomb Carbon Paddle -->
-        <g transform="translate(96 96) rotate(-22)">
-          <rect x="-46" y="-66" width="92" height="104" rx="26" fill="url(#pbFace)" stroke="#f97316" stroke-width="5.5"/>
-          <path d="M-24 -36h48M-30 -16h60M-24 4h48" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity=".28"/>
-          <circle cx="0" cy="-16" r="18" stroke="#10b981" stroke-width="2.5" opacity=".7"/>
-          <path d="M-10 38h20l-2 42a8 8 0 0 1-16 0l-2-42Z" fill="#e2e8f0"/>
-          <path d="M-9 50h18M-9 60h18M-9 70h18" stroke="#94a3b8" stroke-width="2"/>
-          <ellipse cx="-18" cy="-42" rx="14" ry="7" transform="rotate(-18 -18 -42)" fill="#ffffff" opacity=".16"/>
+        <!-- Pro Raw-Carbon Pickleball Paddle -->
+        <g transform="translate(94 96) rotate(-24)">
+          <rect x="-46" y="-66" width="92" height="106" rx="24" fill="url(#pbCarbon)" stroke="url(#pbRim)" stroke-width="5.5"/>
+          <!-- Subtle carbon weave & sweet-spot graphic -->
+          <path d="M-36 -38H36M-40 -22H40M-40 -6H40M-36 10H36" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.2"/>
+          <path d="M-24 -52V24M0 -56V28M24 -52V24" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.2"/>
+          <circle cx="0" cy="-14" r="20" stroke="#84cc16" stroke-width="2" opacity=".75"/>
+          <circle cx="0" cy="-14" r="8" stroke="#fb923c" stroke-width="1.8" opacity=".85"/>
+          <!-- Gloss sheen across paddle face -->
+          <path d="M-36 -54 L26 -54 L-36 6 Z" fill="#ffffff" opacity=".08"/>
+          <!-- Ergonomic Cushioned Handle -->
+          <path d="M-11 40 H11 L9 84 C9 89 5 92 0 92 C-5 92 -9 89 -9 84 Z" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+          <path d="M-10 48 L10 53 M-10 58 L10 63 M-9.5 68 L9.5 73 M-9 78 L9 82" stroke="#94a3b8" stroke-width="2" opacity=".72"/>
+          <rect x="-11" y="40" width="22" height="5" rx="2" fill="#f97316"/>
         </g>
-        <!-- Perforated Pickleball -->
+        <!-- Realistic 3D Recessed-Hole Pickleball -->
         <g transform="translate(158 112)">
-          <circle cx="0" cy="0" r="28" fill="url(#pbBall)"/>
-          <circle cx="-10" cy="-9" r="3.6" fill="#3f6212"/>
-          <circle cx="6" cy="-11" r="3.4" fill="#3f6212"/>
-          <circle cx="13" cy="2" r="3.5" fill="#3f6212"/>
-          <circle cx="-2" cy="4" r="4" fill="#3f6212"/>
-          <circle cx="-14" cy="8" r="3.2" fill="#3f6212"/>
-          <circle cx="6" cy="14" r="3.2" fill="#3f6212"/>
-          <ellipse cx="-8" cy="-16" rx="7" ry="3.5" fill="#ffffff" opacity=".55"/>
+          <circle cx="0" cy="0" r="30" fill="url(#pbBall3d)" stroke="#365314" stroke-width="1.4"/>
+          <circle cx="-11" cy="-10" r="4" fill="#1a2e05" stroke="#d9f99d" stroke-width=".9"/>
+          <circle cx="6" cy="-12" r="3.8" fill="#1a2e05" stroke="#d9f99d" stroke-width=".9"/>
+          <circle cx="15" cy="1" r="3.8" fill="#1a2e05" stroke="#d9f99d" stroke-width=".9"/>
+          <circle cx="-1" cy="4" r="4.3" fill="#1a2e05" stroke="#d9f99d" stroke-width=".9"/>
+          <circle cx="-15" cy="8" r="3.6" fill="#1a2e05" stroke="#d9f99d" stroke-width=".9"/>
+          <circle cx="8" cy="15" r="3.5" fill="#1a2e05" stroke="#d9f99d" stroke-width=".9"/>
+          <ellipse cx="-10" cy="-18" rx="8" ry="3.8" transform="rotate(-24 -10 -18)" fill="#ffffff" opacity=".62"/>
         </g>
       </svg>`,
 
     tennis: `
       <svg viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <radialGradient id="tnBall" cx="35%" cy="30%" r="68%">
+          <linearGradient id="tnFrame" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#475569"/>
+            <stop offset="45%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+          <radialGradient id="tnBall3d" cx="32%" cy="28%" r="72%">
             <stop offset="0%" stop-color="#f7fee7"/>
-            <stop offset="45%" stop-color="#bef264"/>
-            <stop offset="100%" stop-color="#65a30d"/>
+            <stop offset="42%" stop-color="#bef264"/>
+            <stop offset="82%" stop-color="#65a30d"/>
+            <stop offset="100%" stop-color="#365314"/>
           </radialGradient>
         </defs>
-        <g transform="translate(94 94) rotate(-32)">
-          <ellipse cx="0" cy="-24" rx="44" ry="56" fill="#ffffff" fill-opacity=".22" stroke="#1e293b" stroke-width="8.5"/>
-          <ellipse cx="0" cy="-24" rx="44" ry="56" stroke="#bef264" stroke-width="2" stroke-dasharray="28 180" stroke-dashoffset="-14"/>
-          <g stroke="#475569" stroke-width="1.1" opacity=".34">
-            <line x1="-22" y1="-72" x2="-22" y2="24"/>
-            <line x1="-8" y1="-78" x2="-8" y2="30"/>
-            <line x1="8" y1="-78" x2="8" y2="30"/>
-            <line x1="22" y1="-72" x2="22" y2="24"/>
-            <line x1="-40" y1="-44" x2="40" y2="-44"/>
-            <line x1="-43" y1="-24" x2="43" y2="-24"/>
-            <line x1="-40" y1="-4" x2="40" y2="-4"/>
+        <!-- Pro Aerodynamic Tennis Racket -->
+        <g transform="translate(92 94) rotate(-33)">
+          <ellipse cx="0" cy="-24" rx="44" ry="57" fill="#ffffff" fill-opacity=".12" stroke="url(#tnFrame)" stroke-width="9"/>
+          <ellipse cx="0" cy="-24" rx="44" ry="57" stroke="#bef264" stroke-width="2.5" stroke-dasharray="40 160" stroke-dashoffset="-14"/>
+          <g stroke="#e2e8f0" stroke-width="1" opacity=".48">
+            <line x1="-28" y1="-68" x2="-28" y2="20"/><line x1="-18" y1="-76" x2="-18" y2="28"/>
+            <line x1="-9" y1="-80" x2="-9" y2="32"/><line x1="0" y1="-81" x2="0" y2="33"/>
+            <line x1="9" y1="-80" x2="9" y2="32"/><line x1="18" y1="-76" x2="18" y2="28"/>
+            <line x1="28" y1="-68" x2="28" y2="20"/>
+            <line x1="-38" y1="-54" x2="38" y2="-54"/><line x1="-43" y1="-40" x2="43" y2="-40"/>
+            <line x1="-44" y1="-26" x2="44" y2="-26"/><line x1="-43" y1="-12" x2="43" y2="-12"/>
+            <line x1="-38" y1="2" x2="38" y2="2"/><line x1="-29" y1="16" x2="29" y2="16"/>
           </g>
-          <path d="M-16 26L-5 54H5L16 26" stroke="#1e293b" stroke-width="6.5" stroke-linejoin="round"/>
-          <rect x="-7.5" y="54" width="15" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <!-- Open Throat Y-Bridge -->
+          <path d="M-20 26 L-7 56 H7 L20 26" stroke="#0f172a" stroke-width="7" stroke-linejoin="round"/>
+          <line x1="-15" y1="30" x2="15" y2="30" stroke="#bef264" stroke-width="3"/>
+          <!-- Leather Overgrip -->
+          <rect x="-7.5" y="55" width="15" height="46" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M-7.5 63L7.5 67M-7.5 72L7.5 76M-7.5 81L7.5 85M-7.5 90L7.5 94" stroke="#cbd5e1" stroke-width="1.8"/>
         </g>
-        <!-- Optic Tennis Ball -->
-        <g transform="translate(154 110)">
-          <circle cx="0" cy="0" r="30" fill="url(#tnBall)"/>
-          <path d="M-21 -21C-7 -8 -7 8 -21 21" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M21 -21C7 -8 7 8 21 21" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
-          <ellipse cx="-9" cy="-14" rx="8" ry="4" transform="rotate(-25 -9 -14)" fill="#ffffff" opacity=".5"/>
+        <!-- Fuzzy Optic-Yellow Match Tennis Ball -->
+        <g transform="translate(154 112)">
+          <circle cx="0" cy="0" r="32" fill="url(#tnBall3d)" stroke="#3f6212" stroke-width="1.4"/>
+          <path d="M-22 -22 C-7 -8 -7 8 -22 22" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M22 -22 C7 -8 7 8 22 22" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="-10" cy="-16" rx="9" ry="4.5" transform="rotate(-26 -10 -16)" fill="#ffffff" opacity=".56"/>
         </g>
       </svg>`,
 
     basketball: `
       <svg viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <radialGradient id="bkBall" cx="34%" cy="28%" r="70%">
-            <stop offset="0%" stop-color="#fdba74"/>
-            <stop offset="45%" stop-color="#ea580c"/>
-            <stop offset="100%" stop-color="#9a3412"/>
+          <radialGradient id="bkLeather" cx="32%" cy="26%" r="72%">
+            <stop offset="0%" stop-color="#fed7aa"/>
+            <stop offset="32%" stop-color="#f97316"/>
+            <stop offset="72%" stop-color="#c2410c"/>
+            <stop offset="100%" stop-color="#581c0c"/>
           </radialGradient>
+          <clipPath id="bkClip"><circle cx="110" cy="86" r="61"/></clipPath>
         </defs>
-        <!-- Minimalist Rim Accent -->
-        <ellipse cx="110" cy="142" rx="62" ry="15" stroke="#dc2626" stroke-width="5.5" opacity=".88"/>
-        <path d="M62 146L78 172M86 154L94 176M110 156V178M134 154L126 176M158 146L142 172" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-        <!-- Sculpted Basketball -->
-        <circle cx="110" cy="84" r="58" fill="url(#bkBall)"/>
-        <path d="M52 84H168" stroke="#29150c" stroke-width="3"/>
-        <path d="M110 26V142" stroke="#29150c" stroke-width="3"/>
-        <path d="M72 39C94 64 94 104 72 129" stroke="#29150c" stroke-width="3" fill="none"/>
-        <path d="M148 39C126 64 126 104 148 129" stroke="#29150c" stroke-width="3" fill="none"/>
-        <ellipse cx="86" cy="54" rx="18" ry="10" transform="rotate(-28 86 54)" fill="#ffffff" opacity=".38"/>
+        <!-- Pro Steel Rim & Nylon Net -->
+        <ellipse cx="110" cy="148" rx="64" ry="15" stroke="#dc2626" stroke-width="6"/>
+        <ellipse cx="110" cy="147" rx="62" ry="13.5" stroke="#fca5a5" stroke-width="1.2" opacity=".55"/>
+        <path d="M60 152L76 178M84 159L94 182M110 162V184M136 159L126 182M160 152L144 178M68 164L96 172M152 164L124 172" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" opacity=".76"/>
+        <!-- Photorealistic Pebbled Basketball -->
+        <circle cx="110" cy="86" r="61" fill="url(#bkLeather)" stroke="#431407" stroke-width="1.6"/>
+        <g clip-path="url(#bkClip)">
+          <path d="M48 86 H172" stroke="#1c0a04" stroke-width="3.6"/>
+          <path d="M110 24 V148" stroke="#1c0a04" stroke-width="3.6"/>
+          <path d="M70 36 C95 64 95 108 70 136" stroke="#1c0a04" stroke-width="3.6" fill="none"/>
+          <path d="M150 36 C125 64 125 108 150 136" stroke="#1c0a04" stroke-width="3.6" fill="none"/>
+          <!-- Specular channel highlights -->
+          <path d="M48 84 H172" stroke="#fdba74" stroke-width=".9" opacity=".45"/>
+          <ellipse cx="86" cy="54" rx="20" ry="11" transform="rotate(-28 86 54)" fill="#ffffff" opacity=".36"/>
+          <ellipse cx="78" cy="48" rx="8" ry="4" transform="rotate(-28 78 48)" fill="#ffffff" opacity=".52"/>
+        </g>
       </svg>`,
 
     billiards: `
       <svg viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <radialGradient id="bi8" cx="32%" cy="28%" r="68%">
-            <stop offset="0%" stop-color="#475569"/>
-            <stop offset="35%" stop-color="#0f172a"/>
-            <stop offset="100%" stop-color="#020617"/>
+          <radialGradient id="biObsidian" cx="30%" cy="24%" r="72%">
+            <stop offset="0%" stop-color="#64748b"/>
+            <stop offset="28%" stop-color="#1e293b"/>
+            <stop offset="62%" stop-color="#090d16"/>
+            <stop offset="100%" stop-color="#000000"/>
           </radialGradient>
-          <linearGradient id="biCue" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#fef3c7"/>
-            <stop offset="70%" stop-color="#d97706"/>
-            <stop offset="100%" stop-color="#78350f"/>
+          <radialGradient id="biRedBall" cx="34%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="#fca5a5"/>
+            <stop offset="48%" stop-color="#dc2626"/>
+            <stop offset="100%" stop-color="#7f1d1d"/>
+          </radialGradient>
+          <linearGradient id="biMaple" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#78350f"/>
+            <stop offset="42%" stop-color="#d97706"/>
+            <stop offset="86%" stop-color="#fef3c7"/>
+            <stop offset="100%" stop-color="#ffffff"/>
           </linearGradient>
         </defs>
-        <!-- Maple Cue Stick -->
-        <g transform="translate(110 124) rotate(-24)">
-          <rect x="-86" y="-4.5" width="164" height="9" rx="4.5" fill="url(#biCue)"/>
-          <rect x="74" y="-4.5" width="10" height="9" rx="2" fill="#f8fafc"/>
-          <rect x="82" y="-4.5" width="6" height="9" rx="2" fill="#2563eb"/>
+        <!-- Secondary Crimson 3-Ball behind -->
+        <circle cx="152" cy="112" r="32" fill="url(#biRedBall)" stroke="#450a0a" stroke-width="1.2"/>
+        <circle cx="156" cy="112" r="12" fill="#ffffff"/>
+        <text x="156" y="117" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="800" font-family="sans-serif">3</text>
+        <ellipse cx="141" cy="96" rx="9" ry="4.5" transform="rotate(-30 141 96)" fill="#ffffff" opacity=".48"/>
+        <!-- Tapered Pro Maple Cue Stick -->
+        <g transform="translate(106 132) rotate(-21)">
+          <path d="M-92 -6 L82 -3 L82 3 L-92 6 Z" fill="url(#biMaple)"/>
+          <rect x="76" y="-3" width="8" height="6" rx="1" fill="#f8fafc"/>
+          <rect x="83" y="-3" width="5" height="6" rx="1.5" fill="#2563eb"/>
+          <rect x="-92" y="-6" width="36" height="12" rx="3" fill="#0f172a"/>
         </g>
-        <!-- Blue Chalk Cube -->
-        <g transform="translate(154 114) rotate(14)">
-          <rect x="-14" y="-14" width="28" height="28" rx="6" fill="#2563eb"/>
-          <circle cx="0" cy="0" r="7" fill="#60a5fa" opacity=".5"/>
-        </g>
-        <!-- Glossy 8-Ball -->
-        <circle cx="96" cy="86" r="56" fill="url(#bi8)"/>
-        <circle cx="96" cy="86" r="22" fill="#f8fafc"/>
-        <text x="96" y="95" text-anchor="middle" fill="#0f172a" font-size="26" font-weight="800" font-family="system-ui, sans-serif">8</text>
-        <ellipse cx="72" cy="56" rx="16" ry="8" transform="rotate(-32 72 56)" fill="#ffffff" opacity=".42"/>
+        <!-- Glossy Acrylic 8-Ball -->
+        <circle cx="94" cy="84" r="58" fill="url(#biObsidian)" stroke="#475569" stroke-width="1.4"/>
+        <circle cx="98" cy="86" r="23" fill="#f8fafc"/>
+        <text x="98" y="96" text-anchor="middle" fill="#020617" font-size="28" font-weight="800" font-family="sans-serif">8</text>
+        <!-- Curved window specular gloss -->
+        <ellipse cx="68" cy="52" rx="18" ry="8.5" transform="rotate(-34 68 52)" fill="#ffffff" opacity=".52"/>
+        <ellipse cx="62" cy="48" rx="7" ry="3" transform="rotate(-34 62 48)" fill="#ffffff" opacity=".88"/>
       </svg>`,
 
     running: `
       <svg viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <linearGradient id="runUpper" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1e293b"/>
-            <stop offset="100%" stop-color="#0f172a"/>
+          <linearGradient id="runKnit" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f43f5e"/>
+            <stop offset="55%" stop-color="#be123c"/>
+            <stop offset="100%" stop-color="#4c0519"/>
           </linearGradient>
-          <linearGradient id="runSole" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id="runFoam" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="70%" stop-color="#e2f3eb"/>
-            <stop offset="100%" stop-color="#10b981"/>
+            <stop offset="68%" stop-color="#f1f5f9"/>
+            <stop offset="100%" stop-color="#cbd5e1"/>
           </linearGradient>
         </defs>
-        <!-- Iconic Carbon-Plate Running Sneaker (direct homage to @fbxdigital sneaker reel!) -->
+        <!-- Modern Carbon-Plated Racing Super-Shoe -->
         <g transform="translate(108 104) rotate(-8)">
-          <!-- Upper Sculpt -->
-          <path d="M-76 12C-74 -18 -56 -36 -38 -42C-24 -26 -4 -22 10 -34C24 -12 48 -4 72 6C82 10 86 18 82 28H-76V12Z" fill="url(#runUpper)"/>
-          <!-- Breathable knit accent & emerald swoosh stripe -->
-          <path d="M-44 6C-10 8 24 -2 62 12" stroke="#10b981" stroke-width="6.5" stroke-linecap="round"/>
-          <!-- Laces -->
-          <path d="M10 -22L22 -14M20 -16L32 -8M30 -10L42 -3" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Sculpted Thick Cushion Midsole -->
-          <path d="M-82 18H84C88 28 82 40 62 42H-56C-74 42 -84 32 -82 18Z" fill="url(#runSole)" stroke="#cbd5e1" stroke-width="1.5"/>
-          <!-- Carbon Plate Window -->
-          <path d="M-32 32C-4 28 24 28 48 34" stroke="#006b50" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Studio highlight -->
-          <path d="M-54 -22C-42 -28 -32 -30 -24 -26" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".32"/>
+          <!-- Engineered mesh upper -->
+          <path d="M-78 14 C-76 -18 -58 -38 -36 -44 C-22 -26 -2 -20 12 -36 C28 -10 52 -2 76 8 C86 12 90 20 84 30 H-78 Z" fill="url(#runKnit)" stroke="#fda4af" stroke-opacity=".45" stroke-width="1.3"/>
+          <!-- Heel collar & pull tab -->
+          <path d="M-66 -28 C-56 -38 -42 -42 -36 -44" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+          <!-- Dynamic aero wing stripe -->
+          <path d="M-48 8 C-14 10 24 -4 66 12" stroke="#fef08a" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M-40 14 C-8 14 24 4 58 16" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+          <!-- Crisscross Laces -->
+          <path d="M12 -24 L24 -14 M22 -17 L34 -8 M32 -10 L44 -2" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>
+          <!-- Sculpted Thick Zoom-style Midsole -->
+          <path d="M-84 18 H86 C92 30 84 42 62 44 H-58 C-76 44 -86 34 -84 18 Z" fill="url(#runFoam)" stroke="#94a3b8" stroke-width="1.4"/>
+          <!-- Exposed Carbon Fiber Propulsion Plate -->
+          <path d="M-38 33 C-6 27 28 28 54 35" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Rubber Waffle Outsole -->
+          <path d="M-70 43 H66" stroke="#1e293b" stroke-width="3.8" stroke-dasharray="10 4" stroke-linecap="round"/>
         </g>
       </svg>`,
 
     cycling: `
       <svg viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <linearGradient id="cyHelmet" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#10b981"/>
-            <stop offset="100%" stop-color="#065f46"/>
+          <linearGradient id="cyCarbonRim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="50%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+          <linearGradient id="cyAero" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fb923c"/>
+            <stop offset="100%" stop-color="#c2410c"/>
           </linearGradient>
         </defs>
-        <!-- Aero Road Wheel -->
-        <g transform="translate(96 106)">
-          <circle cx="0" cy="0" r="56" stroke="#0f172a" stroke-width="10"/>
-          <circle cx="0" cy="0" r="48" stroke="#10b981" stroke-width="2.5" stroke-dasharray="24 44"/>
-          <g stroke="#64748b" stroke-width="1.5" opacity=".7">
-            <line x1="-46" y1="0" x2="46" y2="0"/>
-            <line x1="0" y1="-46" x2="0" y2="46"/>
-            <line x1="-32" y1="-32" x2="32" y2="32"/>
-            <line x1="32" y1="-32" x2="-32" y2="32"/>
+        <!-- Deep-Section Carbon Road Bike Wheel + Disc Brake Rotor -->
+        <g transform="translate(96 104)">
+          <!-- Outer tire + classic tan sidewall -->
+          <circle cx="0" cy="0" r="61" stroke="#0f172a" stroke-width="5.5"/>
+          <circle cx="0" cy="0" r="57" stroke="#d97706" stroke-width="2.2"/>
+          <!-- Deep carbon aero rim -->
+          <circle cx="0" cy="0" r="51" stroke="url(#cyCarbonRim)" stroke-width="9.5"/>
+          <circle cx="0" cy="0" r="51" stroke="#f59e0b" stroke-width="2" stroke-dasharray="26 54"/>
+          <!-- Radial steel spokes -->
+          <g stroke="#cbd5e1" stroke-width="1.2" opacity=".72">
+            <line x1="-45" y1="0" x2="45" y2="0"/><line x1="0" y1="-45" x2="0" y2="45"/>
+            <line x1="-32" y1="-32" x2="32" y2="32"/><line x1="32" y1="-32" x2="-32" y2="32"/>
+            <line x1="-41" y1="-17" x2="41" y2="17"/><line x1="-41" y1="17" x2="41" y2="-17"/>
           </g>
-          <circle cx="0" cy="0" r="10" fill="#0f172a" stroke="#e2e8f0" stroke-width="2.5"/>
+          <!-- Metallic Disc Brake Rotor & Hub -->
+          <circle cx="0" cy="0" r="19" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 3"/>
+          <circle cx="0" cy="0" r="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+          <circle cx="0" cy="0" r="4" fill="#f8fafc"/>
         </g>
-        <!-- Minimalist Aero Helmet -->
-        <g transform="translate(148 56) rotate(12)">
-          <path d="M-34 8C-32 -18 -8 -30 18 -24C34 -20 42 -6 40 8H-34Z" fill="url(#cyHelmet)"/>
-          <path d="M-14 -12H12M-4 -2H20" stroke="#ecfdf5" stroke-width="4" stroke-linecap="round" opacity=".82"/>
-          <path d="M-34 8H40" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+        <!-- Sculpted Aero Road Helmet -->
+        <g transform="translate(152 54) rotate(12)">
+          <path d="M-36 10 C-34 -18 -8 -32 20 -26 C36 -22 44 -6 42 10 H-36 Z" fill="url(#cyAero)" stroke="#fed7aa" stroke-opacity=".5" stroke-width="1.2"/>
+          <path d="M-16 -12 H14 M-4 -2 H22" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M-36 10 H42" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
         </g>
       </svg>`,
 
     swimming: `
       <svg viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <linearGradient id="swLens" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="50%" stop-color="#0284c7"/>
+          <linearGradient id="swMirror" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a5f3fc"/>
+            <stop offset="38%" stop-color="#0ea5e9"/>
+            <stop offset="78%" stop-color="#1d4ed8"/>
             <stop offset="100%" stop-color="#0f172a"/>
           </linearGradient>
+          <linearGradient id="swSplash" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity=".1"/>
+            <stop offset="50%" stop-color="#7dd3fc" stop-opacity=".85"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity=".1"/>
+          </linearGradient>
         </defs>
-        <!-- Water Ripple Rings -->
-        <ellipse cx="110" cy="140" rx="74" ry="14" stroke="#38bdf8" stroke-width="2" opacity=".35"/>
-        <ellipse cx="110" cy="140" rx="46" ry="8" stroke="#0ea5e9" stroke-width="2" opacity=".5"/>
-        <!-- Mirrored Swim Goggles -->
-        <g transform="translate(110 86) rotate(-6)">
-          <!-- Silicone Strap -->
-          <path d="M-74 2C-78 -26 -42 -42 0 -42C42 -42 78 -26 74 2" stroke="#0f172a" stroke-width="7" stroke-linecap="round" opacity=".85"/>
-          <!-- Nose Bridge -->
-          <path d="M-10 4C-4 -2 4 -2 10 4" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
-          <!-- Left Lens -->
-          <rect x="-68" y="-18" width="58" height="38" rx="19" fill="url(#swLens)" stroke="#ffffff" stroke-width="4"/>
-          <!-- Right Lens -->
-          <rect x="10" y="-18" width="58" height="38" rx="19" fill="url(#swLens)" stroke="#ffffff" stroke-width="4"/>
-          <!-- Specular Glare -->
-          <path d="M-54 -4L-38 -12" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".75"/>
-          <path d="M24 -4L40 -12" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+        <!-- Water Ripples & Splash Droplets -->
+        <ellipse cx="110" cy="144" rx="76" ry="15" stroke="url(#swSplash)" stroke-width="2.5"/>
+        <ellipse cx="110" cy="144" rx="46" ry="8" stroke="#38bdf8" stroke-width="2" opacity=".65"/>
+        <circle cx="46" cy="120" r="4" fill="#7dd3fc" opacity=".8"/>
+        <circle cx="174" cy="114" r="5" fill="#bae6fd" opacity=".85"/>
+        <circle cx="164" cy="128" r="2.8" fill="#38bdf8" opacity=".7"/>
+        <!-- Mirrored Pro Competition Swim Goggles -->
+        <g transform="translate(110 86) rotate(-5)">
+          <path d="M-76 4 C-80 -28 -44 -44 0 -44 C44 -44 80 -28 76 4" stroke="#0f172a" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M-76 4 C-78 -22 -42 -36 0 -36 C42 -36 78 -22 76 4" stroke="#38bdf8" stroke-width="2" opacity=".5"/>
+          <path d="M-11 4 C-4 -3 4 -3 11 4" stroke="#f97316" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Left Mirrored Polycarbonate Lens -->
+          <rect x="-70" y="-20" width="60" height="40" rx="20" fill="url(#swMirror)" stroke="#f8fafc" stroke-width="4"/>
+          <rect x="-65" y="-15" width="50" height="30" rx="15" fill="none" stroke="#bae6fd" stroke-opacity=".55" stroke-width="1.4"/>
+          <!-- Right Mirrored Polycarbonate Lens -->
+          <rect x="10" y="-20" width="60" height="40" rx="20" fill="url(#swMirror)" stroke="#f8fafc" stroke-width="4"/>
+          <rect x="15" y="-15" width="50" height="30" rx="15" fill="none" stroke="#bae6fd" stroke-opacity=".55" stroke-width="1.4"/>
+          <!-- Crisp Horizon Mirror Speculars -->
+          <path d="M-55 -6 L-34 -12 M-50 4 L-38 0" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" opacity=".82"/>
+          <path d="M25 -6 L46 -12 M30 4 L42 0" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" opacity=".82"/>
         </g>
       </svg>`
   };
@@ -956,11 +1055,11 @@
   }
 
   const DRAGON_PALETTES = {
-    fire:      { id: "fire",      name: "Hỏa Long",   badge: "🔥 HỎA LONG",   neon: "#ff6e35", neon2: "#ffc268", bg1: "#1f0c07", bg2: "#0a0403", card: "#1a0c08", rgb: [255, 110, 53] },
-    ice:       { id: "ice",       name: "Băng Long",  badge: "❄️ BĂNG LONG",  neon: "#44d2ff", neon2: "#a5f3fc", bg1: "#081a29", bg2: "#040b12", card: "#0c1e2e", rgb: [68, 210, 255] },
-    wind:      { id: "wind",      name: "Phong Long", badge: "🍃 PHONG LONG", neon: "#30eba8", neon2: "#9dfce0", bg1: "#072119", bg2: "#030e0b", card: "#0a221b", rgb: [48, 235, 168] },
-    earth:     { id: "earth",     name: "Địa Long",   badge: "🏔️ ĐỊA LONG",   neon: "#f5b942", neon2: "#ffe59c", bg1: "#1f1508", bg2: "#0c0803", card: "#1f160a", rgb: [245, 185, 66] },
-    lightning: { id: "lightning", name: "Lôi Long",   badge: "⚡ LÔI LONG",   neon: "#b678ff", neon2: "#e3c4ff", bg1: "#170b29", bg2: "#090412", card: "#190d2b", rgb: [182, 120, 255] },
+    fire:      { id: "fire",      name: "Đỏ",   badge: "ĐỎ",   neon: "#ff4d4d", neon2: "#ff9c8f", bg1: "#1f0808", bg2: "#0a0303", card: "#1a0808", rgb: [255, 77, 77] },
+    ice:       { id: "ice",       name: "Xanh", badge: "XANH", neon: "#38bdf8", neon2: "#9ee8ff", bg1: "#081a29", bg2: "#040b12", card: "#0c1e2e", rgb: [56, 189, 248] },
+    wind:      { id: "wind",      name: "Lục",  badge: "LỤC",  neon: "#2ee5a8", neon2: "#98fce0", bg1: "#072119", bg2: "#030e0b", card: "#0a221b", rgb: [46, 229, 168] },
+    earth:     { id: "earth",     name: "Cam",  badge: "CAM",  neon: "#ff922b", neon2: "#ffd18c", bg1: "#211206", bg2: "#0c0703", card: "#1f1208", rgb: [255, 146, 43] },
+    lightning: { id: "lightning", name: "Tím",  badge: "TÍM",  neon: "#b574ff", neon2: "#e3c4ff", bg1: "#170b29", bg2: "#090412", card: "#190d2b", rgb: [181, 116, 255] },
   };
   const LEGACY_PALETTE_MAP = { emerald: "wind", forest: "wind", mint: "wind", ocean: "ice", ivory: "earth" };
 
@@ -968,10 +1067,10 @@
     pino: {
       id: "pino",
       short: "Pino",
-      full: "Trợ lý Pino · Mầm Xanh",
-      greeting: "Pino: Chào bạn! Lướt ngang xoay 9 môn hoặc bấm Hướng dẫn nhé!",
+      full: "Trợ lý Pino · Lá Xanh",
+      greeting: "Pino: Chào bạn! Chạm vào mình để chọn màu, mở hướng dẫn hoặc xoay 9 môn nhé!",
       slogan: "Ra sân vận động cùng Pino ngay nhé!",
-      accent: "#30eba8",
+      accent: "#2ee5a8",
     },
     bibi: {
       id: "bibi",
@@ -979,7 +1078,7 @@
       full: "Trợ lý Bibi · Tia Lửa",
       greeting: "Bibi: Lên đồ chiến ngay thôi! Hôm nay mình cháy hết mình môn nào?",
       slogan: "Chốt suất liền tay — Bibi giữ chỗ cho bạn!",
-      accent: "#ff6e35",
+      accent: "#ff922b",
     },
     kiko: {
       id: "kiko",
@@ -987,7 +1086,7 @@
       full: "Trợ lý Kiko · Cực Quang",
       greeting: "Kiko: Mọi kèo thật đều hiển thị rõ suất trống. Chạm để xem ngay nhé!",
       slogan: "Quét QR cùng Kiko vào sân cực mượt!",
-      accent: "#44d2ff",
+      accent: "#38bdf8",
     },
   };
 
@@ -1303,7 +1402,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 6B. 3-COMPANION SYSTEM (PINO · BIBI · KIKO)
+  // 6B. SINGLE LIVING 3D COMPANION SYSTEM (ONLY SELECTED COMPANION APPEARS)
   // ------------------------------------------------------------------------
   function setCompanion(id, announce = true) {
     if (!COMPANIONS[id]) return;
@@ -1313,12 +1412,13 @@
     savePref("sportmap:mascot-companion", id);
 
     const meta = COMPANIONS[id];
-    const fabImg = $("#companion-fab-img");
-    if (fabImg) {
-      fabImg.src = companionArtPath(id, state.companionOpen ? "think" : "wave");
-      fabImg.alt = meta.full;
+    const lc = $("#living-companion");
+    if (lc) lc.dataset.buddy = id;
+    const actorImg = $("#companion-actor-img");
+    if (actorImg) {
+      actorImg.src = companionArtPath(id, state.companionOpen ? "think" : "wave");
+      actorImg.alt = meta.full;
     }
-    if ($("#companion-fab-name")) $("#companion-fab-name").textContent = meta.short;
     if ($("#cp-active-name")) $("#cp-active-name").textContent = meta.full;
 
     document.querySelectorAll("[data-companion]").forEach((btn) => {
@@ -1329,9 +1429,6 @@
     document.querySelectorAll("[data-poster-buddy]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.posterBuddy === id);
     });
-    document.querySelectorAll(".roam-buddy").forEach((el) => {
-      el.classList.toggle("is-active-leader", el.dataset.buddyId === id);
-    });
 
     if (typeof resetAmbientParticles === "function") resetAmbientParticles();
 
@@ -1339,29 +1436,27 @@
       playCompanionChime(id);
       cueCompanion("wave", meta.greeting);
       if (typeof speakCompanion === "function") speakCompanion(meta.greeting, id);
-      if (typeof spawnSportBurst === "function") {
-        const fab = $("#companion-fab");
-        const rect = fab ? fab.getBoundingClientRect() : null;
-        if (rect) spawnSportBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, getActiveSport().id);
+      if (typeof spawnSportBurst === "function" && typeof livingActor !== "undefined") {
+        spawnSportBurst(livingActor.x, livingActor.y, getActiveSport().id);
+      }
+      if (typeof livingActor !== "undefined") {
+        livingActor.spinBoost = 360;
       }
     }
   }
 
   function cueCompanion(pose = "wave", text = "") {
-    const fab = $("#companion-fab");
-    const fabImg = $("#companion-fab-img");
+    const actorImg = $("#companion-actor-img");
     const whisper = $("#companion-whisper");
     const speech = $("#pino-speech");
-    if (fabImg) fabImg.src = companionArtPath(state.companion, state.companionOpen ? "think" : pose);
-    if (fab) {
-      fab.classList.remove("is-bouncing");
-      void fab.offsetWidth;
-      fab.classList.add("is-bouncing");
+    if (actorImg) actorImg.src = companionArtPath(state.companion, state.companionOpen ? "think" : pose);
+    if (typeof livingActor !== "undefined") {
+      livingActor.hopBoost = 14;
     }
     clearTimeout(state.poseTimer);
     if (pose !== "wave" && !state.companionOpen) {
       state.poseTimer = setTimeout(() => {
-        if (fabImg && !state.companionOpen) fabImg.src = companionArtPath(state.companion, "wave");
+        if (actorImg && !state.companionOpen) actorImg.src = companionArtPath(state.companion, "wave");
       }, 2200);
     }
     if (text && speech && whisper) {
@@ -1373,15 +1468,35 @@
     }
   }
 
+  function positionCompanionPopover() {
+    const pop = $("#companion-popover");
+    if (!pop || pop.hidden || typeof livingActor === "undefined") return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const pw = Math.min(326, vw - 24);
+    const ph = Math.min(pop.offsetHeight || 430, vh - 28);
+    let left = livingActor.x > vw * 0.5 ? livingActor.x - pw - 52 : livingActor.x + 52;
+    if (left < 12 || left + pw > vw - 12) {
+      left = Math.max(12, Math.min(vw - pw - 12, livingActor.x - pw / 2));
+    }
+    let top = livingActor.y - ph + 44;
+    top = Math.max(14, Math.min(vh - ph - 14, top));
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+  }
+
   function setCompanionPopover(open) {
     state.companionOpen = open;
     const pop = $("#companion-popover");
-    const fab = $("#companion-fab");
+    const trig = $("#companion-trigger");
     if (pop) pop.hidden = !open;
-    if (fab) fab.setAttribute("aria-expanded", String(open));
-    const fabImg = $("#companion-fab-img");
-    if (fabImg) fabImg.src = companionArtPath(state.companion, open ? "think" : "wave");
-    if (open && $("#companion-whisper")) $("#companion-whisper").classList.add("is-faded");
+    if (trig) trig.setAttribute("aria-expanded", String(open));
+    const actorImg = $("#companion-actor-img");
+    if (actorImg) actorImg.src = companionArtPath(state.companion, open ? "think" : "wave");
+    if (open) {
+      if ($("#companion-whisper")) $("#companion-whisper").classList.add("is-faded");
+      requestAnimationFrame(positionCompanionPopover);
+    }
   }
 
   function tickLoop() {
@@ -1556,11 +1671,6 @@
     $("#results-heading").textContent = state.activeQuickPick
       ? `Kèo ${sport.label} · Lọc "${state.activeQuickPick}"`
       : `Kèo ${sport.label} quanh ${cityLabel}`;
-
-    const querySuffix = state.activeQuickPick
-      ? `/?city=${state.city}&sport=${sport.id}&q=${encodeURIComponent(state.activeQuickPick)}`
-      : `/?city=${state.city}&sport=${sport.id}`;
-    $("#live-url-preview").textContent = querySuffix;
 
     grid.innerHTML = "";
     grid.dataset.cols = games.length === 1 ? "1" : games.length === 2 || games.length === 4 ? "2" : "3";
@@ -2440,8 +2550,8 @@
     ctx.font = "700 17px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
     ctx.fillText("THẺ MỜI RA SÂN CHÍNH THỨC", 152, 136);
 
-    // Right Pill: City + Dragon
-    const cityChip = `${CITY_LABELS[state.city] || "TP.HCM"} · ${dragon.badge}`;
+    // Right Pill: City + Sport Badge
+    const cityChip = `${CITY_LABELS[state.city] || "TP.HCM"} · ${sport.label.toUpperCase()}`;
     ctx.font = "800 19px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
     const chipW = Math.min(340, ctx.measureText(cityChip).width + 44);
     ctx.fillStyle = `rgba(${dragon.rgb.join(",")}, 0.18)`;
@@ -2659,14 +2769,14 @@
     ctx.fillText("✓ Miễn phí · ✓ Suất trống thật theo thời gian thực", ctaX, dockY + 150);
     ctx.fillText("✓ Không lộ SĐT cá nhân · ✓ Trợ lý Pino · Bibi · Kiko", ctaX, dockY + 184);
 
-    // Public URL pill
+    // Clean Branded App Badge (QR encodes exact match deep link)
     ctx.fillStyle = "rgba(255,255,255,0.1)";
     ctx.beginPath();
     ctx.roundRect(ctaX, dockY + 202, 560, 38, 19);
     ctx.fill();
     ctx.fillStyle = dragon.neon2;
     ctx.font = "700 18px 'Be Vietnam Pro', 'Segoe UI', sans-serif";
-    ctx.fillText(shareUrl.replace(/^https?:\/\//, "").slice(0, 52), ctaX + 18, dockY + 227);
+    ctx.fillText("SportMap · Quét QR bằng Camera hoặc Zalo để mở kèo", ctaX + 18, dockY + 227);
 
     return canvas;
   }
@@ -3283,14 +3393,13 @@
       }
     });
 
-    // 3-Companion Switcher & Popover Controls (Pino · Bibi · Kiko)
+    // Single Living 3D Companion Switcher & Integrated Hub Controls (Pino · Bibi · Kiko)
     document.querySelectorAll("[data-companion]").forEach((btn) => {
       btn.addEventListener("click", () => setCompanion(btn.dataset.companion, true));
     });
-    $("#companion-fab").addEventListener("click", () => setCompanionPopover(!state.companionOpen));
     $("#btn-close-companion").addEventListener("click", () => setCompanionPopover(false));
     document.addEventListener("click", (e) => {
-      if (state.companionOpen && !$("#companion-dock").contains(e.target)) {
+      if (state.companionOpen && !$("#living-companion-layer").contains(e.target)) {
         setCompanionPopover(false);
       }
     });
@@ -3299,7 +3408,7 @@
       if (e.key === "Escape" && state.tourActive) stopGuidedTour();
     });
 
-    // 5 KioStore Dragon Palettes & Light (Sculpted Bevel) / Dark (Neon)
+    // 5 Clean Color Palettes (Đỏ · Xanh · Lục · Cam · Tím) + Light / Dark
     document.querySelectorAll("[data-palette-btn]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.paletteBtn === state.palette);
       btn.addEventListener("click", () => {
@@ -3313,7 +3422,7 @@
         );
         resetAmbientParticles();
         playCompanionChime(state.companion);
-        showToast(`Đã đổi bảng màu ${DRAGON_PALETTES[pal].badge}`);
+        showToast(`Đã đổi sang bảng màu ${DRAGON_PALETTES[pal].name}`);
       });
     });
 
@@ -3333,19 +3442,17 @@
 
     const syncToggleButtons = () => {
       $("#ctrl-roam").setAttribute("aria-pressed", String(state.roamEnabled));
-      $("#ctrl-roam").textContent = state.roamEnabled ? "🐾 Dạo màn hình: Bật" : "🐾 Dạo màn hình: Tắt";
+      $("#lbl-ctrl-roam").textContent = state.roamEnabled ? "Dạo quanh: Bật" : "Dạo quanh: Tắt";
       $("#ctrl-sfx").setAttribute("aria-pressed", String(sfxEnabled));
-      $("#ctrl-sfx").textContent = sfxEnabled ? "🔊 Giọng nói: Bật" : "🔇 Giọng nói: Tắt";
+      $("#lbl-ctrl-sfx").textContent = sfxEnabled ? "Giọng nói: Bật" : "Giọng nói: Tắt";
       $("#ctrl-cursor").setAttribute("aria-pressed", String(state.customCursor));
-      $("#ctrl-cursor").textContent = state.customCursor ? "🎯 Con trỏ môn: Bật" : "🎯 Con trỏ môn: Tắt";
+      $("#lbl-ctrl-cursor").textContent = state.customCursor ? "Con trỏ: Bật" : "Con trỏ: Tắt";
     };
     syncToggleButtons();
 
     $("#ctrl-roam").addEventListener("click", () => {
       state.roamEnabled = !state.roamEnabled;
       savePref("sportmap:v7:roam", state.roamEnabled ? "on" : "off");
-      const layer = $("#roam-layer");
-      if (layer) layer.hidden = !state.roamEnabled && !state.tourActive;
       syncToggleButtons();
       playMechanicalTick(false);
     });
@@ -3370,7 +3477,7 @@
       const reduced = document.documentElement.dataset.motion !== "reduced";
       document.documentElement.dataset.motion = reduced ? "reduced" : "full";
       $("#ctrl-motion-btn").setAttribute("aria-pressed", String(reduced));
-      $("#ctrl-motion-btn").textContent = reduced ? "✦ Hiệu ứng: Giảm" : "✦ Hiệu ứng: Mượt";
+      $("#lbl-ctrl-motion").textContent = reduced ? "Hiệu ứng: Giảm" : "Hiệu ứng: Mượt";
       layoutOrbit(state.visualPos);
     });
 
@@ -3378,8 +3485,11 @@
       const isMobile = document.documentElement.dataset.preview !== "mobile";
       document.documentElement.dataset.preview = isMobile ? "mobile" : "desktop";
       $("#ctrl-mobile-preview").setAttribute("aria-pressed", String(isMobile));
-      $("#ctrl-mobile-preview").textContent = isMobile ? "🖥 Về Desktop" : "📱 Xem khung 390px";
-      requestAnimationFrame(() => layoutOrbit(state.visualPos));
+      $("#lbl-ctrl-mobile").textContent = isMobile ? "Về Desktop" : "Khung 390px";
+      requestAnimationFrame(() => {
+        layoutOrbit(state.visualPos);
+        if (state.companionOpen) positionCompanionPopover();
+      });
     });
 
     $("#ctrl-quick-intent").addEventListener("click", () => {
@@ -3391,6 +3501,7 @@
     window.addEventListener("resize", () => {
       layoutOrbit(state.visualPos);
       resizeFxCanvases();
+      if (state.companionOpen) positionCompanionPopover();
       if (state.tourActive) positionTourStep(state.tourStep, false);
     });
   }
@@ -3678,7 +3789,7 @@
       if (!e.target.closest("input, textarea, [data-selectable]")) e.preventDefault();
     });
     document.addEventListener("contextmenu", (e) => {
-      if (e.target.closest(".arena-stage, .roam-buddy, .companion-fab, .trio-switcher, .game-card, .intent-card, .locker-card")) {
+      if (e.target.closest(".arena-stage, .living-companion, .trio-switcher, .game-card, .intent-card, .locker-card")) {
         e.preventDefault();
       }
     });
@@ -3756,155 +3867,260 @@
   }
 
   // ------------------------------------------------------------------------
-  // 15. FREELY ROAMING 3 COMPANIONS + JUMPING VOICE-GUIDED ONBOARDING TOUR
+  // 15. SINGLE LIVING 3D SPRING-PHYSICS COMPANION + VOICE-GUIDED TOUR
+  //     (Only the 1 selected companion renders — silky 60fps 3D banking)
   // ------------------------------------------------------------------------
-  const roamActors = [];
+  const livingActor = {
+    x: Math.max(90, window.innerWidth - 68),
+    y: Math.max(120, window.innerHeight - 84),
+    vx: 0,
+    vy: 0,
+    tx: Math.max(90, window.innerWidth - 68),
+    ty: Math.max(120, window.innerHeight - 84),
+    rotY: 0,
+    rotX: 0,
+    rotZ: 0,
+    spinBoost: 0,
+    hopBoost: 0,
+    hovered: false,
+    dragging: false,
+    pauseUntil: 0,
+    leap: null,
+    pointerX: window.innerWidth / 2,
+    pointerY: window.innerHeight / 2,
+  };
 
-  function pickRoamWaypoint(actorIdx) {
+  function pickGentleWaypoint() {
     const w = window.innerWidth;
     const h = window.innerHeight;
     const isSmall = w <= 960;
-    const m = isSmall ? 34 : 52;
-    // Keep roaming lively across the perimeter corridors without obscuring central interactive forms
-    const zones = [
-      { x: m + Math.random() * (w * 0.2), y: 74 + Math.random() * 54 },
-      { x: w - m - Math.random() * (w * 0.22), y: 78 + Math.random() * 64 },
-      { x: m + Math.random() * 36, y: h * 0.34 + Math.random() * (h * 0.38) },
-      { x: w - m - Math.random() * 38, y: h * 0.28 + Math.random() * (h * 0.34) },
-      { x: m + Math.random() * (w * 0.34), y: h - (isSmall ? 100 : 54) },
-      { x: w * 0.45 + Math.random() * (w * 0.28), y: h - (isSmall ? 104 : 52) },
+    const m = isSmall ? 46 : 64;
+    const bottomSafe = isSmall ? 112 : 76;
+    const anchors = [
+      { x: w - m, y: h - bottomSafe },
+      { x: w - m - Math.min(80, w * 0.08), y: Math.max(150, h * 0.42) },
+      { x: m, y: h - bottomSafe },
+      { x: m + Math.min(48, w * 0.04), y: Math.max(150, h * 0.48) },
+      { x: w - m, y: Math.max(132, h * 0.24) },
     ];
-    return zones[(actorIdx * 2 + Math.floor(Math.random() * zones.length)) % zones.length];
+    // Pick a different comfortable perimeter anchor from current position
+    const candidates = anchors.filter((pt) => Math.hypot(pt.x - livingActor.x, pt.y - livingActor.y) > 120);
+    const pool = candidates.length ? candidates : anchors;
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
-  function initRoamingCompanions() {
-    const layer = $("#roam-layer");
-    if (!layer) return;
-    layer.innerHTML = "";
-    layer.hidden = !state.roamEnabled;
+  function initLivingCompanion() {
+    const container = $("#living-companion");
+    const trigger = $("#companion-trigger");
+    const bodyEl = $("#lc-body");
+    const shadowEl = $("#lc-shadow");
+    if (!container || !trigger || !bodyEl) return;
 
-    const specs = [
-      { id: "pino", speed: 58, x: 54, y: Math.min(220, window.innerHeight * 0.3) },
-      { id: "bibi", speed: 92, x: Math.max(120, window.innerWidth - 62), y: Math.min(260, window.innerHeight * 0.36) },
-      { id: "kiko", speed: 44, x: 64, y: Math.max(220, window.innerHeight - 96) },
-    ];
+    // Initial comfortable bottom-right resting position
+    livingActor.x = Math.max(60, window.innerWidth - (window.innerWidth <= 960 ? 48 : 66));
+    livingActor.y = Math.max(120, window.innerHeight - (window.innerWidth <= 960 ? 114 : 74));
+    livingActor.tx = livingActor.x;
+    livingActor.ty = livingActor.y;
+    livingActor.pauseUntil = performance.now() + 2600;
 
-    roamActors.length = 0;
-    specs.forEach((sp, i) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `roam-buddy roam-buddy--${sp.id}${sp.id === state.companion ? " is-active-leader" : ""}`;
-      btn.dataset.buddyId = sp.id;
-      btn.setAttribute("aria-label", `Trợ lý ${COMPANIONS[sp.id].short} đang dạo chơi — bấm để trò chuyện`);
-      btn.innerHTML = `
-        <span class="roam-buddy-sprite">
-          <span class="roam-buddy-aura" aria-hidden="true"></span>
-          <img src="${companionArtPath(sp.id, "wave")}" alt="${COMPANIONS[sp.id].short}" width="52" height="52" draggable="false">
-        </span>
-        <span class="roam-buddy-tag">${COMPANIONS[sp.id].short}</span>
-      `;
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        setCompanion(sp.id, true);
-        spawnSportBurst(e.clientX, e.clientY, getActiveSport().id);
-      });
-      layer.appendChild(btn);
+    // Track gentle pointer parallax
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        livingActor.pointerX = e.clientX;
+        livingActor.pointerY = e.clientY;
+      },
+      { passive: true }
+    );
 
-      const wp = pickRoamWaypoint(i);
-      roamActors.push({
-        id: sp.id,
-        el: btn,
-        x: sp.x,
-        y: sp.y,
-        tx: wp.x,
-        ty: wp.y,
-        speed: sp.speed,
-        pauseUntil: 0,
-        leap: null,
-      });
+    trigger.addEventListener("pointerenter", () => { livingActor.hovered = true; });
+    trigger.addEventListener("pointerleave", () => { livingActor.hovered = false; });
+
+    // Smooth click-to-open integrated menu OR drag-to-reposition
+    let downX = 0;
+    let downY = 0;
+    let startAX = 0;
+    let startAY = 0;
+    let moved = false;
+    let activePid = null;
+
+    trigger.addEventListener("pointerdown", (e) => {
+      downX = e.clientX;
+      downY = e.clientY;
+      startAX = livingActor.x;
+      startAY = livingActor.y;
+      moved = false;
+      activePid = e.pointerId;
+      livingActor.dragging = true;
+      livingActor.leap = null;
     });
 
+    window.addEventListener("pointermove", (e) => {
+      if (!livingActor.dragging || e.pointerId !== activePid) return;
+      const dx = e.clientX - downX;
+      const dy = e.clientY - downY;
+      if (!moved && Math.hypot(dx, dy) > 8) {
+        moved = true;
+        if (state.companionOpen) setCompanionPopover(false);
+      }
+      if (!moved) return;
+      livingActor.x = Math.max(44, Math.min(window.innerWidth - 44, startAX + dx));
+      livingActor.y = Math.max(54, Math.min(window.innerHeight - 54, startAY + dy));
+      livingActor.tx = livingActor.x;
+      livingActor.ty = livingActor.y;
+      livingActor.vx = dx * 0.08;
+      livingActor.vy = dy * 0.08;
+    });
+
+    const endActorPointer = (e) => {
+      if (!livingActor.dragging || e.pointerId !== activePid) return;
+      livingActor.dragging = false;
+      activePid = null;
+      if (!moved) {
+        setCompanionPopover(!state.companionOpen);
+        playMechanicalTick(false);
+      } else {
+        livingActor.pauseUntil = performance.now() + 4200;
+      }
+    };
+    window.addEventListener("pointerup", endActorPointer);
+    window.addEventListener("pointercancel", endActorPointer);
+
     let lastTs = performance.now();
-    function roamLoop(now) {
+    function livingLoop(now) {
       const dt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
-
+      const tSec = now * 0.001;
       const reduced = document.documentElement.dataset.motion === "reduced";
       const modalOpen = Boolean(document.querySelector("dialog[open]"));
 
-      roamActors.forEach((a, idx) => {
-        const isTourGuide = state.tourActive && a.id === state.companion;
-        if (!state.roamEnabled && !isTourGuide) {
-          a.el.style.opacity = "0";
-          a.el.style.pointerEvents = "none";
-          return;
-        }
-        a.el.style.opacity = modalOpen && !isTourGuide ? "0.22" : "1";
-        a.el.style.pointerEvents = modalOpen && !isTourGuide ? "none" : "auto";
+      // Fade unobtrusively behind open dialogs unless guiding tour
+      container.style.opacity = modalOpen && !state.tourActive ? "0.24" : "1";
+      trigger.style.pointerEvents = modalOpen && !state.tourActive ? "none" : "auto";
 
-        if (a.leap) {
-          const t = Math.min(1, (now - a.leap.start) / a.leap.duration);
-          const ease = 1 - Math.pow(1 - t, 3);
-          const arc = Math.sin(t * Math.PI) * a.leap.height;
-          a.x = a.leap.sx + (a.leap.tx - a.leap.sx) * ease;
-          a.y = a.leap.sy + (a.leap.ty - a.leap.sy) * ease - arc;
-          a.el.classList.toggle("is-flipped", a.leap.tx < a.leap.sx);
-          if (t >= 1) {
-            a.x = a.leap.tx;
-            a.y = a.leap.ty;
-            a.el.classList.add("is-tour-leaping");
-            spawnSportBurst(a.x, a.y, getActiveSport().id);
-            a.leap = null;
-          }
-        } else if (!isTourGuide && !reduced && !modalOpen && now >= a.pauseUntil) {
-          const dx = a.tx - a.x;
-          const dy = a.ty - a.y;
+      if (livingActor.leap) {
+        // Silky 3D parabolic leap for Guided Voice Tour
+        const prog = Math.min(1, (now - livingActor.leap.start) / livingActor.leap.duration);
+        const ease = 1 - Math.pow(1 - prog, 3);
+        const arc = Math.sin(prog * Math.PI) * livingActor.leap.height;
+        const prevX = livingActor.x;
+        const prevY = livingActor.y;
+        livingActor.x = livingActor.leap.sx + (livingActor.leap.tx - livingActor.leap.sx) * ease;
+        livingActor.y = livingActor.leap.sy + (livingActor.leap.ty - livingActor.leap.sy) * ease - arc;
+        livingActor.vx = (livingActor.x - prevX) / Math.max(0.016, dt);
+        livingActor.vy = (livingActor.y - prevY) / Math.max(0.016, dt);
+        if (prog >= 1) {
+          livingActor.x = livingActor.leap.tx;
+          livingActor.y = livingActor.leap.ty;
+          livingActor.tx = livingActor.x;
+          livingActor.ty = livingActor.y;
+          livingActor.vx = 0;
+          livingActor.vy = 0;
+          livingActor.hopBoost = 12;
+          spawnSportBurst(livingActor.x, livingActor.y, getActiveSport().id);
+          livingActor.leap = null;
+        }
+      } else if (!livingActor.dragging && !state.tourActive && !state.companionOpen && !livingActor.hovered && !modalOpen) {
+        if (state.roamEnabled && !reduced) {
+          const dx = livingActor.tx - livingActor.x;
+          const dy = livingActor.ty - livingActor.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 10) {
-            a.pauseUntil = now + 1400 + Math.random() * 2400;
-            const next = pickRoamWaypoint(idx);
-            a.tx = next.x;
-            a.ty = next.y;
+          if (dist < 18 && now >= livingActor.pauseUntil) {
+            livingActor.pauseUntil = now + 2600 + Math.random() * 2800;
+            const wp = pickGentleWaypoint();
+            livingActor.tx = wp.x;
+            livingActor.ty = wp.y;
+          } else if (now >= livingActor.pauseUntil) {
+            // Smooth critically-damped velocity steering (zero abrupt turns!)
+            const maxSpd = state.companion === "bibi" ? 72 : state.companion === "kiko" ? 42 : 54;
+            const desiredVx = (dx / Math.max(1, dist)) * Math.min(maxSpd, dist * 1.4);
+            const desiredVy = (dy / Math.max(1, dist)) * Math.min(maxSpd, dist * 1.4);
+            livingActor.vx += (desiredVx - livingActor.vx) * Math.min(1, dt * 2.8);
+            livingActor.vy += (desiredVy - livingActor.vy) * Math.min(1, dt * 2.8);
+            livingActor.x += livingActor.vx * dt;
+            livingActor.y += livingActor.vy * dt;
           } else {
-            const step = Math.min(dist, a.speed * dt);
-            a.x += (dx / dist) * step;
-            a.y += (dy / dist) * step;
-            a.el.classList.toggle("is-flipped", dx < -2);
+            livingActor.vx *= 0.88;
+            livingActor.vy *= 0.88;
+            livingActor.x += livingActor.vx * dt;
+            livingActor.y += livingActor.vy * dt;
           }
+        } else {
+          // Rest smoothly at clean bottom-right station when roam is paused
+          const restX = Math.max(56, window.innerWidth - (window.innerWidth <= 960 ? 46 : 64));
+          const restY = Math.max(120, window.innerHeight - (window.innerWidth <= 960 ? 112 : 74));
+          livingActor.x += (restX - livingActor.x) * Math.min(1, dt * 4.5);
+          livingActor.y += (restY - livingActor.y) * Math.min(1, dt * 4.5);
+          livingActor.vx *= 0.85;
+          livingActor.vy *= 0.85;
         }
+      } else {
+        livingActor.vx *= 0.82;
+        livingActor.vy *= 0.82;
+      }
 
-        // Clamp safely inside viewport
-        const clampedX = Math.max(28, Math.min(window.innerWidth - 28, a.x));
-        const clampedY = Math.max(36, Math.min(window.innerHeight - 36, a.y));
-        a.el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0)`;
-      });
+      // Clamp cleanly inside viewport bounds
+      livingActor.x = Math.max(44, Math.min(window.innerWidth - 44, livingActor.x));
+      livingActor.y = Math.max(54, Math.min(window.innerHeight - 54, livingActor.y));
+      container.classList.toggle("is-left-side", livingActor.x < window.innerWidth * 0.36);
 
-      requestAnimationFrame(roamLoop);
+      // Compute silky organic 3D perspective float + velocity banking + gaze tilt
+      livingActor.spinBoost *= 0.88;
+      livingActor.hopBoost *= 0.86;
+      const buddy = state.companion;
+      const floatY = reduced
+        ? 0
+        : buddy === "pino"
+        ? -Math.abs(Math.sin(tSec * 2.3)) * 7.5
+        : buddy === "bibi"
+        ? Math.sin(tSec * 3.4) * 5.5
+        : Math.sin(tSec * 1.8) * 7.0;
+
+      const lookDx = Math.max(-1, Math.min(1, (livingActor.pointerX - livingActor.x) / 280));
+      const lookDy = Math.max(-1, Math.min(1, (livingActor.pointerY - livingActor.y) / 280));
+
+      const targetRotY = Math.max(-24, Math.min(24, livingActor.vx * 0.28 + lookDx * 14)) + livingActor.spinBoost;
+      const targetRotX = Math.max(-16, Math.min(16, -livingActor.vy * 0.16 - lookDy * 10));
+      const targetRotZ = Math.max(-12, Math.min(12, livingActor.vx * 0.11));
+
+      livingActor.rotY += (targetRotY - livingActor.rotY) * 0.14;
+      livingActor.rotX += (targetRotX - livingActor.rotX) * 0.14;
+      livingActor.rotZ += (targetRotZ - livingActor.rotZ) * 0.14;
+
+      const totalFloat = floatY - livingActor.hopBoost;
+      const squashY = 1 + Math.max(-0.04, Math.min(0.06, -totalFloat * 0.004));
+      const squashX = 1 / squashY;
+
+      container.style.transform = `translate3d(${livingActor.x.toFixed(1)}px, ${livingActor.y.toFixed(1)}px, 0)`;
+      bodyEl.style.transform = `translate3d(0, ${totalFloat.toFixed(1)}px, 0) perspective(700px) rotateX(${livingActor.rotX.toFixed(1)}deg) rotateY(${livingActor.rotY.toFixed(1)}deg) rotateZ(${livingActor.rotZ.toFixed(1)}deg) scale3d(${squashX.toFixed(3)}, ${squashY.toFixed(3)}, 1)`;
+
+      if (shadowEl) {
+        const sScale = Math.max(0.68, 1 + totalFloat * 0.018);
+        shadowEl.style.transform = `scale(${sScale.toFixed(3)})`;
+        shadowEl.style.opacity = String(Math.max(0.24, 0.52 + totalFloat * 0.015).toFixed(2));
+      }
+
+      requestAnimationFrame(livingLoop);
     }
-    requestAnimationFrame(roamLoop);
+    requestAnimationFrame(livingLoop);
   }
 
   function leapActiveCompanionTo(targetX, targetY) {
-    const actor = roamActors.find((a) => a.id === state.companion);
-    if (!actor) return;
-    const layer = $("#roam-layer");
-    if (layer) layer.hidden = false;
-    actor.el.classList.remove("is-tour-leaping");
-    actor.leap = {
-      sx: actor.x,
-      sy: actor.y,
-      tx: Math.max(36, Math.min(window.innerWidth - 36, targetX)),
-      ty: Math.max(44, Math.min(window.innerHeight - 44, targetY)),
+    livingActor.leap = {
+      sx: livingActor.x,
+      sy: livingActor.y,
+      tx: Math.max(52, Math.min(window.innerWidth - 52, targetX)),
+      ty: Math.max(60, Math.min(window.innerHeight - 60, targetY)),
       start: performance.now(),
-      duration: 560,
-      height: 78,
+      duration: 620,
+      height: 76,
     };
   }
 
   const TOUR_STEPS = [
     {
       selector: "#orbit-viewport",
-      text: "Chào bạn mới! Lướt ngang vòng 3D ở giữa này để xoay qua 9 môn thể thao, và để ý con trỏ chuột biến hình theo từng môn nhé!",
+      text: "Chào bạn mới! Lướt ngang vòng 3D ở giữa này để xoay qua 9 môn thể thao, và để ý con trỏ chuột biến hình sắc nét theo từng môn nhé!",
     },
     {
       selector: "#vernier-dial",
@@ -3912,7 +4128,7 @@
     },
     {
       selector: "#btn-open-showcase",
-      text: "Chạm vật thể ở tâm hoặc bấm vào đây để mở tủ kèo 3D, xem sơ đồ suất thật và xuất thẻ PNG có mã QR chia sẻ!",
+      text: "Chạm vật thể ở tâm hoặc bấm vào đây để mở tủ kèo 3D, xem sơ đồ suất thật và xuất thẻ mời PNG có mã QR!",
     },
     {
       selector: "#nav-list",
@@ -3958,9 +4174,9 @@
     spot.style.width = `${Math.min(window.innerWidth - 8, r.width + pad * 2)}px`;
     spot.style.height = `${Math.min(window.innerHeight - 8, r.height + pad * 2)}px`;
 
-    // Leap active companion onto the top-right edge of the target zone!
-    const jumpX = Math.min(window.innerWidth - 46, r.right + 14);
-    const jumpY = Math.max(48, r.top - 8);
+    // Leap our single living 3D companion gracefully onto the target edge!
+    const jumpX = Math.min(window.innerWidth - 56, r.right + 18);
+    const jumpY = Math.max(58, r.top - 4);
     leapActiveCompanionTo(jumpX, jumpY);
 
     // Populate dialogue bubble
@@ -3972,7 +4188,6 @@
     $("#btn-tour-next").textContent = idx === TOUR_STEPS.length - 1 ? "Hoàn tất ✓" : "Tiếp theo →";
     bubble.hidden = false;
 
-    // Position bubble smartly inside viewport bounds
     const bw = Math.min(344, window.innerWidth - 24);
     const bh = 166;
     let bx = r.left + r.width / 2 - bw / 2;
@@ -3990,12 +4205,11 @@
   }
 
   function startGuidedTour() {
+    if (state.companionOpen) setCompanionPopover(false);
     if (state.mode !== "stage") setAppMode("stage");
     if (state.stageView !== "orbit") closeShowcase();
     state.tourActive = true;
     state.tourStep = 0;
-    const layer = $("#roam-layer");
-    if (layer) layer.hidden = false;
     requestAnimationFrame(() => positionTourStep(0, true));
   }
 
@@ -4023,9 +4237,7 @@
     const bubble = $("#tour-bubble");
     if (spot) spot.hidden = true;
     if (bubble) bubble.hidden = true;
-    roamActors.forEach((a) => a.el.classList.remove("is-tour-leaping"));
-    const layer = $("#roam-layer");
-    if (layer && !state.roamEnabled) layer.hidden = true;
+    livingActor.pauseUntil = performance.now() + 2500;
   }
 
   // ------------------------------------------------------------------------
@@ -4037,7 +4249,7 @@
   bindCursorTrailAndShield();
   resizeFxCanvases();
   resetAmbientParticles();
-  initRoamingCompanions();
+  initLivingCompanion();
   requestAnimationFrame(tickAmbientFx);
   requestAnimationFrame(tickFxOverlay);
   setCompanion(state.companion, false);
