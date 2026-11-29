@@ -5310,9 +5310,6 @@
         if (typeof spawnSportBurst === "function" && typeof livingActor !== "undefined") {
           spawnSportBurst(livingActor.x, livingActor.y, getActiveSport().id);
         }
-        const meta = DRAGON_PALETTES[palId];
-        const idx = PALETTE_ORDER.indexOf(palId) + 1;
-        showToast(`Bảng màu: ${meta.name} (${idx}/${PALETTE_ORDER.length})`);
       }
     }
 
